@@ -1,0 +1,79 @@
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+TEMPLATE = Path(__file__).with_name("templates") / "review.html"
+
+
+def page(cases: list[dict], path, title=None, results="results"):
+    data = {"title": title, "cases": cases}
+    ev = Path(results, "evaluation.json")
+    if ev.exists():
+        js = json.loads(ev.read_text())
+        flag = dict(js["held flag"])
+        top = lambda rows, m: next(r for r in rows if r[0] == m)
+        cut = lambda s: s.split(" (")[0]
+        groups = [k for k in js if k.startswith("held ") and k != "held flag"]
+        data["figures"] = [
+            {"value": cut(flag["sensitivity, CPS patients"]) + "%", "label": "held-out CPS patients flagged for germline review "
+             f"(specificity {cut(flag['specificity, other tumour patients'])}% against other tumour patients; AUC {flag['AUC']})"},
+            {"value": cut(flag["causal gene in panel (families)"]) + "%", "label": "of CPS patients have the causal gene among the "
+             f"suggested genes (median {flag['median panel size (families)']})"}]
+        names = {"cps": "CPS, no tumour reported", "cps + tumour": "CPS, tumour reported", "other + tumour": "other tumour patients"}
+        data["evaluation"] = {"groups": [names.get(g[5:], g[5:]) for g in groups], "rows": [
+            [m] + [f"{cut(top(js[g], m)[1])} / {cut(top(js[g], m)[2])}" for g in groups]
+            for m in ("ranker", "combined", "ranker + gene", "combined + gene")]}
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(TEMPLATE.read_text().replace("__DATA__", json.dumps(data).replace("</", "<\\/")))
+    print("wrote", path)
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="onco", description="Phenotype-first screening for cancer predisposition syndromes")
+    p.add_argument("--kb", default="data/kb")
+    p.add_argument("--library", default="data/phenopacket-store")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    d = sub.add_parser("download", help="HPO files and Phenopacket Store")
+    d.add_argument("--dest", default="data")
+    a = sub.add_parser("assess", help="assess patient files (phenopacket or profile JSON)")
+    a.add_argument("files", nargs="+")
+    a.add_argument("--json")
+    a.add_argument("--html")
+    sub.add_parser("evaluate", help="held-out oncology evaluation").add_argument("--out", default="results")
+    m = sub.add_parser("demo", help="assess the reviewed published cases and build the review page")
+    m.add_argument("--cases", default="configs/demo_cases.json")
+    m.add_argument("--out", default="results")
+    a = p.parse_args(argv)
+    if a.cmd == "download":
+        from .cases import download
+        return download(a.dest)
+    from .engine import Engine, text
+    e = Engine(a.kb, a.library)
+    if a.cmd == "assess":
+        from .cases import read_case
+        res = []
+        for f in a.files:
+            res.append(e.assess(read_case(f, e.ont)))
+            print(text(res[-1]) + "\n")
+        if a.json:
+            Path(a.json).write_text(json.dumps(res, indent=1))
+        if a.html:
+            page(res, a.html)
+    elif a.cmd == "evaluate":
+        from .evaluate import run
+        run(e, a.out)
+    else:
+        spec, byid = json.loads(Path(a.cases).read_text()), {c.case_id: c for c in e.cases}
+        res = []
+        for x in spec["cases"]:
+            res.append({**e.assess(byid[x["case"]]), **{k: x[k] for k in ("verdict", "note", "bad") if k in x}})
+            print(text(res[-1]) + "\n")
+        Path(a.out).mkdir(parents=True, exist_ok=True)
+        Path(a.out, "demo.json").write_text(json.dumps(res, indent=1))
+        page(res, Path(a.out, "review.html"), spec.get("title"), a.out)
+
+
+if __name__ == "__main__":
+    main()

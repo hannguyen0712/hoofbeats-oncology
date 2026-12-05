@@ -1,0 +1,6 @@
+{"id": "example-child-1",
+ "age": "3 years",
+ "sex": "female",
+ "family_history": "mother: breast cancer at 31; maternal grandfather: sarcoma at 40",
+ "present": ["Adrenocortical carcinoma", "Choroid plexus carcinoma", "Hypertension"],
+ "absent": ["Hemihypertrophy", "Macroglossia", "Omphalocele"]}
