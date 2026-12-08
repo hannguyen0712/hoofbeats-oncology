@@ -125,9 +125,8 @@ On those 775 syndrome notes (dev), against the same engine without this evidence
 Some other syndromes lose (Cowden family Top-1 51 → 43, CMMRD 44 → 33): their patients' breast or colon cancers
 now pull towards HBOC and Lynch. The expected yield separates syndrome from other tumour notes better than the
 probability share (AUC 0.67 against 0.62), and PREMM5 separates Lynch-family notes with an AUC of 0.83. These are
-dev numbers; the notes' test half was read once in the parent repo, so a new locked test set is needed before any of
-this counts as tested. The held-out Phenopacket Store results below are unchanged: those patients have no ages or
-families.
+dev numbers; the one-time tests on new papers and on the TP53 database are under Evaluation runs. The held-out
+Phenopacket Store results below are unchanged: those patients have no ages or families.
 
 ## Evaluation runs
 
@@ -150,6 +149,40 @@ python eval_cancer_sets.py filter pmc PMC-Patients-V2.json --fresh --seed 11
 python eval_cancer_sets.py filter multicare <MultiCaRe folder> --fresh --seed 11
 python -m onco notes --half fresh          # writes results/notes_fresh_started.json; a second run needs --again
 ```
+
+### One-time results (2026-12-08)
+
+**Fresh notes**: 392 syndrome notes and 1,195 other tumour notes from 1,587 papers (PMC-Patients and MultiCaRe)
+that were never used before, run once with the weights, thresholds and criteria fixed on dev.
+
+| | dev | fresh |
+|---|---|---|
+| tier 1 (refer): sensitivity / specificity % | 53.9 / 89.8 | 50.5 / 90.5 |
+| tiers 1 and 2: sensitivity / specificity % | 61.9 / 85.3 | 57.7 / 87.1 |
+| earlier share flag (≥ 1.4%): sensitivity / specificity % | 73.2 / 33.6 | 76.5 / 35.5 |
+| AUC: probability share / expected yield / PREMM5 | 0.62 / 0.67 / 0.83 | 0.65 / 0.68 / 0.90 |
+| family Top-1 / Top-3 %, without → with the tumour-age and pedigree evidence | 47.4 → 48.6 / 68.4 → 70.5 | 61.0 → 64.5 / 74.5 → 77.3 |
+| Li-Fraumeni, Lynch and HBOC notes: family Top-1 % | 14.5 → 29.1 | 13.8 → 58.6 |
+
+Referral held on new papers. The ranking numbers are higher on fresh because half its syndrome notes are NF1 or
+tuberous sclerosis (192 of 392), which rank well; compare with and without the evidence, not dev with fresh. The
+Li-Fraumeni, Lynch and HBOC subset is small on fresh (29 notes, 24 of them Lynch). Weak on fresh: NF1 referral 45%
+(dev 59%), Gorlin referral 37%, xeroderma pigmentosum Top-10 27%, FAP family Top-1 12%.
+
+**TP53 database, test families**: 890 carriers with a tumour in the held-out families (release R21). These families
+were used twice before, to test the ranker's family weight; the tumour-age and pedigree evidence was not tuned on
+them. Li-Fraumeni family rank, without → with the evidence:
+
+| carriers | n | Top-1 % | Top-3 % | Top-10 % | referred % | Chompret met % |
+|---|---|---|---|---|---|---|
+| all | 890 | 16.0 → 26.0 | 25.4 → 41.0 | 81.1 → 86.2 | 66.0 | 25.1 |
+| with relatives' cancers | 426 | 17.1 → 35.9 | 30.8 → 59.4 | 86.4 → 94.1 | 73.9 | 52.3 |
+| two or more tumours | 286 | 14.3 → 32.5 | 27.6 → 50.3 | 80.8 → 85.3 | 78.0 | 31.8 |
+| first tumour before 18 | 301 | 36.5 → 46.2 | 50.5 → 65.1 | 79.7 → 85.7 | 74.8 | 38.2 |
+
+Tumour and age alone and pedigree alone each give about half of the gain (all carriers, Top-3 33.1 and 35.5). The
+median expected yield is 20% (44% for carriers whose first tumour was before 18); among the fresh other tumour notes
+8.7% reach 20%. Every carrier here has the syndrome, so this measures sensitivity only.
 
 ## Layout
 
