@@ -1,4 +1,4 @@
-# Oncology evaluation (2026-12-05)
+# Oncology evaluation (2026-12-08)
 
 304 cancer predisposition syndromes (CPS). Up to 10 published patients per disease and group; dev = diseases on the dev side of configs/split.json, held = the rest. Each patient's own papers are removed from the knowledge base before scoring. Referral threshold for 90% dev sensitivity: 0.014 (shipped: 0.014). Intervals: 95% bootstrap over diseases.
 
@@ -11,6 +11,7 @@
 | ranker + gene | 44.4 (23.1 to 63.2) | 63.5 (33.3 to 90.2) | 51.6 (27.3 to 73.2) |
 | combined + gene | 66.7 (36.5 to 88.7) | 84.1 (52.4 to 100.0) | 74.5 (45.1 to 93.9) |
 | combined, rank among syndromes only | 47.6 (21.0 to 73.5) | 82.5 (50.8 to 100.0) | 59.9 (32.3 to 81.2) |
+| combined, rank among syndrome families | 82.5 (65.2 to 96.8) | 100.0 (100.0 to 100.0) | 90.9 (82.1 to 98.0) |
 
 ## dev, cps + tumour (48 patients, 9 diseases)
 
@@ -21,6 +22,7 @@
 | ranker + gene | 25.0 (4.9 to 44.5) | 72.9 (36.4 to 94.9) | 39.7 (17.6 to 59.4) |
 | combined + gene | 77.1 (48.7 to 95.4) | 89.6 (63.0 to 100.0) | 83.2 (57.2 to 97.2) |
 | combined, rank among syndromes only | 45.8 (17.8 to 71.4) | 75.0 (47.1 to 97.0) | 57.2 (28.1 to 81.5) |
+| combined, rank among syndrome families | 81.2 (64.9 to 95.7) | 97.9 (93.2 to 100.0) | 89.4 (79.8 to 97.8) |
 
 ## dev, other + tumour (17 patients, 14 diseases)
 
@@ -52,6 +54,7 @@
 | ranker + gene | 39.1 (10.0 to 87.5) | 78.3 (44.4 to 100.0) | 53.4 (26.9 to 91.7) |
 | combined + gene | 56.5 (20.7 to 95.5) | 91.3 (75.0 to 100.0) | 68.7 (47.8 to 96.6) |
 | combined, rank among syndromes only | 34.8 (9.1 to 80.0) | 78.3 (44.4 to 100.0) | 45.7 (20.1 to 87.5) |
+| combined, rank among syndrome families | 87.0 (66.7 to 100.0) | 95.7 (80.0 to 100.0) | 91.3 (75.1 to 100.0) |
 
 ## held, cps + tumour (42 patients, 10 diseases)
 
@@ -62,6 +65,7 @@
 | ranker + gene | 59.5 (23.7 to 89.7) | 69.0 (30.0 to 98.4) | 64.1 (27.1 to 93.0) |
 | combined + gene | 57.1 (20.6 to 90.0) | 76.2 (45.0 to 100.0) | 64.7 (30.0 to 93.4) |
 | combined, rank among syndromes only | 52.4 (12.0 to 88.9) | 69.0 (31.2 to 100.0) | 57.3 (20.3 to 90.8) |
+| combined, rank among syndrome families | 61.9 (24.0 to 92.6) | 71.4 (33.3 to 100.0) | 66.2 (28.5 to 95.6) |
 
 ## held, other + tumour (126 patients, 52 diseases)
 

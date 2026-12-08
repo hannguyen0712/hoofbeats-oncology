@@ -6,6 +6,8 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+from .family import relatives
+from .markers import read as tumour_markers
 from .ranker import Case
 
 HPO_URL = "https://github.com/obophenotype/human-phenotype-ontology/releases/latest/download/"
@@ -66,6 +68,7 @@ def from_profile(obj: dict, ont, path="") -> Case:
             raise SystemExit(f"{path}: not HPO terms or exact HPO names: {', '.join(bad)}")
         return got
     meta = {k: obj[k] for k in ("age", "sex", "family_history", "notes") if obj.get(k)}
+    meta["relatives"], meta["markers"] = relatives(obj.get("family_history"), ont), tumour_markers(obj.get("notes") or "")
     return Case(obj.get("id", Path(path).stem), terms(obj.get("present", [])), terms(obj.get("absent", [])),
                 obj.get("truth", []), obj.get("genes", []), obj.get("papers", []), {"path": str(path), **meta})
 

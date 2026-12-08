@@ -19,6 +19,7 @@ NAME = re.compile(r"cancer|tumou?r|neoplas|polyposis|carcinoma|leuk(a)?emia|lymp
 ALWAYS = re.compile(r"fanconi anemia", re.I)
 SUFFIX = re.compile(r"(?:[\s,]+(?:complementation group|type|group)?\s*(?:[0-9]+[a-z]?|[ivx]+[ab]?|[a-z][0-9]?)|-[0-9]+[a-z]?)$", re.I)
 NEOPLASM = "HP:0002664"
+LFS_ENTRIES = re.compile(r"^adrenocortical carcinoma, pediatric|^papilloma of choroid plexus|^glioma susceptibility 1$", re.I)
 FLAG = 0.014
 
 
@@ -31,7 +32,8 @@ class CPS:
             any(a.hpo_id in self.neoplasm for a in r.db.annotations(d))
             and (r.db.disease_genes.get(d, set()) & CPS_GENES or NAME.search(names[d]))))
         self.mask = np.array([d in self.diseases for d in r.diseases])
-        self.family_of = {d: family(names[d]) for d in self.diseases}
+        self.family_of = {d: "li-fraumeni syndrome" if r.db.disease_genes.get(d) == {"TP53"} and LFS_ENTRIES.search(names[d])
+                          else family(names[d]) for d in self.diseases}
         self.members = defaultdict(list)
         for d, f in self.family_of.items():
             self.members[f].append(d)
@@ -51,6 +53,30 @@ class CPS:
         if families:
             top = {m for d in top for m in self.members[self.family_of[d]]}
         return sorted(set().union(*(self.genes(d) for d in top)))
+
+    def grouped(self, order: list[str]) -> list[dict]:
+        out, at = [], {}
+        for d in order:
+            if d not in self.diseases:
+                continue
+            f = self.family_of[d]
+            if f not in at:
+                at[f] = len(out)
+                out.append({"family": f, "members": []})
+            out[at[f]]["members"].append(d)
+        return out
+
+    def label(self, members: list[str]) -> str:
+        names = self.r.db.names
+        d = next((m for m in members if family(names[m]) == self.family_of[m]), members[0])
+        base = names[d].split(";")[0].strip()
+        while (m := SUFFIX.search(base)) and len(base) - len(m.group(0)) >= 6:
+            base = base[: m.start()].rstrip(" ,")
+        return base[:1].upper() + base[1:]
+
+    def family_rank(self, order: list[str], truth) -> int | None:
+        want = {self.family_of[d] for d in truth if d in self.diseases}
+        return next((i for i, g in enumerate(self.grouped(order), 1) if g["family"] in want), None) if want else None
 
     def spectrum(self, d: str, c, exclude=frozenset(), n: int = 6) -> list[dict]:
         has, absent = set(self.tumours(c)), set(self.r.terms(c, absent=True))

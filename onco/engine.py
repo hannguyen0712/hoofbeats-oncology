@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import replace
 from pathlib import Path
 
@@ -8,12 +9,15 @@ import numpy as np
 
 from .cases import load_phenopackets
 from . import part4
+from . import family as fh
 from .cps import CPS, FLAG
+from .markers import GENES as MARKER_GENES
 from .kb import AnnotationDB, Ontology
 from .ranker import Case, LRRanker, gold_rank, next_findings
 from .similar import CaseLibrary, ProfileMatcher
 
 BETA, LAMBDA, GENE_LR = 48.0, 48.0, 1e10
+USE_MARKERS = False
 
 
 class Engine:
@@ -27,6 +31,8 @@ class Engine:
         self.cases = [c for c in load_phenopackets(library) if c.present and any(t in db.names for t in c.truth)]
         self.profiles, self.library = ProfileMatcher(self.rc), CaseLibrary(self.rc, self.cases)
         self.cps = CPS(self.r)
+        for x in (self.r, self.rc):
+            x.use_family, x.use_markers = True, USE_MARKERS
         log(f"[kb] HPO {self.ont.version}, annotations {db.version}: {len(db.names)} diseases, "
             f"{len(self.cps.diseases)} cancer predisposition syndromes, {len(self.cases)} published patients")
 
@@ -46,35 +52,49 @@ class Engine:
         with self.r.settings(gene_lr=100.0):
             rg = self.r.score(c, exclude).rank_of(c.truth)
         cps_only = np.where(self.cps.mask, s0, -np.inf)
-        p = self.r.score(bare, exclude)
+        with self.r.settings(use_family=False):
+            p = self.r.score(bare, exclude)
+        order = self.ids(s0)
         return {"ranker": p.rank_of(c.truth), "ranker + gene": rg, "combined": gold_rank(s0, g),
                 "combined + gene": gold_rank(s0 + gl, g),
                 "among syndromes": gold_rank(cps_only, g) if self.cps.mask[g].any() else None,
-                "share": self.cps.share(p.probs), "order": self.ids(s0)}
+                "among syndrome families": self.cps.family_rank(order, c.truth),
+                "share": self.cps.share(p.probs), "order": order}
 
     def assess(self, c: Case, exclude=None, k=8) -> dict:
         exclude = c.leak if exclude is None else exclude
         bare, r, cps = replace(c, genes=[]), self.r, self.cps
         ranking = r.score(bare, exclude)
+        with r.settings(use_family=False):
+            share = cps.share(r.score(bare, exclude).probs)
         order = self.ids(self.combined(c, exclude, genes=False))
         near = self.library.nearest(bare)
         pos = {d: i for i, d in enumerate(order, 1)}
-        share = cps.share(ranking.probs)
         tum = set(cps.tumours(c))
+        rel, marks = r.relatives(c), c.meta.get("markers") or []
+        age = re.search(r"\d+(?:\.\d+)?", str(c.meta.get("age") or ""))
+        rules = fh.rules(self.ont, cps.tumours(c), rel, float(age.group()) if age else None) if rel else []
+        extra = {g for x in rules for g in x["genes"]} | {g for m in marks for f in m["families"] for g in MARKER_GENES.get(f, [])}
 
         def similar(d):
             return near.get(self.rc.d_index[d])
         out = {
             "case": c.case_id, "papers": c.papers,
-            "meta": {k: v for k, v in c.meta.items() if k != "quotes" and v not in ([], "", None)}, "genes": c.genes,
+            "meta": {k: v for k, v in c.meta.items() if k not in ("quotes", "relatives", "markers") and v not in ([], "", None)},
+            "genes": c.genes, "relatives": [dict(x, terms=[self.ont.name(t) for t in x["terms"]]) for x in rel],
             "truth": [{"id": t, "name": r.db.names.get(t, t)} for t in c.truth],
             "present": [{"id": t, "term": self.ont.name(t), "tumour": t in tum} for t in r.terms(c)],
             "absent": [{"id": t, "term": self.ont.name(t)} for t in r.terms(c, absent=True)],
-            "flag": {"share": share, "refer": share >= FLAG, "threshold": FLAG},
-            "syndromes": [{"id": d, "name": r.db.names[d], "rank": pos[d], "genes": sorted(cps.genes(d)),
-                           "spectrum": cps.spectrum(d, c, exclude), "similar": similar(d)}
-                          for d in [d for d in order if d in cps.diseases][:5]],
-            "panel": cps.panel(order), "panel_top_only": cps.panel(order, families=False),
+            "flag": {"share": share, "refer": share >= FLAG or bool(rules or marks), "threshold": FLAG,
+                     "rules": rules, "markers": marks},
+            "syndromes": [{"id": g["members"][0], "name": r.db.names[g["members"][0]], "family": g["family"], "label": cps.label(g["members"]),
+                           "rank": pos[g["members"][0]],
+                           "members": [{"id": d, "name": r.db.names[d], "rank": pos[d]} for d in g["members"][:6]],
+                           "n_members": len(g["members"]),
+                           "genes": sorted(set().union(*(cps.genes(d) for d in g["members"]))),
+                           "spectrum": cps.spectrum(g["members"][0], c, exclude), "similar": similar(g["members"][0])}
+                          for g in cps.grouped(order)[:5]],
+            "panel": sorted(set(cps.panel(order)) | extra), "panel_top_only": cps.panel(order, families=False),
             "combined": [{"id": d, "name": r.db.names[d], "cps": d in cps.diseases, "similar": similar(d)} for d in order[:k]],
             "ranker": [{"id": d, "name": r.db.names[d], "probability": p, "cps": d in cps.diseases,
                         "evidence": r.evidence(bare, d, exclude), "grounded": part4.explain(r, bare, d, exclude)["kept"]}
@@ -93,19 +113,31 @@ def text(a: dict) -> str:
     L = [f"Case {a['case']}" + (f" ({', '.join(a['papers'])})" if a["papers"] else "")]
     L += [f"  {k}: {v}" for k, v in a["meta"].items()
           if k not in ("path", "quotes", "family_findings", "uncertain_findings", "source")]
-    for k, label in (("family_findings", "Family history (shown, not scored)"), ("uncertain_findings", "Uncertain (not scored)")):
+    for k, label in (("family_findings", "Family history from the note (scored as one relative of unknown degree)"), ("uncertain_findings", "Uncertain (not scored)")):
         if a["meta"].get(k):
             L.append(f"  {label}: " + "; ".join(a["meta"][k]))
     L.append("Findings: " + "; ".join(t["term"] + (" [tumour]" if t["tumour"] else "") for t in a["present"]))
     if a["absent"]:
         L.append("Absent: " + "; ".join(t["term"] for t in a["absent"]))
+    if a.get("relatives"):
+        L.append("  Relatives (scored): " + "; ".join(
+            f"{x['relative'] or 'relative'}" + (f" (degree {x['degree']})" if x["degree"] else " (degree unknown)")
+            + ": " + ", ".join(x["terms"]) + (f" at {x['age']:g}" if x["age"] is not None else "") for x in a["relatives"]))
     f = a["flag"]
     L.append(f"\nCancer predisposition: {f['share']:.1%} of probability on syndromes; "
              + ("GERMLINE REVIEW SUGGESTED" if f["refer"] else "below the referral threshold") + f" ({f['threshold']:.1%})")
+    for x in f.get("rules", []):
+        L.append(f"  Family history criterion met: {x['rule']}: {x['reason']} ({', '.join(x['genes'])})")
+    for m in f.get("markers", []):
+        L.append(f"  Tumour result: {m['marker']} ({', '.join(m['families'])}; about {m['p']:.0%} germline in {m['context']}): "
+                 f"\"{m['evidence']}\"")
     L.append("Germline genes to consider: " + (", ".join(a["panel"]) or "none"))
-    L.append("\nLeading syndromes (rank in the full list; tumour types annotated in HPO, not lifetime risks):")
+    L.append("\nLeading syndrome families (rank of the best entry in the full list; tumour types annotated in HPO, "
+             "not lifetime risks):")
     for s in a["syndromes"]:
-        L.append(f"  #{s['rank']} {s['name']} ({s['id']}; {', '.join(s['genes']) or 'no gene'})")
+        L.append(f"  #{s['rank']} {s['label']} ({', '.join(s['genes']) or 'no gene'}): "
+                 + "; ".join(f"{m['name']} #{m['rank']}" for m in s["members"])
+                 + (f"; {s['n_members'] - len(s['members'])} more" if s["n_members"] > len(s["members"]) else ""))
         if s["spectrum"]:
             L.append("      " + "; ".join(x["term"] + (" (present)" if x["present"] else " (absent)" if x["absent"] else "")
                                           for x in s["spectrum"]))

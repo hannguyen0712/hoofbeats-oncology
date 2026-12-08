@@ -131,6 +131,7 @@ class AnnotationDB:
         self.ref_index: dict[str, set[str]] = defaultdict(set)
         self.gene_diseases: dict[str, set[str]] = defaultdict(set)
         self.disease_genes: dict[str, set[str]] = defaultdict(set)
+        self.inherit: dict[str, set[str]] = defaultdict(set)
         self.version, lines = "", []
         for line in Path(hpoa_path).read_text(encoding="utf-8").splitlines(keepends=True):
             if line.startswith("#version:"):
@@ -139,6 +140,8 @@ class AnnotationDB:
                 lines.append(line)
         for row in csv.DictReader(lines, delimiter="\t"):
             did, hpo = row["database_id"], ont.resolve(row["hpo_id"])
+            if did.split(":")[0] in prefixes and row["aspect"] == "I":
+                self.inherit[did].add(hpo or row["hpo_id"])
             if did.split(":")[0] not in prefixes or row["aspect"] != "P" or hpo is None:
                 continue
             refs = frozenset(r.strip() for r in row["reference"].split(";") if r.strip())

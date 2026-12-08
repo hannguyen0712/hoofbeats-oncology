@@ -96,6 +96,9 @@ def report(df, e: Engine, out):
                 a = x["among syndromes"]
                 rows.append(["combined, rank among syndromes only", pct(boot_ci(hit(a, 1), g)),
                              pct(boot_ci(hit(a, 10), g)), pct(boot_ci(rr(a), g))])
+                a = x["among syndrome families"]
+                rows.append(["combined, rank among syndrome families", pct(boot_ci(hit(a, 1), g)),
+                             pct(boot_ci(hit(a, 10), g)), pct(boot_ci(rr(a), g))])
             js[f"{split} {grp}"] = rows
             parts.append(f"## {split}, {grp} ({len(x)} patients, {x.truth.nunique()} diseases)\n\n"
                          + table(["method", "Top-1", "Top-10", "MRR"], rows))

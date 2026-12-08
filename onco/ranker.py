@@ -7,6 +7,8 @@ from dataclasses import dataclass, field
 import numpy as np
 from scipy import sparse
 
+from . import markers as mk
+from .family import FAMILY_LATE, FAMILY_WEIGHT, kinship
 from .kb import ROOT, AnnotationDB, Ontology
 
 
@@ -49,6 +51,9 @@ class LRRanker:
         self.ont, self.db = ont, db
         self.lr_floor, self.partial_weight, self.gene_lr = lr_floor, partial_weight, gene_lr
         self.absent_weight, self.absent_min_freq = absent_weight, absent_min_freq
+        self.use_family, self.family_weight, self.family_late = False, FAMILY_WEIGHT, FAMILY_LATE
+        self.use_markers, self.marker_lr = False, 100.0
+        self._kin, self._targets = {}, {}
         self.diseases = sorted(db.names)
         self.d_index = {d: i for i, d in enumerate(self.diseases)}
         rows, cols, vals, nr, nc, ti = [], [], [], [], [], {}
@@ -107,17 +112,7 @@ class LRRanker:
         n = len(self.diseases)
         s = np.zeros(n)
         for t in self.terms(c):
-            anc = [self.t_index[u] for u in self.ont.ancestors(t) if u in self.t_index]
-            lr = np.full(n, self.lr_floor)
-            if anc:
-                ratio = self.M[anc].toarray() / self.bg[anc][:, None]
-                if self.partial_weight != 1.0:
-                    w = np.array([1.0 if i == self.t_index.get(t) else self.partial_weight for i in anc])[:, None]
-                    ratio = np.where(ratio > 0, ratio ** w, 0.0)
-                lr = np.maximum(ratio.max(axis=0), self.lr_floor)
-            if t in self.t_index:
-                lr[self.NEG[self.t_index[t]].toarray().ravel()] = self.lr_floor
-            s += np.log(lr)
+            s += np.log(self.term_lr(t))
         for t in self.terms(c, absent=True):
             i = self.t_index.get(t)
             if i is None:
@@ -129,24 +124,94 @@ class LRRanker:
             lr[row.indices[ok]] = (1 - row.data[ok]) / (1 - bg)
             s += self.absent_weight * np.log(np.maximum(lr, self.lr_floor))
         gene = self.gene_vector(c.genes) * (math.log(self.gene_lr) if self.gene_lr else 0.0)
-        s += gene
+        mv = self.marker_vec(c)
+        s += gene + mv
+        if self.use_family:
+            s += self.family_vec(c)
         for d in {d for r in exclude for d in self.db.ref_index.get(r, ())}:
             j = self.d_index[d]
-            s[j] = sum(x["log_lr"] for x in self.contributions(c, d, exclude)) + gene[j]
+            s[j] = sum(x["log_lr"] for x in self.contributions(c, d, exclude)) + gene[j] + mv[j]
+            if self.use_family:
+                s[j] += self.family_lr(c, d, exclude)
         p = np.exp(s - s.max())
         return Ranking(self.diseases, s, p / p.sum(), np.lexsort((np.arange(n), -s)))
+
+    def term_lr(self, t: str) -> np.ndarray:
+        n = len(self.diseases)
+        anc = [self.t_index[u] for u in self.ont.ancestors(t) if u in self.t_index]
+        lr = np.full(n, self.lr_floor)
+        if anc:
+            ratio = self.M[anc].toarray() / self.bg[anc][:, None]
+            if self.partial_weight != 1.0:
+                w = np.array([1.0 if i == self.t_index.get(t) else self.partial_weight for i in anc])[:, None]
+                ratio = np.where(ratio > 0, ratio ** w, 0.0)
+            lr = np.maximum(ratio.max(axis=0), self.lr_floor)
+        if t in self.t_index:
+            lr[self.NEG[self.t_index[t]].toarray().ravel()] = self.lr_floor
+        return lr
+
+    def term_lr_one(self, t: str, freq: dict, lacks: set) -> tuple[float, str | None]:
+        best, u_best = self.lr_floor, None
+        for u in sorted(self.ont.ancestors(t)):
+            if u in freq and (v := (freq[u] / self.bg_of(u)) ** (1.0 if u == t else self.partial_weight)) > best:
+                best, u_best = v, u
+        return (self.lr_floor, None) if t in lacks else (best, u_best)
+
+    def relatives(self, c: Case) -> list[dict]:
+        out = []
+        for x in c.meta.get("relatives") or []:
+            ts = [u for u in dict.fromkeys(map(self.ont.resolve, x.get("terms", ()))) if u]
+            if ts:
+                out.append({"relative": x.get("relative", ""), "degree": x.get("degree"), "sibling": bool(x.get("sibling")),
+                            "terms": ts, "age": x.get("age")})
+        return out
+
+    def _modes(self, d: str) -> set[str]:
+        return self.db.inherit.get(d, set())
+
+    def _family_p(self, rel: dict) -> float:
+        late = rel["age"] is not None and rel["age"] >= 50
+        return self.family_weight * (self.family_late if late else 1.0)
+
+    def family_vec(self, c: Case) -> np.ndarray:
+        out = np.zeros(len(self.diseases))
+        for rel in self.relatives(c):
+            key = (rel["degree"], rel["sibling"])
+            if key not in self._kin:
+                self._kin[key] = np.array([kinship(self._modes(d), *key) for d in self.diseases])
+            p = np.minimum(self._kin[key] * self._family_p(rel), 1.0)
+            for t in rel["terms"]:
+                out += np.log(p * self.term_lr(t) + 1.0 - p)
+        return out
+
+    def family_lr(self, c: Case, d: str, exclude: frozenset[str] = frozenset()) -> float:
+        freq, _, neg = self.implied(d, exclude)
+        lacks = set().union(*(self.ont.descendants(t) for t in neg)) if neg else set()
+        out = 0.0
+        for rel in self.relatives(c):
+            p = min(kinship(self._modes(d), rel["degree"], rel["sibling"]) * self._family_p(rel), 1.0)
+            for t in rel["terms"]:
+                out += math.log(p * self.term_lr_one(t, freq, lacks)[0] + 1.0 - p)
+        return out
+
+    def marker_vec(self, c: Case) -> np.ndarray:
+        out = np.zeros(len(self.diseases))
+        if not self.use_markers:
+            return out
+        for m in c.meta.get("markers") or []:
+            key = tuple(m["families"])
+            if key not in self._targets:
+                self._targets[key] = mk.targets(self.db.names, key)
+            for d in self._targets[key]:
+                out[self.d_index[d]] += math.log(m["p"] * self.marker_lr + 1.0 - m["p"])
+        return out
 
     def contributions(self, c: Case, d: str, exclude: frozenset[str] = frozenset()) -> list[dict]:
         freq, refs, neg = self.implied(d, exclude)
         lacks = set().union(*(self.ont.descendants(t) for t in neg)) if neg else set()
         out = []
         for t in self.terms(c):
-            best, u_best = self.lr_floor, None
-            for u in sorted(self.ont.ancestors(t)):
-                if u in freq and (v := (freq[u] / self.bg_of(u)) ** (1.0 if u == t else self.partial_weight)) > best:
-                    best, u_best = v, u
-            if t in lacks:
-                best, u_best = self.lr_floor, None
+            best, u_best = self.term_lr_one(t, freq, lacks)
             out.append({"term": t, "present": True, "log_lr": math.log(best), "kb_term": u_best,
                         "freq": freq.get(u_best), "refs": sorted(refs.get(u_best, ()))})
         for t in self.terms(c, absent=True):
