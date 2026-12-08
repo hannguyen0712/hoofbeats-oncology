@@ -23,7 +23,9 @@ For each patient it reports:
 - **Whole-patient criteria and PREMM5.** Two or more primary cancers, bilateral breast cancer, two tumours of one
   syndrome (MEN1, MEN2, VHL, breast and ovarian), polyp counts, the Jongmans checklist for children, and PREMM5 for
   Lynch syndrome. The published clinical diagnostic criteria for NF1, tuberous sclerosis, NF2-related
-  schwannomatosis, Birt-Hogg-Dube and HLRCC are counted from the findings, as major and minor features.
+  schwannomatosis, Birt-Hogg-Dube, HLRCC and Gorlin syndrome are counted from the findings, as major and minor
+  features; counts and ages the findings cannot hold ("numerous cafe-au-lait spots", "freckling in the axilla",
+  "a jaw cyst removed at the age of 8") are read from the note.
   Each raises the referral flag, with its source.
 - **Expected testing yield.** The chance that a germline panel finds a pathogenic variant, from published yields
   in unselected patients with cancer, updated by the tumour, age and family evidence below.
