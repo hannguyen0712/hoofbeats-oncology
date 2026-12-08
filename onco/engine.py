@@ -30,6 +30,18 @@ def calibrated(s: np.ndarray, calib=CALIB, k=DIFFERENTIAL) -> np.ndarray:
     return np.where(top, p / p[top].sum() * inside, p / max(p[~top].sum(), 1e-300) * (1 - inside))
 
 
+def tumour_guidelines(r, c) -> list[dict]:
+    """Tumours that warrant germline testing on their own, and the Revised Bethesda criteria (hoofbeats.oncology,
+    resources/germline_tumours.tsv). Empty if the hoofbeats package is not available."""
+    try:
+        from .reader import _hoofbeats
+        _hoofbeats()
+        from hoofbeats import oncology as hb_onc
+    except (SystemExit, ImportError):
+        return []
+    return hb_onc.tumour_rules(r, c)
+
+
 class Engine:
     def __init__(self, kb="data/kb", library="data/phenopacket-store", log=print):
         kb = Path(kb)
@@ -85,7 +97,9 @@ class Engine:
         rel, marks = r.relatives(c), c.meta.get("markers") or []
         age = re.search(r"\d+(?:\.\d+)?", str(c.meta.get("age") or ""))
         rules = fh.rules(self.ont, cps.tumours(c), rel, float(age.group()) if age else None) if rel else []
-        extra = {g for x in rules for g in x["genes"]} | {g for m in marks for f in m["families"] for g in MARKER_GENES.get(f, [])}
+        alone = tumour_guidelines(r, c)
+        extra = ({g for x in rules for g in x["genes"]} | {g for m in marks for f in m["families"] for g in MARKER_GENES.get(f, [])}
+                 | {g for x in alone for g in x["genes"]})
 
         def similar(d):
             return near.get(self.rc.d_index[d])
@@ -109,8 +123,8 @@ class Engine:
             "truth": [{"id": t, "name": r.db.names.get(t, t)} for t in c.truth],
             "present": [{"id": t, "term": self.ont.name(t), "tumour": t in tum} for t in r.terms(c)],
             "absent": [{"id": t, "term": self.ont.name(t)} for t in r.terms(c, absent=True)],
-            "flag": {"share": share, "refer": share >= FLAG or bool(rules or marks), "threshold": FLAG,
-                     "rules": rules, "markers": marks},
+            "flag": {"share": share, "refer": share >= FLAG or bool(rules or marks or alone), "threshold": FLAG,
+                     "rules": rules, "markers": marks, "tumour_rules": alone},
             "syndromes": [family(g) for g in groups[:5]],
             "syndromes_only": [family(g) for g in groups[:10]],
             "n_diseases": len(r.diseases), "n_syndromes": len(cps.diseases),
