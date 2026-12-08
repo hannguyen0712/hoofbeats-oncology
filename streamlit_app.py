@@ -547,6 +547,18 @@ def oncology_card(a):
         if a["read"]["family_terms"]:
             st.caption("Family history read from the note, counted as one relative of unknown degree: "
                        + ", ".join(x["term"] for x in a["read"]["family_terms"]) + ".")
+        alone = fl.get("tumour_rules") or []
+        if alone:
+            st.markdown("<div class='sub'>The patient's tumours meet a testing guideline</div><ul style='margin:0;padding-left:20px'>"
+                        + "".join(f"<li><b>{html.escape(x['rule'])}</b>: {html.escape(x['reason'])} "
+                                  f"<span class='muted'>({html.escape(', '.join(x['genes']))})</span><br>"
+                                  f"<span class='muted' style='font-size:0.85rem'><i>{html.escape(x['source'])}</i></span></li>"
+                                  for x in alone)
+                        + "</ul><div class='muted' style='font-size:0.85rem'>Guidelines recommend germline testing for "
+                          "every patient with these tumours, whatever the family history. Age limits use the age on the "
+                          "record as the age at diagnosis. The Revised Bethesda criteria call for tumour MSI or "
+                          "mismatch-repair testing first. Meeting one raises the level to at least germline review "
+                          "suggested.</div>", unsafe_allow_html=True)
         marks = fl.get("markers") or []
         if marks:
             st.markdown("<div class='sub'>Tumour results that point to a germline cause</div><ul style='margin:0;padding-left:20px'>"

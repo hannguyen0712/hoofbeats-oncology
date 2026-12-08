@@ -32,6 +32,18 @@ def calibrated(s: np.ndarray, calib=CALIB, k=DIFFERENTIAL) -> np.ndarray:
     return np.where(top, p / p[top].sum() * inside, p / max(p[~top].sum(), 1e-300) * (1 - inside))
 
 
+def tumour_guidelines(r, c) -> list[dict]:
+    """Tumours that warrant germline testing on their own, and the Revised Bethesda criteria (hoofbeats.oncology,
+    resources/germline_tumours.tsv). Empty if the hoofbeats package is not available."""
+    try:
+        from .reader import _hoofbeats
+        _hoofbeats()
+        from hoofbeats import oncology as hb_onc
+    except (SystemExit, ImportError):
+        return []
+    return hb_onc.tumour_rules(r, c)
+
+
 class Engine:
     def __init__(self, kb="data/kb", library="data/phenopacket-store", log=print):
         kb = Path(kb)
@@ -140,8 +152,12 @@ class Engine:
         tum = set(cps.tumours(c))
         flag = self.referral(c, exclude)
         rel, rules, whole, marks = flag.pop("relatives"), flag["rules"], flag["patient_rules"], flag["markers"]
-        extra = {g for x in rules + whole for g in x["genes"]} | {g for m in marks for f in m["families"]
-                                                                  for g in MARKER_GENES.get(f, [])}
+        alone = tumour_guidelines(r, c)          # tumours that warrant germline testing on their own (hoofbeats)
+        flag["tumour_rules"] = alone
+        flag["refer"] = flag["refer"] or bool(alone)
+        extra = ({g for x in rules + whole for g in x["genes"]} | {g for m in marks for f in m["families"]
+                                                                   for g in MARKER_GENES.get(f, [])}
+                 | {g for x in alone for g in x["genes"]})
 
         def similar(d):
             return near.get(self.rc.d_index[d])
