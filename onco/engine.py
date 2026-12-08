@@ -110,8 +110,24 @@ class Engine:
         return {"share": share, "refer": share >= FLAG or bool(rules or marks or whole), "threshold": FLAG, "rules": rules,
                 "markers": marks, "patient_rules": whole, "premm5": pm, "relatives": rel,
                 "age_evidence": sorted(age_ev, key=lambda x: -x["lr"]),
+                "yield": self._yield(tumours, age, sex, rel, marks, pm) if tumours else None,
                 "pedigree_evidence": sorted(({"gene": g, "lr": math.exp(pr.pedigree_log_lr(self.ont, g, rel))}
                                              for g in pr.risk_genes()) if rel else [], key=lambda x: -x["lr"])}
+
+    def _yield(self, tumours, age, sex, rel, marks, pm) -> dict:
+        # the panel model, or a direct published estimate when one is higher: PREMM5 (Lynch), or the germline fraction of
+        # the tumour result updated by the family history for that syndrome's genes
+        y = pr.expected_yield(self.ont, tumours, age, sex, rel)
+        cands = [(pm["probability"], "PREMM5")] if pm and pm["lynch_cancer"] else []
+        for m in marks:
+            genes = [g for f in m["families"] for g in MARKER_GENES.get(f, []) if g in pr.risk_genes()]
+            lr = (sum(math.exp(pr.pedigree_log_lr(self.ont, g, rel)) for g in genes) / len(genes)) if genes else 1.0
+            odds = m["p"] / max(1e-9, 1 - m["p"]) * lr
+            cands.append((odds / (1 + odds), f"{m['marker']} with the family history"))
+        for p, why in cands:
+            if p > y["yield"]:
+                y["yield"], y["driver"] = p, why
+        return y
 
     def assess(self, c: Case, exclude=None, k=8) -> dict:
         exclude = c.leak if exclude is None else exclude
@@ -191,6 +207,10 @@ def text(a: dict) -> str:
     if f.get("premm5"):
         L.append(f"  PREMM5 (Lynch): {f['premm5']['probability']:.1%}" + ("" if f["premm5"]["lynch_cancer"] else
                                                                        " (no Lynch-spectrum cancer, so not used)"))
+    if f.get("yield"):
+        y = f["yield"]
+        L.append(f"  Expected germline testing yield: {y['yield']:.1%} from {y['driver']} (unselected patients with cancer: "
+                 f"{y['prior']:.1%})")
     if f.get("age_evidence"):
         L.append("  Tumour type and age against published carrier risks: " + "; ".join(
             f"{x['gene']} {x['tumour'].lower()} x{x['lr']:.1f}" for x in f["age_evidence"][:6]))

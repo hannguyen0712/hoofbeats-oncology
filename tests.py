@@ -4255,6 +4255,16 @@ class TestPredisposition(unittest.TestCase):
         self.assertGreater(one_side, both_sides)            # cancers on one side fit one inherited variant better
         self.assertEqual(pedigree_log_lr(CANCERS, "MLH1", []), 0.0)
 
+    def test_expected_yield(self):
+        from onco.predisposition import expected_yield
+        base = expected_yield(CANCERS, ["HP:0030405"], 60, "male", [])
+        self.assertAlmostEqual(base["yield"], 0.133, places=3)                 # no tabled gene: the unselected yield
+        lynch = expected_yield(CANCERS, ["HP:0003003"], 35, "male", [
+            {"relative": "mother", "degree": 1, "side": "maternal", "terms": ["HP:0003003"], "age": 40, "sex": "female"}])
+        self.assertGreater(lynch["yield"], base["yield"])
+        self.assertGreater(lynch["by_gene"]["MLH1"], lynch["by_gene"]["BRCA1"])
+        self.assertAlmostEqual(expected_yield(CANCERS, ["HP:0006744"], 3, "", [])["yield"], 27 / 39)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -427,3 +427,38 @@ def pedigree_log_lr(ont, gene: str, rel: list[dict]) -> float:
         hyp.append(total)
     m = max(hyp)
     return m + math.log(0.5 * sum(math.exp(h - m) for h in hyp))
+
+
+INTERCEPT = "Samadder et al., JAMA Oncol 2021 (INTERCEPT): 13.3% of 2,984 unselected adults with cancer; OR 1.38 below 50"
+ZHANG = "Zhang et al., N Engl J Med 2015: 8.5% of 1,120 children and adolescents with cancer; TP53 50, BRCA2 6, PMS2 4 of 95 carriers"
+TEMPUS = "Yap et al., JAMA Netw Open 2022, Table 2: share of 2,534 carriers among 34,642 patients with cancer"
+CARRIERS = {"BRCA2": 388, "BRCA1": 328, "TP53": 63, "PMS2": 53, "MSH6": 42, "MLH1": 25, "MSH2": 25}
+ALL_CARRIERS = 2534
+
+
+CHILD_CARRIERS = {"TP53": 50, "BRCA2": 6, "PMS2": 4}
+ALL_CHILD_CARRIERS = 95
+CHILD_DIRECT = {"HP:0006744": (27 / 39, "TP53 in 27 of 39 children with adrenocortical tumours (Zhang et al., N Engl J Med 2015)")}
+
+
+def expected_yield(ont, tumours: list[str], age, sex: str, rel: list[dict]) -> dict:
+    # chance that germline panel testing finds a pathogenic variant: the yield in unselected cancer patients, updated
+    # by the tumour and family evidence for the genes with published carrier risks (others count as uninformative)
+    child = age is not None and age < 18
+    if child:
+        prior, counts, total, src = 0.085, CHILD_CARRIERS, ALL_CHILD_CARRIERS, ZHANG
+        odds = prior / (1 - prior)
+    else:
+        prior, counts, total, src = 0.133, CARRIERS, ALL_CARRIERS, f"{INTERCEPT}; {TEMPUS}"
+        odds = prior / (1 - prior) * (1.38 if age is not None and age < 50 else 1.0)
+    share = {g: n / total for g, n in counts.items()}
+    lr = {g: math.exp(tumour_log_lr(ont, g, tumours, age, sex) + pedigree_log_lr(ont, g, rel)) for g in share}
+    mix = sum(share[g] * lr[g] for g in share) + (1 - sum(share.values()))
+    post = odds * mix
+    out = {"yield": post / (1 + post), "prior": odds / (1 + odds), "lr": mix, "source": src, "driver": "tumour, age and family history",
+           "by_gene": {g: share[g] * lr[g] / mix * post / (1 + post) for g in share}}
+    for t in tumours if child else []:
+        for h, (p, why) in CHILD_DIRECT.items():
+            if h in ont.ancestors(t) and p > out["yield"]:
+                out["yield"], out["driver"] = p, why
+    return out

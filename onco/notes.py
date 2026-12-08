@@ -52,7 +52,8 @@ def score(e, c) -> dict:
     fam = e.cps.family_rank(order, c.truth) if c.truth else None
     return {"rank": rank, "family_rank": fam if fam is not None else math.nan, "refer": f["refer"],
             "share_flag": f["share"] >= f["threshold"], "patient_rules": bool(f["patient_rules"]),
-            "premm5": f["premm5"]["probability"] if f["premm5"] else math.nan, "relatives": len(f["relatives"])}
+            "premm5": f["premm5"]["probability"] if f["premm5"] else math.nan, "relatives": len(f["relatives"]),
+            "yield": f["yield"]["yield"] if f["yield"] else math.nan, "share": f["share"]}
 
 
 def cases(e, folder, half, obo, limit=None, log=print):
@@ -121,6 +122,23 @@ def run(e, folder, half="dev", out="results", obo="data/kb/hp.obo", limit=None, 
     return df
 
 
+def auc(pos, neg) -> float:
+    pos, neg = np.asarray(list(pos), float), np.asarray(list(neg), float)
+    if not len(pos) or not len(neg):
+        return math.nan
+    order = np.argsort(np.concatenate([pos, neg]), kind="mergesort")
+    ranks = np.empty(len(order))
+    vals = np.concatenate([pos, neg])[order]
+    i = 0
+    while i < len(vals):
+        j = i
+        while j + 1 < len(vals) and vals[j + 1] == vals[i]:
+            j += 1
+        ranks[order[i:j + 1]] = (i + j) / 2 + 1
+        i = j + 1
+    return float((ranks[:len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
+
+
 def report(df, half) -> str:
     syn, oth = df[df.group == "syndrome"], df[df.group == "other tumour"]
     pct = lambda v: f"{100 * v.mean():.1f}" if len(v) else "-"
@@ -131,11 +149,17 @@ def report(df, half) -> str:
           .groupby("label").agg(notes=("case", "size"), top10=("top10", "mean"), fam1=("fam1", "mean"),
                                 fam3=("fam3", "mean"), refer=("refer", "mean")).sort_values("notes", ascending=False))
     by_rows = [[k, int(r.notes)] + [f"{100 * r[c]:.0f}" for c in ("top10", "fam1", "fam3", "refer")] for k, r in by.iterrows()]
+    ranked = [["probability share on syndromes", auc(syn.share, oth.share)],
+              ["expected testing yield", auc(syn["yield"].dropna(), oth["yield"].dropna())],
+              ["PREMM5 (Lynch, Muir-Torre, CMMRD notes against other tumour notes)",
+               auc(syn[syn.label.isin(["Lynch", "Muir-Torre", "CMMRD"])].premm5.dropna(), oth.premm5.dropna())]]
     return "\n\n".join([
         f"# Case-report notes ({half} half)",
         "Masked case-report notes from the parent repo (data/cancer_sets: PMC-Patients, MultiCaRe), read by the hoofbeats "
         "rules reader; each note's own paper is removed from the knowledge base. A hit is any disease of the syndrome the "
         "title names. Referral: the flag (probability share, family criteria, tumour results, whole-patient criteria).",
         table(["", "notes", "Top-10 %", "family Top-1 %", "family Top-3 %", "family Top-10 %", "referred %"], rows),
+        "## Separating syndrome notes from other tumour notes (AUC)",
+        table(["score", "AUC"], [[n, f"{v:.2f}"] for n, v in ranked]),
         "## By syndrome",
         table(["syndrome", "notes", "Top-10 %", "family Top-1 %", "family Top-3 %", "referred %"], by_rows)])
