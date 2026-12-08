@@ -17,7 +17,7 @@ _EXT = {}
 
 
 def _hoofbeats():
-    path = Path(os.environ.get("HOOFBEATS_PATH", Path(__file__).resolve().parents[2] / "hoofbeats"))
+    path = Path(os.environ.get("HOOFBEATS_PATH", Path(__file__).resolve().parents[1]))   # this repo (built on hoofbeats)
     if not (path / "hoofbeats" / "data.py").exists():
         raise SystemExit(f"hoofbeats repo not found at {path}: clone it next to this repo or set HOOFBEATS_PATH")
     if str(path) not in sys.path:

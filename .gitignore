@@ -1,0 +1,38 @@
+__pycache__/
+/data/*
+!/data/kb/
+# lab profiles can come from credentialed MIMIC-IV: add the demo one by hand if you want it
+/data/kb/common_profiles*.json
+/scratch/
+# never commit credentialed MIMIC data or anything derived from it
+**/mimic*/
+.DS_Store
+# model replies, embeddings and weights stay local wherever they are written
+**/llm_cache/
+*.npz
+*.npy
+*.safetensors
+*.gguf
+
+results/sessions/
+results/cases/
+results/uploads/
+results/runs/
+results/part4_demo.json
+results/part4_demo.json.tmp
+results/part4_actions.json
+results/part4_results.json
+results/part4_results_now.json
+results/part4_followup_case.json
+results/_case_without_images.json
+*.out
+.venv/
+/data/kb/.cache/
+oci_launch.log
+.env
+results/case_notes_review.md
+
+# hoofbeats-oncology
+*.pyc
+.pytest_cache/
+/data/phenopacket-store/
