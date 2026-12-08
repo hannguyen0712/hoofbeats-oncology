@@ -500,6 +500,15 @@ def oncology_card(a):
                                   for x in whole)
                         + "</ul><div class='muted' style='font-size:0.85rem'>Each criterion raises the level to germline "
                           "review suggested.</div>", unsafe_allow_html=True)
+        ev = [x for x in fl.get("age_evidence") or [] if x["lr"] >= 1.5 or x["lr"] <= 0.67]
+        if ev:
+            st.markdown("<div class='sub'>Tumour type and age against published carrier risks</div>"
+                        "<div class='muted' style='font-size:0.85rem'>" + "; ".join(
+                            f"<b>{html.escape(x['gene'])}</b>: {html.escape(x['tumour'].lower())} "
+                            f"{'more' if x['lr'] > 1 else 'less'} likely in carriers ({x['lr']:.1f}x)" for x in ev[:6])
+                        + ". Among cancer patients of the same age, from carrier cohorts (Li-Fraumeni: Mai 2016; "
+                          "Lynch: Prospective Lynch Syndrome Database; BRCA1/2: Antoniou 2003) and SEER. These add to the "
+                          "ranking of the matching syndromes.</div>", unsafe_allow_html=True)
         pm = fl.get("premm5")
         if pm and pm["lynch_cancer"]:
             st.markdown(f"<div class='sub'>PREMM5 for Lynch syndrome: {pm['probability']:.1%} "

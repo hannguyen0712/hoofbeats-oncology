@@ -55,24 +55,63 @@ def score(e, c) -> dict:
             "premm5": f["premm5"]["probability"] if f["premm5"] else math.nan, "relatives": len(f["relatives"])}
 
 
-def run(e, folder, half="dev", out="results", obo="data/kb/hp.obo", limit=None, log=print) -> pd.DataFrame:
-    if half == "test":
-        raise SystemExit("the notes test half was read once in the parent repo; changes made here need a new locked test set")
+def cases(e, folder, half, obo, limit=None, log=print):
     from .reader import _hoofbeats
     _hoofbeats()
     from hoofbeats import cancer_sets as cs
     truth = cs.alias_truth(e.r)
-    rows = []
     for i, x in enumerate(records(folder, half)):
         if limit and i >= limit:
             break
         if x["label"] and cs.label(x, truth) != x["label"]:
             continue
-        c = note_case(e, x, cs, obo)
-        rows.append({"case": x["id"], "group": "syndrome" if x["label"] else "other tumour", "label": x["label"] or "",
-                     **score(e, c)})
         if i % 200 == 0:
             log(f"[notes] {i}")
+        yield x, note_case(e, x, cs, obo)
+
+
+GRID = [0.0, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0]
+TARGETS = ("Li-Fraumeni", "Lynch", "HBOC")
+
+
+def tune(e, folder, names: list[str], half="dev", obo="data/kb/hp.obo", limit=None, log=print) -> tuple[pd.DataFrame, dict]:
+    # every combination of weights for the named evidence on the syndrome notes; weights are chosen on dev only
+    if half != "dev":
+        raise SystemExit("weights are tuned on the dev half only")
+    keep = []
+    for x, c in cases(e, folder, half, obo, limit, log):
+        if not x["label"]:
+            continue
+        g = np.array([d in c.truth for d in e.rc.diseases])
+        ev = e.evidence(c)
+        keep.append((x["label"], g, e.combined(c, c.leak, genes=False, evidence=False), [ev[n] for n in names], c.truth))
+    rows = []
+    grid = np.array(np.meshgrid(*[GRID] * len(names))).T.reshape(-1, len(names))
+    for w in grid:
+        ranks, fams = [], []
+        for label, g, base, vecs, truth in keep:
+            s0 = base + sum(wi * v for wi, v in zip(w, vecs))
+            ranks.append(int((s0[~g] >= s0[g].max()).sum()) + 1)
+            fams.append(e.cps.family_rank(e.ids(s0), truth) or math.inf)
+        ranks, fams = np.array(ranks), np.array(fams, float)
+        target = np.array([k[0] in TARGETS for k in keep])
+        rows.append({**{n: wi for n, wi in zip(names, w)}, "notes": len(ranks), "Top-10 %": 100 * (ranks <= 10).mean(),
+                     "family Top-1 %": 100 * (fams <= 1).mean(), "family Top-3 %": 100 * (fams <= 3).mean(),
+                     "family MRR": (1 / fams).mean(),
+                     "LFS/Lynch/HBOC family Top-3 %": 100 * (fams[target] <= 3).mean(),
+                     "other syndromes family MRR": (1 / fams[~target]).mean()})
+    df = pd.DataFrame(rows).round(3)
+    best = df.sort_values(["family MRR", "Top-10 %"], ascending=False).iloc[0]
+    return df, {n: float(best[n]) for n in names}
+
+
+def run(e, folder, half="dev", out="results", obo="data/kb/hp.obo", limit=None, log=print) -> pd.DataFrame:
+    if half == "test":
+        raise SystemExit("the notes test half was read once in the parent repo; changes made here need a new locked test set")
+    rows = []
+    for x, c in cases(e, folder, half, obo, limit, log):
+        rows.append({"case": x["id"], "group": "syndrome" if x["label"] else "other tumour", "label": x["label"] or "",
+                     **score(e, c)})
     df = pd.DataFrame(rows)
     Path(out).mkdir(parents=True, exist_ok=True)
     df.to_csv(Path(out, f"notes_{half}_cases.csv"), index=False)

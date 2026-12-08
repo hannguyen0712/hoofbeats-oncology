@@ -53,6 +53,7 @@ def main(argv=None):
     t.add_argument("--half", choices=["dev", "test"], default="dev")
     t.add_argument("--out", default="results")
     t.add_argument("--limit", type=int)
+    t.add_argument("--tune", nargs="+", metavar="EVIDENCE", help="tune these evidence weights on dev (e.g. tumour_age)")
     m = sub.add_parser("demo", help="assess the reviewed published cases and build the review page")
     m.add_argument("--cases", default="configs/demo_cases.json")
     m.add_argument("--out", default="results")
@@ -83,12 +84,20 @@ def main(argv=None):
         if a.html:
             page(res, a.html)
     elif a.cmd == "notes":
-        from .notes import run
+        from .notes import run, tune
         from .reader import _hoofbeats
         _hoofbeats()
         import hoofbeats
-        run(e, a.data or Path(hoofbeats.__file__).resolve().parents[1] / "data" / "cancer_sets", a.half, a.out,
-            str(Path(a.kb, "hp.obo")), a.limit)
+        folder = a.data or Path(hoofbeats.__file__).resolve().parents[1] / "data" / "cancer_sets"
+        if a.tune:
+            from .evaluate import table
+            df, best = tune(e, folder, a.tune, a.half, str(Path(a.kb, "hp.obo")), a.limit)
+            md = f"# Evidence weights on the dev notes\n\n{table(list(df.columns), df.values.tolist())}\n\nBest: {best}\n"
+            Path(a.out).mkdir(parents=True, exist_ok=True)
+            Path(a.out, "notes_tuning.md").write_text(md)
+            print(md)
+        else:
+            run(e, folder, a.half, a.out, str(Path(a.kb, "hp.obo")), a.limit)
     elif a.cmd == "evaluate":
         from .evaluate import run
         run(e, a.out)

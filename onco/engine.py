@@ -18,6 +18,7 @@ from .ranker import Case, LRRanker, gold_rank, next_findings
 from .similar import CaseLibrary, ProfileMatcher
 
 BETA, LAMBDA, GENE_LR = 48.0, 48.0, 1e10
+WEIGHTS = {"tumour_age": 8.0}             # tuned on the dev case-report notes (onco notes --tune)
 CALIB, DIFFERENTIAL = (5.18, 0.667), 20
 USE_MARKERS = False
 
@@ -44,14 +45,31 @@ class Engine:
         self.cps = CPS(self.r)
         for x in (self.r, self.rc):
             x.use_family, x.use_markers = True, USE_MARKERS
+        self.weights = dict(WEIGHTS)
+        self.risk_genes = pr.syndrome_genes(self.rc)
         log(f"[kb] HPO {self.ont.version}, annotations {db.version}: {len(db.names)} diseases, "
             f"{len(self.cps.diseases)} cancer predisposition syndromes, {len(self.cases)} published patients")
 
-    def combined(self, c: Case, exclude=frozenset(), genes=True) -> np.ndarray:
+    def combined(self, c: Case, exclude=frozenset(), genes=True, evidence=True) -> np.ndarray:
         bare = replace(c, genes=[])
         s = (self.rc.score(bare, exclude).log_scores + BETA * self.profiles.scores(bare, exclude)
              + LAMBDA * self.library.disease_scores(bare))
+        if evidence:
+            s = s + sum(self.weights[k] * v for k, v in self.evidence(c).items() if self.weights.get(k))
         return s + math.log(GENE_LR) * self.rc.gene_vector(c.genes) if genes else s
+
+    def evidence(self, c: Case) -> dict[str, np.ndarray]:
+        # log likelihood ratios from published carrier risks, for the syndromes that have them (pr.syndrome_genes)
+        age = re.search(r"\d+(?:\.\d+)?", str(c.meta.get("age") or ""))
+        age, sex = (float(age.group()) if age else None), str(c.meta.get("sex") or "").lower()
+        tumours = self.cps.tumours(c)
+        out = {"tumour_age": np.zeros(len(self.rc.diseases))}
+        if age is None or not tumours:
+            return out
+        per_gene = {g: pr.tumour_log_lr(self.ont, g, tumours, age, sex) for g in pr.risk_genes()}
+        for d, genes in self.risk_genes.items():
+            out["tumour_age"][self.rc.d_index[d]] = math.log(sum(math.exp(per_gene[g]) for g in genes) / len(genes))
+        return out
 
     def ids(self, s: np.ndarray) -> list[str]:
         return [self.rc.diseases[i] for i in np.lexsort((np.arange(len(s)), -s))]
@@ -87,8 +105,11 @@ class Engine:
         if pm and pm["test"]:
             whole.append({"rule": "PREMM5 2.5% or more (Lynch)", "genes": ["MLH1", "MSH2", "MSH6", "PMS2", "EPCAM"],
                           "source": pr.PREMM5_SRC, "reason": f"PREMM5 {pm['probability']:.1%}"})
+        age_ev = [{"gene": g, "tumour": self.ont.name(t), "lr": lr} for g in pr.risk_genes() for t in tumours
+                  if (lr := pr.age_lr(self.ont, g, t, age, sex)) is not None]
         return {"share": share, "refer": share >= FLAG or bool(rules or marks or whole), "threshold": FLAG, "rules": rules,
-                "markers": marks, "patient_rules": whole, "premm5": pm, "relatives": rel}
+                "markers": marks, "patient_rules": whole, "premm5": pm, "relatives": rel,
+                "age_evidence": sorted(age_ev, key=lambda x: -x["lr"])}
 
     def assess(self, c: Case, exclude=None, k=8) -> dict:
         exclude = c.leak if exclude is None else exclude
@@ -168,6 +189,9 @@ def text(a: dict) -> str:
     if f.get("premm5"):
         L.append(f"  PREMM5 (Lynch): {f['premm5']['probability']:.1%}" + ("" if f["premm5"]["lynch_cancer"] else
                                                                        " (no Lynch-spectrum cancer, so not used)"))
+    if f.get("age_evidence"):
+        L.append("  Tumour type and age against published carrier risks: " + "; ".join(
+            f"{x['gene']} {x['tumour'].lower()} x{x['lr']:.1f}" for x in f["age_evidence"][:6]))
     for x in f.get("patient_rules", []):
         L.append(f"  Whole-patient criterion met: {x['rule']}: {x['reason']}" + (f" ({', '.join(x['genes'])})" if x["genes"] else ""))
     for m in f.get("markers", []):

@@ -288,3 +288,98 @@ def premm5(ont, tumours: list[str], age, sex: str, text: str, rel: list[dict]) -
     lynch = bool(kinds) or any(lynch_types(ont, x["terms"]) for x in rel if x.get("degree") in (1, 2))
     return {"probability": total, "genes": genes, "test": total >= 0.025 and lynch, "lynch_cancer": lynch,
             "source": PREMM5_SRC}
+
+
+BANDS = (("lt20", 0, 20), ("a20_34", 20, 35), ("a35_44", 35, 45), ("a45_54", 45, 55), ("a55_64", 55, 65),
+         ("a65_74", 65, 75), ("a75_84", 75, 85), ("a85", 85, 200))
+SYNDROME_NAMES = {"Li-Fraumeni": r"li-fraumeni|^adrenocortical carcinoma, pediatric|^papilloma of choroid plexus|"
+                                 r"^glioma susceptibility 1$",
+                  "Lynch": r"lynch syndrome|hereditary nonpolyposis|muir-torre",
+                  "HBOC": r"breast-ovarian cancer, familial"}
+
+
+def _band(age: float) -> str:
+    return next(b for b, lo, hi in BANDS if lo <= age < hi)
+
+
+def _sites(row) -> set[str]:
+    return set(row["hpo"].split(";"))
+
+
+@lru_cache(maxsize=None)
+def _risk_rows(gene: str) -> tuple[dict, ...]:
+    return tuple(r for r in table("age_risk.tsv") if r["gene"] == gene)
+
+
+def risk_genes() -> list[str]:
+    return sorted({r["gene"] for r in table("age_risk.tsv")})
+
+
+def population_share(ont, hpo: set[str], age: float) -> float:
+    # this site's share of all new cancers at this age (SEER Table 1.10)
+    rows = table("population_cancers.tsv")
+    b = _band(age)
+    total = float(rows[0]["cases"]) * float(rows[0][b])
+    for x in rows[1:]:
+        if _sites(x) & hpo or any(set(ont.ancestors(h)) & _sites(x) for h in hpo):
+            return float(x["cases"]) * float(x[b]) / total
+    return 0.0
+
+
+def _ratio(rows, age: float, sex: str) -> float | None:
+    hit = [r for r in rows if float(r["age_from"]) <= age < float(r["age_to"]) and (not r["sex"] or not sex or r["sex"] == sex)]
+    return sum(float(r["ratio"]) for r in hit) / len(hit) if hit else None
+
+
+def age_lr(ont, gene: str, term: str, age: float | None, sex: str = "") -> float | None:
+    # how much more likely a cancer patient with this tumour at this age is to carry `gene`. Hazard rows: the
+    # carrier/population ratio for the tumour divided by the same ratio averaged over all cancers at that age (the
+    # patient has cancer); conditional rows are already among cancer patients
+    if age is None:
+        return None
+    rows = _risk_rows(gene)
+    anc = set(ont.ancestors(term))
+    sites = {}
+    for r in rows:
+        sites.setdefault(r["site"], []).append(r)
+    mine = next((v for v in sites.values() if _sites(v[0]) & anc), None)
+    if mine is None:
+        return None
+    norm, covered = 0.0, 0.0
+    for v in sites.values():
+        ratio = _ratio(v, age, sex)
+        if ratio is None:
+            continue
+        w = population_share(ont, _sites(v[0]), age)
+        norm, covered = norm + w * ratio, covered + w
+    ratio = _ratio(mine, age, sex)
+    if ratio is None or mine[0].get("kind") == "conditional":
+        return ratio
+    return ratio / (norm + max(0.0, 1.0 - covered))
+
+
+def tumour_log_lr(ont, gene: str, tumours: list[str], age: float | None, sex: str = "") -> float:
+    # one value per tumour site; tumours without a row for this gene give no evidence either way
+    out, seen = 0.0, set()
+    for t in tumours:
+        lr = age_lr(ont, gene, t, age, sex)
+        site = next((r["site"] for r in _risk_rows(gene) if _sites(r) & set(ont.ancestors(t))), None)
+        if lr is not None and site not in seen:
+            seen.add(site)
+            out += math.log(max(lr, 1e-6))
+    return out
+
+
+def syndrome_genes(r) -> dict[str, list[str]]:
+    # disease -> the genes with published carrier risks that cause it, for Li-Fraumeni, Lynch and BRCA1/2 entries
+    by_syndrome = {}
+    for row in table("age_risk.tsv"):
+        by_syndrome.setdefault(row["syndrome"], set()).add(row["gene"])
+    out = {}
+    for d in r.diseases:
+        name = r.db.names.get(d, "")
+        for syndrome, pattern in SYNDROME_NAMES.items():
+            genes = sorted(by_syndrome.get(syndrome, set()) & set(r.db.disease_genes.get(d, ())))
+            if genes and re.search(pattern, name, re.I):
+                out[d] = genes
+    return out
