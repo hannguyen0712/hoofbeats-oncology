@@ -17,7 +17,17 @@ from .ranker import Case, LRRanker, gold_rank, next_findings
 from .similar import CaseLibrary, ProfileMatcher
 
 BETA, LAMBDA, GENE_LR = 48.0, 48.0, 1e10
+CALIB, DIFFERENTIAL = (5.18, 0.667), 20
 USE_MARKERS = False
+
+
+def calibrated(s: np.ndarray, calib=CALIB, k=DIFFERENTIAL) -> np.ndarray:
+    # the parent repo's website %: softmax(score / T), the top k rescaled to share `inside` (similar.CombinedRanker.CALIB)
+    t, inside = calib
+    p = np.exp((s - s.max()) / t)
+    top = np.zeros(len(s), bool)
+    top[np.lexsort((np.arange(len(s)), -s))[:k]] = True
+    return np.where(top, p / p[top].sum() * inside, p / max(p[~top].sum(), 1e-300) * (1 - inside))
 
 
 class Engine:
@@ -67,7 +77,8 @@ class Engine:
         ranking = r.score(bare, exclude)
         with r.settings(use_family=False):
             share = cps.share(r.score(bare, exclude).probs)
-        order = self.ids(self.combined(c, exclude, genes=False))
+        s0 = self.combined(c, exclude, genes=False)
+        order, cal = self.ids(s0), calibrated(s0)
         near = self.library.nearest(bare)
         pos = {d: i for i, d in enumerate(order, 1)}
         tum = set(cps.tumours(c))
@@ -88,7 +99,8 @@ class Engine:
 
         def checked(d):
             x = part4.explain(r, bare, d, exclude)
-            return {"probability": float(ranking.probs[r.d_index[d]]), "grounded": x["kept"], "removed": x["removed"]}
+            return {"probability": float(cal[self.rc.d_index[d]]), "ranker_probability": float(ranking.probs[r.d_index[d]]),
+                    "grounded": x["kept"], "removed": x["removed"]}
         groups = cps.grouped(order)
         out = {
             "case": c.case_id, "papers": c.papers,

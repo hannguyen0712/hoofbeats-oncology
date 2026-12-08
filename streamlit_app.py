@@ -597,9 +597,10 @@ def page_results():
                     "tumour results read from the note.\n"
                     "- **The order** combines the evidence of each finding, how well all the findings match each "
                     "disease's known features, and published patients with the disease who had similar findings.\n"
-                    "- **The %** is the findings-only ranker's estimate for each disease among "
-                    f"{a['n_diseases']:,} rare diseases. It is not calibrated and not a clinical probability, and it "
-                    "need not fall in the order of the list.\n"
+                    "- **The %** is the model's estimate for each disease among "
+                    f"{a['n_diseases']:,} rare diseases, calibrated on held-out published patients as in the main "
+                    "hoofbeats site. It ranks the diseases; it is not a clinical probability. Look-alike diseases "
+                    "share the chance, so compare the diseases with each other.\n"
                     "- **●●● ●●○ ●○○** show how strongly a finding points to the disease "
                     "(likelihood ratio of at least 100, 10 or 3).\n"
                     "- **✓ statements checked**: every sentence of the explanation was checked against the evidence "
@@ -770,8 +771,8 @@ def page_results():
         nxt = lst[1]["probability"] if len(lst) > 1 else None
         with boxed("hero_rare"):
             st.markdown(f"<div class='hero {'rejected' if top['id'] in actions['rejected'] else ''}'>"
-                        f"<div class='num'><b>{pct(top['probability'])}</b><span>findings-only estimate among "
-                        f"{a['n_diseases']:,} rare diseases, not calibrated</span></div>"
+                        f"<div class='num'><b>{pct(top['probability'])}</b><span>model estimate among "
+                        f"{a['n_diseases']:,} rare diseases</span></div>"
                         f"<div class='lbl'>Most likely</div>"
                         f"<div class='name'>{html.escape(top['name'])}</div>{status(top)}"
                         f"<div class='bar'><div style='width:{max(2, top['probability'] * 100):.0f}%'></div></div></div>",
