@@ -37,6 +37,7 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     d = sub.add_parser("download", help="HPO files and Phenopacket Store")
     d.add_argument("--dest", default="data")
+    d.add_argument("--latest", action="store_true", help="latest releases instead of the ones the results use")
     a = sub.add_parser("assess", help="assess patient files (phenopacket or profile JSON)")
     a.add_argument("files", nargs="+")
     a.add_argument("--json")
@@ -52,7 +53,7 @@ def main(argv=None):
     a = p.parse_args(argv)
     if a.cmd == "download":
         from .cases import download
-        return download(a.dest)
+        return download(a.dest, a.latest)
     from .engine import Engine, text
     e = Engine(a.kb, a.library)
     if a.cmd == "note":

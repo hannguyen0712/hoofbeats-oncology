@@ -1,0 +1,52 @@
+[kb] HPO hp/releases/2026-09-01, annotations 2026-09-02: 8465 diseases, 304 cancer predisposition syndromes, 10345 published patients
+Case lfs_child_no_family
+  age: 3 years
+  sex: female
+Findings: Adrenocortical carcinoma [tumour]; Choroid plexus carcinoma [tumour]
+Absent: Hemihypertrophy; Macroglossia; Omphalocele
+
+Cancer predisposition: 97.1% of probability on syndromes; GERMLINE REVIEW SUGGESTED (1.4%)
+Germline genes to consider: APC, BRCA2, CDKN1C, CHEK2, DLST, NF1, NF2, PTCH2, SDHA, SDHAF2, SDHB, SDHC, SDHD, SLC25A11, SMARCA4, SMARCB1, SUFU, TP53
+
+Leading syndrome families (rank of the best entry in the full list; tumour types annotated in HPO, not lifetime risks):
+  #1 Li-Fraumeni syndrome (CHEK2, TP53): Adrenocortical carcinoma, pediatric #1; Li-Fraumeni syndrome #3; Papilloma of choroid plexus #25; Li-Fraumeni syndrome 2 #37
+      Choroid plexus carcinoma (present); Adrenocortical carcinoma (present)
+  #2 Rhabdoid tumor predisposition syndrome (SMARCA4, SMARCB1): Rhabdoid tumor predisposition syndrome 1 #2; Rhabdoid tumor predisposition syndrome 2 #416
+      Choroid plexus carcinoma (present); Medulloblastoma
+  #4 Adenomatous polyposis coli (APC): Adenomatous polyposis coli #4
+      Adenomatous colonic polyposis; Duodenal polyposis; Multiple gastric polyps; Multiple lipomas; Carcinoma; Odontoma
+  #5 Medulloblastoma (BRCA2, PTCH2, SUFU): Medulloblastoma #5
+      Medulloblastoma
+  #6 Neurofibromatosis (NF1, NF2): Neurofibromatosis, type 1 #6; Neurofibromatosis, type II #138
+      Pheochromocytoma; Glioma; Neurofibroma; Meningioma; Rhabdomyosarcoma; Parathyroid adenoma
+
+Combined ranking (findings, disease profiles, similar published patients):
+  1. Adrenocortical carcinoma, pediatric (OMIM:202300) [CPS]
+  2. Rhabdoid tumor predisposition syndrome 1 (OMIM:609322) [CPS] - closest patient PMID_34101994_II_2, similarity 0.16
+  3. Li-Fraumeni syndrome (OMIM:151623) [CPS]
+  4. Adenomatous polyposis coli (OMIM:175100) [CPS]
+  5. Medulloblastoma (OMIM:155255) [CPS]
+  6. Neurofibromatosis, type 1 (OMIM:162200) [CPS] - closest patient PMID_20513137_individual_MAR_GSM_GSM492744, similarity 0.18
+  7. Beckwith-Wiedemann syndrome (OMIM:130650) [CPS]
+  8. ACTH-independent macronodular adrenal hyperplasia 3 (OMIM:620990) - closest patient PMID_34655521_Patient_1, similarity 0.13
+
+Ranker (probabilities and evidence):
+  1. Adrenocortical carcinoma, pediatric (OMIM:202300) 81.8% [CPS]
+       - [Verified] Has 'Choroid plexus carcinoma'; Adrenocortical carcinoma, pediatric shows this in ~67% of cases. LR 3386.40. [P2, K1]
+       - [Verified] Has 'Adrenocortical carcinoma'; Adrenocortical carcinoma, pediatric shows this in ~67% of cases. LR 2116.50. [P1, K2]
+  2. Adenomatous polyposis coli (OMIM:175100) 4.2% [CPS]
+       - [Verified] Has 'Adrenocortical carcinoma'; Adenomatous polyposis coli shows this in ~50% of cases. LR 1587.38. [P1, K1]
+       - [Verified] Has 'Choroid plexus carcinoma'; Adenomatous polyposis coli shows 'Malignant neoplasm of the central nervous system', the broader HPO term it falls under, in ~50% of cases. LR 230.69. [P2, K2]
+  3. Paragangliomas 3 (OMIM:605373) 1.6% [CPS]
+       - [Verified] Has 'Adrenocortical carcinoma'; Paragangliomas 3 shows 'Neoplasm of the adrenal gland', the broader HPO term it falls under, in ~50% of cases. LR 1018.98. [P1, K1]
+       - [Verified] Has 'Choroid plexus carcinoma'; Paragangliomas 3 shows 'Neoplasm of the nervous system', the broader HPO term it falls under, in ~86% of cases. LR 136.39. [P2, K2]
+  4. Paragangliomas 1 (OMIM:168000) 1.1% [CPS]
+       - [Verified] Has 'Adrenocortical carcinoma'; Paragangliomas 1 shows 'Neoplasm of the adrenal gland', the broader HPO term it falls under, in ~55% of cases. LR 1118.88. [P1, K1]
+       - [Verified] Has 'Choroid plexus carcinoma'; Paragangliomas 1 shows 'Neoplasm of the nervous system', the broader HPO term it falls under, in ~55% of cases. LR 87.36. [P2, K2]
+  5. Neurofibromatosis, type 1 (OMIM:162200) 0.9% [CPS]
+       - [Verified] Has 'Choroid plexus carcinoma'; Neurofibromatosis, type 1 shows 'Malignant neoplasm of the central nervous system', the broader HPO term it falls under, in ~75% of cases. LR 346.04. [P2, K1]
+       - [Verified] Has 'Adrenocortical carcinoma'; Neurofibromatosis, type 1 shows 'Neoplasm of the endocrine system', the broader HPO term it falls under, in ~80% of cases. LR 239.59. [P1, K2]
+
+Most informative findings to check: Abnormality of the digestive system (0.21 bits); Digestive system neoplasm (0.21 bits); Neoplasm of the gastrointestinal tract (0.20 bits); Abnormality of the gastrointestinal tract (0.20 bits); Abnormal gastrointestinal tract morphology (0.20 bits)
+
+wrote runs/lfs_child_no_family_20261208.html

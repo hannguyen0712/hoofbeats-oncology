@@ -1,0 +1,53 @@
+[kb] HPO hp/releases/2026-09-01, annotations 2026-09-02: 8465 diseases, 304 cancer predisposition syndromes, 10345 published patients
+Case pgl_sdhb_loss
+  age: 29
+  sex: female
+  notes: A carotid body paraganglioma. SDHB immunostaining was negative in the tumour cells.
+Findings: Paraganglioma [tumour]; Hypertension
+
+Cancer predisposition: 68.7% of probability on syndromes; GERMLINE REVIEW SUGGESTED (1.4%)
+  Tumour result: SDHB loss in the tumour (Hereditary PGL/PCC; about 80% germline in paraganglioma): "SDHB immunostaining was negative in the tumour cells."
+Germline genes to consider: CDKN1B, DLST, MEN1, NF1, NF2, RET, SDHA, SDHAF2, SDHB, SDHC, SDHD, SLC25A11
+
+Leading syndrome families (rank of the best entry in the full list; tumour types annotated in HPO, not lifetime risks):
+  #1 Paragangliomas (DLST, SDHA, SDHAF2, SDHB, SDHC, SDHD, SLC25A11): Paragangliomas 6 #1; Paragangliomas 5 #2; Paragangliomas 7 #3; Paragangliomas 3 #7; Paragangliomas 1 #10; Paragangliomas 4 #11; 1 more
+      Paraganglioma (present)
+  #4 Carney-Stratakis syndrome (SDHB, SDHC, SDHD): Carney-Stratakis syndrome #4
+      Neoplasm of the gastrointestinal tract; Paraganglioma (present)
+  #5 Multiple endocrine neoplasia (CDKN1B, MEN1, RET): Multiple endocrine neoplasia IIA #5; Multiple endocrine neoplasia 1 #105; Multiple endocrine neoplasia, type IV #173; Multiple endocrine neoplasia, type IIB #350
+      Medullary thyroid carcinoma; Parathyroid adenoma; Pheochromocytoma
+  #6 Neurofibromatosis (NF1, NF2): Neurofibromatosis, type 1 #6; Neurofibromatosis, type II #757
+      Pheochromocytoma; Glioma; Neurofibroma; Meningioma; Rhabdomyosarcoma; Parathyroid adenoma
+  #8 Carcinoid tumors, intestinal (no gene): Carcinoid tumors, intestinal #8
+      Intestinal carcinoid
+
+Combined ranking (findings, disease profiles, similar published patients):
+  1. Paragangliomas 6 (OMIM:618464) [CPS]
+  2. Paragangliomas 5 (OMIM:614165) [CPS]
+  3. Paragangliomas 7 (OMIM:618475) [CPS]
+  4. Carney-Stratakis syndrome (OMIM:606864) [CPS]
+  5. Multiple endocrine neoplasia IIA (OMIM:171400) [CPS] - closest patient PMID_24331334_DM_patient, similarity 0.41
+  6. Neurofibromatosis, type 1 (OMIM:162200) [CPS] - closest patient PMID_29290338_Family_MAN_R95417G_M_individual_F, similarity 0.34
+  7. Paragangliomas 3 (OMIM:605373) [CPS]
+  8. Carcinoid tumors, intestinal (OMIM:114900) [CPS]
+
+Ranker (probabilities and evidence):
+  1. Paragangliomas 6 (OMIM:618464) 12.0% [CPS]
+       - [Verified] Has 'Paraganglioma'; Paragangliomas 6 shows this in ~89% of cases. LR 1214.54. [P1, K1]
+       - [Verified] Has 'Hypertension'; Paragangliomas 6 shows this in ~50% of cases. LR 35.70. [P2, K2]
+  2. Paragangliomas 3 (OMIM:605373) 11.6% [CPS]
+       - [Verified] Has 'Paraganglioma'; Paragangliomas 3 shows this in ~86% of cases. LR 1171.16. [P1, K1]
+       - [Verified] Has 'Hypertension'; Paragangliomas 3 shows this in ~50% of cases. LR 35.70. [P2, K2]
+  3. Paragangliomas 4 (OMIM:115310) 6.8% [CPS]
+       - [Verified] Has 'Paraganglioma'; Paragangliomas 4 shows this in ~50% of cases. LR 683.18. [P1, K1]
+       - [Verified] Has 'Hypertension'; Paragangliomas 4 shows this in ~50% of cases. LR 35.70. [P2, K2]
+  4. Paragangliomas 1 (OMIM:168000) 6.8% [CPS]
+       - [Verified] Has 'Paraganglioma'; Paragangliomas 1 shows this in ~50% of cases. LR 683.18. [P1, K1]
+       - [Verified] Has 'Hypertension'; Paragangliomas 1 shows this in ~50% of cases. LR 35.70. [P2, K2]
+  5. von Hippel-Lindau syndrome (OMIM:193300) 6.8% [CPS]
+       - [Verified] Has 'Paraganglioma'; von Hippel-Lindau syndrome shows this in ~50% of cases. LR 683.18. [P1, K1]
+       - [Verified] Has 'Hypertension'; von Hippel-Lindau syndrome shows this in ~50% of cases. LR 35.70. [P2, K2]
+
+Most informative findings to check: Hearing abnormality (0.32 bits); Abnormal ear physiology (0.32 bits); Tinnitus (0.30 bits); Abnormal circulating hormone concentration (0.30 bits); Hearing impairment (0.30 bits)
+
+wrote runs/pgl_sdhb_loss_20261208.html

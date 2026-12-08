@@ -37,7 +37,7 @@
   ],
   "absent": [],
   "flag": {
-   "share": 0.9999745390243573,
+   "share": 0.9999745390243973,
    "refer": true,
    "threshold": 0.014,
    "rules": [],
@@ -134,7 +134,7 @@
      "papers": [
       "PMID:15031030"
      ],
-     "similarity": 0.33534496536983105,
+     "similarity": 0.3353449653698311,
      "shared": []
     }
    },
@@ -307,7 +307,7 @@
      "papers": [
       "PMID:15031030"
      ],
-     "similarity": 0.33534496536983105,
+     "similarity": 0.3353449653698311,
      "shared": []
     }
    },
@@ -359,7 +359,7 @@
    {
     "id": "OMIM:175200",
     "name": "Peutz-Jeghers syndrome",
-    "probability": 0.9999318521299795,
+    "probability": 0.9999318521304414,
     "cps": true,
     "evidence": [
      "Has 'Labial melanotic macule'; Peutz-Jeghers syndrome shows this in ~93% of cases. LR 5512.74 [PMID:28445255, PMID:35782219, PMID:35837079, PMID:35919209]",
@@ -495,7 +495,7 @@
    {
     "id": "OMIM:160980",
     "name": "Carney complex, type 1",
-    "probability": 3.364352003854929e-05,
+    "probability": 3.364352003856483e-05,
     "cps": true,
     "evidence": [
      "Has 'Labial melanotic macule'; Carney complex, type 1 shows this in ~67% of cases (via 'Abnormal lip pigmentation'). LR 2687.62 [PMID:39050568]",
@@ -629,7 +629,7 @@
    {
     "id": "OMIM:613254",
     "name": "Tuberous sclerosis-2",
-    "probability": 1.8312884180326737e-06,
+    "probability": 1.83128841803352e-06,
     "cps": true,
     "evidence": [
      "Has 'Hamartomatous polyposis'; Tuberous sclerosis-2 shows this in ~92% of cases (via 'Hamartoma'). LR 309.95 [PMID:11112665, PMID:29196670]",
@@ -764,7 +764,7 @@
    {
     "id": "OMIM:135300",
     "name": "Fibromatosis, gingival, 1",
-    "probability": 1.0939702993184661e-06,
+    "probability": 1.0939702993189716e-06,
     "cps": false,
     "evidence": [
      "Has 'Hamartomatous polyposis'; Fibromatosis, gingival, 1 shows this in ~98% of cases (via 'Neoplasm by histology'). LR 86.57 [PMID:11868160]",
@@ -861,7 +861,7 @@
    {
     "id": "OMIM:620999",
     "name": "Fibromatosis, gingival 6 ",
-    "probability": 9.450129786393917e-07,
+    "probability": 9.450129786398284e-07,
     "cps": false,
     "evidence": [
      "Has 'Hamartomatous polyposis'; Fibromatosis, gingival 6  shows this in ~93% of cases (via 'Neoplasm by histology'). LR 82.44 [PMID:35142290]",
@@ -958,7 +958,7 @@
    {
     "id": "OMIM:617626",
     "name": "Fibromatosis, gingival, 5",
-    "probability": 8.867758813640798e-07,
+    "probability": 8.867754585168993e-07,
     "cps": true,
     "evidence": [
      "Has 'Hamartomatous polyposis'; Fibromatosis, gingival, 5 shows this in ~91% of cases (via 'Neoplasm by histology'). LR 80.71 [PMID:28686854]",
@@ -1055,7 +1055,7 @@
    {
     "id": "OMIM:191100",
     "name": "Tuberous sclerosis-1",
-    "probability": 8.523870129781902e-07,
+    "probability": 8.52387012978584e-07,
     "cps": true,
     "evidence": [
      "Has 'Hamartomatous polyposis'; Tuberous sclerosis-1 shows this in ~76% of cases (via 'Hamartoma'). LR 256.48 [PMID:14985384, PMID:29196670]",
@@ -1186,7 +1186,7 @@
    {
     "id": "OMIM:264800",
     "name": "Pseudoxanthoma elasticum",
-    "probability": 7.707292822504354e-07,
+    "probability": 7.707292822507915e-07,
     "cps": false,
     "evidence": [
      "Has 'Oral melanotic macule'; Pseudoxanthoma elasticum shows this in ~50% of cases (via 'Abnormal pigmentation of the oral mucosa'). LR 1596.88 [PMID:23762643]",
@@ -1396,7 +1396,7 @@
    }
   ],
   "flag": {
-   "share": 0.8597141103282647,
+   "share": 0.8597141128406058,
    "refer": true,
    "threshold": 0.014,
    "rules": [],
@@ -1459,7 +1459,7 @@
      "papers": [
       "PMID:23246288"
      ],
-     "similarity": 0.15775401183225263,
+     "similarity": 0.15775401183225266,
      "shared": [
       "Thyroid nodule"
      ]
@@ -1635,7 +1635,7 @@
      "papers": [
       "PMID:29290338"
      ],
-     "similarity": 0.2169245319564575,
+     "similarity": 0.21692453195645756,
      "shared": []
     }
    },
@@ -1693,7 +1693,7 @@
      "papers": [
       "PMID:36213268"
      ],
-     "similarity": 0.08352747438677556,
+     "similarity": 0.08352747438677555,
      "shared": []
     }
    }
@@ -1736,7 +1736,7 @@
      "papers": [
       "PMID:23246288"
      ],
-     "similarity": 0.15775401183225263,
+     "similarity": 0.15775401183225266,
      "shared": [
       "Thyroid nodule"
      ]
@@ -1769,7 +1769,7 @@
      "papers": [
       "PMID:29290338"
      ],
-     "similarity": 0.2169245319564575,
+     "similarity": 0.21692453195645756,
      "shared": []
     }
    },
@@ -1782,7 +1782,7 @@
      "papers": [
       "PMID:36213268"
      ],
-     "similarity": 0.08352747438677556,
+     "similarity": 0.08352747438677555,
      "shared": []
     }
    },
@@ -1803,7 +1803,7 @@
    {
     "id": "OMIM:160980",
     "name": "Carney complex, type 1",
-    "probability": 0.5616397422729026,
+    "probability": 0.5616397445356612,
     "cps": true,
     "evidence": [
      "Has 'Pheochromocytoma'; Carney complex, type 1 shows this in ~50% of cases. LR 688.24 [OMIM:160980]",
@@ -1958,7 +1958,7 @@
    {
     "id": "OMIM:171400",
     "name": "Multiple endocrine neoplasia IIA",
-    "probability": 0.11247495100338885,
+    "probability": 0.11247495145653284,
     "cps": true,
     "evidence": [
      "Has 'Pheochromocytoma'; Multiple endocrine neoplasia IIA shows this in ~36% of cases. LR 490.05 [PMID:18795243, PMID:22274720, PMID:24331334]",
@@ -2111,7 +2111,7 @@
    {
     "id": "OMIM:605373",
     "name": "Paragangliomas 3",
-    "probability": 0.03444172390628007,
+    "probability": 0.034441724045040395,
     "cps": true,
     "evidence": [
      "Has 'Pheochromocytoma'; Paragangliomas 3 shows this in ~50% of cases. LR 688.24 [OMIM:605373]",
@@ -2262,7 +2262,7 @@
    {
     "id": "OMIM:162300",
     "name": "Multiple endocrine neoplasia, type IIB",
-    "probability": 0.03129158227852343,
+    "probability": 0.03129158240459233,
     "cps": true,
     "evidence": [
      "Has 'Elevated circulating calcitonin concentration'; Multiple endocrine neoplasia, type IIB shows this in ~50% of cases. LR 1693.20 [OMIM:162300]",
@@ -2410,7 +2410,7 @@
    {
     "id": "OMIM:618464",
     "name": "Paragangliomas 6",
-    "probability": 0.03096288803950673,
+    "probability": 0.030962888164251363,
     "cps": true,
     "evidence": [
      "Has 'Pheochromocytoma'; Paragangliomas 6 shows this in ~89% of cases (via 'Neuroendocrine neoplasm'). LR 596.62 [PMID:29431636]",
@@ -2545,7 +2545,7 @@
    {
     "id": "OMIM:168000",
     "name": "Paragangliomas 1",
-    "probability": 0.02422352545258336,
+    "probability": 0.024223525550176154,
     "cps": true,
     "evidence": [
      "Has 'Pheochromocytoma'; Paragangliomas 1 shows this in ~55% of cases. LR 755.71 [PMID:12111639, PMID:15328326]",
@@ -2698,7 +2698,7 @@
    {
     "id": "OMIM:102200",
     "name": "Pituitary adenoma, growth hormone-secreting, 1",
-    "probability": 0.01593176760312838,
+    "probability": 0.01593176766731498,
     "cps": true,
     "evidence": [
      "Has 'Pheochromocytoma'; Pituitary adenoma, growth hormone-secreting, 1 shows this in ~95% of cases (via 'Neoplasm of the endocrine system'). LR 285.87 [OMIM:102200]",
@@ -2849,7 +2849,7 @@
    {
     "id": "OMIM:248250",
     "name": "Hypomagnesemia 3, renal",
-    "probability": 0.01585792307512278,
+    "probability": 0.015857923139011874,
     "cps": false,
     "evidence": [
      "Has 'Elevated circulating calcitonin concentration'; Hypomagnesemia 3, renal shows this in ~90% of cases (via 'Abnormal circulating calcium-phosphate regulating hormone concentration'). LR 396.93 [PMID:10878661, PMID:24321194, PMID:25477417, PMID:25852890, PMID:26136118, PMID:27067446, PMID:32869508]",
@@ -3044,23 +3044,23 @@
   "next_findings": [
    {
     "term": "Adrenocortical abnormality",
-    "bits": 0.468165872684557
+    "bits": 0.46816587184057457
    },
    {
     "term": "Pigmented micronodular adrenocortical disease",
-    "bits": 0.468165872684557
+    "bits": 0.46816587184057457
    },
    {
     "term": "Striae distensae",
-    "bits": 0.4652531261656563
+    "bits": 0.465253125289498
    },
    {
     "term": "Dermal atrophy",
-    "bits": 0.4652531261656563
+    "bits": 0.465253125289498
    },
    {
     "term": "Aplasia/Hypoplasia of the skin",
-    "bits": 0.4652531261656563
+    "bits": 0.465253125289498
    }
   ],
   "after_gene": [
@@ -3763,7 +3763,7 @@
    {
     "id": "OMIM:151660",
     "name": "Lipodystrophy, familial partial, type 2",
-    "probability": 1.9483400069141636e-10,
+    "probability": 1.9483399923978994e-10,
     "cps": false,
     "evidence": [
      "Has 'Elevated hemoglobin A1c'; Lipodystrophy, familial partial, type 2 shows this in ~71% of cases. LR 407.38 [PMID:11344241, PMID:17250669, PMID:37303127, PMID:37843397]",
@@ -4166,7 +4166,7 @@
    {
     "id": "OMIM:619127",
     "name": "Mandibuloacral dysplasia progeroid syndrome",
-    "probability": 2.1783395663257535e-12,
+    "probability": 2.1783396961649132e-12,
     "cps": false,
     "evidence": [
      "Has 'Progeroid facial appearance'; Mandibuloacral dysplasia progeroid syndrome shows this in ~33% of cases. LR 218.08 [PMID:32917887]",
@@ -4561,7 +4561,7 @@
    {
     "id": "OMIM:269700",
     "name": "Lipodystrophy, congenital generalized, type 2",
-    "probability": 3.710228735380648e-14,
+    "probability": 3.710226966206143e-14,
     "cps": false,
     "evidence": [
      "Has 'Elevated hemoglobin A1c'; Lipodystrophy, congenital generalized, type 2 shows this in ~83% of cases. LR 475.27 [PMID:11479539]",
@@ -4756,7 +4756,7 @@
    {
     "id": "OMIM:203800",
     "name": "Alstrom syndrome",
-    "probability": 2.7418917908545933e-14,
+    "probability": 2.7418908102778516e-14,
     "cps": false,
     "evidence": [
      "Has 'Elevated hemoglobin A1c'; Alstrom syndrome shows this in ~67% of cases. LR 380.22 [PMID:34148947]",
@@ -4951,7 +4951,7 @@
    {
     "id": "OMIM:616541",
     "name": "Short stature, microcephaly, and endocrine dysfunction",
-    "probability": 1.1047290395051185e-14,
+    "probability": 1.1047285127293883e-14,
     "cps": false,
     "evidence": [
      "Has 'Abnormally high-pitched voice'; Short stature, microcephaly, and endocrine dysfunction shows this in ~50% of cases. LR 176.12 [OMIM:616541]",
@@ -5255,7 +5255,7 @@
    }
   ],
   "flag": {
-   "share": 0.9996193567864331,
+   "share": 0.9996193567934306,
    "refer": true,
    "threshold": 0.014,
    "rules": [],
@@ -5331,7 +5331,7 @@
      "papers": [
       "PMID:26590883"
      ],
-     "similarity": 0.3500793195224325,
+     "similarity": 0.3500793195224326,
      "shared": [
       "Triangular face",
       "Cafe-au-lait spot",
@@ -5403,7 +5403,7 @@
      "papers": [
       "PMID:26178382"
      ],
-     "similarity": 0.4196138090587582,
+     "similarity": 0.41961380905875817,
      "shared": [
       "Ventricular septal defect"
      ]
@@ -5461,7 +5461,7 @@
      "papers": [
       "PMID:28074573"
      ],
-     "similarity": 0.20174988791005824,
+     "similarity": 0.20174988791005827,
      "shared": [
       "Short stature"
      ]
@@ -5594,7 +5594,7 @@
      "papers": [
       "PMID:26590883"
      ],
-     "similarity": 0.3500793195224325,
+     "similarity": 0.3500793195224326,
      "shared": [
       "Triangular face",
       "Cafe-au-lait spot",
@@ -5644,7 +5644,7 @@
      "papers": [
       "PMID:40210435"
      ],
-     "similarity": 0.23097246167676985,
+     "similarity": 0.2309724616767699,
      "shared": [
       "Short stature"
      ]
@@ -5659,7 +5659,7 @@
      "papers": [
       "PMID:19864201"
      ],
-     "similarity": 0.2960016473571552,
+     "similarity": 0.2960016473571551,
      "shared": [
       "Short stature"
      ]
@@ -5680,7 +5680,7 @@
      "papers": [
       "PMID:26178382"
      ],
-     "similarity": 0.4196138090587582,
+     "similarity": 0.41961380905875817,
      "shared": [
       "Ventricular septal defect"
      ]
@@ -5691,7 +5691,7 @@
    {
     "id": "OMIM:609053",
     "name": "Fanconi anemia, complementation group I",
-    "probability": 0.9951601739756237,
+    "probability": 0.9951601739823699,
     "cps": true,
     "evidence": [
      "Has 'Chromosomal breakage induced by crosslinking agents'; Fanconi anemia, complementation group I shows this in ~92% of cases. LR 736.76 [PMID:17452773, PMID:26590883]",
@@ -5890,7 +5890,7 @@
    {
     "id": "OMIM:603467",
     "name": "Fanconi anemia, complementation group F",
-    "probability": 0.0020853858693285544,
+    "probability": 0.002085385869342691,
     "cps": true,
     "evidence": [
      "Has 'Chromosomal breakage induced by crosslinking agents'; Fanconi anemia, complementation group F shows this in ~67% of cases. LR 535.82 [PMID:31288759]",
@@ -6086,7 +6086,7 @@
    {
     "id": "OMIM:610832",
     "name": "Fanconi anemia, complementation group N",
-    "probability": 0.0016460758106549356,
+    "probability": 0.0016460758106660942,
     "cps": true,
     "evidence": [
      "Has 'Chromosomal breakage induced by crosslinking agents'; Fanconi anemia, complementation group N shows this in ~75% of cases. LR 602.80 [PMID:17200671, PMID:17200672]",
@@ -6292,7 +6292,7 @@
    {
     "id": "OMIM:227645",
     "name": "Fanconi anemia, complementation group C",
-    "probability": 0.00045305527627811156,
+    "probability": 0.0004530552762811828,
     "cps": true,
     "evidence": [
      "Has 'Chromosomal breakage induced by crosslinking agents'; Fanconi anemia, complementation group C shows this in ~83% of cases. LR 669.78 [PMID:16429406, PMID:22701786, PMID:31044565]",
@@ -6494,7 +6494,7 @@
    {
     "id": "OMIM:242900",
     "name": "Immunoosseous dysplasia, Schimke type",
-    "probability": 0.00031405908873190143,
+    "probability": 0.0003140590887340304,
     "cps": false,
     "evidence": [
      "Has 'Cafe-au-lait spot'; Immunoosseous dysplasia, Schimke type shows this in ~93% of cases (via 'Hypermelanotic macule'). LR 112.59 [OMIM:242900, PMID:16840568]",
@@ -6697,7 +6697,7 @@
    {
     "id": "OMIM:227646",
     "name": "Fanconi anemia, complementation group D2",
-    "probability": 0.00011058363279927588,
+    "probability": 0.00011058363280002551,
     "cps": true,
     "evidence": [
      "Has 'Chromosomal breakage induced by crosslinking agents'; Fanconi anemia, complementation group D2 shows this in ~50% of cases. LR 401.87 [OMIM:227646]",
@@ -6892,7 +6892,7 @@
    {
     "id": "OMIM:251260",
     "name": "Nijmegen breakage syndrome",
-    "probability": 4.1033454835621814e-05,
+    "probability": 4.103345483589997e-05,
     "cps": true,
     "evidence": [
      "Has 'Chromosomal breakage induced by crosslinking agents'; Nijmegen breakage syndrome shows this in ~80% of cases (via 'Chromosome breakage'). LR 364.56 [PMID:19635536, PMID:32843899, PMID:38761025]",
@@ -7099,7 +7099,7 @@
    {
     "id": "OMIM:227650",
     "name": "Fanconi anemia",
-    "probability": 3.910150167396116e-05,
+    "probability": 3.9101501674226226e-05,
     "cps": true,
     "evidence": [
      "Has 'Chromosomal breakage induced by crosslinking agents'; Fanconi anemia shows this in ~50% of cases. LR 401.87 [OMIM:227650]",
@@ -7295,23 +7295,23 @@
   "next_findings": [
    {
     "term": "Absent septum pellucidum",
-    "bits": 0.012556392495908904
+    "bits": 0.01255639247853952
    },
    {
     "term": "Abnormal septum pellucidum morphology",
-    "bits": 0.012556392495908904
+    "bits": 0.01255639247853952
    },
    {
     "term": "Ectopic kidney",
-    "bits": 0.010545931996616808
+    "bits": 0.010545931994965205
    },
    {
     "term": "Hypothyroidism",
-    "bits": 0.010278268260319752
+    "bits": 0.010278268249232232
    },
    {
     "term": "Abnormality of thyroid physiology",
-    "bits": 0.010278268260319752
+    "bits": 0.010278268249232232
    }
   ],
   "after_gene": [
@@ -7419,7 +7419,7 @@
    }
   ],
   "flag": {
-   "share": 0.14039841606696032,
+   "share": 0.14039841638670694,
    "refer": true,
    "threshold": 0.014,
    "rules": [],
@@ -7791,7 +7791,7 @@
    {
     "id": "OMIM:619908",
     "name": "Neurodevelopmental disorder with language delay and seizure",
-    "probability": 0.07412917323773242,
+    "probability": 0.07412917402725873,
     "cps": false,
     "evidence": [
      "Has 'Cortical tubers'; Neurodevelopmental disorder with language delay and seizure shows this in ~40% of cases (via 'Cerebral hamartoma'). LR 414.00 [PMID:35240055]",
@@ -7943,7 +7943,7 @@
    {
     "id": "OMIM:621302",
     "name": "Neurodevelopmental disorder with seizures and joint laxity",
-    "probability": 0.05339199178581863,
+    "probability": 0.05339199235447979,
     "cps": false,
     "evidence": [
      "Has 'Cortical tubers'; Neurodevelopmental disorder with seizures and joint laxity shows this in ~67% of cases (via 'Neoplasm of the central nervous system'). LR 150.76 [PMID:40379786]",
@@ -8074,7 +8074,7 @@
    {
     "id": "OMIM:613254",
     "name": "Tuberous sclerosis-2",
-    "probability": 0.05041646966065222,
+    "probability": 0.05041647019762204,
     "cps": true,
     "evidence": [
      "Has 'Cortical tubers'; Tuberous sclerosis-2 shows this in ~88% of cases. LR 2880.46 [PMID:11112665, PMID:29196670]",
@@ -8250,7 +8250,7 @@
    {
     "id": "OMIM:621295",
     "name": "Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1",
-    "probability": 0.017981870554378037,
+    "probability": 0.017981870745897237,
     "cps": false,
     "evidence": [
      "Has 'Cortical tubers'; Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1 shows this in ~83% of cases (via 'Cerebral hamartoma'). LR 862.50 [PMID:39191170]",
@@ -8429,7 +8429,7 @@
    {
     "id": "OMIM:619775",
     "name": "Congenital disorder of deglycosylation 2",
-    "probability": 0.01684761873495368,
+    "probability": 0.01684761891439232,
     "cps": false,
     "evidence": [
      "Has 'Cortical tubers'; Congenital disorder of deglycosylation 2 shows this in ~43% of cases (via 'Cerebral hamartoma'). LR 443.57 [PMID:35045343]",
@@ -8558,7 +8558,7 @@
    {
     "id": "OMIM:146510",
     "name": "Pallister-Hall syndrome",
-    "probability": 0.016667413321358692,
+    "probability": 0.01666741349887802,
     "cps": false,
     "evidence": [
      "Has 'Cortical tubers'; Pallister-Hall syndrome shows this in ~92% of cases (via 'Cerebral hamartoma'). LR 955.38 [PMID:24736735]",
@@ -8687,7 +8687,7 @@
    {
     "id": "OMIM:615744",
     "name": "Developmental and epileptic encephalopathy 19",
-    "probability": 0.014367110473376828,
+    "probability": 0.014367110626396364,
     "cps": false,
     "evidence": [
      "Has 'Cortical tubers'; Developmental and epileptic encephalopathy 19 shows this in ~67% of cases (via 'Cerebral hamartoma'). LR 690.00 [PMID:24623842]",
@@ -8840,7 +8840,7 @@
    {
     "id": "OMIM:191100",
     "name": "Tuberous sclerosis-1",
-    "probability": 0.013510757876570146,
+    "probability": 0.013510758020468942,
     "cps": true,
     "evidence": [
      "Has 'Cortical tubers'; Tuberous sclerosis-1 shows this in ~76% of cases (via 'Hamartoma'). LR 256.48 [PMID:14985384, PMID:29196670]",
@@ -8970,23 +8970,23 @@
   "next_findings": [
    {
     "term": "Abnormal cerebral ventricle morphology",
-    "bits": 0.3530678906910443
+    "bits": 0.35306789309815745
    },
    {
     "term": "Delayed speech and language development",
-    "bits": 0.3194146403954341
+    "bits": 0.3194146428336644
    },
    {
     "term": "Language impairment",
-    "bits": 0.3184174102016004
+    "bits": 0.31841741263767065
    },
    {
     "term": "Abnormal speech pattern",
-    "bits": 0.29379971613510936
+    "bits": 0.2937997184384824
    },
    {
     "term": "Abnormal language feature",
-    "bits": 0.29379971613510936
+    "bits": 0.2937997184384824
    }
   ],
   "after_gene": [
@@ -9080,7 +9080,7 @@
    }
   ],
   "flag": {
-   "share": 0.8872594152563071,
+   "share": 0.8872594165475896,
    "refer": true,
    "threshold": 0.014,
    "rules": [],
@@ -9141,7 +9141,7 @@
      "papers": [
       "PMID:15200509"
      ],
-     "similarity": 0.31593205142831143,
+     "similarity": 0.31593205142831154,
      "shared": []
     }
    },
@@ -9294,7 +9294,7 @@
      "papers": [
       "PMID:15200509"
      ],
-     "similarity": 0.31593205142831143,
+     "similarity": 0.31593205142831154,
      "shared": []
     }
    },
@@ -9334,7 +9334,7 @@
      "papers": [
       "PMID:35638551"
      ],
-     "similarity": 0.11305128159845611,
+     "similarity": 0.11305128159845612,
      "shared": []
     }
    },
@@ -9371,7 +9371,7 @@
    {
     "id": "OMIM:175200",
     "name": "Peutz-Jeghers syndrome",
-    "probability": 0.6486128839069257,
+    "probability": 0.6486128850032105,
     "cps": true,
     "evidence": [
      "Has 'Juvenile gastrointestinal polyposis'; Peutz-Jeghers syndrome shows this in ~67% of cases (via 'Hamartomatous polyposis'). LR 1228.23 [PMID:35782219]",
@@ -9550,7 +9550,7 @@
    {
     "id": "OMIM:175500",
     "name": "Polyposis, skin pigmentation, alopecia, and fingernail changes",
-    "probability": 0.2052251834534281,
+    "probability": 0.20522518380029947,
     "cps": true,
     "evidence": [
      "Has 'Juvenile gastrointestinal polyposis'; Polyposis, skin pigmentation, alopecia, and fingernail changes shows this in ~50% of cases (via 'Hamartomatous polyposis'). LR 921.17 [OMIM:175500]",
@@ -9723,7 +9723,7 @@
    {
     "id": "OMIM:600376",
     "name": "Telangiectasia, hereditary hemorrhagic, type 2",
-    "probability": 0.023448629374519313,
+    "probability": 0.02344862941415216,
     "cps": false,
     "evidence": [
      "Has 'Epistaxis'; Telangiectasia, hereditary hemorrhagic, type 2 shows this in ~92% of cases. LR 186.73 [PMID:17219009]",
@@ -9900,7 +9900,7 @@
    {
     "id": "OMIM:187300",
     "name": "Telangiectasia, hereditary hemorrhagic, type 1",
-    "probability": 0.017596664113198667,
+    "probability": 0.01759666414294053,
     "cps": false,
     "evidence": [
      "Has 'Epistaxis'; Telangiectasia, hereditary hemorrhagic, type 1 shows this in ~96% of cases. LR 195.72 [PMID:12920067]",
@@ -10075,7 +10075,7 @@
    {
     "id": "OMIM:601399",
     "name": "Platelet disorder, familial, with associated myeloid malignancy",
-    "probability": 0.008922865828806928,
+    "probability": 0.008922865843888347,
     "cps": true,
     "evidence": [
      "Has 'Epistaxis'; Platelet disorder, familial, with associated myeloid malignancy shows this in ~50% of cases. LR 101.85 [OMIM:601399]",
@@ -10248,7 +10248,7 @@
    {
     "id": "OMIM:225750",
     "name": "Aicardi-Goutieres syndrome 1",
-    "probability": 0.007518892161622116,
+    "probability": 0.007518891278008797,
     "cps": false,
     "evidence": [
      "Has 'Juvenile gastrointestinal polyposis'; Aicardi-Goutieres syndrome 1 shows this in ~50% of cases (via 'Neoplasm of the gastrointestinal tract'). LR 88.01 [OMIM:225750]",
@@ -10425,7 +10425,7 @@
    {
     "id": "OMIM:232240",
     "name": "Glycogen storage disease Ic",
-    "probability": 0.006391391735937633,
+    "probability": 0.006391391746740355,
     "cps": false,
     "evidence": [
      "Has 'Telangiectasia'; Glycogen storage disease Ic shows this in ~50% of cases. LR 97.65 [OMIM:232240]",
@@ -10598,7 +10598,7 @@
    {
     "id": "OMIM:276300",
     "name": "Mismatch repair cancer syndrome 1",
-    "probability": 0.0056642949173906325,
+    "probability": 0.005664294926964418,
     "cps": true,
     "evidence": [
      "Has 'Juvenile colonic polyposis'; Mismatch repair cancer syndrome 1 shows this in ~50% of cases (via 'Large intestinal polyposis'). LR 427.93 [PMID:24440087]",
@@ -10775,23 +10775,23 @@
   "next_findings": [
    {
     "term": "Abnormal lip pigmentation",
-    "bits": 0.6843396179264063
+    "bits": 0.684339617033338
    },
    {
     "term": "Labial melanotic macule",
-    "bits": 0.6843396179264063
+    "bits": 0.684339617033338
    },
    {
     "term": "Oral melanotic macule",
-    "bits": 0.6747562047098419
+    "bits": 0.6747562038192965
    },
    {
     "term": "Abnormal pigmentation of the oral mucosa",
-    "bits": 0.6747562047098419
+    "bits": 0.6747562038192965
    },
    {
     "term": "Abnormal lip morphology",
-    "bits": 0.6131374295412723
+    "bits": 0.6131374285886407
    }
   ],
   "after_gene": [

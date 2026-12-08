@@ -27,8 +27,27 @@ Not for clinical use. This is a research tool built on open data.
 
 ```
 pip install -r requirements.txt
-python -m onco download        # HPO hp.obo, phenotype.hpoa, genes_to_disease.txt, Phenopacket Store -> data/
+python -m onco download        # HPO v2026-09-01 and Phenopacket Store 0.1.27 -> data/ (--latest for the newest)
 ```
+
+## Web app
+
+```
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+The first start downloads HPO v2026-09-01 and Phenopacket Store 0.1.27 into `data/` (about 70 MB) unless they are
+already there; `ONCO_DATA` points it elsewhere. It follows the main hoofbeats site: patient, findings (note, HPO
+findings, genes, family history table) and diagnosis, with the cancer predisposition check, syndrome families, germline
+genes, checked explanations and a gene result that updates the list. The five published examples are the main site's
+(`examples/published/`, with the Carney complex note's findings as read by the main reader), and the evidence page shows
+`results/evaluation.json` and the reviewed cases in `results/demo.json`. Notes are read for tumour results; findings
+are read from the note too when the main hoofbeats repo is next to this one or in `HOOFBEATS_PATH`. Set
+`PUBLIC_DEMO=1` to show the do-not-enter-patient-data banner.
+
+To deploy on Streamlit Community Cloud: New app → this repository, branch `main`, main file `streamlit_app.py`,
+Python 3.11 or later. It needs about 400 MB of memory and takes about 10 seconds to load once the data are downloaded.
 
 ## Use
 
@@ -71,6 +90,7 @@ control).
 | `onco/markers.py` | tumour results in notes (MMR, SDHB, SMARCB1/SMARCA4, DICER1) |
 | `onco/tumour_markers.tsv` | germline fraction by tumour result and tumour type, with sources |
 | `onco/engine.py` | the two rankers, the combined score and the assessment report |
+| `streamlit_app.py`, `onco/ui.py` | the web app and its input helpers |
 | `onco/evaluate.py` | held-out oncology evaluation with disease-level bootstrap intervals |
 | `configs/split.json` | dev diseases from the parent repo's frozen split; every other disease is held out |
 | `configs/demo_cases.json` | the six reviewed cases and their reviewer notes |

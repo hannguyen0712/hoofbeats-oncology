@@ -1,0 +1,61 @@
+[kb] HPO hp/releases/2026-09-01, annotations 2026-09-02: 8465 diseases, 304 cancer predisposition syndromes, 10345 published patients
+Case example-child-1
+  age: 3 years
+  sex: female
+  family_history: mother: breast cancer at 31; maternal grandfather: sarcoma at 40
+Findings: Adrenocortical carcinoma [tumour]; Choroid plexus carcinoma [tumour]; Hypertension
+Absent: Hemihypertrophy; Macroglossia; Omphalocele
+  Relatives (scored): mother (degree 1): Breast carcinoma at 31; maternal grandfather (degree 2): Sarcoma at 40
+
+Cancer predisposition: 93.5% of probability on syndromes; GERMLINE REVIEW SUGGESTED (1.4%)
+  Family history criterion met: Chompret (Li-Fraumeni): adrenocortical carcinoma or choroid plexus tumour, at any age (TP53)
+  Family history criterion met: NCCN-style (hereditary breast and ovarian cancer): breast cancer at 50 or younger in the patient or a first-degree relative (BRCA1, BRCA2, PALB2, TP53)
+Germline genes to consider: APC, BRCA1, BRCA2, CDKN1B, CHEK2, DLST, MEN1, NF1, NF2, PALB2, PRKAR1A, RET, SDHA, SDHAF2, SDHB, SDHC, SDHD, SLC25A11, SMARCA4, SMARCB1, TP53, TSC1, TSC2
+
+Leading syndrome families (rank of the best entry in the full list; tumour types annotated in HPO, not lifetime risks):
+  #1 Li-Fraumeni syndrome (CHEK2, TP53): Adrenocortical carcinoma, pediatric #1; Li-Fraumeni syndrome #3; Li-Fraumeni syndrome 2 #8; Papilloma of choroid plexus #26
+      Choroid plexus carcinoma (present); Adrenocortical carcinoma (present)
+  #2 Rhabdoid tumor predisposition syndrome (SMARCA4, SMARCB1): Rhabdoid tumor predisposition syndrome 1 #2; Rhabdoid tumor predisposition syndrome 2 #677
+      Choroid plexus carcinoma (present); Medulloblastoma
+  #4 Neurofibromatosis (NF1, NF2): Neurofibromatosis, type 1 #4; Neurofibromatosis, type II #104
+      Pheochromocytoma; Glioma; Neurofibroma; Meningioma; Rhabdomyosarcoma; Parathyroid adenoma
+  #5 Multiple endocrine neoplasia (CDKN1B, MEN1, RET): Multiple endocrine neoplasia IIA #5; Multiple endocrine neoplasia 1 #19; Multiple endocrine neoplasia, type IV #210; Multiple endocrine neoplasia, type IIB #359
+      Medullary thyroid carcinoma; Parathyroid adenoma; Pheochromocytoma
+  #6 Paragangliomas (DLST, SDHA, SDHAF2, SDHB, SDHC, SDHD, SLC25A11): Paragangliomas 6 #6; Paragangliomas 3 #12; Paragangliomas 4 #13; Paragangliomas 1 #15; Paragangliomas 5 #52; Paragangliomas 7 #55; 1 more
+      Paraganglioma
+
+Combined ranking (findings, disease profiles, similar published patients):
+  1. Adrenocortical carcinoma, pediatric (OMIM:202300) [CPS]
+  2. Rhabdoid tumor predisposition syndrome 1 (OMIM:609322) [CPS] - closest patient PMID_34101994_II_2, similarity 0.14
+  3. Li-Fraumeni syndrome (OMIM:151623) [CPS]
+  4. Neurofibromatosis, type 1 (OMIM:162200) [CPS] - closest patient PMID_20513137_individual_MAR_GSM_GSM492744, similarity 0.16
+  5. Multiple endocrine neoplasia IIA (OMIM:171400) [CPS] - closest patient PMID_24331334_DM_patient, similarity 0.18
+  6. Paragangliomas 6 (OMIM:618464) [CPS]
+  7. Adenomatous polyposis coli (OMIM:175100) [CPS]
+  8. Li-Fraumeni syndrome 2 (OMIM:609265) [CPS]
+
+Ranker (probabilities and evidence):
+  1. Cowden syndrome 1 (OMIM:158350) 23.2% [CPS]
+       - [Verified] Has 'Adrenocortical carcinoma'; Cowden syndrome 1 shows 'Neoplasm of the endocrine system', the broader HPO term it falls under, in ~50% of cases. LR 149.74. [P1, K1]
+       - [Verified] Has 'Choroid plexus carcinoma'; Cowden syndrome 1 shows 'Neoplasm of the central nervous system', the broader HPO term it falls under, in ~50% of cases. LR 113.07. [P2, K2]
+       - [Verified] Has 'Hypertension'; Cowden syndrome 1 shows 'Abnormality of the cardiovascular system', the broader HPO term it falls under, in ~50% of cases. LR 2.78. [P3, K3]
+  2. Paragangliomas 3 (OMIM:605373) 22.2% [CPS]
+       - [Verified] Has 'Adrenocortical carcinoma'; Paragangliomas 3 shows 'Neoplasm of the adrenal gland', the broader HPO term it falls under, in ~50% of cases. LR 1018.98. [P1, K1]
+       - [Verified] Has 'Choroid plexus carcinoma'; Paragangliomas 3 shows 'Neoplasm of the nervous system', the broader HPO term it falls under, in ~86% of cases. LR 136.39. [P2, K2]
+       - [Verified] Has 'Hypertension'; Paragangliomas 3 shows this in ~50% of cases. LR 35.70. [P3, K3]
+  3. Cowden syndrome 5 (OMIM:615108) 9.2% [CPS]
+       - [Verified] Has 'Adrenocortical carcinoma'; Cowden syndrome 5 shows 'Neoplasm of the endocrine system', the broader HPO term it falls under, in ~50% of cases. LR 149.74. [P1, K1]
+       - [Verified] Has 'Choroid plexus carcinoma'; Cowden syndrome 5 shows 'Neoplasm of the central nervous system', the broader HPO term it falls under, in ~50% of cases. LR 113.07. [P2, K2]
+       - [Verified] Has 'Hypertension'; Cowden syndrome 5 shows 'Abnormality of the cardiovascular system', the broader HPO term it falls under, in ~50% of cases. LR 2.78. [P3, K3]
+  4. Neurofibromatosis, type 1 (OMIM:162200) 8.0% [CPS]
+       - [Verified] Has 'Choroid plexus carcinoma'; Neurofibromatosis, type 1 shows 'Malignant neoplasm of the central nervous system', the broader HPO term it falls under, in ~75% of cases. LR 346.04. [P2, K1]
+       - [Verified] Has 'Adrenocortical carcinoma'; Neurofibromatosis, type 1 shows 'Neoplasm of the endocrine system', the broader HPO term it falls under, in ~80% of cases. LR 239.59. [P1, K2]
+       - [Verified] Has 'Hypertension'; Neurofibromatosis, type 1 shows this in ~5% of cases. LR 3.27. [P3, K3]
+  5. Paragangliomas 6 (OMIM:618464) 6.5% [CPS]
+       - [Verified] Has 'Adrenocortical carcinoma'; Paragangliomas 6 shows 'Neoplasm of the endocrine system', the broader HPO term it falls under, in ~89% of cases. LR 266.21. [P1, K1]
+       - [Verified] Has 'Choroid plexus carcinoma'; Paragangliomas 6 shows 'Neoplasm of the nervous system', the broader HPO term it falls under, in ~89% of cases. LR 141.44. [P2, K2]
+       - [Verified] Has 'Hypertension'; Paragangliomas 6 shows this in ~50% of cases. LR 35.70. [P3, K3]
+
+Most informative findings to check: Paraganglioma (0.53 bits); Neuroendocrine neoplasm (0.51 bits); Neoplasm of the peripheral nervous system (0.51 bits); Abnormal peripheral nervous system morphology (0.51 bits); Localized skin lesion (0.36 bits)
+
+wrote runs/patient_20261208.html

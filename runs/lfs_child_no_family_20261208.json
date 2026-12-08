@@ -1,0 +1,1236 @@
+[
+ {
+  "case": "lfs_child_no_family",
+  "papers": [],
+  "meta": {
+   "path": "examples/lfs_child_no_family.json",
+   "age": "3 years",
+   "sex": "female"
+  },
+  "genes": [],
+  "relatives": [],
+  "truth": [],
+  "present": [
+   {
+    "id": "HP:0006744",
+    "term": "Adrenocortical carcinoma",
+    "tumour": true
+   },
+   {
+    "id": "HP:0030392",
+    "term": "Choroid plexus carcinoma",
+    "tumour": true
+   }
+  ],
+  "absent": [
+   {
+    "id": "HP:0001528",
+    "term": "Hemihypertrophy"
+   },
+   {
+    "id": "HP:0000158",
+    "term": "Macroglossia"
+   },
+   {
+    "id": "HP:0001539",
+    "term": "Omphalocele"
+   }
+  ],
+  "flag": {
+   "share": 0.9708889286698213,
+   "refer": true,
+   "threshold": 0.014,
+   "rules": [],
+   "markers": []
+  },
+  "syndromes": [
+   {
+    "id": "OMIM:202300",
+    "name": "Adrenocortical carcinoma, pediatric",
+    "family": "li-fraumeni syndrome",
+    "label": "Li-Fraumeni syndrome",
+    "rank": 1,
+    "members": [
+     {
+      "id": "OMIM:202300",
+      "name": "Adrenocortical carcinoma, pediatric",
+      "rank": 1
+     },
+     {
+      "id": "OMIM:151623",
+      "name": "Li-Fraumeni syndrome",
+      "rank": 3
+     },
+     {
+      "id": "OMIM:260500",
+      "name": "Papilloma of choroid plexus",
+      "rank": 25
+     },
+     {
+      "id": "OMIM:609265",
+      "name": "Li-Fraumeni syndrome 2",
+      "rank": 37
+     }
+    ],
+    "n_members": 4,
+    "genes": [
+     "CHEK2",
+     "TP53"
+    ],
+    "spectrum": [
+     {
+      "term": "Choroid plexus carcinoma",
+      "present": true,
+      "absent": false
+     },
+     {
+      "term": "Adrenocortical carcinoma",
+      "present": true,
+      "absent": false
+     }
+    ],
+    "similar": null
+   },
+   {
+    "id": "OMIM:609322",
+    "name": "Rhabdoid tumor predisposition syndrome 1",
+    "family": "rhabdoid tumor predisposition syndrome",
+    "label": "Rhabdoid tumor predisposition syndrome",
+    "rank": 2,
+    "members": [
+     {
+      "id": "OMIM:609322",
+      "name": "Rhabdoid tumor predisposition syndrome 1",
+      "rank": 2
+     },
+     {
+      "id": "OMIM:613325",
+      "name": "Rhabdoid tumor predisposition syndrome 2",
+      "rank": 416
+     }
+    ],
+    "n_members": 2,
+    "genes": [
+     "SMARCA4",
+     "SMARCB1"
+    ],
+    "spectrum": [
+     {
+      "term": "Choroid plexus carcinoma",
+      "present": true,
+      "absent": false
+     },
+     {
+      "term": "Medulloblastoma",
+      "present": false,
+      "absent": false
+     }
+    ],
+    "similar": {
+     "case_id": "PMID_34101994_II_2",
+     "papers": [
+      "PMID:34101994"
+     ],
+     "similarity": 0.1557446441788248,
+     "shared": []
+    }
+   },
+   {
+    "id": "OMIM:175100",
+    "name": "Adenomatous polyposis coli",
+    "family": "adenomatous polyposis coli",
+    "label": "Adenomatous polyposis coli",
+    "rank": 4,
+    "members": [
+     {
+      "id": "OMIM:175100",
+      "name": "Adenomatous polyposis coli",
+      "rank": 4
+     }
+    ],
+    "n_members": 1,
+    "genes": [
+     "APC"
+    ],
+    "spectrum": [
+     {
+      "term": "Adenomatous colonic polyposis",
+      "present": false,
+      "absent": false
+     },
+     {
+      "term": "Duodenal polyposis",
+      "present": false,
+      "absent": false
+     },
+     {
+      "term": "Multiple gastric polyps",
+      "present": false,
+      "absent": false
+     },
+     {
+      "term": "Multiple lipomas",
+      "present": false,
+      "absent": false
+     },
+     {
+      "term": "Carcinoma",
+      "present": false,
+      "absent": false
+     },
+     {
+      "term": "Odontoma",
+      "present": false,
+      "absent": false
+     }
+    ],
+    "similar": null
+   },
+   {
+    "id": "OMIM:155255",
+    "name": "Medulloblastoma",
+    "family": "medulloblastoma",
+    "label": "Medulloblastoma",
+    "rank": 5,
+    "members": [
+     {
+      "id": "OMIM:155255",
+      "name": "Medulloblastoma",
+      "rank": 5
+     }
+    ],
+    "n_members": 1,
+    "genes": [
+     "BRCA2",
+     "PTCH2",
+     "SUFU"
+    ],
+    "spectrum": [
+     {
+      "term": "Medulloblastoma",
+      "present": false,
+      "absent": false
+     }
+    ],
+    "similar": null
+   },
+   {
+    "id": "OMIM:162200",
+    "name": "Neurofibromatosis, type 1",
+    "family": "neurofibromatosis",
+    "label": "Neurofibromatosis",
+    "rank": 6,
+    "members": [
+     {
+      "id": "OMIM:162200",
+      "name": "Neurofibromatosis, type 1",
+      "rank": 6
+     },
+     {
+      "id": "OMIM:101000",
+      "name": "Neurofibromatosis, type II",
+      "rank": 138
+     }
+    ],
+    "n_members": 2,
+    "genes": [
+     "NF1",
+     "NF2"
+    ],
+    "spectrum": [
+     {
+      "term": "Pheochromocytoma",
+      "present": false,
+      "absent": false
+     },
+     {
+      "term": "Glioma",
+      "present": false,
+      "absent": false
+     },
+     {
+      "term": "Neurofibroma",
+      "present": false,
+      "absent": false
+     },
+     {
+      "term": "Meningioma",
+      "present": false,
+      "absent": false
+     },
+     {
+      "term": "Rhabdomyosarcoma",
+      "present": false,
+      "absent": false
+     },
+     {
+      "term": "Parathyroid adenoma",
+      "present": false,
+      "absent": false
+     }
+    ],
+    "similar": {
+     "case_id": "PMID_20513137_individual_MAR_GSM_GSM492744",
+     "papers": [
+      "PMID:20513137"
+     ],
+     "similarity": 0.1819361778083879,
+     "shared": []
+    }
+   }
+  ],
+  "panel": [
+   "APC",
+   "BRCA2",
+   "CDKN1C",
+   "CHEK2",
+   "DLST",
+   "NF1",
+   "NF2",
+   "PTCH2",
+   "SDHA",
+   "SDHAF2",
+   "SDHB",
+   "SDHC",
+   "SDHD",
+   "SLC25A11",
+   "SMARCA4",
+   "SMARCB1",
+   "SUFU",
+   "TP53"
+  ],
+  "panel_top_only": [
+   "APC",
+   "BRCA2",
+   "CDKN1C",
+   "NF1",
+   "PTCH2",
+   "SDHA",
+   "SMARCB1",
+   "SUFU",
+   "TP53"
+  ],
+  "combined": [
+   {
+    "id": "OMIM:202300",
+    "name": "Adrenocortical carcinoma, pediatric",
+    "cps": true,
+    "similar": null
+   },
+   {
+    "id": "OMIM:609322",
+    "name": "Rhabdoid tumor predisposition syndrome 1",
+    "cps": true,
+    "similar": {
+     "case_id": "PMID_34101994_II_2",
+     "papers": [
+      "PMID:34101994"
+     ],
+     "similarity": 0.1557446441788248,
+     "shared": []
+    }
+   },
+   {
+    "id": "OMIM:151623",
+    "name": "Li-Fraumeni syndrome",
+    "cps": true,
+    "similar": null
+   },
+   {
+    "id": "OMIM:175100",
+    "name": "Adenomatous polyposis coli",
+    "cps": true,
+    "similar": null
+   },
+   {
+    "id": "OMIM:155255",
+    "name": "Medulloblastoma",
+    "cps": true,
+    "similar": null
+   },
+   {
+    "id": "OMIM:162200",
+    "name": "Neurofibromatosis, type 1",
+    "cps": true,
+    "similar": {
+     "case_id": "PMID_20513137_individual_MAR_GSM_GSM492744",
+     "papers": [
+      "PMID:20513137"
+     ],
+     "similarity": 0.1819361778083879,
+     "shared": []
+    }
+   },
+   {
+    "id": "OMIM:130650",
+    "name": "Beckwith-Wiedemann syndrome",
+    "cps": true,
+    "similar": null
+   },
+   {
+    "id": "OMIM:620990",
+    "name": "ACTH-independent macronodular adrenal hyperplasia 3",
+    "cps": false,
+    "similar": {
+     "case_id": "PMID_34655521_Patient_1",
+     "papers": [
+      "PMID:34655521"
+     ],
+     "similarity": 0.12704977908172166,
+     "shared": []
+    }
+   }
+  ],
+  "ranker": [
+   {
+    "id": "OMIM:202300",
+    "name": "Adrenocortical carcinoma, pediatric",
+    "probability": 0.8177975233913632,
+    "cps": true,
+    "evidence": [
+     "Has 'Choroid plexus carcinoma'; Adrenocortical carcinoma, pediatric shows this in ~67% of cases. LR 3386.40 [PMID:18762572]",
+     "Has 'Adrenocortical carcinoma'; Adrenocortical carcinoma, pediatric shows this in ~67% of cases. LR 2116.50 [PMID:18762572]"
+    ],
+    "grounded": {
+     "supports": [
+      {
+       "text": "Has 'Choroid plexus carcinoma'; Adrenocortical carcinoma, pediatric shows this in ~67% of cases. LR 3386.40. [P2, K1]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Choroid plexus carcinoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Choroid plexus carcinoma'; Adrenocortical carcinoma, pediatric shows this in ~67% of cases. LR 3386.40",
+         "refs": [
+          "PMID:18762572"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Adrenocortical carcinoma'; Adrenocortical carcinoma, pediatric shows this in ~67% of cases. LR 2116.50. [P1, K2]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Adrenocortical carcinoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Adrenocortical carcinoma'; Adrenocortical carcinoma, pediatric shows this in ~67% of cases. LR 2116.50",
+         "refs": [
+          "PMID:18762572"
+         ]
+        }
+       ]
+      }
+     ],
+     "against": [],
+     "expected_but_missing": []
+    }
+   },
+   {
+    "id": "OMIM:175100",
+    "name": "Adenomatous polyposis coli",
+    "probability": 0.04178367055917641,
+    "cps": true,
+    "evidence": [
+     "Has 'Adrenocortical carcinoma'; Adenomatous polyposis coli shows this in ~50% of cases. LR 1587.38 [OMIM:175100]",
+     "Has 'Choroid plexus carcinoma'; Adenomatous polyposis coli shows this in ~50% of cases (via 'Malignant neoplasm of the central nervous system'). LR 230.69 [OMIM:175100]"
+    ],
+    "grounded": {
+     "supports": [
+      {
+       "text": "Has 'Adrenocortical carcinoma'; Adenomatous polyposis coli shows this in ~50% of cases. LR 1587.38. [P1, K1]",
+       "grade": "Verified",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Adrenocortical carcinoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Adrenocortical carcinoma'; Adenomatous polyposis coli shows this in ~50% of cases. LR 1587.38",
+         "refs": [
+          "OMIM:175100"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Choroid plexus carcinoma'; Adenomatous polyposis coli shows 'Malignant neoplasm of the central nervous system', the broader HPO term it falls under, in ~50% of cases. LR 230.69. [P2, K2]",
+       "grade": "Verified",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Choroid plexus carcinoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Choroid plexus carcinoma'; Adenomatous polyposis coli shows 'Malignant neoplasm of the central nervous system', the broader HPO term it falls under, in ~50% of cases. LR 230.69",
+         "refs": [
+          "OMIM:175100"
+         ]
+        }
+       ]
+      }
+     ],
+     "against": [],
+     "expected_but_missing": [
+      {
+       "text": "Adenomatous polyposis coli shows 'Adenomatous colonic polyposis' in ~97% of cases; the patient record does not mention this finding. [K3]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K3",
+         "text": "Adenomatous polyposis coli shows 'Adenomatous colonic polyposis' in ~97% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:31062380"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Adenomatous polyposis coli shows 'Duodenal polyposis' in ~90% of cases; the patient record does not mention this finding. [K4]",
+       "grade": "KB only",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Adenomatous polyposis coli shows 'Duodenal polyposis' in ~90% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "https://www.ncbi.nlm.nih.gov/books/NBK1345/"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Adenomatous polyposis coli shows 'Congenital hypertrophy of retinal pigment epithelium' in ~88% of cases; the patient record does not mention this finding. [K5]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Adenomatous polyposis coli shows 'Congenital hypertrophy of retinal pigment epithelium' in ~88% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:3821797"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "OMIM:605373",
+    "name": "Paragangliomas 3",
+    "probability": 0.015858014532208285,
+    "cps": true,
+    "evidence": [
+     "Has 'Adrenocortical carcinoma'; Paragangliomas 3 shows this in ~50% of cases (via 'Neoplasm of the adrenal gland'). LR 1018.98 [OMIM:605373]",
+     "Has 'Choroid plexus carcinoma'; Paragangliomas 3 shows this in ~86% of cases (via 'Neoplasm of the nervous system'). LR 136.39 [PMID:11062460]"
+    ],
+    "grounded": {
+     "supports": [
+      {
+       "text": "Has 'Adrenocortical carcinoma'; Paragangliomas 3 shows 'Neoplasm of the adrenal gland', the broader HPO term it falls under, in ~50% of cases. LR 1018.98. [P1, K1]",
+       "grade": "Verified",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Adrenocortical carcinoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Adrenocortical carcinoma'; Paragangliomas 3 shows 'Neoplasm of the adrenal gland', the broader HPO term it falls under, in ~50% of cases. LR 1018.98",
+         "refs": [
+          "OMIM:605373"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Choroid plexus carcinoma'; Paragangliomas 3 shows 'Neoplasm of the nervous system', the broader HPO term it falls under, in ~86% of cases. LR 136.39. [P2, K2]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Choroid plexus carcinoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Choroid plexus carcinoma'; Paragangliomas 3 shows 'Neoplasm of the nervous system', the broader HPO term it falls under, in ~86% of cases. LR 136.39",
+         "refs": [
+          "PMID:11062460"
+         ]
+        }
+       ]
+      }
+     ],
+     "against": [],
+     "expected_but_missing": [
+      {
+       "text": "Paragangliomas 3 shows 'Paraganglioma' in ~86% of cases; the patient record does not mention this finding. [K3]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K3",
+         "text": "Paragangliomas 3 shows 'Paraganglioma' in ~86% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:11062460"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Paragangliomas 3 shows 'Adrenal pheochromocytoma' in ~50% of cases; the patient record does not mention this finding. [K4]",
+       "grade": "KB only",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Paragangliomas 3 shows 'Adrenal pheochromocytoma' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:605373"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Paragangliomas 3 shows 'Chemodectoma' in ~50% of cases; the patient record does not mention this finding. [K5]",
+       "grade": "KB only",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Paragangliomas 3 shows 'Chemodectoma' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:605373"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "OMIM:168000",
+    "name": "Paragangliomas 1",
+    "probability": 0.011153245978443633,
+    "cps": true,
+    "evidence": [
+     "Has 'Adrenocortical carcinoma'; Paragangliomas 1 shows this in ~55% of cases (via 'Neoplasm of the adrenal gland'). LR 1118.88 [PMID:12111639, PMID:15328326]",
+     "Has 'Choroid plexus carcinoma'; Paragangliomas 1 shows this in ~55% of cases (via 'Neoplasm of the nervous system'). LR 87.36 [PMID:12111639, PMID:15328326]"
+    ],
+    "grounded": {
+     "supports": [
+      {
+       "text": "Has 'Adrenocortical carcinoma'; Paragangliomas 1 shows 'Neoplasm of the adrenal gland', the broader HPO term it falls under, in ~55% of cases. LR 1118.88. [P1, K1]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Adrenocortical carcinoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Adrenocortical carcinoma'; Paragangliomas 1 shows 'Neoplasm of the adrenal gland', the broader HPO term it falls under, in ~55% of cases. LR 1118.88",
+         "refs": [
+          "PMID:12111639",
+          "PMID:15328326"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Choroid plexus carcinoma'; Paragangliomas 1 shows 'Neoplasm of the nervous system', the broader HPO term it falls under, in ~55% of cases. LR 87.36. [P2, K2]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Choroid plexus carcinoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Choroid plexus carcinoma'; Paragangliomas 1 shows 'Neoplasm of the nervous system', the broader HPO term it falls under, in ~55% of cases. LR 87.36",
+         "refs": [
+          "PMID:12111639",
+          "PMID:15328326"
+         ]
+        }
+       ]
+      }
+     ],
+     "against": [],
+     "expected_but_missing": [
+      {
+       "text": "Paragangliomas 1 shows 'Adrenal pheochromocytoma' in ~55% of cases; the patient record does not mention this finding. [K3]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K3",
+         "text": "Paragangliomas 1 shows 'Adrenal pheochromocytoma' in ~55% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:12111639",
+          "PMID:15328326"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Paragangliomas 1 shows 'Chemodectoma' in ~50% of cases; the patient record does not mention this finding. [K4]",
+       "grade": "KB only",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Paragangliomas 1 shows 'Chemodectoma' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:168000"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Paragangliomas 1 shows 'Conductive hearing impairment' in ~50% of cases; the patient record does not mention this finding. [K5]",
+       "grade": "KB only",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Paragangliomas 1 shows 'Conductive hearing impairment' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:168000"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "OMIM:162200",
+    "name": "Neurofibromatosis, type 1",
+    "probability": 0.009459883872038347,
+    "cps": true,
+    "evidence": [
+     "Has 'Choroid plexus carcinoma'; Neurofibromatosis, type 1 shows this in ~75% of cases (via 'Malignant neoplasm of the central nervous system'). LR 346.04 [PMID:26178382, PMID:38596211]",
+     "Has 'Adrenocortical carcinoma'; Neurofibromatosis, type 1 shows this in ~80% of cases (via 'Neoplasm of the endocrine system'). LR 239.59 [PMID:25130111]"
+    ],
+    "grounded": {
+     "supports": [
+      {
+       "text": "Has 'Choroid plexus carcinoma'; Neurofibromatosis, type 1 shows 'Malignant neoplasm of the central nervous system', the broader HPO term it falls under, in ~75% of cases. LR 346.04. [P2, K1]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Choroid plexus carcinoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Choroid plexus carcinoma'; Neurofibromatosis, type 1 shows 'Malignant neoplasm of the central nervous system', the broader HPO term it falls under, in ~75% of cases. LR 346.04",
+         "refs": [
+          "PMID:26178382",
+          "PMID:38596211"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Adrenocortical carcinoma'; Neurofibromatosis, type 1 shows 'Neoplasm of the endocrine system', the broader HPO term it falls under, in ~80% of cases. LR 239.59. [P1, K2]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Adrenocortical carcinoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Adrenocortical carcinoma'; Neurofibromatosis, type 1 shows 'Neoplasm of the endocrine system', the broader HPO term it falls under, in ~80% of cases. LR 239.59",
+         "refs": [
+          "PMID:25130111"
+         ]
+        }
+       ]
+      }
+     ],
+     "against": [],
+     "expected_but_missing": [
+      {
+       "text": "Neurofibromatosis, type 1 shows 'Multiple cafe-au-lait spots' in ~87% of cases; the patient record does not mention this finding. [K3]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K3",
+         "text": "Neurofibromatosis, type 1 shows 'Multiple cafe-au-lait spots' in ~87% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:10204844",
+          "PMID:20513137",
+          "PMID:26178382",
+          "PMID:29290338",
+          "PMID:36659944",
+          "PMID:38596211",
+          "PMID:7607663",
+          "PMID:8664912",
+          "PMID:9101303"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Neurofibromatosis, type 1 shows 'Few cafe-au-lait spots' in ~84% of cases; the patient record does not mention this finding. [K4]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Neurofibromatosis, type 1 shows 'Few cafe-au-lait spots' in ~84% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:20513137",
+          "PMID:26178382",
+          "PMID:29290338",
+          "PMID:38596211"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Neurofibromatosis, type 1 shows 'Pheochromocytoma' in ~80% of cases; the patient record does not mention this finding. [K5]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Neurofibromatosis, type 1 shows 'Pheochromocytoma' in ~80% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:25130111"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "OMIM:115310",
+    "name": "Paragangliomas 4",
+    "probability": 0.005504435895948477,
+    "cps": true,
+    "evidence": [
+     "Has 'Adrenocortical carcinoma'; Paragangliomas 4 shows this in ~27% of cases (via 'Neoplasm of the adrenal gland'). LR 555.81 [PMID:11404820]",
+     "Has 'Choroid plexus carcinoma'; Paragangliomas 4 shows this in ~55% of cases (via 'Neoplasm of the nervous system'). LR 86.80 [PMID:11404820]"
+    ],
+    "grounded": {
+     "supports": [
+      {
+       "text": "Has 'Adrenocortical carcinoma'; Paragangliomas 4 shows 'Neoplasm of the adrenal gland', the broader HPO term it falls under, in ~27% of cases. LR 555.81. [P1, K1]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Adrenocortical carcinoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Adrenocortical carcinoma'; Paragangliomas 4 shows 'Neoplasm of the adrenal gland', the broader HPO term it falls under, in ~27% of cases. LR 555.81",
+         "refs": [
+          "PMID:11404820"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Choroid plexus carcinoma'; Paragangliomas 4 shows 'Neoplasm of the nervous system', the broader HPO term it falls under, in ~55% of cases. LR 86.80. [P2, K2]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Choroid plexus carcinoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Choroid plexus carcinoma'; Paragangliomas 4 shows 'Neoplasm of the nervous system', the broader HPO term it falls under, in ~55% of cases. LR 86.80",
+         "refs": [
+          "PMID:11404820"
+         ]
+        }
+       ]
+      }
+     ],
+     "against": [],
+     "expected_but_missing": [
+      {
+       "text": "Paragangliomas 4 shows 'Extraadrenal pheochromocytoma' in ~55% of cases; the patient record does not mention this finding. [K3]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K3",
+         "text": "Paragangliomas 4 shows 'Extraadrenal pheochromocytoma' in ~55% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:11404820"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Paragangliomas 4 shows 'Chemodectoma' in ~50% of cases; the patient record does not mention this finding. [K4]",
+       "grade": "KB only",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Paragangliomas 4 shows 'Chemodectoma' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:115310"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Paragangliomas 4 shows 'Cranial nerve paralysis' in ~50% of cases; the patient record does not mention this finding. [K5]",
+       "grade": "KB only",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Paragangliomas 4 shows 'Cranial nerve paralysis' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:115310"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "OMIM:131100",
+    "name": "Multiple endocrine neoplasia 1",
+    "probability": 0.004497024112971943,
+    "cps": true,
+    "evidence": [
+     "Has 'Adrenocortical carcinoma'; Multiple endocrine neoplasia 1 shows this in ~17% of cases (via 'Neoplasm of the adrenal cortex'). LR 495.37 [PMID:11836268, PMID:15292304]",
+     "Has 'Choroid plexus carcinoma'; Multiple endocrine neoplasia 1 shows this in ~50% of cases (via 'Neoplasm of the nervous system'). LR 79.56 [OMIM:131100, PMID:31263451]"
+    ],
+    "grounded": {
+     "supports": [
+      {
+       "text": "Has 'Adrenocortical carcinoma'; Multiple endocrine neoplasia 1 shows 'Neoplasm of the adrenal cortex', the broader HPO term it falls under, in ~17% of cases. LR 495.37. [P1, K1]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Adrenocortical carcinoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Adrenocortical carcinoma'; Multiple endocrine neoplasia 1 shows 'Neoplasm of the adrenal cortex', the broader HPO term it falls under, in ~17% of cases. LR 495.37",
+         "refs": [
+          "PMID:11836268",
+          "PMID:15292304"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Choroid plexus carcinoma'; Multiple endocrine neoplasia 1 shows 'Neoplasm of the nervous system', the broader HPO term it falls under, in ~50% of cases. LR 79.56. [P2, K2]",
+       "grade": "Verified",
+       "sources": [
+        "database entry",
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Choroid plexus carcinoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Choroid plexus carcinoma'; Multiple endocrine neoplasia 1 shows 'Neoplasm of the nervous system', the broader HPO term it falls under, in ~50% of cases. LR 79.56",
+         "refs": [
+          "OMIM:131100",
+          "PMID:31263451"
+         ]
+        }
+       ]
+      }
+     ],
+     "against": [],
+     "expected_but_missing": [
+      {
+       "text": "Multiple endocrine neoplasia 1 shows 'Pituitary prolactin cell adenoma' in ~55% of cases; the patient record does not mention this finding. [K3]",
+       "grade": "KB only",
+       "sources": [
+        "database entry",
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K3",
+         "text": "Multiple endocrine neoplasia 1 shows 'Pituitary prolactin cell adenoma' in ~55% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:131100",
+          "PMID:31263451"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Multiple endocrine neoplasia 1 shows 'Adenoma sebaceum' in ~50% of cases; the patient record does not mention this finding. [K4]",
+       "grade": "KB only",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Multiple endocrine neoplasia 1 shows 'Adenoma sebaceum' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:131100"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Multiple endocrine neoplasia 1 shows 'Cafe-au-lait spot' in ~50% of cases; the patient record does not mention this finding. [K5]",
+       "grade": "KB only",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Multiple endocrine neoplasia 1 shows 'Cafe-au-lait spot' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:131100"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "OMIM:618464",
+    "name": "Paragangliomas 6",
+    "probability": 0.004296366558679761,
+    "cps": true,
+    "evidence": [
+     "Has 'Adrenocortical carcinoma'; Paragangliomas 6 shows this in ~89% of cases (via 'Neoplasm of the endocrine system'). LR 266.21 [PMID:29431636]",
+     "Has 'Choroid plexus carcinoma'; Paragangliomas 6 shows this in ~89% of cases (via 'Neoplasm of the nervous system'). LR 141.44 [PMID:29431636]"
+    ],
+    "grounded": {
+     "supports": [
+      {
+       "text": "Has 'Adrenocortical carcinoma'; Paragangliomas 6 shows 'Neoplasm of the endocrine system', the broader HPO term it falls under, in ~89% of cases. LR 266.21. [P1, K1]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Adrenocortical carcinoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Adrenocortical carcinoma'; Paragangliomas 6 shows 'Neoplasm of the endocrine system', the broader HPO term it falls under, in ~89% of cases. LR 266.21",
+         "refs": [
+          "PMID:29431636"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Choroid plexus carcinoma'; Paragangliomas 6 shows 'Neoplasm of the nervous system', the broader HPO term it falls under, in ~89% of cases. LR 141.44. [P2, K2]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Choroid plexus carcinoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Choroid plexus carcinoma'; Paragangliomas 6 shows 'Neoplasm of the nervous system', the broader HPO term it falls under, in ~89% of cases. LR 141.44",
+         "refs": [
+          "PMID:29431636"
+         ]
+        }
+       ]
+      }
+     ],
+     "against": [],
+     "expected_but_missing": [
+      {
+       "text": "Paragangliomas 6 shows 'Paraganglioma' in ~89% of cases; the patient record does not mention this finding. [K3]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K3",
+         "text": "Paragangliomas 6 shows 'Paraganglioma' in ~89% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:29431636"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Paragangliomas 6 shows 'Elevated circulating catecholamine level' in ~50% of cases; the patient record does not mention this finding. [K4]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Paragangliomas 6 shows 'Elevated circulating catecholamine level' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:29431636"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Paragangliomas 6 shows 'Hypertension' in ~50% of cases; the patient record does not mention this finding. [K5]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Paragangliomas 6 shows 'Hypertension' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:29431636"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "next_findings": [
+   {
+    "term": "Abnormality of the digestive system",
+    "bits": 0.20993062077533087
+   },
+   {
+    "term": "Digestive system neoplasm",
+    "bits": 0.2068164966543381
+   },
+   {
+    "term": "Neoplasm of the gastrointestinal tract",
+    "bits": 0.2035932450386968
+   },
+   {
+    "term": "Abnormality of the gastrointestinal tract",
+    "bits": 0.2011406306686787
+   },
+   {
+    "term": "Abnormal gastrointestinal tract morphology",
+    "bits": 0.1967706005334321
+   }
+  ]
+ }
+]

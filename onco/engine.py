@@ -78,6 +78,18 @@ class Engine:
 
         def similar(d):
             return near.get(self.rc.d_index[d])
+
+        def family(g):
+            top = g["members"][0]
+            return {"id": top, "name": r.db.names[top], "family": g["family"], "label": cps.label(g["members"]),
+                    "rank": pos[top], "members": [{"id": d, "name": r.db.names[d], "rank": pos[d]} for d in g["members"][:6]],
+                    "n_members": len(g["members"]), "genes": sorted(set().union(*(cps.genes(d) for d in g["members"]))),
+                    "spectrum": cps.spectrum(top, c, exclude), "similar": similar(top)}
+
+        def checked(d):
+            x = part4.explain(r, bare, d, exclude)
+            return {"probability": float(ranking.probs[r.d_index[d]]), "grounded": x["kept"], "removed": x["removed"]}
+        groups = cps.grouped(order)
         out = {
             "case": c.case_id, "papers": c.papers,
             "meta": {k: v for k, v in c.meta.items() if k not in ("quotes", "relatives", "markers") and v not in ([], "", None)},
@@ -87,15 +99,12 @@ class Engine:
             "absent": [{"id": t, "term": self.ont.name(t)} for t in r.terms(c, absent=True)],
             "flag": {"share": share, "refer": share >= FLAG or bool(rules or marks), "threshold": FLAG,
                      "rules": rules, "markers": marks},
-            "syndromes": [{"id": g["members"][0], "name": r.db.names[g["members"][0]], "family": g["family"], "label": cps.label(g["members"]),
-                           "rank": pos[g["members"][0]],
-                           "members": [{"id": d, "name": r.db.names[d], "rank": pos[d]} for d in g["members"][:6]],
-                           "n_members": len(g["members"]),
-                           "genes": sorted(set().union(*(cps.genes(d) for d in g["members"]))),
-                           "spectrum": cps.spectrum(g["members"][0], c, exclude), "similar": similar(g["members"][0])}
-                          for g in cps.grouped(order)[:5]],
+            "syndromes": [family(g) for g in groups[:5]],
+            "syndromes_only": [family(g) for g in groups[:10]],
+            "n_diseases": len(r.diseases), "n_syndromes": len(cps.diseases),
             "panel": sorted(set(cps.panel(order)) | extra), "panel_top_only": cps.panel(order, families=False),
-            "combined": [{"id": d, "name": r.db.names[d], "cps": d in cps.diseases, "similar": similar(d)} for d in order[:k]],
+            "combined": [{"id": d, "name": r.db.names[d], "cps": d in cps.diseases, "similar": similar(d), **checked(d)}
+                         for d in order[:k]],
             "ranker": [{"id": d, "name": r.db.names[d], "probability": p, "cps": d in cps.diseases,
                         "evidence": r.evidence(bare, d, exclude), "grounded": part4.explain(r, bare, d, exclude)["kept"]}
                        for d, p in ranking.top(k)],

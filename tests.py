@@ -159,6 +159,20 @@ class Tests(unittest.TestCase):
         self.assertEqual(cps.family_rank(["OMIM:3", "OMIM:2", "OMIM:1"], ["OMIM:1"]), 1)
         self.assertIsNone(cps.family_rank(["OMIM:3"], ["OMIM:3"]))
 
+    def test_web_inputs(self):
+        from onco import ui
+        self.assertEqual(ui.family_rows("mother: breast cancer at 31; aunt: sarcoma"),
+                         [{"relative": "mother", "cancer": "breast cancer at 31", "age": None},
+                          {"relative": "aunt", "cancer": "sarcoma", "age": None}])
+        prof = ui.profile(" 3 years", "female", ["CNS tumour"], [], [], [{"relative": "mother", "cancer": "osteosarcoma",
+                          "age": float("nan")}, {"relative": "", "cancer": "", "age": None}], "")
+        self.assertEqual(prof, {"id": "web-patient", "age": "3 years", "sex": "female", "present": ["CNS tumour"],
+                                "family_history": [{"relative": "mother", "cancer": "osteosarcoma", "age": None}]})
+        c = ui.case(prof, self.ont)
+        self.assertEqual((c.present, c.meta["relatives"][0]["degree"]), (["HP:0100006"], 1))
+        self.assertIn("Neoplasm of the central nervous system", ui.phenotype_names(self.ont))
+        self.assertNotIn("All", ui.phenotype_names(self.ont))
+
     def test_inputs(self):
         pp = {"id": "PMID_7_P1", "phenotypicFeatures": [{"type": {"id": "HP:0100006"}}, {"type": {"id": "HP:0001250"}, "excluded": True}],
               "interpretations": [{"diagnosis": {"disease": {"id": "OMIM:1"}, "genomicInterpretations": [

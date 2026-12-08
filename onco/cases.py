@@ -10,19 +10,26 @@ from .family import relatives
 from .markers import read as tumour_markers
 from .ranker import Case
 
-HPO_URL = "https://github.com/obophenotype/human-phenotype-ontology/releases/latest/download/"
-PPS_URL = "https://github.com/monarch-initiative/phenopacket-store/releases/latest/download/all_phenopackets.zip"
+HPO_RELEASE, STORE_RELEASE = "v2026-09-01", "0.1.27"
+HPO_FILES = ("hp.obo", "phenotype.hpoa", "genes_to_disease.txt")
 
 
-def download(dest="data"):
+def download(dest="data", latest=False, missing_only=False, log=print):
     kb, pps = Path(dest, "kb"), Path(dest, "phenopacket-store")
     kb.mkdir(parents=True, exist_ok=True)
     pps.mkdir(parents=True, exist_ok=True)
-    for f in ("hp.obo", "phenotype.hpoa", "genes_to_disease.txt"):
-        print("downloading", f)
-        urllib.request.urlretrieve(HPO_URL + f, kb / f)
-    print("downloading Phenopacket Store")
-    urllib.request.urlretrieve(PPS_URL, pps / "all.zip")
+    hpo = ("https://github.com/obophenotype/human-phenotype-ontology/releases/"
+           + ("latest/download/" if latest else f"download/{HPO_RELEASE}/"))
+    store = ("https://github.com/monarch-initiative/phenopacket-store/releases/"
+             + ("latest/download/" if latest else f"download/{STORE_RELEASE}/") + "all_phenopackets.zip")
+    for f in HPO_FILES:
+        if not (missing_only and (kb / f).exists()):
+            log("downloading", f)
+            urllib.request.urlretrieve(hpo + f, kb / f)
+    if missing_only and any(pps.rglob("*.json")):
+        return
+    log("downloading Phenopacket Store")
+    urllib.request.urlretrieve(store, pps / "all.zip")
     with zipfile.ZipFile(pps / "all.zip") as z:
         z.extractall(pps)
 

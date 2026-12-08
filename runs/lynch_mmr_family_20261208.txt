@@ -1,0 +1,51 @@
+[kb] HPO hp/releases/2026-09-01, annotations 2026-09-02: 8465 diseases, 304 cancer predisposition syndromes, 10345 published patients
+Case lynch_mmr_family
+  age: 44
+  sex: male
+  family_history: mother: colon cancer at 47; brother: endometrial cancer at 52
+  notes: Right colon adenocarcinoma. Immunohistochemistry showed loss of MSH2 and MSH6 expression.
+Findings: Colon cancer [tumour]
+  Relatives (scored): mother (degree 1): Colon cancer at 47; brother (degree 1): Endometrial carcinoma at 52
+
+Cancer predisposition: 39.5% of probability on syndromes; GERMLINE REVIEW SUGGESTED (1.4%)
+  Family history criterion met: Amsterdam II-style (Lynch): three or more Lynch-spectrum cancers among the patient and close relatives, one in a first-degree relative and one before 50 (EPCAM, MLH1, MSH2, MSH6, PMS2)
+  Tumour result: mismatch repair deficiency in the tumour (Lynch, CMMRD, Muir-Torre; about 50% germline in methylation_excluded): "Immunohistochemistry showed loss of MSH2 and MSH6 expression."
+Germline genes to consider: BMPR1A, EPCAM, MLH1, MLH3, MSH2, MSH3, MSH6, MUTYH, NTHL1, PMS2, POLD1, POLE, SMAD7, TGFBR2
+
+Leading syndrome families (rank of the best entry in the full list; tumour types annotated in HPO, not lifetime risks):
+  #1 Colorectal cancer, susceptibility to (POLD1, POLE, SMAD7): Colorectal cancer, susceptibility to, 3 #1; Colorectal cancer, susceptibility to, 10 #25; Colorectal cancer, susceptibility to, 12 #29
+      Colon cancer (present)
+  #2 Familial adenomatous polyposis (MSH3, MUTYH, NTHL1): Familial adenomatous polyposis, 2 #2; Familial adenomatous polyposis 3 #24; Familial adenomatous polyposis 4 #61
+      Adenomatous colonic polyposis; Colon cancer (present)
+  #3 Polyposis syndrome, hereditary mixed (BMPR1A): Polyposis syndrome, hereditary mixed, 2 #3
+      Adenomatous colonic polyposis; Juvenile colonic polyposis; Colon cancer (present); Hyperplastic colonic polyposis
+  #5 Colorectal cancer, hereditary nonpolyposis (EPCAM, MLH1, MLH3, MSH6, PMS2, TGFBR2): Colorectal cancer, hereditary nonpolyposis, type 8 #5; Colorectal cancer, hereditary nonpolyposis, type 2 #7; Colorectal cancer, hereditary nonpolyposis, type 6 #8; Colorectal cancer, hereditary nonpolyposis, type 7 #9; Colorectal cancer, hereditary nonpolyposis, type 4 #16; Colorectal cancer, hereditary nonpolyposis, type 5 #20
+      Hereditary nonpolyposis colorectal carcinoma; Colon cancer (present); Endometrial carcinoma; Adenomatous colonic polyposis
+  #6 Lynch syndrome (MSH2): Lynch syndrome I #6
+      Hereditary nonpolyposis colorectal carcinoma
+
+Combined ranking (findings, disease profiles, similar published patients):
+  1. Colorectal cancer, susceptibility to, 3 (OMIM:612229) [CPS]
+  2. Familial adenomatous polyposis, 2 (OMIM:608456) [CPS]
+  3. Polyposis syndrome, hereditary mixed, 2 (OMIM:610069) [CPS]
+  4. Diamond-Blackfan anemia 1 (OMIM:105650) - closest patient PMID_35923690_50_6, similarity 0.39
+  5. Colorectal cancer, hereditary nonpolyposis, type 8 (OMIM:613244) [CPS]
+  6. Lynch syndrome I (OMIM:120435) [CPS]
+  7. Colorectal cancer, hereditary nonpolyposis, type 2 (OMIM:609310) [CPS]
+  8. Colorectal cancer, hereditary nonpolyposis, type 6 (OMIM:614331) [CPS]
+
+Ranker (probabilities and evidence):
+  1. Colorectal cancer (OMIM:114500) 24.4% [CPS]
+       - [Verified] Has 'Colon cancer'; Colorectal cancer shows this in ~50% of cases. LR 508.30. [P1, K1]
+  2. Colorectal cancer, susceptibility to, 10 (OMIM:612591) 12.3% [CPS]
+       - [Verified] Has 'Colon cancer'; Colorectal cancer, susceptibility to, 10 shows 'Neoplasm of the large intestine', the broader HPO term it falls under, in ~50% of cases. LR 254.05. [P1, K1]
+  3. Colorectal cancer, hereditary nonpolyposis, type 4 (OMIM:614337) 12.3% [CPS]
+       - [Verified] Has 'Colon cancer'; Colorectal cancer, hereditary nonpolyposis, type 4 shows 'Neoplasm of the large intestine', the broader HPO term it falls under, in ~50% of cases. LR 254.05. [P1, K1]
+  4. Colorectal cancer, hereditary nonpolyposis, type 5 (OMIM:614350) 12.3% [CPS]
+       - [Verified] Has 'Colon cancer'; Colorectal cancer, hereditary nonpolyposis, type 5 shows 'Neoplasm of the large intestine', the broader HPO term it falls under, in ~50% of cases. LR 254.05. [P1, K1]
+  5. Muir-Torre syndrome (OMIM:158320) 11.6% [CPS]
+       - [Verified] Has 'Colon cancer'; Muir-Torre syndrome shows this in ~60% of cases. LR 609.96. [P1, K1]
+
+Most informative findings to check: Intestinal polyp (0.36 bits); Large intestinal polyposis (0.35 bits); Intestinal polyposis (0.35 bits); Abnormality of the integument (0.32 bits); Abnormality of the skin (0.32 bits)
+
+wrote runs/lynch_mmr_family_20261208.html

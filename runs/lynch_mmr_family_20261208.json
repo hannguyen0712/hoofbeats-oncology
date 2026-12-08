@@ -1,0 +1,1038 @@
+[
+ {
+  "case": "lynch_mmr_family",
+  "papers": [],
+  "meta": {
+   "path": "examples/lynch_mmr_family.json",
+   "age": "44",
+   "sex": "male",
+   "family_history": "mother: colon cancer at 47; brother: endometrial cancer at 52",
+   "notes": "Right colon adenocarcinoma. Immunohistochemistry showed loss of MSH2 and MSH6 expression."
+  },
+  "genes": [],
+  "relatives": [
+   {
+    "relative": "mother",
+    "degree": 1,
+    "sibling": false,
+    "terms": [
+     "Colon cancer"
+    ],
+    "age": 47.0
+   },
+   {
+    "relative": "brother",
+    "degree": 1,
+    "sibling": true,
+    "terms": [
+     "Endometrial carcinoma"
+    ],
+    "age": 52.0
+   }
+  ],
+  "truth": [],
+  "present": [
+   {
+    "id": "HP:0003003",
+    "term": "Colon cancer",
+    "tumour": true
+   }
+  ],
+  "absent": [],
+  "flag": {
+   "share": 0.3951624006239175,
+   "refer": true,
+   "threshold": 0.014,
+   "rules": [
+    {
+     "rule": "Amsterdam II-style (Lynch)",
+     "reason": "three or more Lynch-spectrum cancers among the patient and close relatives, one in a first-degree relative and one before 50",
+     "genes": [
+      "EPCAM",
+      "MLH1",
+      "MSH2",
+      "MSH6",
+      "PMS2"
+     ]
+    }
+   ],
+   "markers": [
+    {
+     "marker": "mismatch repair deficiency in the tumour",
+     "families": [
+      "Lynch",
+      "CMMRD",
+      "Muir-Torre"
+     ],
+     "p": 0.5,
+     "context": "methylation_excluded",
+     "basis": "about half of MMR-deficient colorectal or endometrial cancers without MLH1 hypermethylation have a germline variant (65/134 for MLH1 loss)",
+     "source": "J Med Genet 2022, PMID 33452216; Mod Pathol 2020, doi:10.1038/s41379-020-0455-x",
+     "evidence": "Immunohistochemistry showed loss of MSH2 and MSH6 expression."
+    }
+   ]
+  },
+  "syndromes": [
+   {
+    "id": "OMIM:612229",
+    "name": "Colorectal cancer, susceptibility to, 3",
+    "family": "colorectal cancer, susceptibility to",
+    "label": "Colorectal cancer, susceptibility to",
+    "rank": 1,
+    "members": [
+     {
+      "id": "OMIM:612229",
+      "name": "Colorectal cancer, susceptibility to, 3",
+      "rank": 1
+     },
+     {
+      "id": "OMIM:612591",
+      "name": "Colorectal cancer, susceptibility to, 10",
+      "rank": 25
+     },
+     {
+      "id": "OMIM:615083",
+      "name": "Colorectal cancer, susceptibility to, 12",
+      "rank": 29
+     }
+    ],
+    "n_members": 3,
+    "genes": [
+     "POLD1",
+     "POLE",
+     "SMAD7"
+    ],
+    "spectrum": [
+     {
+      "term": "Colon cancer",
+      "present": true,
+      "absent": false
+     }
+    ],
+    "similar": null
+   },
+   {
+    "id": "OMIM:608456",
+    "name": "Familial adenomatous polyposis, 2",
+    "family": "familial adenomatous polyposis",
+    "label": "Familial adenomatous polyposis",
+    "rank": 2,
+    "members": [
+     {
+      "id": "OMIM:608456",
+      "name": "Familial adenomatous polyposis, 2",
+      "rank": 2
+     },
+     {
+      "id": "OMIM:616415",
+      "name": "Familial adenomatous polyposis 3",
+      "rank": 24
+     },
+     {
+      "id": "OMIM:617100",
+      "name": "Familial adenomatous polyposis 4",
+      "rank": 61
+     }
+    ],
+    "n_members": 3,
+    "genes": [
+     "MSH3",
+     "MUTYH",
+     "NTHL1"
+    ],
+    "spectrum": [
+     {
+      "term": "Adenomatous colonic polyposis",
+      "present": false,
+      "absent": false
+     },
+     {
+      "term": "Colon cancer",
+      "present": true,
+      "absent": false
+     }
+    ],
+    "similar": null
+   },
+   {
+    "id": "OMIM:610069",
+    "name": "Polyposis syndrome, hereditary mixed, 2",
+    "family": "polyposis syndrome, hereditary mixed",
+    "label": "Polyposis syndrome, hereditary mixed",
+    "rank": 3,
+    "members": [
+     {
+      "id": "OMIM:610069",
+      "name": "Polyposis syndrome, hereditary mixed, 2",
+      "rank": 3
+     }
+    ],
+    "n_members": 1,
+    "genes": [
+     "BMPR1A"
+    ],
+    "spectrum": [
+     {
+      "term": "Adenomatous colonic polyposis",
+      "present": false,
+      "absent": false
+     },
+     {
+      "term": "Juvenile colonic polyposis",
+      "present": false,
+      "absent": false
+     },
+     {
+      "term": "Colon cancer",
+      "present": true,
+      "absent": false
+     },
+     {
+      "term": "Hyperplastic colonic polyposis",
+      "present": false,
+      "absent": false
+     }
+    ],
+    "similar": null
+   },
+   {
+    "id": "OMIM:613244",
+    "name": "Colorectal cancer, hereditary nonpolyposis, type 8",
+    "family": "colorectal cancer, hereditary nonpolyposis",
+    "label": "Colorectal cancer, hereditary nonpolyposis",
+    "rank": 5,
+    "members": [
+     {
+      "id": "OMIM:613244",
+      "name": "Colorectal cancer, hereditary nonpolyposis, type 8",
+      "rank": 5
+     },
+     {
+      "id": "OMIM:609310",
+      "name": "Colorectal cancer, hereditary nonpolyposis, type 2",
+      "rank": 7
+     },
+     {
+      "id": "OMIM:614331",
+      "name": "Colorectal cancer, hereditary nonpolyposis, type 6",
+      "rank": 8
+     },
+     {
+      "id": "OMIM:614385",
+      "name": "Colorectal cancer, hereditary nonpolyposis, type 7",
+      "rank": 9
+     },
+     {
+      "id": "OMIM:614337",
+      "name": "Colorectal cancer, hereditary nonpolyposis, type 4",
+      "rank": 16
+     },
+     {
+      "id": "OMIM:614350",
+      "name": "Colorectal cancer, hereditary nonpolyposis, type 5",
+      "rank": 20
+     }
+    ],
+    "n_members": 6,
+    "genes": [
+     "EPCAM",
+     "MLH1",
+     "MLH3",
+     "MSH6",
+     "PMS2",
+     "TGFBR2"
+    ],
+    "spectrum": [
+     {
+      "term": "Hereditary nonpolyposis colorectal carcinoma",
+      "present": false,
+      "absent": false
+     },
+     {
+      "term": "Colon cancer",
+      "present": true,
+      "absent": false
+     },
+     {
+      "term": "Endometrial carcinoma",
+      "present": false,
+      "absent": false
+     },
+     {
+      "term": "Adenomatous colonic polyposis",
+      "present": false,
+      "absent": false
+     }
+    ],
+    "similar": null
+   },
+   {
+    "id": "OMIM:120435",
+    "name": "Lynch syndrome I",
+    "family": "lynch syndrome",
+    "label": "Lynch syndrome",
+    "rank": 6,
+    "members": [
+     {
+      "id": "OMIM:120435",
+      "name": "Lynch syndrome I",
+      "rank": 6
+     }
+    ],
+    "n_members": 1,
+    "genes": [
+     "MSH2"
+    ],
+    "spectrum": [
+     {
+      "term": "Hereditary nonpolyposis colorectal carcinoma",
+      "present": false,
+      "absent": false
+     }
+    ],
+    "similar": null
+   }
+  ],
+  "panel": [
+   "BMPR1A",
+   "EPCAM",
+   "MLH1",
+   "MLH3",
+   "MSH2",
+   "MSH3",
+   "MSH6",
+   "MUTYH",
+   "NTHL1",
+   "PMS2",
+   "POLD1",
+   "POLE",
+   "SMAD7",
+   "TGFBR2"
+  ],
+  "panel_top_only": [
+   "BMPR1A",
+   "EPCAM",
+   "MLH1",
+   "MLH3",
+   "MSH2",
+   "MUTYH",
+   "SMAD7",
+   "TGFBR2"
+  ],
+  "combined": [
+   {
+    "id": "OMIM:612229",
+    "name": "Colorectal cancer, susceptibility to, 3",
+    "cps": true,
+    "similar": null
+   },
+   {
+    "id": "OMIM:608456",
+    "name": "Familial adenomatous polyposis, 2",
+    "cps": true,
+    "similar": null
+   },
+   {
+    "id": "OMIM:610069",
+    "name": "Polyposis syndrome, hereditary mixed, 2",
+    "cps": true,
+    "similar": null
+   },
+   {
+    "id": "OMIM:105650",
+    "name": "Diamond-Blackfan anemia 1",
+    "cps": false,
+    "similar": {
+     "case_id": "PMID_35923690_50_6",
+     "papers": [
+      "PMID:35923690"
+     ],
+     "similarity": 0.38615343457444185,
+     "shared": [
+      "Colon cancer"
+     ]
+    }
+   },
+   {
+    "id": "OMIM:613244",
+    "name": "Colorectal cancer, hereditary nonpolyposis, type 8",
+    "cps": true,
+    "similar": null
+   },
+   {
+    "id": "OMIM:120435",
+    "name": "Lynch syndrome I",
+    "cps": true,
+    "similar": null
+   },
+   {
+    "id": "OMIM:609310",
+    "name": "Colorectal cancer, hereditary nonpolyposis, type 2",
+    "cps": true,
+    "similar": null
+   },
+   {
+    "id": "OMIM:614331",
+    "name": "Colorectal cancer, hereditary nonpolyposis, type 6",
+    "cps": true,
+    "similar": null
+   }
+  ],
+  "ranker": [
+   {
+    "id": "OMIM:114500",
+    "name": "Colorectal cancer",
+    "probability": 0.2441672441453606,
+    "cps": true,
+    "evidence": [
+     "Has 'Colon cancer'; Colorectal cancer shows this in ~50% of cases. LR 508.30 [OMIM:114500]"
+    ],
+    "grounded": {
+     "supports": [
+      {
+       "text": "Has 'Colon cancer'; Colorectal cancer shows this in ~50% of cases. LR 508.30. [P1, K1]",
+       "grade": "Verified",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Colon cancer' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Colon cancer'; Colorectal cancer shows this in ~50% of cases. LR 508.30",
+         "refs": [
+          "OMIM:114500"
+         ]
+        }
+       ]
+      }
+     ],
+     "against": [],
+     "expected_but_missing": [
+      {
+       "text": "Colorectal cancer shows 'Hereditary nonpolyposis colorectal carcinoma' in ~50% of cases; the patient record does not mention this finding. [K2]",
+       "grade": "KB only",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K2",
+         "text": "Colorectal cancer shows 'Hereditary nonpolyposis colorectal carcinoma' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:114500"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Colorectal cancer shows 'Neoplasm of the stomach' in ~50% of cases; the patient record does not mention this finding. [K3]",
+       "grade": "KB only",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K3",
+         "text": "Colorectal cancer shows 'Neoplasm of the stomach' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:114500"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Colorectal cancer shows 'Renal cell carcinoma' in ~50% of cases; the patient record does not mention this finding. [K4]",
+       "grade": "KB only",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Colorectal cancer shows 'Renal cell carcinoma' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:114500"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "OMIM:612591",
+    "name": "Colorectal cancer, susceptibility to, 10",
+    "probability": 0.12341025463746753,
+    "cps": true,
+    "evidence": [
+     "Has 'Colon cancer'; Colorectal cancer, susceptibility to, 10 shows this in ~50% of cases (via 'Neoplasm of the large intestine'). LR 254.05 [PMID:23263490]"
+    ],
+    "grounded": {
+     "supports": [
+      {
+       "text": "Has 'Colon cancer'; Colorectal cancer, susceptibility to, 10 shows 'Neoplasm of the large intestine', the broader HPO term it falls under, in ~50% of cases. LR 254.05. [P1, K1]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Colon cancer' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Colon cancer'; Colorectal cancer, susceptibility to, 10 shows 'Neoplasm of the large intestine', the broader HPO term it falls under, in ~50% of cases. LR 254.05",
+         "refs": [
+          "PMID:23263490"
+         ]
+        }
+       ]
+      }
+     ],
+     "against": [],
+     "expected_but_missing": [
+      {
+       "text": "Colorectal cancer, susceptibility to, 10 shows 'Colorectal polyposis' in ~50% of cases; the patient record does not mention this finding. [K2]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K2",
+         "text": "Colorectal cancer, susceptibility to, 10 shows 'Colorectal polyposis' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:23263490"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Colorectal cancer, susceptibility to, 10 shows 'Endometrial carcinoma' in ~50% of cases; the patient record does not mention this finding. [K3]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K3",
+         "text": "Colorectal cancer, susceptibility to, 10 shows 'Endometrial carcinoma' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:23263490"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Colorectal cancer, susceptibility to, 10 shows 'Hereditary nonpolyposis colorectal carcinoma' in ~50% of cases; the patient record does not mention this finding. [K4]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Colorectal cancer, susceptibility to, 10 shows 'Hereditary nonpolyposis colorectal carcinoma' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:23263490"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "OMIM:614337",
+    "name": "Colorectal cancer, hereditary nonpolyposis, type 4",
+    "probability": 0.12341025463746753,
+    "cps": true,
+    "evidence": [
+     "Has 'Colon cancer'; Colorectal cancer, hereditary nonpolyposis, type 4 shows this in ~50% of cases (via 'Neoplasm of the large intestine'). LR 254.05 [OMIM:614337]"
+    ],
+    "grounded": {
+     "supports": [
+      {
+       "text": "Has 'Colon cancer'; Colorectal cancer, hereditary nonpolyposis, type 4 shows 'Neoplasm of the large intestine', the broader HPO term it falls under, in ~50% of cases. LR 254.05. [P1, K1]",
+       "grade": "Verified",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Colon cancer' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Colon cancer'; Colorectal cancer, hereditary nonpolyposis, type 4 shows 'Neoplasm of the large intestine', the broader HPO term it falls under, in ~50% of cases. LR 254.05",
+         "refs": [
+          "OMIM:614337"
+         ]
+        }
+       ]
+      }
+     ],
+     "against": [],
+     "expected_but_missing": [
+      {
+       "text": "Colorectal cancer, hereditary nonpolyposis, type 4 shows 'Endometrial carcinoma' in ~50% of cases; the patient record does not mention this finding. [K2]",
+       "grade": "KB only",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K2",
+         "text": "Colorectal cancer, hereditary nonpolyposis, type 4 shows 'Endometrial carcinoma' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:614337"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Colorectal cancer, hereditary nonpolyposis, type 4 shows 'Hereditary nonpolyposis colorectal carcinoma' in ~50% of cases; the patient record does not mention this finding. [K3]",
+       "grade": "KB only",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K3",
+         "text": "Colorectal cancer, hereditary nonpolyposis, type 4 shows 'Hereditary nonpolyposis colorectal carcinoma' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:614337"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Colorectal cancer, hereditary nonpolyposis, type 4 shows 'Ovarian neoplasm' in ~50% of cases; the patient record does not mention this finding. [K4]",
+       "grade": "KB only",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Colorectal cancer, hereditary nonpolyposis, type 4 shows 'Ovarian neoplasm' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:614337"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "OMIM:614350",
+    "name": "Colorectal cancer, hereditary nonpolyposis, type 5",
+    "probability": 0.12341025463746753,
+    "cps": true,
+    "evidence": [
+     "Has 'Colon cancer'; Colorectal cancer, hereditary nonpolyposis, type 5 shows this in ~50% of cases (via 'Neoplasm of the large intestine'). LR 254.05 [PMID:9354786]"
+    ],
+    "grounded": {
+     "supports": [
+      {
+       "text": "Has 'Colon cancer'; Colorectal cancer, hereditary nonpolyposis, type 5 shows 'Neoplasm of the large intestine', the broader HPO term it falls under, in ~50% of cases. LR 254.05. [P1, K1]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Colon cancer' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Colon cancer'; Colorectal cancer, hereditary nonpolyposis, type 5 shows 'Neoplasm of the large intestine', the broader HPO term it falls under, in ~50% of cases. LR 254.05",
+         "refs": [
+          "PMID:9354786"
+         ]
+        }
+       ]
+      }
+     ],
+     "against": [],
+     "expected_but_missing": [
+      {
+       "text": "Colorectal cancer, hereditary nonpolyposis, type 5 shows 'Endometrial carcinoma' in ~50% of cases; the patient record does not mention this finding. [K2]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K2",
+         "text": "Colorectal cancer, hereditary nonpolyposis, type 5 shows 'Endometrial carcinoma' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:9354786"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Colorectal cancer, hereditary nonpolyposis, type 5 shows 'Hereditary nonpolyposis colorectal carcinoma' in ~50% of cases; the patient record does not mention this finding. [K3]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K3",
+         "text": "Colorectal cancer, hereditary nonpolyposis, type 5 shows 'Hereditary nonpolyposis colorectal carcinoma' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:9354786"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Colorectal cancer, hereditary nonpolyposis, type 5 shows 'Neoplasm of the pancreas' in ~50% of cases; the patient record does not mention this finding. [K4]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Colorectal cancer, hereditary nonpolyposis, type 5 shows 'Neoplasm of the pancreas' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:9354786"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "OMIM:158320",
+    "name": "Muir-Torre syndrome",
+    "probability": 0.11605362575592477,
+    "cps": true,
+    "evidence": [
+     "Has 'Colon cancer'; Muir-Torre syndrome shows this in ~60% of cases. LR 609.96 [PMID:14994245]"
+    ],
+    "grounded": {
+     "supports": [
+      {
+       "text": "Has 'Colon cancer'; Muir-Torre syndrome shows this in ~60% of cases. LR 609.96. [P1, K1]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Colon cancer' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Colon cancer'; Muir-Torre syndrome shows this in ~60% of cases. LR 609.96",
+         "refs": [
+          "PMID:14994245"
+         ]
+        }
+       ]
+      }
+     ],
+     "against": [],
+     "expected_but_missing": [
+      {
+       "text": "Muir-Torre syndrome shows 'Sebaceous gland carcinoma' in ~80% of cases; the patient record does not mention this finding. [K2]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K2",
+         "text": "Muir-Torre syndrome shows 'Sebaceous gland carcinoma' in ~80% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:14994245"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Muir-Torre syndrome shows 'Ovarian neoplasm' in ~67% of cases; the patient record does not mention this finding. [K3]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K3",
+         "text": "Muir-Torre syndrome shows 'Ovarian neoplasm' in ~67% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:14994245"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Muir-Torre syndrome shows 'Adenoma sebaceum' in ~50% of cases; the patient record does not mention this finding. [K4]",
+       "grade": "KB only",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Muir-Torre syndrome shows 'Adenoma sebaceum' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:158320"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "OMIM:619975",
+    "name": "Tumor predisposition syndrome 2",
+    "probability": 0.07163800086139953,
+    "cps": true,
+    "evidence": [
+     "Has 'Colon cancer'; Tumor predisposition syndrome 2 shows this in ~67% of cases. LR 677.73 [PMID:31322271]"
+    ],
+    "grounded": {
+     "supports": [
+      {
+       "text": "Has 'Colon cancer'; Tumor predisposition syndrome 2 shows this in ~67% of cases. LR 677.73. [P1, K1]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Colon cancer' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Colon cancer'; Tumor predisposition syndrome 2 shows this in ~67% of cases. LR 677.73",
+         "refs": [
+          "PMID:31322271"
+         ]
+        }
+       ]
+      }
+     ],
+     "against": [],
+     "expected_but_missing": [
+      {
+       "text": "Tumor predisposition syndrome 2 shows 'Adenomatous colonic polyposis' in ~89% of cases; the patient record does not mention this finding. [K2]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K2",
+         "text": "Tumor predisposition syndrome 2 shows 'Adenomatous colonic polyposis' in ~89% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:35460607"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Tumor predisposition syndrome 2 shows 'Acute myeloid leukemia' in ~80% of cases; the patient record does not mention this finding. [K3]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K3",
+         "text": "Tumor predisposition syndrome 2 shows 'Acute myeloid leukemia' in ~80% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:30049810"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "OMIM:151623",
+    "name": "Li-Fraumeni syndrome",
+    "probability": 0.06044455799763065,
+    "cps": true,
+    "evidence": [
+     "Has 'Colon cancer'; Li-Fraumeni syndrome shows this in ~50% of cases. LR 508.30 [OMIM:151623]"
+    ],
+    "grounded": {
+     "supports": [
+      {
+       "text": "Has 'Colon cancer'; Li-Fraumeni syndrome shows this in ~50% of cases. LR 508.30. [P1, K1]",
+       "grade": "Verified",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Colon cancer' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Colon cancer'; Li-Fraumeni syndrome shows this in ~50% of cases. LR 508.30",
+         "refs": [
+          "OMIM:151623"
+         ]
+        }
+       ]
+      }
+     ],
+     "against": [],
+     "expected_but_missing": [
+      {
+       "text": "Li-Fraumeni syndrome shows 'Acute leukemia' in ~50% of cases; the patient record does not mention this finding. [K2]",
+       "grade": "KB only",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K2",
+         "text": "Li-Fraumeni syndrome shows 'Acute leukemia' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:151623"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Li-Fraumeni syndrome shows 'Adrenocortical carcinoma' in ~50% of cases; the patient record does not mention this finding. [K3]",
+       "grade": "KB only",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K3",
+         "text": "Li-Fraumeni syndrome shows 'Adrenocortical carcinoma' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:151623"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Li-Fraumeni syndrome shows 'Breast carcinoma' in ~50% of cases; the patient record does not mention this finding. [K4]",
+       "grade": "KB only",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Li-Fraumeni syndrome shows 'Breast carcinoma' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:151623"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "OMIM:613244",
+    "name": "Colorectal cancer, hereditary nonpolyposis, type 8",
+    "probability": 0.044911566411203384,
+    "cps": true,
+    "evidence": [
+     "Has 'Colon cancer'; Colorectal cancer, hereditary nonpolyposis, type 8 shows this in ~25% of cases. LR 254.15 [PMID:16951683]"
+    ],
+    "grounded": {
+     "supports": [
+      {
+       "text": "Has 'Colon cancer'; Colorectal cancer, hereditary nonpolyposis, type 8 shows this in ~25% of cases. LR 254.15. [P1, K1]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Colon cancer' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Colon cancer'; Colorectal cancer, hereditary nonpolyposis, type 8 shows this in ~25% of cases. LR 254.15",
+         "refs": [
+          "PMID:16951683"
+         ]
+        }
+       ]
+      }
+     ],
+     "against": [],
+     "expected_but_missing": [
+      {
+       "text": "Colorectal cancer, hereditary nonpolyposis, type 8 shows 'Hereditary nonpolyposis colorectal carcinoma' in ~50% of cases; the patient record does not mention this finding. [K2]",
+       "grade": "KB only",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K2",
+         "text": "Colorectal cancer, hereditary nonpolyposis, type 8 shows 'Hereditary nonpolyposis colorectal carcinoma' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:16951683"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "next_findings": [
+   {
+    "term": "Intestinal polyp",
+    "bits": 0.3608496671109358
+   },
+   {
+    "term": "Large intestinal polyposis",
+    "bits": 0.3511300723298332
+   },
+   {
+    "term": "Intestinal polyposis",
+    "bits": 0.3511300723298332
+   },
+   {
+    "term": "Abnormality of the integument",
+    "bits": 0.3239120923667027
+   },
+   {
+    "term": "Abnormality of the skin",
+    "bits": 0.31847329042455286
+   }
+  ]
+ }
+]
