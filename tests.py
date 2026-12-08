@@ -4243,6 +4243,18 @@ class TestPredisposition(unittest.TestCase):
         self.assertAlmostEqual(tumour_log_lr(CANCERS, "MLH1", ["HP:0003003", "HP:0003003"], 35, "male"),
                                math.log(age_lr(CANCERS, "MLH1", "HP:0003003", 35, "male")))
 
+    def test_pedigree(self):
+        from onco.predisposition import carrier_chance, pedigree_log_lr
+        mother = {"relative": "mother", "degree": 1, "side": "maternal", "terms": ["HP:0003003"], "age": 40, "sex": "female"}
+        uncle = {"relative": "paternal uncle", "degree": 2, "side": "paternal", "terms": ["HP:0003003"], "age": 40, "sex": "male"}
+        self.assertEqual([carrier_chance(mother, "maternal"), carrier_chance(mother, "paternal"), carrier_chance(uncle, "paternal"),
+                          carrier_chance({"relative": "sister", "degree": 1}, "paternal"),
+                          carrier_chance({"relative": "cousin", "degree": 3, "side": "maternal"}, "maternal")], [1.0, 0.0, 0.5, 0.5, 0.25])
+        one_side = pedigree_log_lr(CANCERS, "MLH1", [mother, dict(mother, relative="maternal aunt", degree=2)])
+        both_sides = pedigree_log_lr(CANCERS, "MLH1", [mother, dict(uncle, relative="paternal aunt", sex="female")])
+        self.assertGreater(one_side, both_sides)            # cancers on one side fit one inherited variant better
+        self.assertEqual(pedigree_log_lr(CANCERS, "MLH1", []), 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -383,3 +383,47 @@ def syndrome_genes(r) -> dict[str, list[str]]:
             if genes and re.search(pattern, name, re.I):
                 out[d] = genes
     return out
+
+
+UNKNOWN_AGE = 50.0
+SIDED = re.compile(r"mother|father|parent|grand|aunt|uncle|cousin|half", re.I)
+DOWN = re.compile(r"\bson\b|daughter|child|niece|nephew|grandson|granddaughter", re.I)
+
+
+def carrier_chance(rel: dict, origin: str) -> float:
+    # chance a relative carries the patient's dominant variant if it came from the `origin` parent (no de novo)
+    who, d, side = (rel.get("relative") or "").lower(), rel.get("degree"), rel.get("side") or ""
+    if d is None:
+        return 0.25
+    if DOWN.search(who) and not re.search(r"grand(mother|father)", who):
+        return 0.5 ** d
+    if re.search(r"sister|brother|sibling|twin", who) and not re.search(r"half|grand", who):
+        return 0.5
+    if not SIDED.search(who):
+        return 0.5 ** d
+    if side and side != origin:
+        return 0.0
+    return 0.5 ** (d - 1)
+
+
+def pedigree_log_lr(ont, gene: str, rel: list[dict]) -> float:
+    # dominant inheritance from one parent, either side equally likely; each relative's cancers scored like the
+    # patient's (age_lr), weighted by the chance that relative carries the variant
+    if not rel:
+        return 0.0
+    hyp = []
+    for origin in ("maternal", "paternal"):
+        total = 0.0
+        for x in rel:
+            lr = 1.0
+            for t in x.get("terms", []):
+                v = age_lr(ont, gene, t, x.get("age") if x.get("age") is not None else UNKNOWN_AGE, x.get("sex") or "")
+                lr *= v if v is not None else 1.0
+            k = carrier_chance(x, origin)
+            f = k * lr + 1 - k
+            if not x.get("side") and SIDED.search(x.get("relative") or "") and not re.search(r"sister|brother", x.get("relative") or ""):
+                f = 0.5 * f + 0.5
+            total += math.log(max(f, 1e-9))
+        hyp.append(total)
+    m = max(hyp)
+    return m + math.log(0.5 * sum(math.exp(h - m) for h in hyp))

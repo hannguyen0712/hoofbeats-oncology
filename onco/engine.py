@@ -18,7 +18,7 @@ from .ranker import Case, LRRanker, gold_rank, next_findings
 from .similar import CaseLibrary, ProfileMatcher
 
 BETA, LAMBDA, GENE_LR = 48.0, 48.0, 1e10
-WEIGHTS = {"tumour_age": 8.0}             # tuned on the dev case-report notes (onco notes --tune)
+WEIGHTS = {"tumour_age": 4.0, "pedigree": 8.0}             # tuned on the dev case-report notes (onco notes --tune)
 CALIB, DIFFERENTIAL = (5.18, 0.667), 20
 USE_MARKERS = False
 
@@ -62,13 +62,13 @@ class Engine:
         # log likelihood ratios from published carrier risks, for the syndromes that have them (pr.syndrome_genes)
         age = re.search(r"\d+(?:\.\d+)?", str(c.meta.get("age") or ""))
         age, sex = (float(age.group()) if age else None), str(c.meta.get("sex") or "").lower()
-        tumours = self.cps.tumours(c)
-        out = {"tumour_age": np.zeros(len(self.rc.diseases))}
-        if age is None or not tumours:
-            return out
-        per_gene = {g: pr.tumour_log_lr(self.ont, g, tumours, age, sex) for g in pr.risk_genes()}
+        tumours, rel = self.cps.tumours(c), pr.with_side(self.r.relatives(c))
+        out = {k: np.zeros(len(self.rc.diseases)) for k in ("tumour_age", "pedigree")}
+        per_gene = {"tumour_age": {g: pr.tumour_log_lr(self.ont, g, tumours, age, sex) for g in pr.risk_genes()},
+                    "pedigree": {g: pr.pedigree_log_lr(self.ont, g, rel) for g in pr.risk_genes()}}
         for d, genes in self.risk_genes.items():
-            out["tumour_age"][self.rc.d_index[d]] = math.log(sum(math.exp(per_gene[g]) for g in genes) / len(genes))
+            for k, by_gene in per_gene.items():
+                out[k][self.rc.d_index[d]] = math.log(sum(math.exp(by_gene[g]) for g in genes) / len(genes))
         return out
 
     def ids(self, s: np.ndarray) -> list[str]:
@@ -109,7 +109,9 @@ class Engine:
                   if (lr := pr.age_lr(self.ont, g, t, age, sex)) is not None]
         return {"share": share, "refer": share >= FLAG or bool(rules or marks or whole), "threshold": FLAG, "rules": rules,
                 "markers": marks, "patient_rules": whole, "premm5": pm, "relatives": rel,
-                "age_evidence": sorted(age_ev, key=lambda x: -x["lr"])}
+                "age_evidence": sorted(age_ev, key=lambda x: -x["lr"]),
+                "pedigree_evidence": sorted(({"gene": g, "lr": math.exp(pr.pedigree_log_lr(self.ont, g, rel))}
+                                             for g in pr.risk_genes()) if rel else [], key=lambda x: -x["lr"])}
 
     def assess(self, c: Case, exclude=None, k=8) -> dict:
         exclude = c.leak if exclude is None else exclude
@@ -192,6 +194,9 @@ def text(a: dict) -> str:
     if f.get("age_evidence"):
         L.append("  Tumour type and age against published carrier risks: " + "; ".join(
             f"{x['gene']} {x['tumour'].lower()} x{x['lr']:.1f}" for x in f["age_evidence"][:6]))
+    if f.get("pedigree_evidence"):
+        L.append("  Family history under dominant inheritance (either parent's side): " + "; ".join(
+            f"{x['gene']} x{x['lr']:.1f}" for x in f["pedigree_evidence"][:6]))
     for x in f.get("patient_rules", []):
         L.append(f"  Whole-patient criterion met: {x['rule']}: {x['reason']}" + (f" ({', '.join(x['genes'])})" if x["genes"] else ""))
     for m in f.get("markers", []):

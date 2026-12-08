@@ -509,6 +509,15 @@ def oncology_card(a):
                         + ". Among cancer patients of the same age, from carrier cohorts (Li-Fraumeni: Mai 2016; "
                           "Lynch: Prospective Lynch Syndrome Database; BRCA1/2: Antoniou 2003) and SEER. These add to the "
                           "ranking of the matching syndromes.</div>", unsafe_allow_html=True)
+        ped = [x for x in fl.get("pedigree_evidence") or [] if x["lr"] >= 1.5]
+        if ped:
+            st.markdown("<div class='sub'>Family history under dominant inheritance</div>"
+                        "<div class='muted' style='font-size:0.85rem'>How much more likely the relatives' cancers are if the "
+                        "patient carries each gene: " + "; ".join(f"<b>{html.escape(x['gene'])}</b> {x['lr']:.1f}x" for x in ped[:6])
+                        + ". Each relative's cancers are weighed by age, by the same tables, and by the chance that relative "
+                          "shares the variant; relatives on one side of the family support the variant coming from that "
+                          "side. Ages not given are taken as 50. This adds to the ranking of the matching syndromes.</div>",
+                        unsafe_allow_html=True)
         pm = fl.get("premm5")
         if pm and pm["lynch_cancer"]:
             st.markdown(f"<div class='sub'>PREMM5 for Lynch syndrome: {pm['probability']:.1%} "
