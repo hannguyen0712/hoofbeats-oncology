@@ -5,6 +5,7 @@ repo's Case (present / absent HPO lists) and LRRanker.contributions() dicts.
 """
 from __future__ import annotations
 
+import difflib
 import math
 import re
 from dataclasses import dataclass
@@ -169,6 +170,34 @@ def names_of(r, t):
     return [n.lower() for n in [r.ont.name(t), *(term.synonyms if term else [])] if n]
 
 
+BROADER = re.compile(r"\bbroader (?:hpo )?term\b", re.I)
+
+
+def repair(s, pack, r):
+    """Fix two slips that do not change what a sentence claims; returns (sentence, notes) or (s, []).
+    1. a quoted finding name with a spelling slip ('Gingival fibmatosis') becomes the cited item's name;
+    2. a cited item whose finding the sentence does not name is dropped, if another citation remains."""
+    notes, ids = [], [i for i in cites(s) if i in pack]
+    for q in re.findall(r"'([^']{8,})'", s):
+        if any(q.lower() in names_of(r, t) for i in ids for t in (pack[i].hpo_id, pack[i].via)):
+            continue
+        best = max(((difflib.SequenceMatcher(None, q.lower(), r.ont.name(t).lower()).ratio(), r.ont.name(t))
+                    for i in ids for t in (pack[i].hpo_id, pack[i].via) if t), default=(0, ""))
+        if best[0] >= 0.9:
+            s = s.replace(f"'{q}'", f"'{best[1]}'")
+            notes.append(f"spelling: '{q}' -> '{best[1]}'")
+    body = strip_cites(s).lower()
+    unnamed = [i for i in ids if names_of(r, pack[i].hpo_id)
+               and not any(nm in body for nm in names_of(r, pack[i].hpo_id) + names_of(r, pack[i].via))]
+    if unnamed and len(unnamed) < len(ids):
+        def keep(m):
+            left = [x.strip() for x in m.group(1).split(",") if x.strip() not in unnamed]
+            return "[" + ", ".join(left) + "]" if left else ""
+        s = re.sub(r"\[([^\]]*\b[PK]\d+\b[^\]]*)\]", keep, s)
+        notes.append("dropped citation " + ", ".join(unnamed) + " (the sentence does not mention its finding)")
+    return (s, notes) if notes else (s, [])
+
+
 def negated(body, name):
     return re.search(NEGATION.pattern + r"(?:\W+\w+){0,3}?\W+" + re.escape(name), body, re.I) is not None
 
@@ -275,7 +304,10 @@ def check_sentence(s, pack, r, case, disease_names=(), section=None, ex=frozense
                 return {"ok": False, "reason": f"V2: {it.id} is present but the sentence says it is not"}
         elif it.role == "missing" and not NOT_RECORDED.search(body):
             return {"ok": False, "reason": f"V2: {it.id} is not recorded, but the sentence does not say so"}
-    # V3: names the finding of each cited item, and the broader term a cited frequency belongs to
+    # V3: names the finding of each cited item, and the broader term a cited frequency belongs to; no broader term
+    # that no cited item gives ('Dyspnea, a broader HPO term that 'Dyspnea' falls under')
+    if BROADER.search(body) and not any(i.via for i in items):
+        return {"ok": False, "reason": "V3: claims a broader HPO term no cited item gives"}
     for it in items:
         names = names_of(r, it.hpo_id)
         if names and not any(n in body for n in names):
@@ -336,8 +368,14 @@ def check_trace(trace, pack, r, case, disease_names=(), ex=frozenset(), genes=No
     for sec, sents in trace.items():
         for s in sents:
             res = check_sentence(s, pack, r, case, disease_names, section=sec, ex=ex, genes=genes)
+            fixed, notes = (s, []) if res["ok"] else repair(s, pack, r)
+            if notes:
+                again = check_sentence(fixed, pack, r, case, disease_names, section=sec, ex=ex, genes=genes)
+                if again["ok"]:
+                    res, s = dict(again, repaired=notes), fixed
             if res["ok"]:
                 kept[sec].append({"text": s, "grade": res["grade"], "sources": res["sources"],
+                                  "repaired": res.get("repaired", []),
                                   "evidence": [{"id": i, "text": pack[i].text, "refs": list(pack[i].refs)}
                                                for i in cites(s) if i in pack]})
             else:
