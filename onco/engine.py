@@ -15,6 +15,7 @@ from .cps import CPS, FLAG
 from .markers import GENES as MARKER_GENES
 from .kb import AnnotationDB, Ontology
 from .ranker import Case, LRRanker, gold_rank, next_findings
+from .tests_next import next_tests
 from .similar import CaseLibrary, ProfileMatcher
 
 BETA, LAMBDA, GENE_LR = 48.0, 48.0, 1e10
@@ -176,6 +177,7 @@ class Engine:
                         "evidence": r.evidence(bare, d, exclude), "grounded": part4.explain(r, bare, d, exclude)["kept"]}
                        for d, p in ranking.top(k)],
             "next_findings": [{"term": self.ont.name(t), "bits": b} for t, b in next_findings(r, ranking, bare, exclude)],
+            "next_tests": next_tests(bare, self.rc.diseases, cal, order[:k], exclude),
         }
         if c.genes:
             out["after_gene"] = [{"id": d, "name": r.db.names[d]} for d in self.ids(self.combined(c, exclude))[:5]]
@@ -242,6 +244,11 @@ def text(a: dict) -> str:
         L.append(f"  {i}. {d['name']} ({d['id']}) {d['probability']:.1%}" + (" [CPS]" if d["cps"] else ""))
         g = [s for sec in ("supports", "against") for s in d.get("grounded", {}).get(sec, [])]
         L += [f"       - [{s['grade']}] {s['text']}" for s in g[:4]] if g else [f"       - {e}" for e in d["evidence"][:4]]
+    nt = a.get("next_tests") or {}
+    if nt.get("separate"):
+        L.append("\nTests that best tell the top diseases apart: " + "; ".join(x["test"] for x in nt["separate"]))
+    if a.get("tests_entered"):
+        L.append("\nTest results entered: " + "; ".join(f"{x['test']}: {x['result']}" for x in a["tests_entered"]))
     if a["next_findings"]:
         L.append("\nMost informative findings to check: " + "; ".join(f"{x['term']} ({x['bits']:.2f} bits)" for x in a["next_findings"]))
     if "after_gene" in a:
