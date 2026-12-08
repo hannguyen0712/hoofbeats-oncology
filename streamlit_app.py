@@ -192,6 +192,11 @@ def analyse(spec_json: str) -> dict:
         family += [t for x in got.meta["relatives"] if not x["relative"] for t in x["terms"]]
         quotes, read = got.meta["quotes"], True
     named = [] if spec["family"] else relatives_from_text(spec["note"])
+    for x in spec.get("tests", []):
+        if x["result"] == "positive":
+            present += x["terms"][:1]
+        else:
+            absent += [t for t in x["terms"] if t not in present]
     drop = set(spec["dropped"])
     keep = lambda xs: [t for t in dict.fromkeys(xs) if t not in drop]
     prof = {"id": spec["case_id"], "age": str(spec["age"] or ""), "sex": spec["sex"], "present": keep(present),
@@ -204,6 +209,7 @@ def analyse(spec_json: str) -> dict:
         c.meta["relatives"] = c.meta["relatives"] + [{"relative": "", "degree": None, "sibling": False, "terms": fam, "age": None}]
         c.meta["family_findings"] = [e.ont.name(t) for t in fam]
     a = e.assess(c)
+    a["tests_entered"] = spec.get("tests", [])
     a["read"] = {"note_read": read, "reader": note_reader(), "quotes": quotes, "dropped": sorted(drop), "named": named,
                  "family_terms": [{"id": t, "term": e.ont.name(t)} for t in fam]}
     a["summary"] = summary(a)
@@ -869,6 +875,13 @@ def page_results():
                     unsafe_allow_html=True)
     with right:
         st.markdown("<div class='rail'>Next step</div>", unsafe_allow_html=True)
+        nt = a.get("next_tests") or {"separate": [], "diseases": {}}
+
+        def test_line(x):
+            return (f"**{x['test'][:1].upper() + x['test'][1:]}**  \n<span class='muted'>Looks for "
+                    + html.escape(", ".join(t["name"] for t in x["terms"][:2]).lower())
+                    + f". If positive: {x['post_test_if_positive']:.0%}. "
+                    f"If negative: {x['post_test_if_negative']:.1%}. Effort {x['burden']} of 5.</span>")
         picked = next((d for d in a["combined"] if d["id"] == actions["picked"]), None)
         with st.container(border=True):
             if a["genes"]:
@@ -880,16 +893,46 @@ def page_results():
                 genes = sorted(engine().r.db.disease_genes.get(picked["id"], ()))
                 st.markdown(f"To confirm or rule out **{picked['name']}**")
                 st.markdown(f"**Germline testing of {', '.join(genes)}**" if genes else "No gene is known for this disease.")
+                for x in nt["diseases"].get(picked["id"], [])[:3]:
+                    st.markdown(test_line(x), unsafe_allow_html=True)
                 miss = [fit(x)["finding"] for x in (picked.get("grounded") or {}).get("expected_but_missing", [])[:3]]
                 if miss:
                     st.markdown("<span class='muted'>Also check for: " + html.escape(", ".join(miss).lower()) + "</span>",
                                 unsafe_allow_html=True)
+            elif nt["separate"]:
+                st.markdown("Tests that best tell the top diseases apart")
+                names = {d["id"]: d["name"] for d in a["combined"]}
+                for x in nt["separate"]:
+                    parts = ", ".join(f"{short(names[d].split(',')[0], 28)} {pct(p)}" for d, p in x["p_pos"].items() if d in names)
+                    st.markdown(f"**{x['test'][:1].upper() + x['test'][1:]}**  \n<span class='muted'>Looks for "
+                                + html.escape(", ".join(t["name"] for t in x["terms"][:2]).lower())
+                                + f". Positive in: {parts}. Effort {x['burden']} of 5.</span>", unsafe_allow_html=True)
+                st.caption("Pick a disease to see the tests that confirm or rule it out.")
             else:
                 st.markdown("Findings that best tell the top diseases apart")
                 for x in a["next_findings"][:4]:
                     st.markdown(f"**{x['term']}**  \n<span class='muted'>{x['bits']:.2f} bits of information</span>",
                                 unsafe_allow_html=True)
                 st.caption("Pick a disease to see how to confirm it.")
+        offered = {x["test"]: x for x in (nt["diseases"].get(picked["id"], []) if picked else []) + nt["separate"]
+                   if x["terms"]}
+        done = {x["test"] for x in spec.get("tests", [])}
+        offered = {k: v for k, v in offered.items() if k not in done}
+        if offered:
+            with st.form("test_result", clear_on_submit=True):
+                st.markdown("**Enter a test result**")
+                name = st.selectbox("Test", list(offered), index=None, placeholder="Choose a suggested test")
+                res = st.radio("Result", ["positive", "negative"], horizontal=True, index=None)
+                if st.form_submit_button("Update the diagnosis", type="primary", width="stretch"):
+                    if not name or not res:
+                        st.error("Choose a test and a result first; nothing was changed.")
+                    else:
+                        x = offered[name]
+                        row = {"test": name, "result": res, "terms": [t["id"] for t in x["terms"]],
+                               "finding": x["terms"][0]["name"] if res == "positive" else
+                               ", ".join(t["name"] for t in x["terms"])}
+                        if run(dict(spec, tests=spec.get("tests", []) + [row])):
+                            st.rerun()
         with st.form("result", clear_on_submit=True):
             st.markdown("**Enter a gene result**")
             gene = st.selectbox("Gene with a pathogenic or likely pathogenic variant", gene_names(HPO_RELEASE), index=None,
@@ -898,6 +941,15 @@ def page_results():
                 if not gene:
                     st.error("Choose a gene first; nothing was changed.")
                 elif run(dict(spec, genes=sorted(set(spec["genes"]) | {gene}))):
+                    st.rerun()
+        if spec.get("tests"):
+            st.markdown("**Test results entered**")
+            for x in spec["tests"]:
+                st.markdown(f"- {x['test']}: {x['result']} <span class='muted'>(recorded as "
+                            + ("present: " if x["result"] == "positive" else "absent: ") + html.escape(x["finding"].lower())
+                            + ")</span>", unsafe_allow_html=True)
+            if st.button("Clear test results", width="stretch"):
+                if run(dict(spec, tests=[])):
                     st.rerun()
         if a["genes"]:
             st.markdown("**Results entered**")
