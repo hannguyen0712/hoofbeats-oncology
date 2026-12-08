@@ -25,8 +25,17 @@ def _workup(kb="data/kb"):
     return (hr, wk) if wk else None
 
 
+MEASURE = re.compile(r"\b(concentration|level|count|ratio|proportion|activity|measurement|test|imaging|scan|"
+                     r"ultrasonography|biopsy|panel|assay|examination|CT|MRI|graphy|scopy)\b", re.I)
+
+
 def label(name: str) -> str:
-    return re.sub(r"\s*\((LOINC|MAxO) test\)$", "", name or "").strip()
+    # LOINC2HPO groups are named after the abnormal result they detect ("Azotemia", "bleeding"); say they are tests
+    loinc = "(LOINC test)" in (name or "")
+    name = re.sub(r"\s*\((LOINC|MAxO) test\)$", "", name or "").strip()
+    if loinc and not MEASURE.search(name) and not name.lower().startswith("lab test"):
+        name = "lab test for " + (name if name[:2].isupper() else name[:1].lower() + name[1:])
+    return name
 
 
 def dedupe(xs: list[dict]) -> list[dict]:
@@ -84,6 +93,9 @@ def next_tests(c, rc_diseases, cal, shown, exclude=frozenset(), kb="data/kb", n=
     probs = ranker_probs(ranking, (1.0, inside))
     sep = [dict(x, terms=terms(x["id"])) for x in wk.separate(hc, shown[:3], probs, exclude, yes, no, sex, set(), n=40)
            if useful(x["test"])]
+    # first the tests that could confirm one of the two leading diseases, then the ones that only rule out the third
+    lead = set(shown[:2])
+    sep.sort(key=lambda x: max((p for d, p in x["p_pos"].items() if d in lead), default=0) < 0.3)
     sep = dedupe(sep)[:n]
     dis = {}
     for d in j["diseases"]:
