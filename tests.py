@@ -173,6 +173,13 @@ class Tests(unittest.TestCase):
         self.assertIn("Neoplasm of the central nervous system", ui.phenotype_names(self.ont))
         self.assertNotIn("All", ui.phenotype_names(self.ont))
 
+    def test_calibrated(self):
+        from onco.engine import calibrated
+        p = calibrated(np.arange(30.0), (1.0, 0.6), 20)
+        self.assertAlmostEqual(p.sum(), 1.0)
+        self.assertAlmostEqual(p[10:].sum(), 0.6)
+        self.assertEqual(int(np.argmax(p)), 29)
+
     def test_inputs(self):
         pp = {"id": "PMID_7_P1", "phenotypicFeatures": [{"type": {"id": "HP:0100006"}}, {"type": {"id": "HP:0001250"}, "excluded": True}],
               "interpretations": [{"diagnosis": {"disease": {"id": "OMIM:1"}, "genomicInterpretations": [
