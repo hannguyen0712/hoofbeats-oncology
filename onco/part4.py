@@ -9,6 +9,7 @@ import math
 import re
 from dataclasses import dataclass
 
+NEOPLASM = "HP:0002664"
 SECTIONS = ("supports", "against", "expected_but_missing")
 SECTION_ROLES = {"supports": {"for"}, "against": {"against"}, "expected_but_missing": {"missing"}}
 
@@ -140,7 +141,11 @@ NEGATION = re.compile(r"\b(no|not|absent|absence|lacks?|lacking|without|negative
                       re.I)
 NOT_RECORDED = re.compile(r"\b(not mention|not recorded|not documented|not reported|no record)\w*", re.I)
 CERTAINTY = re.compile(r"\b(proves?|confirm(s|ed|s the)?|diagnostic of|definitely|certainly|causes?|caused by|due to|"
-                       r"because|lifetime risk|risk of \d|will develop)\b", re.I)
+                       r"because)\b", re.I)
+# oncology: HPO frequencies are shares of published patients with a tumour type, not lifetime risks or penetrance
+RISK = re.compile(r"\b(lifetime|penetrance|cumulative (risk|incidence)|risk of (developing|\d)|\d+% risk|"
+                  r"develop(s|ed|ing)?|by age \d+)\b", re.I)
+GENE = re.compile(r"\b[A-Z][A-Z0-9]{1,9}\b")
 NUMBER = re.compile(r"\d+(?:\.\d+)?")
 
 
@@ -196,12 +201,45 @@ def other_diseases(body, r, allowed):
         for low in idx.get(m.group(0), ()):
             end = m.start() + len(low)
             if body.startswith(low, m.start()) and (end == len(body) or not body[end].isalnum()):
-                if not any(low in a or a in low for a in allowed):
+                if not any(low in a for a in allowed):     # a general name of this disease is fine, a subtype is not
                     found.add(low)
     return found
 
 
-def check_sentence(s, pack, r, case, disease_names=(), section=None, ex=frozenset()):
+_TUMOURS = {}
+
+
+def _tumour_names(r):
+    # names and synonyms (6+ letters) of HPO neoplasm terms, for spotting a tumour no cited item covers
+    if id(r) not in _TUMOURS:
+        out = {}
+        for t in r.ont.descendants(NEOPLASM) | {NEOPLASM}:
+            for n in names_of(r, t):
+                if len(n) >= 6:
+                    out.setdefault(n, t)
+        _TUMOURS[id(r)] = out
+    return _TUMOURS[id(r)]
+
+
+def unsupported_tumours(body, items, r, disease_names):
+    # tumour types the sentence names that no cited item covers (its term, broader term, or their sub/supertypes)
+    for n in sorted(disease_names, key=len, reverse=True):
+        body = body.replace(n.lower(), " ")
+    covered = set()
+    for i in items:
+        for t in (i.hpo_id, i.via):
+            if t:
+                covered |= {t} | set(r.ont.ancestors(t)) | set(r.ont.descendants(t))
+    hits = [(m.start(), m.end(), n, t) for n, t in _tumour_names(r).items()
+            for m in re.finditer(r"(?<!\w)" + re.escape(n) + r"(?!\w)", body)]
+    ok = [(a, b) for a, b, _, t in hits if t in covered]
+    # a name inside a covered name ('carcinoma' in 'adrenocortical carcinoma') is part of it, not a new tumour
+    out = {n for a, b, n, t in hits if t not in covered and not any(x <= a and b <= y for x, y in ok)}
+    return sorted(out, key=len, reverse=True)
+
+
+def check_sentence(s, pack, r, case, disease_names=(), section=None, ex=frozenset(), genes=None, onco=True):
+    """genes: the disease's genes (None skips the gene check); onco=False runs only the rare-disease checks V1-V6."""
     ids = cites(s)
     body = strip_cites(s).lower()
     # V1: cites something, and every cited ID is in this disease's pack
@@ -212,7 +250,7 @@ def check_sentence(s, pack, r, case, disease_names=(), section=None, ex=frozense
         return {"ok": False, "reason": f"V1: {', '.join(missing)} not in the evidence"}
     items = [pack[i] for i in ids]
     # V7 (oncology): no cited item may rest on the case's own paper
-    leaked = [i.id for i in items if set(i.refs) & ex]
+    leaked = [i.id for i in items if set(i.refs) & ex] if onco else []
     if leaked:
         return {"ok": False, "reason": f"V7: {leaked[0]} cites the case's own paper"}
     # V5: each cited knowledge item belongs to the section the sentence is in
@@ -267,17 +305,33 @@ def check_sentence(s, pack, r, case, disease_names=(), section=None, ex=frozense
     others = other_diseases(body, r, disease_names)
     if others:
         return {"ok": False, "reason": f"V6: names another disease ({sorted(others)[0]})"}
+    if onco:
+        m = RISK.search(body)
+        if m:
+            return {"ok": False, "reason": f"V6: states a risk the evidence does not give ('{m.group(0)}')"}
+        tum = unsupported_tumours(body, items, r, disease_names)
+        if tum:
+            return {"ok": False, "reason": f"V6: names a tumour no cited item covers ('{tum[0]}')"}
+        # V8: a gene symbol must be one of this disease's genes
+        if genes is not None:
+            # symbols inside quoted findings ('Decreased total CD4+ T cell proportion') or cited text are not claims
+            plain = re.sub(r"'[^']*'", " ", strip_cites(s))
+            cited = set(GENE.findall(" ".join(i.text for i in items)))
+            said = {g for g in GENE.findall(plain) if g in r.db.gene_diseases and g not in cited}
+            bad = sorted(said - set(genes))
+            if bad:
+                return {"ok": False, "reason": f"V8: {bad[0]} is not a gene of this disease"}
     kinds = {i.kind for i in items}
     grade = "Verified" if kinds == {"patient", "knowledge"} else "KB only" if kinds == {"knowledge"} else "Patient only"
     sources = sorted({"paper" if x.startswith("PMID") else "database entry" for i in items for x in i.refs})
     return {"ok": True, "grade": grade, "sources": sources, "reason": ""}
 
 
-def check_trace(trace, pack, r, case, disease_names=(), ex=frozenset()):
+def check_trace(trace, pack, r, case, disease_names=(), ex=frozenset(), genes=None):
     kept, removed = {s: [] for s in trace}, []
     for sec, sents in trace.items():
         for s in sents:
-            res = check_sentence(s, pack, r, case, disease_names, section=sec, ex=ex)
+            res = check_sentence(s, pack, r, case, disease_names, section=sec, ex=ex, genes=genes)
             if res["ok"]:
                 kept[sec].append({"text": s, "grade": res["grade"], "sources": res["sources"]})
             else:
@@ -289,6 +343,6 @@ def explain(r, case, d, ex, trace=None):
     """Evidence pack, explanation (template unless a trace is given) and checked sentences for one disease."""
     pack = build_pack(r, case, d, ex)
     trace = trace or template_trace(pack)
-    kept, removed = check_trace(trace, pack, r, case, [r.db.names[d]], ex)
+    kept, removed = check_trace(trace, pack, r, case, [r.db.names[d]], ex, sorted(r.db.disease_genes.get(d, ())))
     return {"disease": d, "name": r.db.names[d], "pack": {k: v.__dict__ for k, v in pack.items()},
             "kept": kept, "removed": removed}
