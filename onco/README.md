@@ -107,8 +107,8 @@ chosen on the dev half of the parent repo's case-report notes, by syndrome-famil
 (`results/notes_tuning.md`):
 
 ```
-HOOFBEATS_PATH=../hoofbeats python -m onco notes                       # dev half -> results/notes_dev.md
-HOOFBEATS_PATH=../hoofbeats python -m onco notes --tune tumour_age pedigree
+python -m onco notes                       # dev half of data/cancer_sets -> results/notes_dev.md
+python -m onco notes --tune tumour_age pedigree
 ```
 
 On those 775 syndrome notes (dev), against the same engine without this evidence:
