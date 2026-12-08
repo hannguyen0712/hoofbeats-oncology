@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from .cases import load_phenopackets
+from . import part4
 from .cps import CPS, FLAG
 from .kb import AnnotationDB, Ontology
 from .ranker import Case, LRRanker, gold_rank, next_findings
@@ -75,7 +76,8 @@ class Engine:
             "panel": cps.panel(order), "panel_top_only": cps.panel(order, families=False),
             "combined": [{"id": d, "name": r.db.names[d], "cps": d in cps.diseases, "similar": similar(d)} for d in order[:k]],
             "ranker": [{"id": d, "name": r.db.names[d], "probability": p, "cps": d in cps.diseases,
-                        "evidence": r.evidence(bare, d, exclude)} for d, p in ranking.top(k)],
+                        "evidence": r.evidence(bare, d, exclude), "grounded": part4.explain(r, bare, d, exclude)["kept"]}
+                       for d, p in ranking.top(k)],
             "next_findings": [{"term": self.ont.name(t), "bits": b} for t, b in next_findings(r, ranking, bare, exclude)],
         }
         if c.genes:
@@ -110,7 +112,8 @@ def text(a: dict) -> str:
     L.append("\nRanker (probabilities and evidence):")
     for i, d in enumerate(a["ranker"][:5], 1):
         L.append(f"  {i}. {d['name']} ({d['id']}) {d['probability']:.1%}" + (" [CPS]" if d["cps"] else ""))
-        L += [f"       - {e}" for e in d["evidence"][:4]]
+        g = [s for sec in ("supports", "against") for s in d.get("grounded", {}).get(sec, [])]
+        L += [f"       - [{s['grade']}] {s['text']}" for s in g[:4]] if g else [f"       - {e}" for e in d["evidence"][:4]]
     if a["next_findings"]:
         L.append("\nMost informative findings to check: " + "; ".join(f"{x['term']} ({x['bits']:.2f} bits)" for x in a["next_findings"]))
     if "after_gene" in a:

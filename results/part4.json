@@ -1,0 +1,1328 @@
+{
+ "summary": {
+  "shown": 143,
+  "removed": 0,
+  "via": 38,
+  "leaked": 0,
+  "planted": 912,
+  "caught": 912
+ },
+ "planted_by_kind": {
+  "wrong frequency": [
+   143,
+   143
+  ],
+  "wrong LR": [
+   80,
+   80
+  ],
+  "broader term dropped": [
+   38,
+   38
+  ],
+  "risk wording": [
+   143,
+   143
+  ],
+  "certainty": [
+   143,
+   143
+  ],
+  "no citation": [
+   143,
+   143
+  ],
+  "unknown citation": [
+   143,
+   143
+  ],
+  "finding negated": [
+   79,
+   79
+  ]
+ },
+ "cases": [
+  {
+   "case": "example-child-1",
+   "disease": "OMIM:605373",
+   "name": "Paragangliomas 3",
+   "kept": {
+    "supports": [
+     {
+      "text": "Has 'Adrenocortical carcinoma'; Paragangliomas 3 shows 'Neoplasm of the adrenal gland', the broader HPO term it falls under, in ~50% of cases. LR 1018.98. [P1, K1]",
+      "grade": "Verified",
+      "sources": [
+       "database entry"
+      ]
+     },
+     {
+      "text": "Has 'Choroid plexus carcinoma'; Paragangliomas 3 shows 'Neoplasm of the nervous system', the broader HPO term it falls under, in ~86% of cases. LR 136.39. [P2, K2]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Hypertension'; Paragangliomas 3 shows this in ~50% of cases. LR 35.70. [P3, K3]",
+      "grade": "Verified",
+      "sources": [
+       "database entry"
+      ]
+     }
+    ],
+    "against": [],
+    "expected_but_missing": [
+     {
+      "text": "Paragangliomas 3 shows 'Paraganglioma' in ~86% of cases; the patient record does not mention this finding. [K4]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Paragangliomas 3 shows 'Adrenal pheochromocytoma' in ~50% of cases; the patient record does not mention this finding. [K5]",
+      "grade": "KB only",
+      "sources": [
+       "database entry"
+      ]
+     },
+     {
+      "text": "Paragangliomas 3 shows 'Chemodectoma' in ~50% of cases; the patient record does not mention this finding. [K6]",
+      "grade": "KB only",
+      "sources": [
+       "database entry"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  },
+  {
+   "case": "example-child-1",
+   "disease": "OMIM:168000",
+   "name": "Paragangliomas 1",
+   "kept": {
+    "supports": [
+     {
+      "text": "Has 'Adrenocortical carcinoma'; Paragangliomas 1 shows 'Neoplasm of the adrenal gland', the broader HPO term it falls under, in ~55% of cases. LR 1118.88. [P1, K1]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Choroid plexus carcinoma'; Paragangliomas 1 shows 'Neoplasm of the nervous system', the broader HPO term it falls under, in ~55% of cases. LR 87.36. [P2, K2]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Hypertension'; Paragangliomas 1 shows this in ~50% of cases. LR 35.70. [P3, K3]",
+      "grade": "Verified",
+      "sources": [
+       "database entry"
+      ]
+     }
+    ],
+    "against": [],
+    "expected_but_missing": [
+     {
+      "text": "Paragangliomas 1 shows 'Adrenal pheochromocytoma' in ~55% of cases; the patient record does not mention this finding. [K4]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Paragangliomas 1 shows 'Chemodectoma' in ~50% of cases; the patient record does not mention this finding. [K5]",
+      "grade": "KB only",
+      "sources": [
+       "database entry"
+      ]
+     },
+     {
+      "text": "Paragangliomas 1 shows 'Conductive hearing impairment' in ~50% of cases; the patient record does not mention this finding. [K6]",
+      "grade": "KB only",
+      "sources": [
+       "database entry"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  },
+  {
+   "case": "example-child-1",
+   "disease": "OMIM:115310",
+   "name": "Paragangliomas 4",
+   "kept": {
+    "supports": [
+     {
+      "text": "Has 'Adrenocortical carcinoma'; Paragangliomas 4 shows 'Neoplasm of the adrenal gland', the broader HPO term it falls under, in ~27% of cases. LR 555.81. [P1, K1]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Choroid plexus carcinoma'; Paragangliomas 4 shows 'Neoplasm of the nervous system', the broader HPO term it falls under, in ~55% of cases. LR 86.80. [P2, K2]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Hypertension'; Paragangliomas 4 shows this in ~50% of cases. LR 35.70. [P3, K3]",
+      "grade": "Verified",
+      "sources": [
+       "database entry"
+      ]
+     }
+    ],
+    "against": [],
+    "expected_but_missing": [
+     {
+      "text": "Paragangliomas 4 shows 'Extraadrenal pheochromocytoma' in ~55% of cases; the patient record does not mention this finding. [K4]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Paragangliomas 4 shows 'Chemodectoma' in ~50% of cases; the patient record does not mention this finding. [K5]",
+      "grade": "KB only",
+      "sources": [
+       "database entry"
+      ]
+     },
+     {
+      "text": "Paragangliomas 4 shows 'Cranial nerve paralysis' in ~50% of cases; the patient record does not mention this finding. [K6]",
+      "grade": "KB only",
+      "sources": [
+       "database entry"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  },
+  {
+   "case": "PMID_15200509_Case_report",
+   "disease": "OMIM:175200",
+   "name": "Peutz-Jeghers syndrome",
+   "kept": {
+    "supports": [
+     {
+      "text": "Has 'Labial melanotic macule'; Peutz-Jeghers syndrome shows this in ~93% of cases. LR 5512.74. [P2, K1]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Oral melanotic macule'; Peutz-Jeghers syndrome shows this in ~93% of cases. LR 5502.90. [P1, K2]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Hamartomatous polyposis'; Peutz-Jeghers syndrome shows this in ~67% of cases. LR 1228.23. [P3, K3]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     }
+    ],
+    "against": [],
+    "expected_but_missing": [
+     {
+      "text": "Peutz-Jeghers syndrome shows 'Abdominal pain' in ~75% of cases; the patient record does not mention this finding. [K4]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Peutz-Jeghers syndrome shows 'Intussusception' in ~75% of cases; the patient record does not mention this finding. [K5]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Peutz-Jeghers syndrome shows 'Bloody diarrhea' in ~67% of cases; the patient record does not mention this finding. [K6]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  },
+  {
+   "case": "PMID_15200509_Case_report",
+   "disease": "OMIM:160980",
+   "name": "Carney complex, type 1",
+   "kept": {
+    "supports": [
+     {
+      "text": "Has 'Labial melanotic macule'; Carney complex, type 1 shows 'Abnormal lip pigmentation', the broader HPO term it falls under, in ~67% of cases. LR 2687.62. [P2, K1]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Hamartomatous polyposis'; Carney complex, type 1 shows 'Digestive system neoplasm', the broader HPO term it falls under, in ~67% of cases. LR 90.27. [P3, K2]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Oral melanotic macule'; Carney complex, type 1 shows 'Abnormal oral cavity morphology', the broader HPO term it falls under, in ~67% of cases. LR 5.17. [P1, K3]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     }
+    ],
+    "against": [],
+    "expected_but_missing": [
+     {
+      "text": "Carney complex, type 1 shows 'Increased circulating cortisol level' in ~75% of cases; the patient record does not mention this finding. [K4]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Carney complex, type 1 shows 'Pigmented micronodular adrenocortical disease' in ~75% of cases; the patient record does not mention this finding. [K5]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Carney complex, type 1 shows 'Striae distensae' in ~75% of cases; the patient record does not mention this finding. [K6]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  },
+  {
+   "case": "PMID_15200509_Case_report",
+   "disease": "OMIM:613254",
+   "name": "Tuberous sclerosis-2",
+   "kept": {
+    "supports": [
+     {
+      "text": "Has 'Hamartomatous polyposis'; Tuberous sclerosis-2 shows 'Hamartoma', the broader HPO term it falls under, in ~92% of cases. LR 309.95. [P3, K1]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Oral melanotic macule'; Tuberous sclerosis-2 shows 'Abnormal oral mucosa morphology', the broader HPO term it falls under, in ~67% of cases. LR 42.60. [P1, K2]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Labial melanotic macule'; Tuberous sclerosis-2 shows 'Abnormal oral cavity morphology', the broader HPO term it falls under, in ~67% of cases. LR 5.17. [P2, K3]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     }
+    ],
+    "against": [],
+    "expected_but_missing": [
+     {
+      "text": "Tuberous sclerosis-2 shows 'Seizure' in ~98% of cases; the patient record does not mention this finding. [K4]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Tuberous sclerosis-2 shows 'Hypomelanotic macule' in ~94% of cases; the patient record does not mention this finding. [K5]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Tuberous sclerosis-2 shows 'Subependymal nodules' in ~92% of cases; the patient record does not mention this finding. [K6]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  },
+  {
+   "case": "PMID_24331334_DM_patient",
+   "disease": "OMIM:160980",
+   "name": "Carney complex, type 1",
+   "kept": {
+    "supports": [
+     {
+      "text": "Has 'Pheochromocytoma'; Carney complex, type 1 shows this in ~50% of cases. LR 688.24. [P3, K1]",
+      "grade": "Verified",
+      "sources": [
+       "database entry"
+      ]
+     },
+     {
+      "text": "Has 'Thyroid nodule'; Carney complex, type 1 shows 'Abnormal thyroid morphology', the broader HPO term it falls under, in ~50% of cases. LR 104.15. [P1, K2]",
+      "grade": "Verified",
+      "sources": [
+       "database entry"
+      ]
+     },
+     {
+      "text": "Has 'Hypertensive crisis'; Carney complex, type 1 shows 'Hypertension', the broader HPO term it falls under, in ~67% of cases. LR 47.60. [P4, K3]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Elevated circulating calcitonin concentration'; Carney complex, type 1 shows 'Abnormal circulating hormone concentration', the broader HPO term it falls under, in ~75% of cases. LR 31.93. [P2, K4]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     }
+    ],
+    "against": [],
+    "expected_but_missing": [
+     {
+      "text": "Carney complex, type 1 shows 'Increased circulating cortisol level' in ~75% of cases; the patient record does not mention this finding. [K5]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Carney complex, type 1 shows 'Pigmented micronodular adrenocortical disease' in ~75% of cases; the patient record does not mention this finding. [K6]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Carney complex, type 1 shows 'Striae distensae' in ~75% of cases; the patient record does not mention this finding. [K7]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  },
+  {
+   "case": "PMID_24331334_DM_patient",
+   "disease": "OMIM:171400",
+   "name": "Multiple endocrine neoplasia IIA",
+   "kept": {
+    "supports": [
+     {
+      "text": "Has 'Elevated circulating calcitonin concentration'; Multiple endocrine neoplasia IIA shows 'Abnormal circulating hormone concentration', the broader HPO term it falls under, in ~50% of cases. LR 21.28. [P2, K1]",
+      "grade": "Verified",
+      "sources": [
+       "database entry"
+      ]
+     },
+     {
+      "text": "Has 'Hypertensive crisis'; Multiple endocrine neoplasia IIA shows 'Hypertension', the broader HPO term it falls under, in ~25% of cases. LR 17.85. [P4, K2]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     }
+    ],
+    "against": [],
+    "expected_but_missing": [
+     {
+      "text": "Multiple endocrine neoplasia IIA shows 'Elevated urinary epinephrine level' in ~74% of cases; the patient record does not mention this finding. [K3]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Multiple endocrine neoplasia IIA shows 'Elevated urinary norepinephrine level' in ~58% of cases; the patient record does not mention this finding. [K4]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Multiple endocrine neoplasia IIA shows 'Elevated urinary vanillylmandelic acid' in ~58% of cases; the patient record does not mention this finding. [K5]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  },
+  {
+   "case": "PMID_24331334_DM_patient",
+   "disease": "OMIM:605373",
+   "name": "Paragangliomas 3",
+   "kept": {
+    "supports": [
+     {
+      "text": "Has 'Pheochromocytoma'; Paragangliomas 3 shows this in ~50% of cases. LR 688.24. [P3, K1]",
+      "grade": "Verified",
+      "sources": [
+       "database entry"
+      ]
+     },
+     {
+      "text": "Has 'Hypertensive crisis'; Paragangliomas 3 shows 'Hypertension', the broader HPO term it falls under, in ~50% of cases. LR 35.70. [P4, K2]",
+      "grade": "Verified",
+      "sources": [
+       "database entry"
+      ]
+     },
+     {
+      "text": "Has 'Elevated circulating calcitonin concentration'; Paragangliomas 3 shows 'Abnormal circulating hormone concentration', the broader HPO term it falls under, in ~50% of cases. LR 21.28. [P2, K3]",
+      "grade": "Verified",
+      "sources": [
+       "database entry"
+      ]
+     },
+     {
+      "text": "Has 'Thyroid nodule'; Paragangliomas 3 shows 'Abnormality of the endocrine system', the broader HPO term it falls under, in ~86% of cases. LR 12.77. [P1, K4]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     }
+    ],
+    "against": [],
+    "expected_but_missing": [
+     {
+      "text": "Paragangliomas 3 shows 'Paraganglioma' in ~86% of cases; the patient record does not mention this finding. [K5]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Paragangliomas 3 shows 'Chemodectoma' in ~50% of cases; the patient record does not mention this finding. [K6]",
+      "grade": "KB only",
+      "sources": [
+       "database entry"
+      ]
+     },
+     {
+      "text": "Paragangliomas 3 shows 'Cranial nerve paralysis' in ~50% of cases; the patient record does not mention this finding. [K7]",
+      "grade": "KB only",
+      "sources": [
+       "database entry"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  },
+  {
+   "case": "PMID_30891318_case",
+   "disease": "OMIM:277700",
+   "name": "Werner syndrome",
+   "kept": {
+    "supports": [],
+    "against": [],
+    "expected_but_missing": [
+     {
+      "text": "Werner syndrome shows 'Osteoporosis' in ~92% of cases; the patient record does not mention this finding. [K1]",
+      "grade": "KB only",
+      "sources": [
+       "database entry",
+       "paper"
+      ]
+     },
+     {
+      "text": "Werner syndrome shows 'Alopecia of scalp' in ~67% of cases; the patient record does not mention this finding. [K2]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Werner syndrome shows 'Bird-like facies' in ~67% of cases; the patient record does not mention this finding. [K3]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  },
+  {
+   "case": "PMID_30891318_case",
+   "disease": "OMIM:151660",
+   "name": "Lipodystrophy, familial partial, type 2",
+   "kept": {
+    "supports": [
+     {
+      "text": "Has 'Elevated hemoglobin A1c'; Lipodystrophy, familial partial, type 2 shows this in ~71% of cases. LR 407.38. [P11, K1]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Hyperglycemia'; Lipodystrophy, familial partial, type 2 shows this in ~82% of cases. LR 282.12. [P14, K2]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Progeroid facial appearance'; Lipodystrophy, familial partial, type 2 shows this in ~27% of cases. LR 178.43. [P6, K3]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Hypertriglyceridemia'; Lipodystrophy, familial partial, type 2 shows this in ~67% of cases. LR 114.04. [P12, K4]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Achilles tendon calcification'; Lipodystrophy, familial partial, type 2 shows 'Abnormal Achilles tendon morphology', the broader HPO term it falls under, in ~25% of cases. LR 81.28. [P5, K5]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Diabetes mellitus'; Lipodystrophy, familial partial, type 2 shows this in ~80% of cases. LR 67.55. [P7, K6]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     }
+    ],
+    "against": [],
+    "expected_but_missing": [
+     {
+      "text": "Lipodystrophy, familial partial, type 2 shows 'Lipodystrophy' in ~99% of cases; the patient record does not mention this finding. [K7]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Lipodystrophy, familial partial, type 2 shows 'Loss of subcutaneous adipose tissue in limbs' in ~99% of cases; the patient record does not mention this finding. [K8]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Lipodystrophy, familial partial, type 2 shows 'Loss of truncal subcutaneous adipose tissue' in ~93% of cases; the patient record does not mention this finding. [K9]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  },
+  {
+   "case": "PMID_30891318_case",
+   "disease": "OMIM:620683",
+   "name": "Lipodystrophy, familial partial, type 9",
+   "kept": {
+    "supports": [
+     {
+      "text": "Has 'Elevated hemoglobin A1c'; Lipodystrophy, familial partial, type 9 shows this in ~89% of cases. LR 506.96. [P11, K1]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Hyperglycemia'; Lipodystrophy, familial partial, type 9 shows this in ~89% of cases. LR 306.51. [P14, K2]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Achilles tendon calcification'; Lipodystrophy, familial partial, type 9 shows 'Abnormal Achilles tendon morphology', the broader HPO term it falls under, in ~44% of cases. LR 144.49. [P5, K3]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Hypertriglyceridemia'; Lipodystrophy, familial partial, type 9 shows this in ~67% of cases. LR 114.04. [P12, K4]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Diabetes mellitus'; Lipodystrophy, familial partial, type 9 shows this in ~89% of cases. LR 75.05. [P7, K5]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Convex nasal ridge'; Lipodystrophy, familial partial, type 9 shows this in ~22% of cases. LR 42.24. [P4, K6]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     }
+    ],
+    "against": [],
+    "expected_but_missing": [
+     {
+      "text": "Lipodystrophy, familial partial, type 9 shows 'Hepatic steatosis' in ~89% of cases; the patient record does not mention this finding. [K7]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Lipodystrophy, familial partial, type 9 shows 'Skeletal muscle hypertrophy' in ~89% of cases; the patient record does not mention this finding. [K8]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Lipodystrophy, familial partial, type 9 shows 'Demyelinating peripheral neuropathy' in ~86% of cases; the patient record does not mention this finding. [K9]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  },
+  {
+   "case": "PMID_22701786_proband",
+   "disease": "OMIM:609053",
+   "name": "Fanconi anemia, complementation group I",
+   "kept": {
+    "supports": [
+     {
+      "text": "Has 'Chromosomal breakage induced by crosslinking agents'; Fanconi anemia, complementation group I shows this in ~92% of cases. LR 736.76. [P1, K1]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Bone marrow hypocellularity'; Fanconi anemia, complementation group I shows this in ~89% of cases. LR 208.54. [P5, K2]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Cafe-au-lait spot'; Fanconi anemia, complementation group I shows this in ~80% of cases. LR 129.95. [P3, K3]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Triangular face'; Fanconi anemia, complementation group I shows this in ~80% of cases. LR 75.63. [P7, K4]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Ventricular septal defect'; Fanconi anemia, complementation group I shows this in ~80% of cases. LR 38.54. [P4, K5]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Intrauterine growth retardation'; Fanconi anemia, complementation group I shows this in ~50% of cases. LR 17.43. [P6, K6]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     }
+    ],
+    "against": [],
+    "expected_but_missing": [
+     {
+      "text": "Fanconi anemia, complementation group I shows 'Absent septum pellucidum' in ~86% of cases; the patient record does not mention this finding. [K7]",
+      "grade": "KB only",
+      "sources": [
+       "database entry",
+       "paper"
+      ]
+     },
+     {
+      "text": "Fanconi anemia, complementation group I shows 'Hearing impairment' in ~80% of cases; the patient record does not mention this finding. [K8]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Fanconi anemia, complementation group I shows 'Hypothyroidism' in ~80% of cases; the patient record does not mention this finding. [K9]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  },
+  {
+   "case": "PMID_22701786_proband",
+   "disease": "OMIM:603467",
+   "name": "Fanconi anemia, complementation group F",
+   "kept": {
+    "supports": [
+     {
+      "text": "Has 'Chromosomal breakage induced by crosslinking agents'; Fanconi anemia, complementation group F shows this in ~67% of cases. LR 535.82. [P1, K1]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Bone marrow hypocellularity'; Fanconi anemia, complementation group F shows this in ~67% of cases. LR 156.40. [P5, K2]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Cafe-au-lait spot'; Fanconi anemia, complementation group F shows this in ~80% of cases. LR 129.95. [P3, K3]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Intrauterine growth retardation'; Fanconi anemia, complementation group F shows this in ~40% of cases. LR 13.95. [P6, K4]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Ventricular septal defect'; Fanconi anemia, complementation group F shows 'Abnormal cardiac septum morphology', the broader HPO term it falls under, in ~40% of cases. LR 10.92. [P4, K5]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Short stature'; Fanconi anemia, complementation group F shows this in ~67% of cases. LR 7.66. [P2, K6]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     }
+    ],
+    "against": [],
+    "expected_but_missing": [
+     {
+      "text": "Fanconi anemia, complementation group F shows 'Anemia' in ~67% of cases; the patient record does not mention this finding. [K7]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Fanconi anemia, complementation group F shows 'Decreased total leukocyte count' in ~67% of cases; the patient record does not mention this finding. [K8]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Fanconi anemia, complementation group F shows 'Failure to thrive' in ~67% of cases; the patient record does not mention this finding. [K9]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  },
+  {
+   "case": "PMID_22701786_proband",
+   "disease": "OMIM:610832",
+   "name": "Fanconi anemia, complementation group N",
+   "kept": {
+    "supports": [
+     {
+      "text": "Has 'Chromosomal breakage induced by crosslinking agents'; Fanconi anemia, complementation group N shows this in ~75% of cases. LR 602.80. [P1, K1]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Cafe-au-lait spot'; Fanconi anemia, complementation group N shows this in ~92% of cases. LR 149.94. [P3, K2]",
+      "grade": "Verified",
+      "sources": [
+       "database entry",
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Bone marrow hypocellularity'; Fanconi anemia, complementation group N shows 'Abnormality of multiple cell lineages in the bone marrow', the broader HPO term it falls under, in ~92% of cases. LR 92.54. [P5, K3]",
+      "grade": "Verified",
+      "sources": [
+       "database entry",
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Ventricular septal defect'; Fanconi anemia, complementation group N shows this in ~22% of cases. LR 10.71. [P4, K4]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Short stature'; Fanconi anemia, complementation group N shows 'Growth delay', the broader HPO term it falls under, in ~89% of cases. LR 7.17. [P2, K5]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Intrauterine growth retardation'; Fanconi anemia, complementation group N shows 'Growth delay', the broader HPO term it falls under, in ~89% of cases. LR 7.17. [P6, K6]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     }
+    ],
+    "against": [],
+    "expected_but_missing": [
+     {
+      "text": "Fanconi anemia, complementation group N shows 'Aplastic anemia' in ~92% of cases; the patient record does not mention this finding. [K7]",
+      "grade": "KB only",
+      "sources": [
+       "database entry",
+       "paper"
+      ]
+     },
+     {
+      "text": "Fanconi anemia, complementation group N shows 'Epicanthus' in ~92% of cases; the patient record does not mention this finding. [K8]",
+      "grade": "KB only",
+      "sources": [
+       "database entry",
+       "paper"
+      ]
+     },
+     {
+      "text": "Fanconi anemia, complementation group N shows 'Hypertelorism' in ~92% of cases; the patient record does not mention this finding. [K9]",
+      "grade": "KB only",
+      "sources": [
+       "database entry",
+       "paper"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  },
+  {
+   "case": "PMID_29196670_Patient_7",
+   "disease": "OMIM:619908",
+   "name": "Neurodevelopmental disorder with language delay and seizure",
+   "kept": {
+    "supports": [
+     {
+      "text": "Has 'Cortical tubers'; Neurodevelopmental disorder with language delay and seizure shows 'Cerebral hamartoma', the broader HPO term it falls under, in ~40% of cases. LR 414.00. [P1, K1]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Autistic behavior'; Neurodevelopmental disorder with language delay and seizure shows this in ~75% of cases. LR 31.09. [P2, K2]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Seizure'; Neurodevelopmental disorder with language delay and seizure shows this in ~86% of cases. LR 7.32. [P3, K3]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     }
+    ],
+    "against": [
+     {
+      "text": "Lacks 'Intellectual disability', which Neurodevelopmental disorder with language delay and seizure shows in ~83% of cases. LR 0.44. [P8, K4]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     }
+    ],
+    "expected_but_missing": [
+     {
+      "text": "Neurodevelopmental disorder with language delay and seizure shows 'Delayed speech and language development' in ~86% of cases; the patient record does not mention this finding. [K5]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Neurodevelopmental disorder with language delay and seizure shows 'Global developmental delay' in ~86% of cases; the patient record does not mention this finding. [K6]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Neurodevelopmental disorder with language delay and seizure shows 'Attention deficit hyperactivity disorder' in ~75% of cases; the patient record does not mention this finding. [K7]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  },
+  {
+   "case": "PMID_29196670_Patient_7",
+   "disease": "OMIM:621302",
+   "name": "Neurodevelopmental disorder with seizures and joint laxity",
+   "kept": {
+    "supports": [
+     {
+      "text": "Has 'Cortical tubers'; Neurodevelopmental disorder with seizures and joint laxity shows 'Neoplasm of the central nervous system', the broader HPO term it falls under, in ~67% of cases. LR 150.76. [P1, K1]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Autistic behavior'; Neurodevelopmental disorder with seizures and joint laxity shows this in ~75% of cases. LR 31.09. [P2, K2]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Seizure'; Neurodevelopmental disorder with seizures and joint laxity shows this in ~75% of cases. LR 6.41. [P3, K3]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     }
+    ],
+    "against": [],
+    "expected_but_missing": [
+     {
+      "text": "Neurodevelopmental disorder with seizures and joint laxity shows 'Delayed ability to walk' in ~88% of cases; the patient record does not mention this finding. [K4]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Neurodevelopmental disorder with seizures and joint laxity shows 'Delayed ability to sit' in ~86% of cases; the patient record does not mention this finding. [K5]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Neurodevelopmental disorder with seizures and joint laxity shows 'Delayed speech and language development' in ~83% of cases; the patient record does not mention this finding. [K6]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  },
+  {
+   "case": "PMID_29196670_Patient_7",
+   "disease": "OMIM:613254",
+   "name": "Tuberous sclerosis-2",
+   "kept": {
+    "supports": [],
+    "against": [],
+    "expected_but_missing": [
+     {
+      "text": "Tuberous sclerosis-2 shows 'Absence of renal corticomedullary differentiation' in ~67% of cases; the patient record does not mention this finding. [K1]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Tuberous sclerosis-2 shows 'Dental enamel pits' in ~67% of cases; the patient record does not mention this finding. [K2]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Tuberous sclerosis-2 shows 'Gingival fibromatosis' in ~67% of cases; the patient record does not mention this finding. [K3]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  },
+  {
+   "case": "PMID_15031030_Family_230_individual_II_2",
+   "disease": "OMIM:175200",
+   "name": "Peutz-Jeghers syndrome",
+   "kept": {
+    "supports": [
+     {
+      "text": "Has 'Juvenile gastrointestinal polyposis'; Peutz-Jeghers syndrome shows 'Hamartomatous polyposis', the broader HPO term it falls under, in ~67% of cases. LR 1228.23. [P4, K1]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Juvenile colonic polyposis'; Peutz-Jeghers syndrome shows 'Hamartomatous polyposis', the broader HPO term it falls under, in ~67% of cases. LR 1228.23. [P5, K2]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Epistaxis'; Peutz-Jeghers syndrome shows 'Abnormal bleeding', the broader HPO term it falls under, in ~67% of cases. LR 29.92. [P2, K3]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Anemia'; Peutz-Jeghers syndrome shows this in ~50% of cases. LR 14.66. [P1, K4]",
+      "grade": "Verified",
+      "sources": [
+       "database entry"
+      ]
+     },
+     {
+      "text": "Has 'Telangiectasia'; Peutz-Jeghers syndrome shows 'Abnormal skin morphology', the broader HPO term it falls under, in ~67% of cases. LR 5.19. [P3, K5]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     }
+    ],
+    "against": [],
+    "expected_but_missing": [
+     {
+      "text": "Peutz-Jeghers syndrome shows 'Labial melanotic macule' in ~93% of cases; the patient record does not mention this finding. [K6]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Peutz-Jeghers syndrome shows 'Oral melanotic macule' in ~93% of cases; the patient record does not mention this finding. [K7]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Peutz-Jeghers syndrome shows 'Abdominal pain' in ~75% of cases; the patient record does not mention this finding. [K8]",
+      "grade": "KB only",
+      "sources": [
+       "paper"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  },
+  {
+   "case": "PMID_15031030_Family_230_individual_II_2",
+   "disease": "OMIM:175500",
+   "name": "Polyposis, skin pigmentation, alopecia, and fingernail changes",
+   "kept": {
+    "supports": [
+     {
+      "text": "Has 'Juvenile gastrointestinal polyposis'; Polyposis, skin pigmentation, alopecia, and fingernail changes shows 'Hamartomatous polyposis', the broader HPO term it falls under, in ~50% of cases. LR 921.17. [P4, K1]",
+      "grade": "Verified",
+      "sources": [
+       "database entry"
+      ]
+     },
+     {
+      "text": "Has 'Juvenile colonic polyposis'; Polyposis, skin pigmentation, alopecia, and fingernail changes shows 'Hamartomatous polyposis', the broader HPO term it falls under, in ~50% of cases. LR 921.17. [P5, K2]",
+      "grade": "Verified",
+      "sources": [
+       "database entry"
+      ]
+     },
+     {
+      "text": "Has 'Epistaxis'; Polyposis, skin pigmentation, alopecia, and fingernail changes shows 'Abnormal bleeding', the broader HPO term it falls under, in ~50% of cases. LR 22.44. [P2, K3]",
+      "grade": "Verified",
+      "sources": [
+       "database entry"
+      ]
+     },
+     {
+      "text": "Has 'Anemia'; Polyposis, skin pigmentation, alopecia, and fingernail changes shows this in ~50% of cases. LR 14.66. [P1, K4]",
+      "grade": "Verified",
+      "sources": [
+       "database entry"
+      ]
+     },
+     {
+      "text": "Has 'Telangiectasia'; Polyposis, skin pigmentation, alopecia, and fingernail changes shows 'Abnormal skin morphology', the broader HPO term it falls under, in ~50% of cases. LR 3.89. [P3, K5]",
+      "grade": "Verified",
+      "sources": [
+       "database entry"
+      ]
+     }
+    ],
+    "against": [],
+    "expected_but_missing": [
+     {
+      "text": "Polyposis, skin pigmentation, alopecia, and fingernail changes shows 'Abdominal pain' in ~50% of cases; the patient record does not mention this finding. [K6]",
+      "grade": "KB only",
+      "sources": [
+       "database entry"
+      ]
+     },
+     {
+      "text": "Polyposis, skin pigmentation, alopecia, and fingernail changes shows 'Alopecia' in ~50% of cases; the patient record does not mention this finding. [K7]",
+      "grade": "KB only",
+      "sources": [
+       "database entry"
+      ]
+     },
+     {
+      "text": "Polyposis, skin pigmentation, alopecia, and fingernail changes shows 'Anorexia' in ~50% of cases; the patient record does not mention this finding. [K8]",
+      "grade": "KB only",
+      "sources": [
+       "database entry"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  },
+  {
+   "case": "PMID_15031030_Family_230_individual_II_2",
+   "disease": "OMIM:600376",
+   "name": "Telangiectasia, hereditary hemorrhagic, type 2",
+   "kept": {
+    "supports": [
+     {
+      "text": "Has 'Epistaxis'; Telangiectasia, hereditary hemorrhagic, type 2 shows this in ~92% of cases. LR 186.73. [P2, K1]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Telangiectasia'; Telangiectasia, hereditary hemorrhagic, type 2 shows this in ~75% of cases. LR 146.48. [P3, K2]",
+      "grade": "Verified",
+      "sources": [
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Juvenile gastrointestinal polyposis'; Telangiectasia, hereditary hemorrhagic, type 2 shows 'Abnormal gastrointestinal tract morphology', the broader HPO term it falls under, in ~59% of cases. LR 17.60. [P4, K3]",
+      "grade": "Verified",
+      "sources": [
+       "database entry",
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Juvenile colonic polyposis'; Telangiectasia, hereditary hemorrhagic, type 2 shows 'Abnormal gastrointestinal tract morphology', the broader HPO term it falls under, in ~59% of cases. LR 17.60. [P5, K4]",
+      "grade": "Verified",
+      "sources": [
+       "database entry",
+       "paper"
+      ]
+     },
+     {
+      "text": "Has 'Anemia'; Telangiectasia, hereditary hemorrhagic, type 2 shows this in ~50% of cases. LR 14.66. [P1, K5]",
+      "grade": "Verified",
+      "sources": [
+       "database entry"
+      ]
+     }
+    ],
+    "against": [],
+    "expected_but_missing": [
+     {
+      "text": "Telangiectasia, hereditary hemorrhagic, type 2 shows 'Brain abscess' in ~50% of cases; the patient record does not mention this finding. [K6]",
+      "grade": "KB only",
+      "sources": [
+       "database entry"
+      ]
+     },
+     {
+      "text": "Telangiectasia, hereditary hemorrhagic, type 2 shows 'Cerebral arteriovenous malformation' in ~50% of cases; the patient record does not mention this finding. [K7]",
+      "grade": "KB only",
+      "sources": [
+       "database entry"
+      ]
+     },
+     {
+      "text": "Telangiectasia, hereditary hemorrhagic, type 2 shows 'Cerebral hemorrhage' in ~50% of cases; the patient record does not mention this finding. [K8]",
+      "grade": "KB only",
+      "sources": [
+       "database entry"
+      ]
+     }
+    ]
+   },
+   "removed": []
+  }
+ ]
+}
