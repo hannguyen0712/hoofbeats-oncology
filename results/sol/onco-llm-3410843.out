@@ -1,0 +1,42 @@
+env ok
+name, memory.total [MiB]
+NVIDIA A100-SXM4-80GB, 81920 MiB
+[sol] vLLM ready: Qwen/Qwen2.5-7B-Instruct on http://127.0.0.1:34723
+[kb] HPO hp/releases/2026-09-01, annotations 2026-09-02: 8465 diseases, 304 cancer predisposition syndromes, 10345 published patients
+PMID_21533187_family_H: #1 Metachondromatosis | written 4, removed 0
+PMID_21533187_family_H: #2 Mosaic variegated aneuploidy syndrome 7 with inflammation and tumor predisposition | written 5, removed 0
+PMID_21533187_family_B: #1 Metachondromatosis | written 4, removed 0
+PMID_21533187_family_B: #2 Mosaic variegated aneuploidy syndrome 7 with inflammation and tumor predisposition | written 5, removed 0
+PMID_21533187_family_A: #1 Metachondromatosis | written 4, removed 0
+PMID_21533187_family_A: #2 Mosaic variegated aneuploidy syndrome 7 with inflammation and tumor predisposition | written 5, removed 0
+PMID_15031030_Family_153_individual_III_2: #1 Telangiectasia, hereditary hemorrhagic, type 2 | written 9, removed 0
+PMID_15031030_Family_153_individual_III_2: #2 Telangiectasia, hereditary hemorrhagic, type 1 | written 0, removed 0
+PMID_15031030_Family_211_individual_II_4: #1 Telangiectasia, hereditary hemorrhagic, type 2 | written 9, removed 0
+PMID_15031030_Family_211_individual_II_4: #2 Telangiectasia, hereditary hemorrhagic, type 1 | written 9, removed 0
+PMID_15031030_Family_211_individual_I_2: #1 Telangiectasia, hereditary hemorrhagic, type 2 | written 7, removed 0
+PMID_15031030_Family_211_individual_I_2: #2 Telangiectasia, hereditary hemorrhagic, type 1 | written 7, removed 0
+PMID_29196670_Patient_4: #1 Tuberous sclerosis-2 | written 9, removed 0
+PMID_29196670_Patient_4: #2 Tuberous sclerosis-1 | written 9, removed 4
+PMID_17056636_Patient_No_4: #1 Cardiofaciocutaneous syndrome 1 | written 11, removed 3
+PMID_17056636_Patient_No_4: #2 Noonan syndrome 7 | written 9, removed 0
+PMID_17056636_Patient_No_6: #1 Cardiofaciocutaneous syndrome 1 | written 9, removed 0
+PMID_17056636_Patient_No_6: #2 Noonan syndrome-like with loose anagen hair 1 | written 9, removed 0
+PMID_17056636_Patient_No_7: #1 Noonan syndrome 2 | written 9, removed 0
+PMID_17056636_Patient_No_7: #2 Noonan syndrome-like with loose anagen hair 1 | written 9, removed 0
+PMID_29196670_Patient_19: #1 Tuberous sclerosis-2 | written 7, removed 1
+PMID_29196670_Patient_19: #2 Neurofibromatosis, type 1 | written 6, removed 0
+PMID_29196670_Patient_11: #1 Tuberous sclerosis-2 | written 7, removed 0
+PMID_29196670_Patient_11: #2 Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1 | written 7, removed 0
+PMID_29196670_Patient_1: #1 Tuberous sclerosis-2 | written 9, removed 0
+PMID_29196670_Patient_1: #2 Tuberous sclerosis-1 | written 10, removed 8
+PMID_31449058_Patient_2: #1 Immunodeficiency 133 with ectodermal dysplasia with or without peripheral neuropathy | written 9, removed 0
+PMID_31449058_Patient_2: #2 Immunodeficiency 124, severe combined | written 14, removed 5
+PMID_40244696_Subject_D: #1 Hemifacial microsomia | written 7, removed 0
+PMID_40244696_Subject_D: #2 Chromosome 1p36 deletion syndrome | written 7, removed 1
+PMID_40244696_Subject_A: #1 Kabuki syndrome 1 | written 9, removed 1
+PMID_40244696_Subject_A: #2 Charge syndrome | written 9, removed 0
+
+model Qwen/Qwen2.5-7B-Instruct | prompt v3 | fresh set | 16 cases, 32 explanations in 126s | no usable reply: 1
+sentences written 243, kept 220, removed 23 (9.5%)
+removed by check: {'V3': 22, 'V5': 1}
+wrote /scratch/abhure1/hoofbeats-oncology/results/llm_onco/fresh_Qwen-Qwen2.5-7B-Instruct_v3.jsonl and /scratch/abhure1/hoofbeats-oncology/results/llm_onco/fresh_Qwen-Qwen2.5-7B-Instruct_v3_labels.csv
