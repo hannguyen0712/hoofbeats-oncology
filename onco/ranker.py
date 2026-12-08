@@ -163,7 +163,7 @@ class LRRanker:
             ts = [u for u in dict.fromkeys(map(self.ont.resolve, x.get("terms", ()))) if u]
             if ts:
                 out.append({"relative": x.get("relative", ""), "degree": x.get("degree"), "sibling": bool(x.get("sibling")),
-                            "terms": ts, "age": x.get("age")})
+                            "terms": ts, "age": x.get("age"), "side": x.get("side", ""), "sex": x.get("sex", "")})
         return out
 
     def _modes(self, d: str) -> set[str]:

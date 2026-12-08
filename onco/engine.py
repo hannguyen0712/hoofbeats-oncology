@@ -10,6 +10,7 @@ import numpy as np
 from .cases import load_phenopackets
 from . import part4
 from . import family as fh
+from . import predisposition as pr
 from .cps import CPS, FLAG
 from .markers import GENES as MARKER_GENES
 from .kb import AnnotationDB, Ontology
@@ -82,10 +83,13 @@ class Engine:
         near = self.library.nearest(bare)
         pos = {d: i for i, d in enumerate(order, 1)}
         tum = set(cps.tumours(c))
-        rel, marks = r.relatives(c), c.meta.get("markers") or []
+        rel, marks = pr.with_side(r.relatives(c)), c.meta.get("markers") or []
         age = re.search(r"\d+(?:\.\d+)?", str(c.meta.get("age") or ""))
-        rules = fh.rules(self.ont, cps.tumours(c), rel, float(age.group()) if age else None) if rel else []
-        extra = {g for x in rules for g in x["genes"]} | {g for m in marks for f in m["families"] for g in MARKER_GENES.get(f, [])}
+        age = float(age.group()) if age else None
+        rules = fh.rules(self.ont, cps.tumours(c), rel, age) if rel else []
+        whole = pr.patient_rules(self.ont, r.terms(c), cps.tumours(c), age, c.meta.get("text") or "", rel)
+        extra = {g for x in rules + whole for g in x["genes"]} | {g for m in marks for f in m["families"]
+                                                                  for g in MARKER_GENES.get(f, [])}
 
         def similar(d):
             return near.get(self.rc.d_index[d])
@@ -104,13 +108,13 @@ class Engine:
         groups = cps.grouped(order)
         out = {
             "case": c.case_id, "papers": c.papers,
-            "meta": {k: v for k, v in c.meta.items() if k not in ("quotes", "relatives", "markers") and v not in ([], "", None)},
+            "meta": {k: v for k, v in c.meta.items() if k not in ("quotes", "relatives", "markers", "text") and v not in ([], "", None)},
             "genes": c.genes, "relatives": [dict(x, terms=[self.ont.name(t) for t in x["terms"]]) for x in rel],
             "truth": [{"id": t, "name": r.db.names.get(t, t)} for t in c.truth],
             "present": [{"id": t, "term": self.ont.name(t), "tumour": t in tum} for t in r.terms(c)],
             "absent": [{"id": t, "term": self.ont.name(t)} for t in r.terms(c, absent=True)],
-            "flag": {"share": share, "refer": share >= FLAG or bool(rules or marks), "threshold": FLAG,
-                     "rules": rules, "markers": marks},
+            "flag": {"share": share, "refer": share >= FLAG or bool(rules or marks or whole), "threshold": FLAG,
+                     "rules": rules, "markers": marks, "patient_rules": whole},
             "syndromes": [family(g) for g in groups[:5]],
             "syndromes_only": [family(g) for g in groups[:10]],
             "n_diseases": len(r.diseases), "n_syndromes": len(cps.diseases),
@@ -149,6 +153,8 @@ def text(a: dict) -> str:
              + ("GERMLINE REVIEW SUGGESTED" if f["refer"] else "below the referral threshold") + f" ({f['threshold']:.1%})")
     for x in f.get("rules", []):
         L.append(f"  Family history criterion met: {x['rule']}: {x['reason']} ({', '.join(x['genes'])})")
+    for x in f.get("patient_rules", []):
+        L.append(f"  Whole-patient criterion met: {x['rule']}: {x['reason']}" + (f" ({', '.join(x['genes'])})" if x["genes"] else ""))
     for m in f.get("markers", []):
         L.append(f"  Tumour result: {m['marker']} ({', '.join(m['families'])}; about {m['p']:.0%} germline in {m['context']}): "
                  f"\"{m['evidence']}\"")

@@ -12,6 +12,7 @@ import streamlit as st
 
 from onco.cases import HPO_RELEASE, STORE_RELEASE, download, from_profile
 from onco.engine import Engine, text as summary
+from onco.predisposition import relatives_from_text
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("ONCO_DATA", ROOT / "data"))
@@ -188,20 +189,22 @@ def analyse(spec_json: str) -> dict:
         got = case_from_text(spec["note"], obo=str(DATA / "kb" / "hp.obo"))
         present += got.present
         absent += got.absent
-        family += [t for x in got.meta["relatives"] for t in x["terms"]]
+        family += [t for x in got.meta["relatives"] if not x["relative"] for t in x["terms"]]
         quotes, read = got.meta["quotes"], True
+    named = [] if spec["family"] else relatives_from_text(spec["note"])
     drop = set(spec["dropped"])
     keep = lambda xs: [t for t in dict.fromkeys(xs) if t not in drop]
     prof = {"id": spec["case_id"], "age": str(spec["age"] or ""), "sex": spec["sex"], "present": keep(present),
             "absent": [t for t in keep(absent) if t not in present], "genes": spec["genes"], "truth": spec["truth"],
             "papers": spec["papers"], "family_history": spec["family"], "notes": spec["note"]}
     c = from_profile({k: v for k, v in prof.items() if v not in ("", None)}, e.ont, spec["case_id"])
-    fam = keep(family)
+    c.meta["relatives"] = c.meta["relatives"] + named
+    fam = [] if named else keep(family)
     if fam:
         c.meta["relatives"] = c.meta["relatives"] + [{"relative": "", "degree": None, "sibling": False, "terms": fam, "age": None}]
         c.meta["family_findings"] = [e.ont.name(t) for t in fam]
     a = e.assess(c)
-    a["read"] = {"note_read": read, "reader": note_reader(), "quotes": quotes, "dropped": sorted(drop),
+    a["read"] = {"note_read": read, "reader": note_reader(), "quotes": quotes, "dropped": sorted(drop), "named": named,
                  "family_terms": [{"id": t, "term": e.ont.name(t)} for t in fam]}
     a["summary"] = summary(a)
     return a
@@ -488,6 +491,15 @@ def oncology_card(a):
                         + "</ul><div class='muted' style='font-size:0.85rem'>Approximations without a pedigree "
                           "(generations and sides of the family are not checked). Meeting one raises the level to "
                           "germline review suggested.</div>", unsafe_allow_html=True)
+        whole = fl.get("patient_rules") or []
+        if whole:
+            st.markdown("<div class='sub'>Whole-patient criteria met</div><ul style='margin:0;padding-left:20px'>"
+                        + "".join(f"<li><b>{html.escape(x['rule'])}</b>: {html.escape(x['reason'])} "
+                                  + (f"<span class='muted'>({html.escape(', '.join(x['genes']))})</span>" if x["genes"] else "")
+                                  + f"<br><span class='muted' style='font-size:0.8rem'><i>{html.escape(x['source'])}</i></span></li>"
+                                  for x in whole)
+                        + "</ul><div class='muted' style='font-size:0.85rem'>Each criterion raises the level to germline "
+                          "review suggested.</div>", unsafe_allow_html=True)
         rel = [x for x in a.get("relatives") or [] if x["relative"]]
         if rel:
             st.markdown("<div class='muted' style='font-size:0.85rem'>Relatives' cancers counted in the ranking: " + "; ".join(
