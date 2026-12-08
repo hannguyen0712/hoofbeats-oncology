@@ -51,8 +51,10 @@ def verify(r, case, x, d, ex) -> tuple[bool, str]:
     freq, refs, _ = r.implied(d, ex)
     if x["kb_term"] not in freq or x["freq"] is None or abs(freq[x["kb_term"]] - x["freq"]) > 1e-6:
         return False, "annotation or frequency not in knowledge base"
-    if not set(x["refs"]) <= refs[x["kb_term"]] or set(x["refs"]) & ex:
-        return False, "reference does not support it, or is the case's own paper"
+    if not set(x["refs"]) <= refs[x["kb_term"]]:
+        return False, "reference does not support it"
+    if x["refs"] and not set(x["refs"]) - ex:
+        return False, "only the case's own paper supports it"     # other papers must still support the fact
     if x["present"] and x["kb_term"] not in r.ont.ancestors(x["term"]):
         return False, "patient term is not the cited term or a subtype of it"
     return True, "verified"
@@ -335,7 +337,9 @@ def check_trace(trace, pack, r, case, disease_names=(), ex=frozenset(), genes=No
         for s in sents:
             res = check_sentence(s, pack, r, case, disease_names, section=sec, ex=ex, genes=genes)
             if res["ok"]:
-                kept[sec].append({"text": s, "grade": res["grade"], "sources": res["sources"]})
+                kept[sec].append({"text": s, "grade": res["grade"], "sources": res["sources"],
+                                  "evidence": [{"id": i, "text": pack[i].text, "refs": list(pack[i].refs)}
+                                               for i in cites(s) if i in pack]})
             else:
                 removed.append({"section": sec, "text": s, "reason": res["reason"]})
     return kept, removed

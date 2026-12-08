@@ -308,6 +308,23 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Labial melanotic macule' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Labial melanotic macule'; Peutz-Jeghers syndrome shows this in ~93% of cases. LR 5512.74",
+         "refs": [
+          "PMID:28445255",
+          "PMID:35782219",
+          "PMID:35837079",
+          "PMID:35919209"
+         ]
+        }
        ]
       },
       {
@@ -315,6 +332,22 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Oral melanotic macule' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Oral melanotic macule'; Peutz-Jeghers syndrome shows this in ~93% of cases. LR 5502.90",
+         "refs": [
+          "PMID:28445255",
+          "PMID:35782219",
+          "PMID:35919209"
+         ]
+        }
        ]
       },
       {
@@ -322,6 +355,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Hamartomatous polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Hamartomatous polyposis'; Peutz-Jeghers syndrome shows this in ~67% of cases. LR 1228.23",
+         "refs": [
+          "PMID:35782219"
+         ]
+        }
        ]
       }
      ],
@@ -332,6 +379,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Peutz-Jeghers syndrome shows 'Abdominal pain' in ~75% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:35837079",
+          "PMID:35919209"
+         ]
+        }
        ]
       },
       {
@@ -339,6 +396,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Peutz-Jeghers syndrome shows 'Intussusception' in ~75% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:35782219",
+          "PMID:35837079"
+         ]
+        }
        ]
       },
       {
@@ -346,6 +413,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Peutz-Jeghers syndrome shows 'Bloody diarrhea' in ~67% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:35919209"
+         ]
+        }
        ]
       }
      ]
@@ -368,6 +444,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Labial melanotic macule' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Labial melanotic macule'; Carney complex, type 1 shows 'Abnormal lip pigmentation', the broader HPO term it falls under, in ~67% of cases. LR 2687.62",
+         "refs": [
+          "PMID:39050568"
+         ]
+        }
        ]
       },
       {
@@ -375,6 +465,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Hamartomatous polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Hamartomatous polyposis'; Carney complex, type 1 shows 'Digestive system neoplasm', the broader HPO term it falls under, in ~67% of cases. LR 90.27",
+         "refs": [
+          "PMID:33089457"
+         ]
+        }
        ]
       },
       {
@@ -382,6 +486,22 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Oral melanotic macule' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Oral melanotic macule'; Carney complex, type 1 shows 'Abnormal oral cavity morphology', the broader HPO term it falls under, in ~67% of cases. LR 5.17",
+         "refs": [
+          "PMID:33089457",
+          "PMID:36213268",
+          "PMID:39050568"
+         ]
+        }
        ]
       }
      ],
@@ -392,6 +512,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Carney complex, type 1 shows 'Increased circulating cortisol level' in ~75% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:36213268",
+          "PMID:39050568"
+         ]
+        }
        ]
       },
       {
@@ -399,6 +529,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Carney complex, type 1 shows 'Pigmented micronodular adrenocortical disease' in ~75% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:36213268",
+          "PMID:39050568"
+         ]
+        }
        ]
       },
       {
@@ -406,6 +546,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Carney complex, type 1 shows 'Striae distensae' in ~75% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:36213268",
+          "PMID:39050568"
+         ]
+        }
        ]
       }
      ]
@@ -428,6 +578,21 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Hamartomatous polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Hamartomatous polyposis'; Tuberous sclerosis-2 shows 'Hamartoma', the broader HPO term it falls under, in ~92% of cases. LR 309.95",
+         "refs": [
+          "PMID:11112665",
+          "PMID:29196670"
+         ]
+        }
        ]
       },
       {
@@ -435,6 +600,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Oral melanotic macule' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Oral melanotic macule'; Tuberous sclerosis-2 shows 'Abnormal oral mucosa morphology', the broader HPO term it falls under, in ~67% of cases. LR 42.60",
+         "refs": [
+          "PMID:8825048"
+         ]
+        }
        ]
       },
       {
@@ -442,6 +621,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Labial melanotic macule' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Labial melanotic macule'; Tuberous sclerosis-2 shows 'Abnormal oral cavity morphology', the broader HPO term it falls under, in ~67% of cases. LR 5.17",
+         "refs": [
+          "PMID:8825048"
+         ]
+        }
        ]
       }
      ],
@@ -452,6 +645,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Tuberous sclerosis-2 shows 'Seizure' in ~98% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:11112665",
+          "PMID:29196670"
+         ]
+        }
        ]
       },
       {
@@ -459,6 +662,18 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Tuberous sclerosis-2 shows 'Hypomelanotic macule' in ~94% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:11112665",
+          "PMID:29196670",
+          "PMID:31317616",
+          "PMID:8825048"
+         ]
+        }
        ]
       },
       {
@@ -466,6 +681,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Tuberous sclerosis-2 shows 'Subependymal nodules' in ~92% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:11112665",
+          "PMID:29196670"
+         ]
+        }
        ]
       }
      ]
@@ -488,6 +713,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Hamartomatous polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Hamartomatous polyposis'; Fibromatosis, gingival, 1 shows 'Neoplasm by histology', the broader HPO term it falls under, in ~98% of cases. LR 86.57",
+         "refs": [
+          "PMID:11868160"
+         ]
+        }
        ]
       },
       {
@@ -495,6 +734,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Oral melanotic macule' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Oral melanotic macule'; Fibromatosis, gingival, 1 shows 'Abnormal oral mucosa morphology', the broader HPO term it falls under, in ~98% of cases. LR 62.31",
+         "refs": [
+          "PMID:11868160"
+         ]
+        }
        ]
       },
       {
@@ -502,6 +755,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Labial melanotic macule' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Labial melanotic macule'; Fibromatosis, gingival, 1 shows 'Abnormal oral cavity morphology', the broader HPO term it falls under, in ~98% of cases. LR 7.56",
+         "refs": [
+          "PMID:11868160"
+         ]
+        }
        ]
       }
      ],
@@ -512,6 +779,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Fibromatosis, gingival, 1 shows 'Gingival fibromatosis' in ~98% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:11868160"
+         ]
+        }
        ]
       }
      ]
@@ -534,6 +810,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Hamartomatous polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Hamartomatous polyposis'; Fibromatosis, gingival 6  shows 'Neoplasm by histology', the broader HPO term it falls under, in ~93% of cases. LR 82.44",
+         "refs": [
+          "PMID:35142290"
+         ]
+        }
        ]
       },
       {
@@ -541,6 +831,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Oral melanotic macule' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Oral melanotic macule'; Fibromatosis, gingival 6  shows 'Abnormal oral mucosa morphology', the broader HPO term it falls under, in ~93% of cases. LR 59.34",
+         "refs": [
+          "PMID:35142290"
+         ]
+        }
        ]
       },
       {
@@ -548,6 +852,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Labial melanotic macule' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Labial melanotic macule'; Fibromatosis, gingival 6  shows 'Abnormal oral cavity morphology', the broader HPO term it falls under, in ~93% of cases. LR 7.20",
+         "refs": [
+          "PMID:35142290"
+         ]
+        }
        ]
       }
      ],
@@ -558,6 +876,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Fibromatosis, gingival 6  shows 'Gingival fibromatosis' in ~93% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:35142290"
+         ]
+        }
        ]
       }
      ]
@@ -580,6 +907,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Hamartomatous polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Hamartomatous polyposis'; Fibromatosis, gingival, 5 shows 'Neoplasm by histology', the broader HPO term it falls under, in ~91% of cases. LR 80.71",
+         "refs": [
+          "PMID:28686854"
+         ]
+        }
        ]
       },
       {
@@ -587,6 +928,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Oral melanotic macule' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Oral melanotic macule'; Fibromatosis, gingival, 5 shows 'Abnormal oral mucosa morphology', the broader HPO term it falls under, in ~91% of cases. LR 58.10",
+         "refs": [
+          "PMID:28686854"
+         ]
+        }
        ]
       },
       {
@@ -594,6 +949,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Labial melanotic macule' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Labial melanotic macule'; Fibromatosis, gingival, 5 shows 'Abnormal oral cavity morphology', the broader HPO term it falls under, in ~91% of cases. LR 7.05",
+         "refs": [
+          "PMID:28686854"
+         ]
+        }
        ]
       }
      ],
@@ -604,6 +973,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Fibromatosis, gingival, 5 shows 'Gingival fibromatosis' in ~91% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:28686854"
+         ]
+        }
        ]
       }
      ]
@@ -626,6 +1004,21 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Hamartomatous polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Hamartomatous polyposis'; Tuberous sclerosis-1 shows 'Hamartoma', the broader HPO term it falls under, in ~76% of cases. LR 256.48",
+         "refs": [
+          "PMID:14985384",
+          "PMID:29196670"
+         ]
+        }
        ]
       },
       {
@@ -633,6 +1026,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Oral melanotic macule' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Oral melanotic macule'; Tuberous sclerosis-1 shows 'Abnormal oral mucosa morphology', the broader HPO term it falls under, in ~50% of cases. LR 31.95",
+         "refs": [
+          "OMIM:191100"
+         ]
+        }
        ]
       },
       {
@@ -640,6 +1047,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Labial melanotic macule' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Labial melanotic macule'; Tuberous sclerosis-1 shows 'Abnormal oral cavity morphology', the broader HPO term it falls under, in ~50% of cases. LR 3.88",
+         "refs": [
+          "OMIM:191100"
+         ]
+        }
        ]
       }
      ],
@@ -650,6 +1071,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Tuberous sclerosis-1 shows 'Renal angiomyolipoma' in ~76% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:14985384",
+          "PMID:29196670"
+         ]
+        }
        ]
       },
       {
@@ -657,6 +1088,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Tuberous sclerosis-1 shows 'Angiofibromas' in ~71% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:29196670"
+         ]
+        }
        ]
       },
       {
@@ -664,6 +1104,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Tuberous sclerosis-1 shows 'Autistic behavior' in ~71% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:29196670"
+         ]
+        }
        ]
       }
      ]
@@ -686,6 +1135,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Oral melanotic macule' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Oral melanotic macule'; Pseudoxanthoma elasticum shows 'Abnormal pigmentation of the oral mucosa', the broader HPO term it falls under, in ~50% of cases. LR 1596.88",
+         "refs": [
+          "PMID:23762643"
+         ]
+        }
        ]
       },
       {
@@ -693,6 +1156,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Hamartomatous polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Hamartomatous polyposis'; Pseudoxanthoma elasticum shows 'Abnormality of the gastrointestinal tract', the broader HPO term it falls under, in ~33% of cases. LR 4.64",
+         "refs": [
+          "PMID:16410789"
+         ]
+        }
        ]
       },
       {
@@ -700,6 +1177,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Labial melanotic macule' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Labial melanotic macule'; Pseudoxanthoma elasticum shows 'Abnormal oral cavity morphology', the broader HPO term it falls under, in ~50% of cases. LR 3.88",
+         "refs": [
+          "PMID:23762643"
+         ]
+        }
        ]
       }
      ],
@@ -710,6 +1201,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Pseudoxanthoma elasticum shows 'Angioid streaks' in ~93% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:24749718"
+         ]
+        }
        ]
       },
       {
@@ -717,6 +1217,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Pseudoxanthoma elasticum shows 'Retinal peau d'orange' in ~91% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:25526100"
+         ]
+        }
        ]
       },
       {
@@ -724,6 +1233,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Pseudoxanthoma elasticum shows 'Yellow papule' in ~72% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:16410789"
+         ]
+        }
        ]
       }
      ]
@@ -850,7 +1368,7 @@
      "papers": [
       "PMID:23246288"
      ],
-     "similarity": 0.15775401183225263,
+     "similarity": 0.15775401183225266,
      "shared": [
       "Thyroid nodule"
      ]
@@ -1006,7 +1524,7 @@
      "papers": [
       "PMID:23246288"
      ],
-     "similarity": 0.15775401183225263,
+     "similarity": 0.15775401183225266,
      "shared": [
       "Thyroid nodule"
      ]
@@ -1052,7 +1570,7 @@
      "papers": [
       "PMID:36213268"
      ],
-     "similarity": 0.08352747438677555,
+     "similarity": 0.08352747438677556,
      "shared": []
     }
    },
@@ -1088,6 +1606,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Pheochromocytoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Pheochromocytoma'; Carney complex, type 1 shows this in ~50% of cases. LR 688.24",
+         "refs": [
+          "OMIM:160980"
+         ]
+        }
        ]
       },
       {
@@ -1095,6 +1627,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Thyroid nodule' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Thyroid nodule'; Carney complex, type 1 shows 'Abnormal thyroid morphology', the broader HPO term it falls under, in ~50% of cases. LR 104.15",
+         "refs": [
+          "OMIM:160980"
+         ]
+        }
        ]
       },
       {
@@ -1102,6 +1648,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Hypertensive crisis' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Hypertensive crisis'; Carney complex, type 1 shows 'Hypertension', the broader HPO term it falls under, in ~67% of cases. LR 47.60",
+         "refs": [
+          "PMID:36213268"
+         ]
+        }
        ]
       },
       {
@@ -1109,6 +1669,21 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Elevated circulating calcitonin concentration' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Elevated circulating calcitonin concentration'; Carney complex, type 1 shows 'Abnormal circulating hormone concentration', the broader HPO term it falls under, in ~75% of cases. LR 31.93",
+         "refs": [
+          "PMID:36213268",
+          "PMID:39050568"
+         ]
+        }
        ]
       }
      ],
@@ -1119,6 +1694,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Carney complex, type 1 shows 'Increased circulating cortisol level' in ~75% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:36213268",
+          "PMID:39050568"
+         ]
+        }
        ]
       },
       {
@@ -1126,6 +1711,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Carney complex, type 1 shows 'Pigmented micronodular adrenocortical disease' in ~75% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:36213268",
+          "PMID:39050568"
+         ]
+        }
        ]
       },
       {
@@ -1133,6 +1728,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Carney complex, type 1 shows 'Striae distensae' in ~75% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:36213268",
+          "PMID:39050568"
+         ]
+        }
        ]
       }
      ]
@@ -1152,41 +1757,140 @@
     "grounded": {
      "supports": [
       {
-       "text": "Has 'Elevated circulating calcitonin concentration'; Multiple endocrine neoplasia IIA shows 'Abnormal circulating hormone concentration', the broader HPO term it falls under, in ~50% of cases. LR 21.28. [P2, K1]",
-       "grade": "Verified",
-       "sources": [
-        "database entry"
-       ]
-      },
-      {
-       "text": "Has 'Hypertensive crisis'; Multiple endocrine neoplasia IIA shows 'Hypertension', the broader HPO term it falls under, in ~25% of cases. LR 17.85. [P4, K2]",
+       "text": "Has 'Pheochromocytoma'; Multiple endocrine neoplasia IIA shows this in ~36% of cases. LR 490.05. [P3, K1]",
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Pheochromocytoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Pheochromocytoma'; Multiple endocrine neoplasia IIA shows this in ~36% of cases. LR 490.05",
+         "refs": [
+          "PMID:18795243",
+          "PMID:22274720"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Thyroid nodule'; Multiple endocrine neoplasia IIA shows 'Abnormal thyroid morphology', the broader HPO term it falls under, in ~56% of cases. LR 117.17. [P1, K2]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Thyroid nodule' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Thyroid nodule'; Multiple endocrine neoplasia IIA shows 'Abnormal thyroid morphology', the broader HPO term it falls under, in ~56% of cases. LR 117.17",
+         "refs": [
+          "PMID:22274720",
+          "PMID:29465928"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Elevated circulating calcitonin concentration'; Multiple endocrine neoplasia IIA shows 'Abnormal circulating hormone concentration', the broader HPO term it falls under, in ~50% of cases. LR 21.28. [P2, K3]",
+       "grade": "Verified",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Elevated circulating calcitonin concentration' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Elevated circulating calcitonin concentration'; Multiple endocrine neoplasia IIA shows 'Abnormal circulating hormone concentration', the broader HPO term it falls under, in ~50% of cases. LR 21.28",
+         "refs": [
+          "OMIM:171400"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Hypertensive crisis'; Multiple endocrine neoplasia IIA shows 'Hypertension', the broader HPO term it falls under, in ~25% of cases. LR 17.85. [P4, K4]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Hypertensive crisis' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Hypertensive crisis'; Multiple endocrine neoplasia IIA shows 'Hypertension', the broader HPO term it falls under, in ~25% of cases. LR 17.85",
+         "refs": [
+          "PMID:18795243"
+         ]
+        }
        ]
       }
      ],
      "against": [],
      "expected_but_missing": [
       {
-       "text": "Multiple endocrine neoplasia IIA shows 'Elevated urinary epinephrine level' in ~74% of cases; the patient record does not mention this finding. [K3]",
+       "text": "Multiple endocrine neoplasia IIA shows 'Elevated urinary epinephrine level' in ~74% of cases; the patient record does not mention this finding. [K5]",
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Multiple endocrine neoplasia IIA shows 'Elevated urinary epinephrine level' in ~74% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:18795243"
+         ]
+        }
        ]
       },
       {
-       "text": "Multiple endocrine neoplasia IIA shows 'Elevated urinary norepinephrine level' in ~58% of cases; the patient record does not mention this finding. [K4]",
+       "text": "Multiple endocrine neoplasia IIA shows 'Elevated urinary norepinephrine level' in ~58% of cases; the patient record does not mention this finding. [K6]",
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Multiple endocrine neoplasia IIA shows 'Elevated urinary norepinephrine level' in ~58% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:18795243"
+         ]
+        }
        ]
       },
       {
-       "text": "Multiple endocrine neoplasia IIA shows 'Elevated urinary vanillylmandelic acid' in ~58% of cases; the patient record does not mention this finding. [K5]",
+       "text": "Multiple endocrine neoplasia IIA shows 'Elevated urinary vanillylmandelic acid' in ~58% of cases; the patient record does not mention this finding. [K7]",
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Multiple endocrine neoplasia IIA shows 'Elevated urinary vanillylmandelic acid' in ~58% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:18795243"
+         ]
+        }
        ]
       }
      ]
@@ -1210,6 +1914,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Pheochromocytoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Pheochromocytoma'; Paragangliomas 3 shows this in ~50% of cases. LR 688.24",
+         "refs": [
+          "OMIM:605373"
+         ]
+        }
        ]
       },
       {
@@ -1217,6 +1935,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Hypertensive crisis' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Hypertensive crisis'; Paragangliomas 3 shows 'Hypertension', the broader HPO term it falls under, in ~50% of cases. LR 35.70",
+         "refs": [
+          "OMIM:605373"
+         ]
+        }
        ]
       },
       {
@@ -1224,6 +1956,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Elevated circulating calcitonin concentration' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Elevated circulating calcitonin concentration'; Paragangliomas 3 shows 'Abnormal circulating hormone concentration', the broader HPO term it falls under, in ~50% of cases. LR 21.28",
+         "refs": [
+          "OMIM:605373"
+         ]
+        }
        ]
       },
       {
@@ -1231,6 +1977,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Thyroid nodule' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Thyroid nodule'; Paragangliomas 3 shows 'Abnormality of the endocrine system', the broader HPO term it falls under, in ~86% of cases. LR 12.77",
+         "refs": [
+          "PMID:11062460"
+         ]
+        }
        ]
       }
      ],
@@ -1241,6 +2001,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Paragangliomas 3 shows 'Paraganglioma' in ~86% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:11062460"
+         ]
+        }
        ]
       },
       {
@@ -1248,6 +2017,15 @@
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Paragangliomas 3 shows 'Chemodectoma' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:605373"
+         ]
+        }
        ]
       },
       {
@@ -1255,6 +2033,15 @@
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Paragangliomas 3 shows 'Cranial nerve paralysis' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:605373"
+         ]
+        }
        ]
       }
      ]
@@ -1278,6 +2065,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Elevated circulating calcitonin concentration' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Elevated circulating calcitonin concentration'; Multiple endocrine neoplasia, type IIB shows this in ~50% of cases. LR 1693.20",
+         "refs": [
+          "OMIM:162300"
+         ]
+        }
        ]
       },
       {
@@ -1285,6 +2086,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Pheochromocytoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Pheochromocytoma'; Multiple endocrine neoplasia, type IIB shows this in ~50% of cases. LR 688.24",
+         "refs": [
+          "OMIM:162300"
+         ]
+        }
        ]
       },
       {
@@ -1292,6 +2107,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Thyroid nodule' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Thyroid nodule'; Multiple endocrine neoplasia, type IIB shows 'Abnormal thyroid morphology', the broader HPO term it falls under, in ~50% of cases. LR 104.15",
+         "refs": [
+          "OMIM:162300"
+         ]
+        }
        ]
       }
      ],
@@ -1299,7 +2128,19 @@
       {
        "text": "Has 'Hypertensive crisis', not described for Multiple endocrine neoplasia, type IIB. LR 0.05. [P4, K4]",
        "grade": "Verified",
-       "sources": []
+       "sources": [],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Hypertensive crisis' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Hypertensive crisis', not described for Multiple endocrine neoplasia, type IIB. LR 0.05",
+         "refs": []
+        }
+       ]
       }
      ],
      "expected_but_missing": [
@@ -1308,6 +2149,15 @@
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Multiple endocrine neoplasia, type IIB shows 'Aganglionic megacolon' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:162300"
+         ]
+        }
        ]
       },
       {
@@ -1315,6 +2165,15 @@
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Multiple endocrine neoplasia, type IIB shows 'Colonic diverticula' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:162300"
+         ]
+        }
        ]
       },
       {
@@ -1322,6 +2181,15 @@
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Multiple endocrine neoplasia, type IIB shows 'Constipation' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:162300"
+         ]
+        }
        ]
       }
      ]
@@ -1345,6 +2213,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Pheochromocytoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Pheochromocytoma'; Paragangliomas 6 shows 'Neuroendocrine neoplasm', the broader HPO term it falls under, in ~89% of cases. LR 596.62",
+         "refs": [
+          "PMID:29431636"
+         ]
+        }
        ]
       },
       {
@@ -1352,6 +2234,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Hypertensive crisis' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Hypertensive crisis'; Paragangliomas 6 shows 'Hypertension', the broader HPO term it falls under, in ~50% of cases. LR 35.70",
+         "refs": [
+          "PMID:29431636"
+         ]
+        }
        ]
       },
       {
@@ -1359,6 +2255,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Elevated circulating calcitonin concentration' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Elevated circulating calcitonin concentration'; Paragangliomas 6 shows 'Abnormal circulating hormone concentration', the broader HPO term it falls under, in ~50% of cases. LR 21.28",
+         "refs": [
+          "PMID:29431636"
+         ]
+        }
        ]
       },
       {
@@ -1366,6 +2276,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Thyroid nodule' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Thyroid nodule'; Paragangliomas 6 shows 'Abnormality of the endocrine system', the broader HPO term it falls under, in ~89% of cases. LR 13.25",
+         "refs": [
+          "PMID:29431636"
+         ]
+        }
        ]
       }
      ],
@@ -1376,6 +2300,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Paragangliomas 6 shows 'Paraganglioma' in ~89% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:29431636"
+         ]
+        }
        ]
       },
       {
@@ -1383,6 +2316,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Paragangliomas 6 shows 'Elevated circulating catecholamine level' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:29431636"
+         ]
+        }
        ]
       }
      ]
@@ -1406,6 +2348,21 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Pheochromocytoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Pheochromocytoma'; Paragangliomas 1 shows this in ~55% of cases. LR 755.71",
+         "refs": [
+          "PMID:12111639",
+          "PMID:15328326"
+         ]
+        }
        ]
       },
       {
@@ -1413,6 +2370,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Hypertensive crisis' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Hypertensive crisis'; Paragangliomas 1 shows 'Hypertension', the broader HPO term it falls under, in ~50% of cases. LR 35.70",
+         "refs": [
+          "OMIM:168000"
+         ]
+        }
        ]
       },
       {
@@ -1420,6 +2391,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Elevated circulating calcitonin concentration' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Elevated circulating calcitonin concentration'; Paragangliomas 1 shows 'Abnormal circulating hormone concentration', the broader HPO term it falls under, in ~50% of cases. LR 21.28",
+         "refs": [
+          "OMIM:168000"
+         ]
+        }
        ]
       },
       {
@@ -1427,6 +2412,21 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Thyroid nodule' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Thyroid nodule'; Paragangliomas 1 shows 'Abnormality of the endocrine system', the broader HPO term it falls under, in ~55% of cases. LR 8.18",
+         "refs": [
+          "PMID:12111639",
+          "PMID:15328326"
+         ]
+        }
        ]
       }
      ],
@@ -1437,6 +2437,15 @@
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Paragangliomas 1 shows 'Chemodectoma' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:168000"
+         ]
+        }
        ]
       },
       {
@@ -1444,6 +2453,15 @@
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Paragangliomas 1 shows 'Conductive hearing impairment' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:168000"
+         ]
+        }
        ]
       },
       {
@@ -1451,6 +2469,15 @@
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Paragangliomas 1 shows 'Cranial nerve paralysis' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:168000"
+         ]
+        }
        ]
       }
      ]
@@ -1474,6 +2501,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Pheochromocytoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Pheochromocytoma'; Pituitary adenoma, growth hormone-secreting, 1 shows 'Neoplasm of the endocrine system', the broader HPO term it falls under, in ~95% of cases. LR 285.87",
+         "refs": [
+          "OMIM:102200"
+         ]
+        }
        ]
       },
       {
@@ -1481,6 +2522,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Hypertensive crisis' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Hypertensive crisis'; Pituitary adenoma, growth hormone-secreting, 1 shows 'Hypertension', the broader HPO term it falls under, in ~50% of cases. LR 35.70",
+         "refs": [
+          "OMIM:102200"
+         ]
+        }
        ]
       },
       {
@@ -1488,6 +2543,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Elevated circulating calcitonin concentration' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Elevated circulating calcitonin concentration'; Pituitary adenoma, growth hormone-secreting, 1 shows 'Abnormal circulating hormone concentration', the broader HPO term it falls under, in ~50% of cases. LR 21.28",
+         "refs": [
+          "OMIM:102200"
+         ]
+        }
        ]
       },
       {
@@ -1495,6 +2564,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Thyroid nodule' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Thyroid nodule'; Pituitary adenoma, growth hormone-secreting, 1 shows 'Abnormality of the endocrine system', the broader HPO term it falls under, in ~95% of cases. LR 14.23",
+         "refs": [
+          "OMIM:102200"
+         ]
+        }
        ]
       }
      ],
@@ -1505,6 +2588,15 @@
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Pituitary adenoma, growth hormone-secreting, 1 shows 'Pituitary prolactin cell adenoma' in ~95% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:102200"
+         ]
+        }
        ]
       },
       {
@@ -1512,6 +2604,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Pituitary adenoma, growth hormone-secreting, 1 shows 'Pituitary adenoma' in ~67% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:17341560"
+         ]
+        }
        ]
       },
       {
@@ -1519,6 +2620,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Pituitary adenoma, growth hormone-secreting, 1 shows 'Acral overgrowth' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:17341560"
+         ]
+        }
        ]
       }
      ]
@@ -1542,6 +2652,26 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Elevated circulating calcitonin concentration' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Elevated circulating calcitonin concentration'; Hypomagnesemia 3, renal shows 'Abnormal circulating calcium-phosphate regulating hormone concentration', the broader HPO term it falls under, in ~90% of cases. LR 396.93",
+         "refs": [
+          "PMID:10878661",
+          "PMID:24321194",
+          "PMID:25477417",
+          "PMID:25852890",
+          "PMID:26136118",
+          "PMID:27067446",
+          "PMID:32869508"
+         ]
+        }
        ]
       },
       {
@@ -1549,6 +2679,21 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Hypertensive crisis' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Hypertensive crisis'; Hypomagnesemia 3, renal shows 'Hypertension', the broader HPO term it falls under, in ~60% of cases. LR 42.84",
+         "refs": [
+          "PMID:18816383",
+          "PMID:24321194"
+         ]
+        }
        ]
       },
       {
@@ -1556,6 +2701,26 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Thyroid nodule' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Thyroid nodule'; Hypomagnesemia 3, renal shows 'Abnormality of the endocrine system', the broader HPO term it falls under, in ~90% of cases. LR 13.45",
+         "refs": [
+          "PMID:10878661",
+          "PMID:24321194",
+          "PMID:25477417",
+          "PMID:25852890",
+          "PMID:26136118",
+          "PMID:27067446",
+          "PMID:32869508"
+         ]
+        }
        ]
       },
       {
@@ -1563,6 +2728,26 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Pheochromocytoma' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Pheochromocytoma'; Hypomagnesemia 3, renal shows 'Abnormality of the endocrine system', the broader HPO term it falls under, in ~90% of cases. LR 13.45",
+         "refs": [
+          "PMID:10878661",
+          "PMID:24321194",
+          "PMID:25477417",
+          "PMID:25852890",
+          "PMID:26136118",
+          "PMID:27067446",
+          "PMID:32869508"
+         ]
+        }
        ]
       }
      ],
@@ -1573,6 +2758,26 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Hypomagnesemia 3, renal shows 'Nephrocalcinosis' in ~98% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:10878661",
+          "PMID:16501001",
+          "PMID:16705067",
+          "PMID:18816383",
+          "PMID:21669885",
+          "PMID:24321194",
+          "PMID:25477417",
+          "PMID:25852890",
+          "PMID:26136118",
+          "PMID:26426912",
+          "PMID:27067446",
+          "PMID:32869508"
+         ]
+        }
        ]
       },
       {
@@ -1580,6 +2785,21 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Hypomagnesemia 3, renal shows 'Renal magnesium wasting' in ~98% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:10878661",
+          "PMID:18816383",
+          "PMID:21669885",
+          "PMID:25477417",
+          "PMID:26136118",
+          "PMID:27067446",
+          "PMID:32869508"
+         ]
+        }
        ]
       },
       {
@@ -1587,6 +2807,22 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Hypomagnesemia 3, renal shows 'Renal insufficiency' in ~97% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:16501001",
+          "PMID:16705067",
+          "PMID:21669885",
+          "PMID:24321194",
+          "PMID:25477417",
+          "PMID:26426912",
+          "PMID:27067446",
+          "PMID:32869508"
+         ]
+        }
        ]
       }
      ]
@@ -1974,7 +3210,7 @@
      "papers": [
       "PMID:37919452"
      ],
-     "similarity": 0.227888414799859,
+     "similarity": 0.22788841479985897,
      "shared": [
       "Hypertriglyceridemia",
       "Hyperglycemia",
@@ -2045,29 +3281,184 @@
      "Has 'Hyperglycemia'; Werner syndrome shows this in ~75% of cases. LR 258.61 [PMID:30568144, PMID:30891318]"
     ],
     "grounded": {
-     "supports": [],
+     "supports": [
+      {
+       "text": "Has 'Achilles tendon calcification'; Werner syndrome shows this in ~75% of cases. LR 3312.78. [P5, K1]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P5",
+         "text": "Patient: 'Achilles tendon calcification' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Achilles tendon calcification'; Werner syndrome shows this in ~75% of cases. LR 3312.78",
+         "refs": [
+          "PMID:30568144"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Progeroid facial appearance'; Werner syndrome shows this in ~75% of cases. LR 490.69. [P6, K2]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P6",
+         "text": "Patient: 'Progeroid facial appearance' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Progeroid facial appearance'; Werner syndrome shows this in ~75% of cases. LR 490.69",
+         "refs": [
+          "PMID:30568144"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Elevated hemoglobin A1c'; Werner syndrome shows this in ~75% of cases. LR 427.75. [P11, K3]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P11",
+         "text": "Patient: 'Elevated hemoglobin A1c' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Elevated hemoglobin A1c'; Werner syndrome shows this in ~75% of cases. LR 427.75",
+         "refs": [
+          "PMID:30568144"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Premature graying of hair'; Werner syndrome shows this in ~75% of cases. LR 321.40. [P3, K4]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Premature graying of hair' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Premature graying of hair'; Werner syndrome shows this in ~75% of cases. LR 321.40",
+         "refs": [
+          "PMID:30568144"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Abnormally high-pitched voice'; Werner syndrome shows this in ~75% of cases. LR 264.17. [P2, K5]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Abnormally high-pitched voice' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Abnormally high-pitched voice'; Werner syndrome shows this in ~75% of cases. LR 264.17",
+         "refs": [
+          "PMID:30568144"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Hyperglycemia'; Werner syndrome shows this in ~75% of cases. LR 258.61. [P14, K6]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P14",
+         "text": "Patient: 'Hyperglycemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K6",
+         "text": "Has 'Hyperglycemia'; Werner syndrome shows this in ~75% of cases. LR 258.61",
+         "refs": [
+          "PMID:30568144"
+         ]
+        }
+       ]
+      }
+     ],
      "against": [],
      "expected_but_missing": [
       {
-       "text": "Werner syndrome shows 'Osteoporosis' in ~92% of cases; the patient record does not mention this finding. [K1]",
+       "text": "Werner syndrome shows 'Osteoporosis' in ~92% of cases; the patient record does not mention this finding. [K7]",
        "grade": "KB only",
        "sources": [
         "database entry",
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Werner syndrome shows 'Osteoporosis' in ~92% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:277700",
+          "PMID:30568144"
+         ]
+        }
        ]
       },
       {
-       "text": "Werner syndrome shows 'Alopecia of scalp' in ~67% of cases; the patient record does not mention this finding. [K2]",
+       "text": "Werner syndrome shows 'Alopecia of scalp' in ~67% of cases; the patient record does not mention this finding. [K8]",
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Werner syndrome shows 'Alopecia of scalp' in ~67% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:30568144"
+         ]
+        }
        ]
       },
       {
-       "text": "Werner syndrome shows 'Bird-like facies' in ~67% of cases; the patient record does not mention this finding. [K3]",
+       "text": "Werner syndrome shows 'Bird-like facies' in ~67% of cases; the patient record does not mention this finding. [K9]",
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K9",
+         "text": "Werner syndrome shows 'Bird-like facies' in ~67% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:30568144"
+         ]
+        }
        ]
       }
      ]
@@ -2093,6 +3484,23 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P11",
+         "text": "Patient: 'Elevated hemoglobin A1c' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Elevated hemoglobin A1c'; Lipodystrophy, familial partial, type 2 shows this in ~71% of cases. LR 407.38",
+         "refs": [
+          "PMID:11344241",
+          "PMID:17250669",
+          "PMID:37303127",
+          "PMID:37843397"
+         ]
+        }
        ]
       },
       {
@@ -2100,6 +3508,21 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P14",
+         "text": "Patient: 'Hyperglycemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Hyperglycemia'; Lipodystrophy, familial partial, type 2 shows this in ~82% of cases. LR 282.12",
+         "refs": [
+          "PMID:17250669",
+          "PMID:37303127"
+         ]
+        }
        ]
       },
       {
@@ -2107,6 +3530,21 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P6",
+         "text": "Patient: 'Progeroid facial appearance' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Progeroid facial appearance'; Lipodystrophy, familial partial, type 2 shows this in ~27% of cases. LR 178.43",
+         "refs": [
+          "PMID:17250669",
+          "PMID:37303127"
+         ]
+        }
        ]
       },
       {
@@ -2114,6 +3552,23 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P12",
+         "text": "Patient: 'Hypertriglyceridemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Hypertriglyceridemia'; Lipodystrophy, familial partial, type 2 shows this in ~67% of cases. LR 114.04",
+         "refs": [
+          "PMID:11344241",
+          "PMID:17250669",
+          "PMID:37303127",
+          "PMID:37843397"
+         ]
+        }
        ]
       },
       {
@@ -2121,6 +3576,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P5",
+         "text": "Patient: 'Achilles tendon calcification' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Achilles tendon calcification'; Lipodystrophy, familial partial, type 2 shows 'Abnormal Achilles tendon morphology', the broader HPO term it falls under, in ~25% of cases. LR 81.28",
+         "refs": [
+          "PMID:37303127"
+         ]
+        }
        ]
       },
       {
@@ -2128,6 +3597,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P7",
+         "text": "Patient: 'Diabetes mellitus' is present",
+         "refs": []
+        },
+        {
+         "id": "K6",
+         "text": "Has 'Diabetes mellitus'; Lipodystrophy, familial partial, type 2 shows this in ~80% of cases. LR 67.55",
+         "refs": [
+          "PMID:17250669"
+         ]
+        }
        ]
       }
      ],
@@ -2138,6 +3621,18 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Lipodystrophy, familial partial, type 2 shows 'Lipodystrophy' in ~99% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:11344241",
+          "PMID:17250669",
+          "PMID:37303127",
+          "PMID:37843397"
+         ]
+        }
        ]
       },
       {
@@ -2145,6 +3640,17 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Lipodystrophy, familial partial, type 2 shows 'Loss of subcutaneous adipose tissue in limbs' in ~99% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:11344241",
+          "PMID:17250669",
+          "PMID:37843397"
+         ]
+        }
        ]
       },
       {
@@ -2152,6 +3658,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K9",
+         "text": "Lipodystrophy, familial partial, type 2 shows 'Loss of truncal subcutaneous adipose tissue' in ~93% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:37843397"
+         ]
+        }
        ]
       }
      ]
@@ -2177,6 +3692,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P11",
+         "text": "Patient: 'Elevated hemoglobin A1c' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Elevated hemoglobin A1c'; Lipodystrophy, familial partial, type 9 shows this in ~89% of cases. LR 506.96",
+         "refs": [
+          "PMID:37919452"
+         ]
+        }
        ]
       },
       {
@@ -2184,6 +3713,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P14",
+         "text": "Patient: 'Hyperglycemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Hyperglycemia'; Lipodystrophy, familial partial, type 9 shows this in ~89% of cases. LR 306.51",
+         "refs": [
+          "PMID:37919452"
+         ]
+        }
        ]
       },
       {
@@ -2191,6 +3734,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P5",
+         "text": "Patient: 'Achilles tendon calcification' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Achilles tendon calcification'; Lipodystrophy, familial partial, type 9 shows 'Abnormal Achilles tendon morphology', the broader HPO term it falls under, in ~44% of cases. LR 144.49",
+         "refs": [
+          "PMID:37919452"
+         ]
+        }
        ]
       },
       {
@@ -2198,6 +3755,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P12",
+         "text": "Patient: 'Hypertriglyceridemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Hypertriglyceridemia'; Lipodystrophy, familial partial, type 9 shows this in ~67% of cases. LR 114.04",
+         "refs": [
+          "PMID:37919452"
+         ]
+        }
        ]
       },
       {
@@ -2205,6 +3776,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P7",
+         "text": "Patient: 'Diabetes mellitus' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Diabetes mellitus'; Lipodystrophy, familial partial, type 9 shows this in ~89% of cases. LR 75.05",
+         "refs": [
+          "PMID:37919452"
+         ]
+        }
        ]
       },
       {
@@ -2212,6 +3797,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Convex nasal ridge' is present",
+         "refs": []
+        },
+        {
+         "id": "K6",
+         "text": "Has 'Convex nasal ridge'; Lipodystrophy, familial partial, type 9 shows this in ~22% of cases. LR 42.24",
+         "refs": [
+          "PMID:37919452"
+         ]
+        }
        ]
       }
      ],
@@ -2222,6 +3821,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Lipodystrophy, familial partial, type 9 shows 'Hepatic steatosis' in ~89% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:37919452"
+         ]
+        }
        ]
       },
       {
@@ -2229,6 +3837,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Lipodystrophy, familial partial, type 9 shows 'Skeletal muscle hypertrophy' in ~89% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:37919452"
+         ]
+        }
        ]
       },
       {
@@ -2236,6 +3853,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K9",
+         "text": "Lipodystrophy, familial partial, type 9 shows 'Demyelinating peripheral neuropathy' in ~86% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:37919452"
+         ]
+        }
        ]
       }
      ]
@@ -2261,6 +3887,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P6",
+         "text": "Patient: 'Progeroid facial appearance' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Progeroid facial appearance'; Mandibuloacral dysplasia progeroid syndrome shows this in ~33% of cases. LR 218.08",
+         "refs": [
+          "PMID:32917887"
+         ]
+        }
        ]
       },
       {
@@ -2268,6 +3908,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P11",
+         "text": "Patient: 'Elevated hemoglobin A1c' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Elevated hemoglobin A1c'; Mandibuloacral dysplasia progeroid syndrome shows this in ~22% of cases. LR 126.74",
+         "refs": [
+          "PMID:32917887"
+         ]
+        }
        ]
       },
       {
@@ -2275,6 +3929,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Abnormally high-pitched voice' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Abnormally high-pitched voice'; Mandibuloacral dysplasia progeroid syndrome shows this in ~22% of cases. LR 78.27",
+         "refs": [
+          "PMID:32917887"
+         ]
+        }
        ]
       },
       {
@@ -2282,6 +3950,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Premature graying of hair' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Premature graying of hair'; Mandibuloacral dysplasia progeroid syndrome shows 'Prematurely aged appearance', the broader HPO term it falls under, in ~33% of cases. LR 50.19",
+         "refs": [
+          "PMID:32917887"
+         ]
+        }
        ]
       },
       {
@@ -2289,6 +3971,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P10",
+         "text": "Patient: 'Nail dystrophy' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Nail dystrophy'; Mandibuloacral dysplasia progeroid syndrome shows this in ~33% of cases. LR 38.22",
+         "refs": [
+          "PMID:32917887"
+         ]
+        }
        ]
       },
       {
@@ -2296,6 +3992,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P12",
+         "text": "Patient: 'Hypertriglyceridemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K6",
+         "text": "Has 'Hypertriglyceridemia'; Mandibuloacral dysplasia progeroid syndrome shows this in ~22% of cases. LR 38.01",
+         "refs": [
+          "PMID:32917887"
+         ]
+        }
        ]
       }
      ],
@@ -2306,6 +4016,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Mandibuloacral dysplasia progeroid syndrome shows 'Postnatal growth retardation' in ~88% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:32917887"
+         ]
+        }
        ]
       },
       {
@@ -2313,6 +4032,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Mandibuloacral dysplasia progeroid syndrome shows 'Generalized hypotonia' in ~75% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:32917887"
+         ]
+        }
        ]
       },
       {
@@ -2320,6 +4048,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K9",
+         "text": "Mandibuloacral dysplasia progeroid syndrome shows 'Delayed cranial suture closure' in ~67% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:32917887"
+         ]
+        }
        ]
       }
      ]
@@ -2345,6 +4082,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P11",
+         "text": "Patient: 'Elevated hemoglobin A1c' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Elevated hemoglobin A1c'; Mendez-Johnson immunoneurologic syndrome shows this in ~80% of cases. LR 456.26",
+         "refs": [
+          "PMID:41864208"
+         ]
+        }
        ]
       },
       {
@@ -2352,6 +4103,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P10",
+         "text": "Patient: 'Nail dystrophy' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Nail dystrophy'; Mendez-Johnson immunoneurologic syndrome shows this in ~67% of cases. LR 76.43",
+         "refs": [
+          "PMID:41808409"
+         ]
+        }
        ]
       },
       {
@@ -2359,6 +4124,21 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P7",
+         "text": "Patient: 'Diabetes mellitus' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Diabetes mellitus'; Mendez-Johnson immunoneurologic syndrome shows this in ~90% of cases. LR 75.99",
+         "refs": [
+          "PMID:41808409",
+          "PMID:41864208"
+         ]
+        }
        ]
       },
       {
@@ -2366,6 +4146,21 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P14",
+         "text": "Patient: 'Hyperglycemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Hyperglycemia'; Mendez-Johnson immunoneurologic syndrome shows 'Abnormal glucose homeostasis', the broader HPO term it falls under, in ~90% of cases. LR 33.57",
+         "refs": [
+          "PMID:41808409",
+          "PMID:41864208"
+         ]
+        }
        ]
       },
       {
@@ -2373,6 +4168,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P8",
+         "text": "Patient: 'Plantar hyperkeratosis' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Plantar hyperkeratosis'; Mendez-Johnson immunoneurologic syndrome shows 'Epidermal thickening', the broader HPO term it falls under, in ~67% of cases. LR 28.80",
+         "refs": [
+          "PMID:41808409"
+         ]
+        }
        ]
       },
       {
@@ -2380,6 +4189,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P5",
+         "text": "Patient: 'Achilles tendon calcification' is present",
+         "refs": []
+        },
+        {
+         "id": "K6",
+         "text": "Has 'Achilles tendon calcification'; Mendez-Johnson immunoneurologic syndrome shows 'Abnormal tendon morphology', the broader HPO term it falls under, in ~67% of cases. LR 12.86",
+         "refs": [
+          "PMID:41808409"
+         ]
+        }
        ]
       }
      ],
@@ -2390,6 +4213,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Mendez-Johnson immunoneurologic syndrome shows 'Decreased circulating IgA concentration' in ~80% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:41808409",
+          "PMID:41864208"
+         ]
+        }
        ]
       },
       {
@@ -2397,6 +4230,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Mendez-Johnson immunoneurologic syndrome shows 'Decreased circulating IgG concentration' in ~80% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:41808409",
+          "PMID:41864208"
+         ]
+        }
        ]
       },
       {
@@ -2404,6 +4247,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K9",
+         "text": "Mendez-Johnson immunoneurologic syndrome shows 'Decreased total B cell count' in ~80% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:41808409",
+          "PMID:41864208"
+         ]
+        }
        ]
       }
      ]
@@ -2429,6 +4282,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P11",
+         "text": "Patient: 'Elevated hemoglobin A1c' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Elevated hemoglobin A1c'; Lipodystrophy, congenital generalized, type 2 shows this in ~83% of cases. LR 475.27",
+         "refs": [
+          "PMID:11479539"
+         ]
+        }
        ]
       },
       {
@@ -2436,6 +4303,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Abnormally high-pitched voice' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Abnormally high-pitched voice'; Lipodystrophy, congenital generalized, type 2 shows this in ~50% of cases. LR 176.12",
+         "refs": [
+          "OMIM:269700"
+         ]
+        }
        ]
       },
       {
@@ -2443,6 +4324,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P12",
+         "text": "Patient: 'Hypertriglyceridemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Hypertriglyceridemia'; Lipodystrophy, congenital generalized, type 2 shows this in ~50% of cases. LR 85.53",
+         "refs": [
+          "PMID:11479539"
+         ]
+        }
        ]
       },
       {
@@ -2450,6 +4345,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P7",
+         "text": "Patient: 'Diabetes mellitus' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Diabetes mellitus'; Lipodystrophy, congenital generalized, type 2 shows this in ~67% of cases. LR 56.29",
+         "refs": [
+          "PMID:11479539"
+         ]
+        }
        ]
       },
       {
@@ -2457,6 +4366,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P8",
+         "text": "Patient: 'Plantar hyperkeratosis' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Plantar hyperkeratosis'; Lipodystrophy, congenital generalized, type 2 shows 'Epidermal thickening', the broader HPO term it falls under, in ~83% of cases. LR 36.01",
+         "refs": [
+          "PMID:11479539"
+         ]
+        }
        ]
       },
       {
@@ -2464,6 +4387,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P14",
+         "text": "Patient: 'Hyperglycemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K6",
+         "text": "Has 'Hyperglycemia'; Lipodystrophy, congenital generalized, type 2 shows 'Abnormal glucose homeostasis', the broader HPO term it falls under, in ~67% of cases. LR 24.87",
+         "refs": [
+          "PMID:11479539"
+         ]
+        }
        ]
       }
      ],
@@ -2474,6 +4411,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Lipodystrophy, congenital generalized, type 2 shows 'Acanthosis nigricans' in ~83% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:11479539"
+         ]
+        }
        ]
       },
       {
@@ -2481,6 +4427,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Lipodystrophy, congenital generalized, type 2 shows 'Reduced subcutaneous adipose tissue' in ~83% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:11479539"
+         ]
+        }
        ]
       },
       {
@@ -2488,6 +4443,15 @@
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K9",
+         "text": "Lipodystrophy, congenital generalized, type 2 shows 'Accelerated skeletal maturation' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:269700"
+         ]
+        }
        ]
       }
      ]
@@ -2513,6 +4477,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P11",
+         "text": "Patient: 'Elevated hemoglobin A1c' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Elevated hemoglobin A1c'; Alstrom syndrome shows this in ~67% of cases. LR 380.22",
+         "refs": [
+          "PMID:34148947"
+         ]
+        }
        ]
       },
       {
@@ -2520,6 +4498,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P14",
+         "text": "Patient: 'Hyperglycemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Hyperglycemia'; Alstrom syndrome shows this in ~67% of cases. LR 229.88",
+         "refs": [
+          "PMID:34148947"
+         ]
+        }
        ]
       },
       {
@@ -2527,6 +4519,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P12",
+         "text": "Patient: 'Hypertriglyceridemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Hypertriglyceridemia'; Alstrom syndrome shows this in ~50% of cases. LR 85.53",
+         "refs": [
+          "OMIM:203800"
+         ]
+        }
        ]
       },
       {
@@ -2534,6 +4540,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P7",
+         "text": "Patient: 'Diabetes mellitus' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Diabetes mellitus'; Alstrom syndrome shows this in ~50% of cases. LR 42.22",
+         "refs": [
+          "OMIM:203800"
+         ]
+        }
        ]
       },
       {
@@ -2541,6 +4561,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P8",
+         "text": "Patient: 'Plantar hyperkeratosis' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Plantar hyperkeratosis'; Alstrom syndrome shows 'Epidermal thickening', the broader HPO term it falls under, in ~50% of cases. LR 21.60",
+         "refs": [
+          "OMIM:203800"
+         ]
+        }
        ]
       },
       {
@@ -2548,6 +4582,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Cataract' is present",
+         "refs": []
+        },
+        {
+         "id": "K6",
+         "text": "Has 'Cataract'; Alstrom syndrome shows this in ~50% of cases. LR 15.01",
+         "refs": [
+          "OMIM:203800"
+         ]
+        }
        ]
       }
      ],
@@ -2558,6 +4606,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Alstrom syndrome shows 'Attenuation of retinal blood vessels' in ~67% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:34148947"
+         ]
+        }
        ]
       },
       {
@@ -2565,6 +4622,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Alstrom syndrome shows 'Nystagmus' in ~67% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:34148947"
+         ]
+        }
        ]
       },
       {
@@ -2572,6 +4638,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K9",
+         "text": "Alstrom syndrome shows 'Obesity' in ~67% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:34148947"
+         ]
+        }
        ]
       }
      ]
@@ -2597,6 +4672,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Abnormally high-pitched voice' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Abnormally high-pitched voice'; Short stature, microcephaly, and endocrine dysfunction shows this in ~50% of cases. LR 176.12",
+         "refs": [
+          "OMIM:616541"
+         ]
+        }
        ]
       },
       {
@@ -2604,6 +4693,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Convex nasal ridge' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Convex nasal ridge'; Short stature, microcephaly, and endocrine dysfunction shows this in ~50% of cases. LR 95.03",
+         "refs": [
+          "OMIM:616541"
+         ]
+        }
        ]
       },
       {
@@ -2611,6 +4714,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P7",
+         "text": "Patient: 'Diabetes mellitus' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Diabetes mellitus'; Short stature, microcephaly, and endocrine dysfunction shows this in ~50% of cases. LR 42.22",
+         "refs": [
+          "OMIM:616541"
+         ]
+        }
        ]
       },
       {
@@ -2618,6 +4735,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P12",
+         "text": "Patient: 'Hypertriglyceridemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Hypertriglyceridemia'; Short stature, microcephaly, and endocrine dysfunction shows 'Abnormal circulating lipid concentration', the broader HPO term it falls under, in ~50% of cases. LR 29.77",
+         "refs": [
+          "OMIM:616541"
+         ]
+        }
        ]
       },
       {
@@ -2625,6 +4756,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P8",
+         "text": "Patient: 'Plantar hyperkeratosis' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Plantar hyperkeratosis'; Short stature, microcephaly, and endocrine dysfunction shows 'Epidermal thickening', the broader HPO term it falls under, in ~50% of cases. LR 21.60",
+         "refs": [
+          "OMIM:616541"
+         ]
+        }
        ]
       },
       {
@@ -2632,6 +4777,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P14",
+         "text": "Patient: 'Hyperglycemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K6",
+         "text": "Has 'Hyperglycemia'; Short stature, microcephaly, and endocrine dysfunction shows 'Abnormal glucose homeostasis', the broader HPO term it falls under, in ~50% of cases. LR 18.65",
+         "refs": [
+          "OMIM:616541"
+         ]
+        }
        ]
       }
      ],
@@ -2642,6 +4801,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Short stature, microcephaly, and endocrine dysfunction shows 'Cryptorchidism' in ~93% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:25728776",
+          "PMID:25872942"
+         ]
+        }
        ]
       },
       {
@@ -2649,6 +4818,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Short stature, microcephaly, and endocrine dysfunction shows 'Microcephaly' in ~86% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:25728776"
+         ]
+        }
        ]
       },
       {
@@ -2656,6 +4834,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K9",
+         "text": "Short stature, microcephaly, and endocrine dysfunction shows 'Ataxia' in ~75% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:25872942"
+         ]
+        }
        ]
       }
      ]
@@ -2788,7 +4975,7 @@
      "papers": [
       "PMID:26590883"
      ],
-     "similarity": 0.3500793195224325,
+     "similarity": 0.3500793195224326,
      "shared": [
       "Triangular face",
       "Cafe-au-lait spot",
@@ -2819,7 +5006,7 @@
      "papers": [
       "PMID:31044565"
      ],
-     "similarity": 0.47441880133627434,
+     "similarity": 0.47441880133627423,
      "shared": [
       "Cafe-au-lait spot",
       "Chromosomal breakage induced by crosslinking agents",
@@ -2919,7 +5106,7 @@
      "papers": [
       "PMID:26590883"
      ],
-     "similarity": 0.3500793195224325,
+     "similarity": 0.3500793195224326,
      "shared": [
       "Triangular face",
       "Cafe-au-lait spot",
@@ -2940,7 +5127,7 @@
      "papers": [
       "PMID:31044565"
      ],
-     "similarity": 0.47441880133627434,
+     "similarity": 0.47441880133627423,
      "shared": [
       "Cafe-au-lait spot",
       "Chromosomal breakage induced by crosslinking agents",
@@ -3033,6 +5220,21 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Chromosomal breakage induced by crosslinking agents' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Chromosomal breakage induced by crosslinking agents'; Fanconi anemia, complementation group I shows this in ~92% of cases. LR 736.76",
+         "refs": [
+          "PMID:17452773",
+          "PMID:26590883"
+         ]
+        }
        ]
       },
       {
@@ -3040,6 +5242,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P5",
+         "text": "Patient: 'Bone marrow hypocellularity' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Bone marrow hypocellularity'; Fanconi anemia, complementation group I shows this in ~89% of cases. LR 208.54",
+         "refs": [
+          "PMID:17452773"
+         ]
+        }
        ]
       },
       {
@@ -3047,6 +5263,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Cafe-au-lait spot' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Cafe-au-lait spot'; Fanconi anemia, complementation group I shows this in ~80% of cases. LR 129.95",
+         "refs": [
+          "PMID:26590883"
+         ]
+        }
        ]
       },
       {
@@ -3054,6 +5284,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P7",
+         "text": "Patient: 'Triangular face' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Triangular face'; Fanconi anemia, complementation group I shows this in ~80% of cases. LR 75.63",
+         "refs": [
+          "PMID:26590883"
+         ]
+        }
        ]
       },
       {
@@ -3061,6 +5305,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Ventricular septal defect' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Ventricular septal defect'; Fanconi anemia, complementation group I shows this in ~80% of cases. LR 38.54",
+         "refs": [
+          "PMID:26590883"
+         ]
+        }
        ]
       },
       {
@@ -3068,6 +5326,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P6",
+         "text": "Patient: 'Intrauterine growth retardation' is present",
+         "refs": []
+        },
+        {
+         "id": "K6",
+         "text": "Has 'Intrauterine growth retardation'; Fanconi anemia, complementation group I shows this in ~50% of cases. LR 17.43",
+         "refs": [
+          "PMID:26590883"
+         ]
+        }
        ]
       }
      ],
@@ -3079,6 +5351,16 @@
        "sources": [
         "database entry",
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Fanconi anemia, complementation group I shows 'Absent septum pellucidum' in ~86% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:609053",
+          "PMID:26590883"
+         ]
+        }
        ]
       },
       {
@@ -3086,6 +5368,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Fanconi anemia, complementation group I shows 'Hearing impairment' in ~80% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:17460694",
+          "PMID:26590883"
+         ]
+        }
        ]
       },
       {
@@ -3093,6 +5385,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K9",
+         "text": "Fanconi anemia, complementation group I shows 'Hypothyroidism' in ~80% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:26590883"
+         ]
+        }
        ]
       }
      ]
@@ -3118,6 +5419,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Chromosomal breakage induced by crosslinking agents' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Chromosomal breakage induced by crosslinking agents'; Fanconi anemia, complementation group F shows this in ~67% of cases. LR 535.82",
+         "refs": [
+          "PMID:31288759"
+         ]
+        }
        ]
       },
       {
@@ -3125,6 +5440,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P5",
+         "text": "Patient: 'Bone marrow hypocellularity' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Bone marrow hypocellularity'; Fanconi anemia, complementation group F shows this in ~67% of cases. LR 156.40",
+         "refs": [
+          "PMID:31288759"
+         ]
+        }
        ]
       },
       {
@@ -3132,6 +5461,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Cafe-au-lait spot' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Cafe-au-lait spot'; Fanconi anemia, complementation group F shows this in ~80% of cases. LR 129.95",
+         "refs": [
+          "PMID:27714961"
+         ]
+        }
        ]
       },
       {
@@ -3139,6 +5482,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P6",
+         "text": "Patient: 'Intrauterine growth retardation' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Intrauterine growth retardation'; Fanconi anemia, complementation group F shows this in ~40% of cases. LR 13.95",
+         "refs": [
+          "PMID:27714961"
+         ]
+        }
        ]
       },
       {
@@ -3146,6 +5503,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Ventricular septal defect' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Ventricular septal defect'; Fanconi anemia, complementation group F shows 'Abnormal cardiac septum morphology', the broader HPO term it falls under, in ~40% of cases. LR 10.92",
+         "refs": [
+          "PMID:27714961"
+         ]
+        }
        ]
       },
       {
@@ -3153,6 +5524,21 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Short stature' is present",
+         "refs": []
+        },
+        {
+         "id": "K6",
+         "text": "Has 'Short stature'; Fanconi anemia, complementation group F shows this in ~67% of cases. LR 7.66",
+         "refs": [
+          "PMID:27714961",
+          "PMID:31288759"
+         ]
+        }
        ]
       }
      ],
@@ -3163,6 +5549,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Fanconi anemia, complementation group F shows 'Anemia' in ~67% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:31288759"
+         ]
+        }
        ]
       },
       {
@@ -3170,6 +5565,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Fanconi anemia, complementation group F shows 'Decreased total leukocyte count' in ~67% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:31288759"
+         ]
+        }
        ]
       },
       {
@@ -3177,6 +5581,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K9",
+         "text": "Fanconi anemia, complementation group F shows 'Failure to thrive' in ~67% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:31288759"
+         ]
+        }
        ]
       }
      ]
@@ -3202,6 +5615,21 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Chromosomal breakage induced by crosslinking agents' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Chromosomal breakage induced by crosslinking agents'; Fanconi anemia, complementation group N shows this in ~75% of cases. LR 602.80",
+         "refs": [
+          "PMID:17200671",
+          "PMID:17200672"
+         ]
+        }
        ]
       },
       {
@@ -3210,6 +5638,21 @@
        "sources": [
         "database entry",
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Cafe-au-lait spot' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Cafe-au-lait spot'; Fanconi anemia, complementation group N shows this in ~92% of cases. LR 149.94",
+         "refs": [
+          "OMIM:610832",
+          "PMID:17200672"
+         ]
+        }
        ]
       },
       {
@@ -3218,6 +5661,21 @@
        "sources": [
         "database entry",
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P5",
+         "text": "Patient: 'Bone marrow hypocellularity' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Bone marrow hypocellularity'; Fanconi anemia, complementation group N shows 'Abnormality of multiple cell lineages in the bone marrow', the broader HPO term it falls under, in ~92% of cases. LR 92.54",
+         "refs": [
+          "OMIM:610832",
+          "PMID:17200672"
+         ]
+        }
        ]
       },
       {
@@ -3225,6 +5683,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Ventricular septal defect' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Ventricular septal defect'; Fanconi anemia, complementation group N shows this in ~22% of cases. LR 10.71",
+         "refs": [
+          "PMID:17200671"
+         ]
+        }
        ]
       },
       {
@@ -3232,6 +5704,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Short stature' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Short stature'; Fanconi anemia, complementation group N shows 'Growth delay', the broader HPO term it falls under, in ~89% of cases. LR 7.17",
+         "refs": [
+          "PMID:17200671"
+         ]
+        }
        ]
       },
       {
@@ -3239,6 +5725,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P6",
+         "text": "Patient: 'Intrauterine growth retardation' is present",
+         "refs": []
+        },
+        {
+         "id": "K6",
+         "text": "Has 'Intrauterine growth retardation'; Fanconi anemia, complementation group N shows 'Growth delay', the broader HPO term it falls under, in ~89% of cases. LR 7.17",
+         "refs": [
+          "PMID:17200671"
+         ]
+        }
        ]
       }
      ],
@@ -3250,6 +5750,16 @@
        "sources": [
         "database entry",
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Fanconi anemia, complementation group N shows 'Aplastic anemia' in ~92% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:610832",
+          "PMID:17200672"
+         ]
+        }
        ]
       },
       {
@@ -3258,6 +5768,16 @@
        "sources": [
         "database entry",
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Fanconi anemia, complementation group N shows 'Epicanthus' in ~92% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:610832",
+          "PMID:17200672"
+         ]
+        }
        ]
       },
       {
@@ -3266,6 +5786,16 @@
        "sources": [
         "database entry",
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K9",
+         "text": "Fanconi anemia, complementation group N shows 'Hypertelorism' in ~92% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:610832",
+          "PMID:17200672"
+         ]
+        }
        ]
       }
      ]
@@ -3287,34 +5817,187 @@
     "grounded": {
      "supports": [
       {
-       "text": "Has 'Ventricular septal defect'; Fanconi anemia, complementation group C shows 'Abnormality of the cardiovascular system', the broader HPO term it falls under, in ~50% of cases. LR 2.78. [P4, K1]",
+       "text": "Has 'Chromosomal breakage induced by crosslinking agents'; Fanconi anemia, complementation group C shows this in ~83% of cases. LR 669.78. [P1, K1]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Chromosomal breakage induced by crosslinking agents' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Chromosomal breakage induced by crosslinking agents'; Fanconi anemia, complementation group C shows this in ~83% of cases. LR 669.78",
+         "refs": [
+          "PMID:16429406",
+          "PMID:31044565"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Bone marrow hypocellularity'; Fanconi anemia, complementation group C shows this in ~75% of cases. LR 175.95. [P5, K2]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P5",
+         "text": "Patient: 'Bone marrow hypocellularity' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Bone marrow hypocellularity'; Fanconi anemia, complementation group C shows this in ~75% of cases. LR 175.95",
+         "refs": [
+          "PMID:31044565"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Cafe-au-lait spot'; Fanconi anemia, complementation group C shows this in ~80% of cases. LR 129.95. [P3, K3]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Cafe-au-lait spot' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Cafe-au-lait spot'; Fanconi anemia, complementation group C shows this in ~80% of cases. LR 129.95",
+         "refs": [
+          "PMID:16429406",
+          "PMID:31044565"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Short stature'; Fanconi anemia, complementation group C shows this in ~67% of cases. LR 7.66. [P2, K4]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Short stature' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Short stature'; Fanconi anemia, complementation group C shows this in ~67% of cases. LR 7.66",
+         "refs": [
+          "PMID:16429406",
+          "PMID:31044565"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Intrauterine growth retardation'; Fanconi anemia, complementation group C shows 'Growth delay', the broader HPO term it falls under, in ~67% of cases. LR 5.38. [P6, K5]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P6",
+         "text": "Patient: 'Intrauterine growth retardation' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Intrauterine growth retardation'; Fanconi anemia, complementation group C shows 'Growth delay', the broader HPO term it falls under, in ~67% of cases. LR 5.38",
+         "refs": [
+          "PMID:16429406",
+          "PMID:31044565"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Ventricular septal defect'; Fanconi anemia, complementation group C shows 'Abnormality of the cardiovascular system', the broader HPO term it falls under, in ~50% of cases. LR 2.78. [P4, K6]",
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Ventricular septal defect' is present",
+         "refs": []
+        },
+        {
+         "id": "K6",
+         "text": "Has 'Ventricular septal defect'; Fanconi anemia, complementation group C shows 'Abnormality of the cardiovascular system', the broader HPO term it falls under, in ~50% of cases. LR 2.78",
+         "refs": [
+          "OMIM:227645"
+         ]
+        }
        ]
       }
      ],
      "against": [],
      "expected_but_missing": [
       {
-       "text": "Fanconi anemia, complementation group C shows 'Decreased total neutrophil count' in ~92% of cases; the patient record does not mention this finding. [K2]",
+       "text": "Fanconi anemia, complementation group C shows 'Decreased total neutrophil count' in ~92% of cases; the patient record does not mention this finding. [K7]",
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Fanconi anemia, complementation group C shows 'Decreased total neutrophil count' in ~92% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:16429406",
+          "PMID:8128956"
+         ]
+        }
        ]
       },
       {
-       "text": "Fanconi anemia, complementation group C shows 'Thrombocytopenia' in ~92% of cases; the patient record does not mention this finding. [K3]",
+       "text": "Fanconi anemia, complementation group C shows 'Thrombocytopenia' in ~92% of cases; the patient record does not mention this finding. [K8]",
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Fanconi anemia, complementation group C shows 'Thrombocytopenia' in ~92% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:16429406",
+          "PMID:8128956"
+         ]
+        }
        ]
       },
       {
-       "text": "Fanconi anemia, complementation group C shows 'Anemia' in ~80% of cases; the patient record does not mention this finding. [K4]",
+       "text": "Fanconi anemia, complementation group C shows 'Anemia' in ~80% of cases; the patient record does not mention this finding. [K9]",
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K9",
+         "text": "Fanconi anemia, complementation group C shows 'Anemia' in ~80% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:16429406",
+          "PMID:31044565"
+         ]
+        }
        ]
       }
      ]
@@ -3341,6 +6024,21 @@
        "sources": [
         "database entry",
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Cafe-au-lait spot' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Cafe-au-lait spot'; Immunoosseous dysplasia, Schimke type shows 'Hypermelanotic macule', the broader HPO term it falls under, in ~93% of cases. LR 112.59",
+         "refs": [
+          "OMIM:242900",
+          "PMID:16840568"
+         ]
+        }
        ]
       },
       {
@@ -3348,6 +6046,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P7",
+         "text": "Patient: 'Triangular face' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Triangular face'; Immunoosseous dysplasia, Schimke type shows this in ~67% of cases. LR 63.03",
+         "refs": [
+          "PMID:15523612"
+         ]
+        }
        ]
       },
       {
@@ -3355,6 +6067,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P5",
+         "text": "Patient: 'Bone marrow hypocellularity' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Bone marrow hypocellularity'; Immunoosseous dysplasia, Schimke type shows 'Abnormality of multiple cell lineages in the bone marrow', the broader HPO term it falls under, in ~33% of cases. LR 33.42",
+         "refs": [
+          "PMID:11799392"
+         ]
+        }
        ]
       },
       {
@@ -3362,6 +6088,21 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P6",
+         "text": "Patient: 'Intrauterine growth retardation' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Intrauterine growth retardation'; Immunoosseous dysplasia, Schimke type shows this in ~50% of cases. LR 17.43",
+         "refs": [
+          "PMID:15523612",
+          "PMID:16840568"
+         ]
+        }
        ]
       },
       {
@@ -3370,6 +6111,21 @@
        "sources": [
         "database entry",
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Chromosomal breakage induced by crosslinking agents' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Chromosomal breakage induced by crosslinking agents'; Immunoosseous dysplasia, Schimke type shows 'Abnormal cellular physiology', the broader HPO term it falls under, in ~50% of cases. LR 10.87",
+         "refs": [
+          "OMIM:242900",
+          "PMID:16840568"
+         ]
+        }
        ]
       },
       {
@@ -3377,6 +6133,21 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Short stature' is present",
+         "refs": []
+        },
+        {
+         "id": "K6",
+         "text": "Has 'Short stature'; Immunoosseous dysplasia, Schimke type shows this in ~86% of cases. LR 9.85",
+         "refs": [
+          "PMID:16840568",
+          "PMID:17676601"
+         ]
+        }
        ]
       }
      ],
@@ -3387,6 +6158,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Immunoosseous dysplasia, Schimke type shows 'Cerebral ischemia' in ~80% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:17676601"
+         ]
+        }
        ]
       },
       {
@@ -3394,6 +6174,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Immunoosseous dysplasia, Schimke type shows 'Focal segmental glomerulosclerosis' in ~80% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:16840568",
+          "PMID:17676601"
+         ]
+        }
        ]
       },
       {
@@ -3401,6 +6191,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K9",
+         "text": "Immunoosseous dysplasia, Schimke type shows 'Hypertension' in ~80% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:15523612",
+          "PMID:16840568"
+         ]
+        }
        ]
       }
      ]
@@ -3426,6 +6226,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Chromosomal breakage induced by crosslinking agents' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Chromosomal breakage induced by crosslinking agents'; Fanconi anemia, complementation group D2 shows this in ~50% of cases. LR 401.87",
+         "refs": [
+          "OMIM:227646"
+         ]
+        }
        ]
       },
       {
@@ -3433,6 +6247,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P5",
+         "text": "Patient: 'Bone marrow hypocellularity' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Bone marrow hypocellularity'; Fanconi anemia, complementation group D2 shows this in ~87% of cases. LR 203.33",
+         "refs": [
+          "PMID:17436244"
+         ]
+        }
        ]
       },
       {
@@ -3440,6 +6268,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Cafe-au-lait spot' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Cafe-au-lait spot'; Fanconi anemia, complementation group D2 shows 'Abnormal skin pigmentation', the broader HPO term it falls under, in ~65% of cases. LR 28.46",
+         "refs": [
+          "PMID:17436244"
+         ]
+        }
        ]
       },
       {
@@ -3447,6 +6289,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Ventricular septal defect' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Ventricular septal defect'; Fanconi anemia, complementation group D2 shows 'Abnormal heart morphology', the broader HPO term it falls under, in ~50% of cases. LR 6.28",
+         "refs": [
+          "OMIM:227646"
+         ]
+        }
        ]
       },
       {
@@ -3454,6 +6310,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Short stature' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Short stature'; Fanconi anemia, complementation group D2 shows this in ~50% of cases. LR 5.75",
+         "refs": [
+          "OMIM:227646"
+         ]
+        }
        ]
       },
       {
@@ -3461,6 +6331,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P6",
+         "text": "Patient: 'Intrauterine growth retardation' is present",
+         "refs": []
+        },
+        {
+         "id": "K6",
+         "text": "Has 'Intrauterine growth retardation'; Fanconi anemia, complementation group D2 shows 'Growth abnormality', the broader HPO term it falls under, in ~81% of cases. LR 4.63",
+         "refs": [
+          "PMID:17436244"
+         ]
+        }
        ]
       }
      ],
@@ -3471,6 +6355,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Fanconi anemia, complementation group D2 shows 'Microcephaly' in ~87% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:17436244"
+         ]
+        }
        ]
       },
       {
@@ -3478,6 +6371,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Fanconi anemia, complementation group D2 shows 'Small for gestational age' in ~81% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:17436244"
+         ]
+        }
        ]
       },
       {
@@ -3485,6 +6387,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K9",
+         "text": "Fanconi anemia, complementation group D2 shows 'Microphthalmia' in ~60% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:17436244"
+         ]
+        }
        ]
       }
      ]
@@ -3510,6 +6421,22 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Chromosomal breakage induced by crosslinking agents' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Chromosomal breakage induced by crosslinking agents'; Nijmegen breakage syndrome shows 'Chromosome breakage', the broader HPO term it falls under, in ~80% of cases. LR 364.56",
+         "refs": [
+          "PMID:19635536",
+          "PMID:32843899",
+          "PMID:38761025"
+         ]
+        }
        ]
       },
       {
@@ -3517,6 +6444,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Cafe-au-lait spot' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Cafe-au-lait spot'; Nijmegen breakage syndrome shows this in ~50% of cases. LR 81.22",
+         "refs": [
+          "PMID:22373003"
+         ]
+        }
        ]
       },
       {
@@ -3524,6 +6465,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P6",
+         "text": "Patient: 'Intrauterine growth retardation' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Intrauterine growth retardation'; Nijmegen breakage syndrome shows this in ~67% of cases. LR 23.24",
+         "refs": [
+          "PMID:38761025"
+         ]
+        }
        ]
       },
       {
@@ -3531,6 +6486,21 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P5",
+         "text": "Patient: 'Bone marrow hypocellularity' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Bone marrow hypocellularity'; Nijmegen breakage syndrome shows 'Abnormality of blood and blood-forming tissues', the broader HPO term it falls under, in ~75% of cases. LR 7.52",
+         "refs": [
+          "PMID:19635536",
+          "PMID:38761025"
+         ]
+        }
        ]
       },
       {
@@ -3538,6 +6508,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Short stature' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Short stature'; Nijmegen breakage syndrome shows this in ~50% of cases. LR 5.75",
+         "refs": [
+          "OMIM:251260"
+         ]
+        }
        ]
       },
       {
@@ -3545,6 +6529,23 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P7",
+         "text": "Patient: 'Triangular face' is present",
+         "refs": []
+        },
+        {
+         "id": "K6",
+         "text": "Has 'Triangular face'; Nijmegen breakage syndrome shows 'Abnormality of the face', the broader HPO term it falls under, in ~96% of cases. LR 4.00",
+         "refs": [
+          "PMID:22373003",
+          "PMID:32843899",
+          "PMID:38761025",
+          "PMID:7545870"
+         ]
+        }
        ]
       }
      ],
@@ -3555,6 +6556,18 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Nijmegen breakage syndrome shows 'Sloping forehead' in ~96% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:22373003",
+          "PMID:32843899",
+          "PMID:38761025",
+          "PMID:7545870"
+         ]
+        }
        ]
       },
       {
@@ -3562,6 +6575,17 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Nijmegen breakage syndrome shows 'Macrotia' in ~93% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:19635536",
+          "PMID:32843899",
+          "PMID:7545870"
+         ]
+        }
        ]
       },
       {
@@ -3569,6 +6593,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K9",
+         "text": "Nijmegen breakage syndrome shows 'Upslanted palpebral fissure' in ~93% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:38761025",
+          "PMID:7545870"
+         ]
+        }
        ]
       }
      ]
@@ -3594,6 +6628,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Chromosomal breakage induced by crosslinking agents' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Chromosomal breakage induced by crosslinking agents'; Fanconi anemia shows this in ~50% of cases. LR 401.87",
+         "refs": [
+          "OMIM:227650"
+         ]
+        }
        ]
       },
       {
@@ -3601,6 +6649,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Cafe-au-lait spot' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Cafe-au-lait spot'; Fanconi anemia shows this in ~50% of cases. LR 81.22",
+         "refs": [
+          "OMIM:227650"
+         ]
+        }
        ]
       },
       {
@@ -3608,6 +6670,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P5",
+         "text": "Patient: 'Bone marrow hypocellularity' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Bone marrow hypocellularity'; Fanconi anemia shows 'Abnormality of multiple cell lineages in the bone marrow', the broader HPO term it falls under, in ~50% of cases. LR 50.12",
+         "refs": [
+          "OMIM:227650"
+         ]
+        }
        ]
       },
       {
@@ -3615,6 +6691,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Ventricular septal defect' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Ventricular septal defect'; Fanconi anemia shows 'Abnormal heart morphology', the broader HPO term it falls under, in ~50% of cases. LR 6.28",
+         "refs": [
+          "OMIM:227650"
+         ]
+        }
        ]
       },
       {
@@ -3622,6 +6712,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Short stature' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Short stature'; Fanconi anemia shows this in ~50% of cases. LR 5.75",
+         "refs": [
+          "OMIM:227650"
+         ]
+        }
        ]
       },
       {
@@ -3629,6 +6733,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P6",
+         "text": "Patient: 'Intrauterine growth retardation' is present",
+         "refs": []
+        },
+        {
+         "id": "K6",
+         "text": "Has 'Intrauterine growth retardation'; Fanconi anemia shows 'Growth delay', the broader HPO term it falls under, in ~50% of cases. LR 4.03",
+         "refs": [
+          "OMIM:227650"
+         ]
+        }
        ]
       }
      ],
@@ -3639,6 +6757,15 @@
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Fanconi anemia shows 'Abnormal renal morphology' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:227650"
+         ]
+        }
        ]
       },
       {
@@ -3646,6 +6773,15 @@
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Fanconi anemia shows 'Anemia' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:227650"
+         ]
+        }
        ]
       },
       {
@@ -3653,6 +6789,15 @@
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K9",
+         "text": "Fanconi anemia shows 'Anemic pallor' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:227650"
+         ]
+        }
        ]
       }
      ]
@@ -3988,7 +7133,7 @@
      "papers": [
       "PMID:24623842"
      ],
-     "similarity": 0.24560597815635166,
+     "similarity": 0.24560597815635174,
      "shared": []
     }
    },
@@ -4001,7 +7146,7 @@
      "papers": [
       "PMID:24736735"
      ],
-     "similarity": 0.29207831412295554,
+     "similarity": 0.2920783141229556,
      "shared": []
     }
    },
@@ -4085,6 +7230,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Cortical tubers' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Cortical tubers'; Neurodevelopmental disorder with language delay and seizure shows 'Cerebral hamartoma', the broader HPO term it falls under, in ~40% of cases. LR 414.00",
+         "refs": [
+          "PMID:35240055"
+         ]
+        }
        ]
       },
       {
@@ -4092,6 +7251,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Autistic behavior' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Autistic behavior'; Neurodevelopmental disorder with language delay and seizure shows this in ~75% of cases. LR 31.09",
+         "refs": [
+          "PMID:35240055"
+         ]
+        }
        ]
       },
       {
@@ -4099,6 +7272,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Seizure' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Seizure'; Neurodevelopmental disorder with language delay and seizure shows this in ~86% of cases. LR 7.32",
+         "refs": [
+          "PMID:35240055"
+         ]
+        }
        ]
       }
      ],
@@ -4108,6 +7295,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P8",
+         "text": "Patient: 'Intellectual disability' is absent",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Lacks 'Intellectual disability', which Neurodevelopmental disorder with language delay and seizure shows in ~83% of cases. LR 0.44",
+         "refs": [
+          "PMID:35240055"
+         ]
+        }
        ]
       }
      ],
@@ -4117,6 +7318,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Neurodevelopmental disorder with language delay and seizure shows 'Delayed speech and language development' in ~86% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:35240055"
+         ]
+        }
        ]
       },
       {
@@ -4124,6 +7334,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Neurodevelopmental disorder with language delay and seizure shows 'Global developmental delay' in ~86% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:35240055"
+         ]
+        }
        ]
       },
       {
@@ -4131,6 +7350,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Neurodevelopmental disorder with language delay and seizure shows 'Attention deficit hyperactivity disorder' in ~75% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:35240055"
+         ]
+        }
        ]
       }
      ]
@@ -4153,6 +7381,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Cortical tubers' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Cortical tubers'; Neurodevelopmental disorder with seizures and joint laxity shows 'Neoplasm of the central nervous system', the broader HPO term it falls under, in ~67% of cases. LR 150.76",
+         "refs": [
+          "PMID:40379786"
+         ]
+        }
        ]
       },
       {
@@ -4160,6 +7402,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Autistic behavior' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Autistic behavior'; Neurodevelopmental disorder with seizures and joint laxity shows this in ~75% of cases. LR 31.09",
+         "refs": [
+          "PMID:40442284"
+         ]
+        }
        ]
       },
       {
@@ -4167,6 +7423,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Seizure' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Seizure'; Neurodevelopmental disorder with seizures and joint laxity shows this in ~75% of cases. LR 6.41",
+         "refs": [
+          "PMID:40442284"
+         ]
+        }
        ]
       }
      ],
@@ -4177,6 +7447,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Neurodevelopmental disorder with seizures and joint laxity shows 'Delayed ability to walk' in ~88% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:40379786",
+          "PMID:40442284"
+         ]
+        }
        ]
       },
       {
@@ -4184,6 +7464,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Neurodevelopmental disorder with seizures and joint laxity shows 'Delayed ability to sit' in ~86% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:40442284"
+         ]
+        }
        ]
       },
       {
@@ -4191,6 +7480,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Neurodevelopmental disorder with seizures and joint laxity shows 'Delayed speech and language development' in ~83% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:40379786",
+          "PMID:40442284"
+         ]
+        }
        ]
       }
      ]
@@ -4209,28 +7508,164 @@
      "Lacks 'Subependymal nodules', which Tuberous sclerosis-2 shows in ~92% of cases. LR 0.28 [PMID:11112665, PMID:29196670]"
     ],
     "grounded": {
-     "supports": [],
-     "against": [],
+     "supports": [
+      {
+       "text": "Has 'Cortical tubers'; Tuberous sclerosis-2 shows this in ~88% of cases. LR 2880.46. [P1, K1]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Cortical tubers' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Cortical tubers'; Tuberous sclerosis-2 shows this in ~88% of cases. LR 2880.46",
+         "refs": [
+          "PMID:11112665"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Autistic behavior'; Tuberous sclerosis-2 shows this in ~43% of cases. LR 17.77. [P2, K2]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Autistic behavior' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Autistic behavior'; Tuberous sclerosis-2 shows this in ~43% of cases. LR 17.77",
+         "refs": [
+          "PMID:14985384"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Seizure'; Tuberous sclerosis-2 shows this in ~98% of cases. LR 8.42. [P3, K3]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Seizure' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Seizure'; Tuberous sclerosis-2 shows this in ~98% of cases. LR 8.42",
+         "refs": [
+          "PMID:11112665"
+         ]
+        }
+       ]
+      }
+     ],
+     "against": [
+      {
+       "text": "Lacks 'Hypomelanotic macule', which Tuberous sclerosis-2 shows in ~94% of cases. LR 0.24. [P10, K4]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P10",
+         "text": "Patient: 'Hypomelanotic macule' is absent",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Lacks 'Hypomelanotic macule', which Tuberous sclerosis-2 shows in ~94% of cases. LR 0.24",
+         "refs": [
+          "PMID:11112665",
+          "PMID:31317616",
+          "PMID:8825048"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Lacks 'Subependymal nodules', which Tuberous sclerosis-2 shows in ~92% of cases. LR 0.28. [P4, K5]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Subependymal nodules' is absent",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Lacks 'Subependymal nodules', which Tuberous sclerosis-2 shows in ~92% of cases. LR 0.28",
+         "refs": [
+          "PMID:11112665"
+         ]
+        }
+       ]
+      }
+     ],
      "expected_but_missing": [
       {
-       "text": "Tuberous sclerosis-2 shows 'Absence of renal corticomedullary differentiation' in ~67% of cases; the patient record does not mention this finding. [K1]",
+       "text": "Tuberous sclerosis-2 shows 'Absence of renal corticomedullary differentiation' in ~67% of cases; the patient record does not mention this finding. [K6]",
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Tuberous sclerosis-2 shows 'Absence of renal corticomedullary differentiation' in ~67% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:31317616"
+         ]
+        }
        ]
       },
       {
-       "text": "Tuberous sclerosis-2 shows 'Dental enamel pits' in ~67% of cases; the patient record does not mention this finding. [K2]",
+       "text": "Tuberous sclerosis-2 shows 'Dental enamel pits' in ~67% of cases; the patient record does not mention this finding. [K7]",
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Tuberous sclerosis-2 shows 'Dental enamel pits' in ~67% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:8825048"
+         ]
+        }
        ]
       },
       {
-       "text": "Tuberous sclerosis-2 shows 'Gingival fibromatosis' in ~67% of cases; the patient record does not mention this finding. [K3]",
+       "text": "Tuberous sclerosis-2 shows 'Gingival fibromatosis' in ~67% of cases; the patient record does not mention this finding. [K8]",
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Tuberous sclerosis-2 shows 'Gingival fibromatosis' in ~67% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:8825048"
+         ]
+        }
        ]
       }
      ]
@@ -4255,6 +7690,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Cortical tubers' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Cortical tubers'; Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1 shows 'Cerebral hamartoma', the broader HPO term it falls under, in ~83% of cases. LR 862.50",
+         "refs": [
+          "PMID:39191170"
+         ]
+        }
        ]
       },
       {
@@ -4262,6 +7711,22 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Autistic behavior' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Autistic behavior'; Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1 shows 'Atypical behavior', the broader HPO term it falls under, in ~67% of cases. LR 9.25",
+         "refs": [
+          "PMID:32980981",
+          "PMID:35026854",
+          "PMID:39191170"
+         ]
+        }
        ]
       },
       {
@@ -4269,6 +7734,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Seizure' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Seizure'; Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1 shows this in ~75% of cases. LR 6.41",
+         "refs": [
+          "PMID:39191170"
+         ]
+        }
        ]
       }
      ],
@@ -4278,6 +7757,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Subependymal nodules' is absent",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Lacks 'Subependymal nodules', which Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1 shows in ~83% of cases. LR 0.41",
+         "refs": [
+          "PMID:39191170"
+         ]
+        }
        ]
       },
       {
@@ -4285,6 +7778,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P8",
+         "text": "Patient: 'Intellectual disability' is absent",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Lacks 'Intellectual disability', which Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1 shows in ~80% of cases. LR 0.48",
+         "refs": [
+          "PMID:39191170"
+         ]
+        }
        ]
       }
      ],
@@ -4294,6 +7801,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1 shows 'Hyperreflexia' in ~88% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:25870235",
+          "PMID:39191170"
+         ]
+        }
        ]
       },
       {
@@ -4301,6 +7818,17 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1 shows 'Global developmental delay' in ~84% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:35026854",
+          "PMID:37688971",
+          "PMID:39191170"
+         ]
+        }
        ]
       },
       {
@@ -4308,6 +7836,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1 shows 'Abnormal circulating creatine kinase activity' in ~83% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:39191170"
+         ]
+        }
        ]
       }
      ]
@@ -4330,6 +7867,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Cortical tubers' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Cortical tubers'; Congenital disorder of deglycosylation 2 shows 'Cerebral hamartoma', the broader HPO term it falls under, in ~43% of cases. LR 443.57",
+         "refs": [
+          "PMID:35045343"
+         ]
+        }
        ]
       },
       {
@@ -4337,6 +7888,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Autistic behavior' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Autistic behavior'; Congenital disorder of deglycosylation 2 shows 'Atypical behavior', the broader HPO term it falls under, in ~67% of cases. LR 9.25",
+         "refs": [
+          "PMID:35045343"
+         ]
+        }
        ]
       },
       {
@@ -4344,6 +7909,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Seizure' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Seizure'; Congenital disorder of deglycosylation 2 shows 'Abnormal nervous system physiology', the broader HPO term it falls under, in ~83% of cases. LR 2.31",
+         "refs": [
+          "PMID:35045343"
+         ]
+        }
        ]
       }
      ],
@@ -4354,6 +7933,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Congenital disorder of deglycosylation 2 shows 'Delayed speech and language development' in ~83% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:35045343"
+         ]
+        }
        ]
       },
       {
@@ -4361,6 +7949,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Congenital disorder of deglycosylation 2 shows 'Motor delay' in ~83% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:35045343"
+         ]
+        }
        ]
       },
       {
@@ -4368,6 +7965,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Congenital disorder of deglycosylation 2 shows 'Micrognathia' in ~75% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:35045343"
+         ]
+        }
        ]
       }
      ]
@@ -4390,6 +7996,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Cortical tubers' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Cortical tubers'; Pallister-Hall syndrome shows 'Cerebral hamartoma', the broader HPO term it falls under, in ~92% of cases. LR 955.38",
+         "refs": [
+          "PMID:24736735"
+         ]
+        }
        ]
       },
       {
@@ -4397,6 +8017,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Seizure' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Seizure'; Pallister-Hall syndrome shows this in ~50% of cases. LR 4.27",
+         "refs": [
+          "PMID:24736735"
+         ]
+        }
        ]
       },
       {
@@ -4404,6 +8038,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Autistic behavior' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Autistic behavior'; Pallister-Hall syndrome shows 'Abnormality of the nervous system', the broader HPO term it falls under, in ~92% of cases. LR 2.30",
+         "refs": [
+          "PMID:24736735"
+         ]
+        }
        ]
       }
      ],
@@ -4414,6 +8062,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Pallister-Hall syndrome shows 'Hypothalamic hamartoma' in ~92% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:24736735"
+         ]
+        }
        ]
       },
       {
@@ -4421,6 +8078,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Pallister-Hall syndrome shows 'Shortening of all distal phalanges of the fingers' in ~87% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:24736735"
+         ]
+        }
        ]
       },
       {
@@ -4428,6 +8094,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Pallister-Hall syndrome shows 'Postaxial polydactyly' in ~82% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:24736735"
+         ]
+        }
        ]
       }
      ]
@@ -4451,6 +8126,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Cortical tubers' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Cortical tubers'; Developmental and epileptic encephalopathy 19 shows 'Cerebral hamartoma', the broader HPO term it falls under, in ~67% of cases. LR 690.00",
+         "refs": [
+          "PMID:24623842"
+         ]
+        }
        ]
       },
       {
@@ -4458,6 +8147,21 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Seizure' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Seizure'; Developmental and epileptic encephalopathy 19 shows this in ~86% of cases. LR 7.32",
+         "refs": [
+          "PMID:24623842",
+          "PMID:32047208"
+         ]
+        }
        ]
       },
       {
@@ -4465,6 +8169,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Autistic behavior' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Autistic behavior'; Developmental and epileptic encephalopathy 19 shows 'Abnormality of mental function', the broader HPO term it falls under, in ~80% of cases. LR 3.30",
+         "refs": [
+          "PMID:24623842"
+         ]
+        }
        ]
       }
      ],
@@ -4474,6 +8192,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P8",
+         "text": "Patient: 'Intellectual disability' is absent",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Lacks 'Intellectual disability', which Developmental and epileptic encephalopathy 19 shows in ~80% of cases. LR 0.48",
+         "refs": [
+          "PMID:24623842"
+         ]
+        }
        ]
       }
      ],
@@ -4483,6 +8215,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Developmental and epileptic encephalopathy 19 shows 'Global developmental delay' in ~83% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:24623842"
+         ]
+        }
        ]
       },
       {
@@ -4490,6 +8231,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Developmental and epileptic encephalopathy 19 shows 'Mild global developmental delay' in ~75% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:24623842"
+         ]
+        }
        ]
       },
       {
@@ -4497,6 +8247,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Developmental and epileptic encephalopathy 19 shows 'Apnea' in ~67% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:32047208"
+         ]
+        }
        ]
       }
      ]
@@ -4515,41 +8274,117 @@
     "grounded": {
      "supports": [
       {
-       "text": "Has 'Autistic behavior'; Tuberous sclerosis-1 shows 'Atypical behavior', the broader HPO term it falls under, in ~50% of cases. LR 6.94. [P2, K1]",
-       "grade": "Verified",
-       "sources": [
-        "database entry"
-       ]
-      },
-      {
-       "text": "Has 'Seizure'; Tuberous sclerosis-1 shows this in ~50% of cases. LR 4.27. [P3, K2]",
+       "text": "Has 'Cortical tubers'; Tuberous sclerosis-1 shows 'Hamartoma', the broader HPO term it falls under, in ~76% of cases. LR 256.48. [P1, K1]",
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Cortical tubers' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Cortical tubers'; Tuberous sclerosis-1 shows 'Hamartoma', the broader HPO term it falls under, in ~76% of cases. LR 256.48",
+         "refs": [
+          "PMID:14985384"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Autistic behavior'; Tuberous sclerosis-1 shows 'Atypical behavior', the broader HPO term it falls under, in ~50% of cases. LR 6.94. [P2, K2]",
+       "grade": "Verified",
+       "sources": [
+        "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Autistic behavior' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Autistic behavior'; Tuberous sclerosis-1 shows 'Atypical behavior', the broader HPO term it falls under, in ~50% of cases. LR 6.94",
+         "refs": [
+          "OMIM:191100"
+         ]
+        }
+       ]
+      },
+      {
+       "text": "Has 'Seizure'; Tuberous sclerosis-1 shows this in ~50% of cases. LR 4.27. [P3, K3]",
+       "grade": "Verified",
+       "sources": [
+        "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Seizure' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Seizure'; Tuberous sclerosis-1 shows this in ~50% of cases. LR 4.27",
+         "refs": [
+          "PMID:26067126"
+         ]
+        }
        ]
       }
      ],
      "against": [],
      "expected_but_missing": [
       {
-       "text": "Tuberous sclerosis-1 shows 'Achromatic retinal patches' in ~50% of cases; the patient record does not mention this finding. [K3]",
+       "text": "Tuberous sclerosis-1 shows 'Achromatic retinal patches' in ~50% of cases; the patient record does not mention this finding. [K4]",
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K4",
+         "text": "Tuberous sclerosis-1 shows 'Achromatic retinal patches' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:191100"
+         ]
+        }
        ]
       },
       {
-       "text": "Tuberous sclerosis-1 shows 'Astrocytoma' in ~50% of cases; the patient record does not mention this finding. [K4]",
+       "text": "Tuberous sclerosis-1 shows 'Astrocytoma' in ~50% of cases; the patient record does not mention this finding. [K5]",
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K5",
+         "text": "Tuberous sclerosis-1 shows 'Astrocytoma' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:191100"
+         ]
+        }
        ]
       },
       {
-       "text": "Tuberous sclerosis-1 shows 'Attention deficit hyperactivity disorder' in ~50% of cases; the patient record does not mention this finding. [K5]",
+       "text": "Tuberous sclerosis-1 shows 'Attention deficit hyperactivity disorder' in ~50% of cases; the patient record does not mention this finding. [K6]",
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Tuberous sclerosis-1 shows 'Attention deficit hyperactivity disorder' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:191100"
+         ]
+        }
        ]
       }
      ]
@@ -4869,7 +8704,7 @@
      "papers": [
       "PMID:35638551"
      ],
-     "similarity": 0.11305128159845612,
+     "similarity": 0.11305128159845611,
      "shared": []
     }
    },
@@ -4922,6 +8757,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Juvenile gastrointestinal polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Juvenile gastrointestinal polyposis'; Peutz-Jeghers syndrome shows 'Hamartomatous polyposis', the broader HPO term it falls under, in ~67% of cases. LR 1228.23",
+         "refs": [
+          "PMID:35782219"
+         ]
+        }
        ]
       },
       {
@@ -4929,6 +8778,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P5",
+         "text": "Patient: 'Juvenile colonic polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Juvenile colonic polyposis'; Peutz-Jeghers syndrome shows 'Hamartomatous polyposis', the broader HPO term it falls under, in ~67% of cases. LR 1228.23",
+         "refs": [
+          "PMID:35782219"
+         ]
+        }
        ]
       },
       {
@@ -4936,6 +8799,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Epistaxis' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Epistaxis'; Peutz-Jeghers syndrome shows 'Abnormal bleeding', the broader HPO term it falls under, in ~67% of cases. LR 29.92",
+         "refs": [
+          "PMID:35837079"
+         ]
+        }
        ]
       },
       {
@@ -4943,6 +8820,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Anemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Anemia'; Peutz-Jeghers syndrome shows this in ~50% of cases. LR 14.66",
+         "refs": [
+          "OMIM:175200"
+         ]
+        }
        ]
       },
       {
@@ -4950,6 +8841,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Telangiectasia' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Telangiectasia'; Peutz-Jeghers syndrome shows 'Abnormal skin morphology', the broader HPO term it falls under, in ~67% of cases. LR 5.19",
+         "refs": [
+          "PMID:35837079"
+         ]
+        }
        ]
       }
      ],
@@ -4960,6 +8865,18 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Peutz-Jeghers syndrome shows 'Labial melanotic macule' in ~93% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:28445255",
+          "PMID:35782219",
+          "PMID:35837079",
+          "PMID:35919209"
+         ]
+        }
        ]
       },
       {
@@ -4967,6 +8884,17 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Peutz-Jeghers syndrome shows 'Oral melanotic macule' in ~93% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:28445255",
+          "PMID:35782219",
+          "PMID:35919209"
+         ]
+        }
        ]
       },
       {
@@ -4974,6 +8902,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Peutz-Jeghers syndrome shows 'Abdominal pain' in ~75% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:35837079",
+          "PMID:35919209"
+         ]
+        }
        ]
       }
      ]
@@ -4998,6 +8936,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Juvenile gastrointestinal polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Juvenile gastrointestinal polyposis'; Polyposis, skin pigmentation, alopecia, and fingernail changes shows 'Hamartomatous polyposis', the broader HPO term it falls under, in ~50% of cases. LR 921.17",
+         "refs": [
+          "OMIM:175500"
+         ]
+        }
        ]
       },
       {
@@ -5005,6 +8957,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P5",
+         "text": "Patient: 'Juvenile colonic polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Juvenile colonic polyposis'; Polyposis, skin pigmentation, alopecia, and fingernail changes shows 'Hamartomatous polyposis', the broader HPO term it falls under, in ~50% of cases. LR 921.17",
+         "refs": [
+          "OMIM:175500"
+         ]
+        }
        ]
       },
       {
@@ -5012,6 +8978,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Epistaxis' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Epistaxis'; Polyposis, skin pigmentation, alopecia, and fingernail changes shows 'Abnormal bleeding', the broader HPO term it falls under, in ~50% of cases. LR 22.44",
+         "refs": [
+          "OMIM:175500"
+         ]
+        }
        ]
       },
       {
@@ -5019,6 +8999,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Anemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Anemia'; Polyposis, skin pigmentation, alopecia, and fingernail changes shows this in ~50% of cases. LR 14.66",
+         "refs": [
+          "OMIM:175500"
+         ]
+        }
        ]
       },
       {
@@ -5026,6 +9020,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Telangiectasia' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Telangiectasia'; Polyposis, skin pigmentation, alopecia, and fingernail changes shows 'Abnormal skin morphology', the broader HPO term it falls under, in ~50% of cases. LR 3.89",
+         "refs": [
+          "OMIM:175500"
+         ]
+        }
        ]
       }
      ],
@@ -5036,6 +9044,15 @@
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Polyposis, skin pigmentation, alopecia, and fingernail changes shows 'Abdominal pain' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:175500"
+         ]
+        }
        ]
       },
       {
@@ -5043,6 +9060,15 @@
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Polyposis, skin pigmentation, alopecia, and fingernail changes shows 'Alopecia' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:175500"
+         ]
+        }
        ]
       },
       {
@@ -5050,6 +9076,15 @@
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Polyposis, skin pigmentation, alopecia, and fingernail changes shows 'Anorexia' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:175500"
+         ]
+        }
        ]
       }
      ]
@@ -5074,6 +9109,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Epistaxis' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Epistaxis'; Telangiectasia, hereditary hemorrhagic, type 2 shows this in ~92% of cases. LR 186.73",
+         "refs": [
+          "PMID:17219009"
+         ]
+        }
        ]
       },
       {
@@ -5081,6 +9130,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Telangiectasia' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Telangiectasia'; Telangiectasia, hereditary hemorrhagic, type 2 shows this in ~75% of cases. LR 146.48",
+         "refs": [
+          "PMID:17219009"
+         ]
+        }
        ]
       },
       {
@@ -5089,6 +9152,21 @@
        "sources": [
         "database entry",
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Juvenile gastrointestinal polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Juvenile gastrointestinal polyposis'; Telangiectasia, hereditary hemorrhagic, type 2 shows 'Abnormal gastrointestinal tract morphology', the broader HPO term it falls under, in ~59% of cases. LR 17.60",
+         "refs": [
+          "OMIM:600376",
+          "PMID:17219009"
+         ]
+        }
        ]
       },
       {
@@ -5097,6 +9175,21 @@
        "sources": [
         "database entry",
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P5",
+         "text": "Patient: 'Juvenile colonic polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Juvenile colonic polyposis'; Telangiectasia, hereditary hemorrhagic, type 2 shows 'Abnormal gastrointestinal tract morphology', the broader HPO term it falls under, in ~59% of cases. LR 17.60",
+         "refs": [
+          "OMIM:600376",
+          "PMID:17219009"
+         ]
+        }
        ]
       },
       {
@@ -5104,6 +9197,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Anemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Anemia'; Telangiectasia, hereditary hemorrhagic, type 2 shows this in ~50% of cases. LR 14.66",
+         "refs": [
+          "OMIM:600376"
+         ]
+        }
        ]
       }
      ],
@@ -5114,6 +9221,15 @@
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Telangiectasia, hereditary hemorrhagic, type 2 shows 'Brain abscess' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:600376"
+         ]
+        }
        ]
       },
       {
@@ -5121,6 +9237,15 @@
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Telangiectasia, hereditary hemorrhagic, type 2 shows 'Cerebral arteriovenous malformation' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:600376"
+         ]
+        }
        ]
       },
       {
@@ -5128,6 +9253,15 @@
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Telangiectasia, hereditary hemorrhagic, type 2 shows 'Cerebral hemorrhage' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:600376"
+         ]
+        }
        ]
       }
      ]
@@ -5152,6 +9286,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Epistaxis' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Epistaxis'; Telangiectasia, hereditary hemorrhagic, type 1 shows this in ~96% of cases. LR 195.72",
+         "refs": [
+          "PMID:12920067"
+         ]
+        }
        ]
       },
       {
@@ -5159,6 +9307,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Telangiectasia' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Telangiectasia'; Telangiectasia, hereditary hemorrhagic, type 1 shows this in ~75% of cases. LR 146.48",
+         "refs": [
+          "PMID:19270816"
+         ]
+        }
        ]
       },
       {
@@ -5166,6 +9328,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Juvenile gastrointestinal polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Juvenile gastrointestinal polyposis'; Telangiectasia, hereditary hemorrhagic, type 1 shows 'Abnormal gastrointestinal tract morphology', the broader HPO term it falls under, in ~50% of cases. LR 14.89",
+         "refs": [
+          "OMIM:187300"
+         ]
+        }
        ]
       },
       {
@@ -5173,6 +9349,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P5",
+         "text": "Patient: 'Juvenile colonic polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Juvenile colonic polyposis'; Telangiectasia, hereditary hemorrhagic, type 1 shows 'Abnormal gastrointestinal tract morphology', the broader HPO term it falls under, in ~50% of cases. LR 14.89",
+         "refs": [
+          "OMIM:187300"
+         ]
+        }
        ]
       },
       {
@@ -5180,6 +9370,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Anemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Anemia'; Telangiectasia, hereditary hemorrhagic, type 1 shows this in ~50% of cases. LR 14.66",
+         "refs": [
+          "OMIM:187300"
+         ]
+        }
        ]
       }
      ],
@@ -5191,6 +9395,16 @@
        "sources": [
         "database entry",
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Telangiectasia, hereditary hemorrhagic, type 1 shows 'Dyspnea' in ~95% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:187300",
+          "PMID:30057878"
+         ]
+        }
        ]
       },
       {
@@ -5198,6 +9412,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Telangiectasia, hereditary hemorrhagic, type 1 shows 'Hemoptysis' in ~67% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:19364794"
+         ]
+        }
        ]
       },
       {
@@ -5205,6 +9428,15 @@
        "grade": "KB only",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Telangiectasia, hereditary hemorrhagic, type 1 shows 'Arteriovenous fistulas of celiac and mesenteric vessels' in ~50% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "OMIM:187300"
+         ]
+        }
        ]
       }
      ]
@@ -5229,6 +9461,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Epistaxis' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Epistaxis'; Platelet disorder, familial, with associated myeloid malignancy shows this in ~50% of cases. LR 101.85",
+         "refs": [
+          "OMIM:601399"
+         ]
+        }
        ]
       },
       {
@@ -5236,6 +9482,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Juvenile gastrointestinal polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Juvenile gastrointestinal polyposis'; Platelet disorder, familial, with associated myeloid malignancy shows 'Neoplasm by histology', the broader HPO term it falls under, in ~50% of cases. LR 44.39",
+         "refs": [
+          "OMIM:601399"
+         ]
+        }
        ]
       },
       {
@@ -5243,6 +9503,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P5",
+         "text": "Patient: 'Juvenile colonic polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Juvenile colonic polyposis'; Platelet disorder, familial, with associated myeloid malignancy shows 'Neoplasm by histology', the broader HPO term it falls under, in ~50% of cases. LR 44.39",
+         "refs": [
+          "OMIM:601399"
+         ]
+        }
        ]
       },
       {
@@ -5250,6 +9524,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Telangiectasia' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Telangiectasia'; Platelet disorder, familial, with associated myeloid malignancy shows 'Vascular skin abnormality', the broader HPO term it falls under, in ~67% of cases. LR 25.02",
+         "refs": [
+          "PMID:18478040"
+         ]
+        }
        ]
       },
       {
@@ -5257,6 +9545,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Anemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Anemia'; Platelet disorder, familial, with associated myeloid malignancy shows 'Abnormality of blood and blood-forming tissues', the broader HPO term it falls under, in ~94% of cases. LR 9.41",
+         "refs": [
+          "PMID:11830488"
+         ]
+        }
        ]
       }
      ],
@@ -5267,6 +9569,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Platelet disorder, familial, with associated myeloid malignancy shows 'Abnormal dense granule content' in ~94% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:11830488"
+         ]
+        }
        ]
       },
       {
@@ -5274,6 +9585,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Platelet disorder, familial, with associated myeloid malignancy shows 'Impaired platelet aggregation' in ~94% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:11830488"
+         ]
+        }
        ]
       },
       {
@@ -5281,6 +9601,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Platelet disorder, familial, with associated myeloid malignancy shows 'Prolonged bleeding time' in ~94% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:11830488"
+         ]
+        }
        ]
       }
      ]
@@ -5305,6 +9634,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Juvenile gastrointestinal polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Juvenile gastrointestinal polyposis'; Aicardi-Goutieres syndrome 1 shows 'Neoplasm of the gastrointestinal tract', the broader HPO term it falls under, in ~50% of cases. LR 88.01",
+         "refs": [
+          "OMIM:225750"
+         ]
+        }
        ]
       },
       {
@@ -5312,6 +9655,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P5",
+         "text": "Patient: 'Juvenile colonic polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Juvenile colonic polyposis'; Aicardi-Goutieres syndrome 1 shows 'Neoplasm of the gastrointestinal tract', the broader HPO term it falls under, in ~50% of cases. LR 88.01",
+         "refs": [
+          "OMIM:225750"
+         ]
+        }
        ]
       },
       {
@@ -5319,6 +9676,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Epistaxis' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Epistaxis'; Aicardi-Goutieres syndrome 1 shows 'Abnormal bleeding', the broader HPO term it falls under, in ~67% of cases. LR 29.92",
+         "refs": [
+          "PMID:20799324"
+         ]
+        }
        ]
       },
       {
@@ -5326,6 +9697,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Telangiectasia' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Telangiectasia'; Aicardi-Goutieres syndrome 1 shows 'Vascular skin abnormality', the broader HPO term it falls under, in ~67% of cases. LR 25.02",
+         "refs": [
+          "PMID:20799324"
+         ]
+        }
        ]
       },
       {
@@ -5333,6 +9718,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Anemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Anemia'; Aicardi-Goutieres syndrome 1 shows 'Abnormality of blood and blood-forming tissues', the broader HPO term it falls under, in ~68% of cases. LR 6.86",
+         "refs": [
+          "PMID:17846997"
+         ]
+        }
        ]
       }
      ],
@@ -5343,6 +9742,17 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Aicardi-Goutieres syndrome 1 shows 'Increased CSF interferon alpha' in ~97% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:16845398",
+          "PMID:17357087",
+          "PMID:17846997"
+         ]
+        }
        ]
       },
       {
@@ -5350,6 +9760,17 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Aicardi-Goutieres syndrome 1 shows 'Basal ganglia calcification' in ~96% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:16845398",
+          "PMID:17357087",
+          "PMID:20799324"
+         ]
+        }
        ]
       },
       {
@@ -5357,6 +9778,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Aicardi-Goutieres syndrome 1 shows 'Chronic CSF lymphocytosis' in ~96% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:16845398"
+         ]
+        }
        ]
       }
      ]
@@ -5381,6 +9811,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Telangiectasia' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Telangiectasia'; Glycogen storage disease Ic shows this in ~50% of cases. LR 97.65",
+         "refs": [
+          "OMIM:232240"
+         ]
+        }
        ]
       },
       {
@@ -5388,6 +9832,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Juvenile gastrointestinal polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Juvenile gastrointestinal polyposis'; Glycogen storage disease Ic shows 'Neoplasm of the gastrointestinal tract', the broader HPO term it falls under, in ~50% of cases. LR 88.01",
+         "refs": [
+          "OMIM:232240"
+         ]
+        }
        ]
       },
       {
@@ -5395,6 +9853,20 @@
        "grade": "Verified",
        "sources": [
         "database entry"
+       ],
+       "evidence": [
+        {
+         "id": "P5",
+         "text": "Patient: 'Juvenile colonic polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Juvenile colonic polyposis'; Glycogen storage disease Ic shows 'Neoplasm of the gastrointestinal tract', the broader HPO term it falls under, in ~50% of cases. LR 88.01",
+         "refs": [
+          "OMIM:232240"
+         ]
+        }
        ]
       },
       {
@@ -5402,6 +9874,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Anemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Anemia'; Glycogen storage disease Ic shows 'Abnormality of blood and blood-forming tissues', the broader HPO term it falls under, in ~67% of cases. LR 6.69",
+         "refs": [
+          "PMID:9686363"
+         ]
+        }
        ]
       },
       {
@@ -5409,6 +9895,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Epistaxis' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Epistaxis'; Glycogen storage disease Ic shows 'Abnormality of blood and blood-forming tissues', the broader HPO term it falls under, in ~67% of cases. LR 6.69",
+         "refs": [
+          "PMID:9686363"
+         ]
+        }
        ]
       }
      ],
@@ -5419,6 +9919,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Glycogen storage disease Ic shows 'Cyclically decreased total neutrophil count' in ~67% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:9686363"
+         ]
+        }
        ]
       },
       {
@@ -5426,6 +9935,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Glycogen storage disease Ic shows 'Hepatomegaly' in ~67% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:9686363"
+         ]
+        }
        ]
       },
       {
@@ -5433,6 +9951,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Glycogen storage disease Ic shows 'Hypoglycemia' in ~67% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:9686363"
+         ]
+        }
        ]
       }
      ]
@@ -5457,6 +9984,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P5",
+         "text": "Patient: 'Juvenile colonic polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K1",
+         "text": "Has 'Juvenile colonic polyposis'; Mismatch repair cancer syndrome 1 shows 'Large intestinal polyposis', the broader HPO term it falls under, in ~50% of cases. LR 427.93",
+         "refs": [
+          "PMID:24440087"
+         ]
+        }
        ]
       },
       {
@@ -5464,6 +10005,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P4",
+         "text": "Patient: 'Juvenile gastrointestinal polyposis' is present",
+         "refs": []
+        },
+        {
+         "id": "K2",
+         "text": "Has 'Juvenile gastrointestinal polyposis'; Mismatch repair cancer syndrome 1 shows 'Intestinal polyp', the broader HPO term it falls under, in ~50% of cases. LR 272.07",
+         "refs": [
+          "PMID:24440087"
+         ]
+        }
        ]
       },
       {
@@ -5471,6 +10026,21 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P3",
+         "text": "Patient: 'Telangiectasia' is present",
+         "refs": []
+        },
+        {
+         "id": "K3",
+         "text": "Has 'Telangiectasia'; Mismatch repair cancer syndrome 1 shows 'Abnormal skin morphology', the broader HPO term it falls under, in ~91% of cases. LR 7.11",
+         "refs": [
+          "PMID:22692065",
+          "PMID:24440087"
+         ]
+        }
        ]
       },
       {
@@ -5478,6 +10048,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P1",
+         "text": "Patient: 'Anemia' is present",
+         "refs": []
+        },
+        {
+         "id": "K4",
+         "text": "Has 'Anemia'; Mismatch repair cancer syndrome 1 shows 'Abnormality of blood and blood-forming tissues', the broader HPO term it falls under, in ~60% of cases. LR 6.02",
+         "refs": [
+          "PMID:22692065"
+         ]
+        }
        ]
       },
       {
@@ -5485,6 +10069,20 @@
        "grade": "Verified",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "P2",
+         "text": "Patient: 'Epistaxis' is present",
+         "refs": []
+        },
+        {
+         "id": "K5",
+         "text": "Has 'Epistaxis'; Mismatch repair cancer syndrome 1 shows 'Abnormality of blood and blood-forming tissues', the broader HPO term it falls under, in ~60% of cases. LR 6.02",
+         "refs": [
+          "PMID:22692065"
+         ]
+        }
        ]
       }
      ],
@@ -5495,6 +10093,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K6",
+         "text": "Mismatch repair cancer syndrome 1 shows 'Multiple cafe-au-lait spots' in ~91% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:22692065",
+          "PMID:24440087"
+         ]
+        }
        ]
       },
       {
@@ -5502,6 +10110,16 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K7",
+         "text": "Mismatch repair cancer syndrome 1 shows 'Astrocytoma' in ~80% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:22692065",
+          "PMID:24440087"
+         ]
+        }
        ]
       },
       {
@@ -5509,6 +10127,15 @@
        "grade": "KB only",
        "sources": [
         "paper"
+       ],
+       "evidence": [
+        {
+         "id": "K8",
+         "text": "Mismatch repair cancer syndrome 1 shows 'Agenesis of corpus callosum' in ~60% of cases; the patient record does not mention this finding.",
+         "refs": [
+          "PMID:22692065"
+         ]
+        }
        ]
       }
      ]
