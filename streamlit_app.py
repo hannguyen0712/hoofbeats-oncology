@@ -500,6 +500,14 @@ def oncology_card(a):
                                   for x in whole)
                         + "</ul><div class='muted' style='font-size:0.85rem'>Each criterion raises the level to germline "
                           "review suggested.</div>", unsafe_allow_html=True)
+        pm = fl.get("premm5")
+        if pm and pm["lynch_cancer"]:
+            st.markdown(f"<div class='sub'>PREMM5 for Lynch syndrome: {pm['probability']:.1%} "
+                        + ("<span class='pill' style='color:#A93A63;background:#F8EAF0'>test</span>" if pm["test"] else "")
+                        + "</div><div class='muted' style='font-size:0.85rem'>Chance of a pathogenic variant in MLH1, "
+                          "MSH2/EPCAM, MSH6 or PMS2 from age, sex and the patient's and relatives' cancers (Kastrinos et "
+                          "al., J Clin Oncol 2017). Testing is supported from 2.5%. The record's age is taken as the age "
+                          "at diagnosis.</div>", unsafe_allow_html=True)
         rel = [x for x in a.get("relatives") or [] if x["relative"]]
         if rel:
             st.markdown("<div class='muted' style='font-size:0.85rem'>Relatives' cancers counted in the ranking: " + "; ".join(

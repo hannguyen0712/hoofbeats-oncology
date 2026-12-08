@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import math
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -16,6 +17,8 @@ JONGMANS = "Jongmans et al., Eur J Med Genet 2016 (childhood cancer selection to
 MEN1_CRIT = "MEN1 clinical criteria (Thakker et al., J Clin Endocrinol Metab 2012)"
 MEN2_CRIT = "MEN2 clinical criteria (Wells et al., Thyroid 2015)"
 VHL_CRIT = "VHL clinical criteria (Maher et al., Eur J Hum Genet 2011)"
+PREMM5_SRC = ("PREMM5 (Kastrinos et al., J Clin Oncol 2017; appendix equation): test at 2.5% or more; applied here only "
+              "with a Lynch-spectrum cancer in the patient or a first- or second-degree relative")
 JPS_PJS = "WHO criteria for juvenile polyposis (5 or more juvenile polyps) and Peutz-Jeghers syndrome (2 or more polyps)"
 
 COLORECTAL = ("HP:0003003", "HP:0100743", "HP:0006716", "HP:0031497")
@@ -238,3 +241,50 @@ def jongmans(ont, present, tumours, prim, rel, text) -> list[dict]:
         out.append({"rule": "Childhood: relatives with cancer before 45", "genes": [], "source": JONGMANS,
                     "reason": "; ".join(f"{x['relative'] or 'relative'} at {x['age']:g}" for x in young)})
     return out
+
+
+PREMM5 = {"MLH1": [-5.325, 0.904, 2.586, 3.183, 1.621, 1.276, 1.560, 0.804, 0.397, -0.0557, 0.0115, -0.0476],
+          "MSH2/EPCAM": [-4.427, 0.937, 1.799, 2.593, 1.924, 1.585, 1.337, 0.670, 0.607, -0.0441, 0.0002, -0.0482],
+          "MSH6": [-4.675, 0.816, 1.265, -53.205, 1.759, 0.538, 0.545, 0.923, 0.313, -0.0095, 0.0344, -0.0363],
+          "PMS2": [-4.913, 0.294, 0.989, -0.354, 0.739, 0.395, -0.002, -0.426, -0.105, -0.0086, 0.0008, -0.0074]}
+PREMM5_LIMITS = {("colorectal", 0): (27, 77), ("colorectal", 1): (28, 81), ("colorectal", 2): (30, 85),
+                 ("endometrial", 0): (31, 67), ("endometrial", 1): (28, 69), ("endometrial", 2): (34, 70)}
+CRC_TWO = re.compile(r"(synchronous|metachronous|two|second|double|multiple)\s+(?:primary\s+)?"
+                     r"(colon|colorectal|rectal|colonic)\s+(cancers?|carcinomas?|adenocarcinomas?|tumou?rs?)", re.I)
+
+
+def premm5(ont, tumours: list[str], age, sex: str, text: str, rel: list[dict]) -> dict | None:
+    # probability of a pathogenic variant in MLH1, MSH2/EPCAM, MSH6 or PMS2 (the record's age as age at testing and at
+    # diagnosis); needs the patient's age and sex
+    if age is None or sex not in ("male", "female"):
+        return None
+    kinds = lynch_types(ont, tumours)
+    other = set(PREMM5_SITES.values()) - {"endometrial"}
+    n_crc = sum("colorectal" in lynch_types(ont, [t]) for t in tumours)
+    n_crc = 2 if n_crc >= 2 or ("colorectal" in kinds and CRC_TWO.search(text or "")) else int("colorectal" in kinds)
+    kin = lambda kind, d: [x for x in rel if x.get("degree") == d and kind in lynch_types(ont, x["terms"])]
+
+    def weighted(kind):
+        f, s = len(kin(kind, 1)), len(kin(kind, 2))
+        return (1 if f == 1 else 2 if f >= 2 else 0) + (0.5 if s == 1 else 1 if s >= 2 else 0)
+
+    def ages(kind):
+        total = 0.0
+        groups = [[age] if kind in kinds else [], [x["age"] for x in kin(kind, 1) if x.get("age")],
+                  [x["age"] for x in kin(kind, 2) if x.get("age")]]
+        for g, values in enumerate(groups):
+            if values:
+                lo, hi = PREMM5_LIMITS[(kind, g)]
+                total += min(max(min(values), lo), hi) - 45
+        return total
+    other_kin = lambda d: any(lynch_types(ont, x["terms"]) & other for x in rel if x.get("degree") == d)
+    v = [1.0, float(sex == "male"), float(n_crc == 1), float(n_crc >= 2), float("endometrial" in kinds),
+         float(bool(kinds & other)), weighted("colorectal"), weighted("endometrial"),
+         1.0 * other_kin(1) + 0.5 * other_kin(2), ages("colorectal"), ages("endometrial"), min(max(age, 22), 83)]
+    lp = {g: sum(b * x for b, x in zip(beta, v)) for g, beta in PREMM5.items()}
+    den = 1 + sum(math.exp(x) for x in lp.values())
+    genes = {g: math.exp(x) / den for g, x in lp.items()}
+    total = sum(genes.values())
+    lynch = bool(kinds) or any(lynch_types(ont, x["terms"]) for x in rel if x.get("degree") in (1, 2))
+    return {"probability": total, "genes": genes, "test": total >= 0.025 and lynch, "lynch_cancer": lynch,
+            "source": PREMM5_SRC}

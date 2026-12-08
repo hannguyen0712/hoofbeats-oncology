@@ -88,6 +88,11 @@ class Engine:
         age = float(age.group()) if age else None
         rules = fh.rules(self.ont, cps.tumours(c), rel, age) if rel else []
         whole = pr.patient_rules(self.ont, r.terms(c), cps.tumours(c), age, c.meta.get("text") or "", rel)
+        sex = str(c.meta.get("sex") or "").lower()
+        pm = pr.premm5(self.ont, cps.tumours(c), age, sex, c.meta.get("text") or "", rel)
+        if pm and pm["test"]:
+            whole.append({"rule": "PREMM5 2.5% or more (Lynch)", "genes": ["MLH1", "MSH2", "MSH6", "PMS2", "EPCAM"],
+                          "source": pr.PREMM5_SRC, "reason": f"PREMM5 {pm['probability']:.1%}"})
         extra = {g for x in rules + whole for g in x["genes"]} | {g for m in marks for f in m["families"]
                                                                   for g in MARKER_GENES.get(f, [])}
 
@@ -114,7 +119,7 @@ class Engine:
             "present": [{"id": t, "term": self.ont.name(t), "tumour": t in tum} for t in r.terms(c)],
             "absent": [{"id": t, "term": self.ont.name(t)} for t in r.terms(c, absent=True)],
             "flag": {"share": share, "refer": share >= FLAG or bool(rules or marks or whole), "threshold": FLAG,
-                     "rules": rules, "markers": marks, "patient_rules": whole},
+                     "rules": rules, "markers": marks, "patient_rules": whole, "premm5": pm},
             "syndromes": [family(g) for g in groups[:5]],
             "syndromes_only": [family(g) for g in groups[:10]],
             "n_diseases": len(r.diseases), "n_syndromes": len(cps.diseases),
@@ -153,6 +158,9 @@ def text(a: dict) -> str:
              + ("GERMLINE REVIEW SUGGESTED" if f["refer"] else "below the referral threshold") + f" ({f['threshold']:.1%})")
     for x in f.get("rules", []):
         L.append(f"  Family history criterion met: {x['rule']}: {x['reason']} ({', '.join(x['genes'])})")
+    if f.get("premm5"):
+        L.append(f"  PREMM5 (Lynch): {f['premm5']['probability']:.1%}" + ("" if f["premm5"]["lynch_cancer"] else
+                                                                       " (no Lynch-spectrum cancer, so not used)"))
     for x in f.get("patient_rules", []):
         L.append(f"  Whole-patient criterion met: {x['rule']}: {x['reason']}" + (f" ({', '.join(x['genes'])})" if x["genes"] else ""))
     for m in f.get("markers", []):
