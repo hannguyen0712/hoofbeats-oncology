@@ -47,6 +47,12 @@ def main(argv=None):
     n.add_argument("--json")
     n.add_argument("--html")
     sub.add_parser("evaluate", help="held-out oncology evaluation").add_argument("--out", default="results")
+    t = sub.add_parser("notes", help="case-report notes from the parent repo (dev half), read by the hoofbeats reader")
+    t.add_argument("--data", help="folder with pmc_selected.jsonl and multicare_selected.jsonl "
+                                  "(default: data/cancer_sets of the hoofbeats repo)")
+    t.add_argument("--half", choices=["dev", "test"], default="dev")
+    t.add_argument("--out", default="results")
+    t.add_argument("--limit", type=int)
     m = sub.add_parser("demo", help="assess the reviewed published cases and build the review page")
     m.add_argument("--cases", default="configs/demo_cases.json")
     m.add_argument("--out", default="results")
@@ -76,6 +82,13 @@ def main(argv=None):
             Path(a.json).write_text(json.dumps(res, indent=1))
         if a.html:
             page(res, a.html)
+    elif a.cmd == "notes":
+        from .notes import run
+        from .reader import _hoofbeats
+        _hoofbeats()
+        import hoofbeats
+        run(e, a.data or Path(hoofbeats.__file__).resolve().parents[1] / "data" / "cancer_sets", a.half, a.out,
+            str(Path(a.kb, "hp.obo")), a.limit)
     elif a.cmd == "evaluate":
         from .evaluate import run
         run(e, a.out)

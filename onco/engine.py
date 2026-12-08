@@ -72,27 +72,35 @@ class Engine:
                 "among syndrome families": self.cps.family_rank(order, c.truth),
                 "share": self.cps.share(p.probs), "order": order}
 
+    def referral(self, c: Case, exclude=frozenset()) -> dict:
+        # the referral flag and everything that can raise it, without the ranking's explanations
+        r, cps = self.r, self.cps
+        with r.settings(use_family=False):
+            share = cps.share(r.score(replace(c, genes=[]), exclude).probs)
+        rel, marks = pr.with_side(r.relatives(c)), c.meta.get("markers") or []
+        age = re.search(r"\d+(?:\.\d+)?", str(c.meta.get("age") or ""))
+        age, sex, text = float(age.group()) if age else None, str(c.meta.get("sex") or "").lower(), c.meta.get("text") or ""
+        tumours = cps.tumours(c)
+        rules = fh.rules(self.ont, tumours, rel, age) if rel else []
+        whole = pr.patient_rules(self.ont, r.terms(c), tumours, age, text, rel)
+        pm = pr.premm5(self.ont, tumours, age, sex, text, rel)
+        if pm and pm["test"]:
+            whole.append({"rule": "PREMM5 2.5% or more (Lynch)", "genes": ["MLH1", "MSH2", "MSH6", "PMS2", "EPCAM"],
+                          "source": pr.PREMM5_SRC, "reason": f"PREMM5 {pm['probability']:.1%}"})
+        return {"share": share, "refer": share >= FLAG or bool(rules or marks or whole), "threshold": FLAG, "rules": rules,
+                "markers": marks, "patient_rules": whole, "premm5": pm, "relatives": rel}
+
     def assess(self, c: Case, exclude=None, k=8) -> dict:
         exclude = c.leak if exclude is None else exclude
         bare, r, cps = replace(c, genes=[]), self.r, self.cps
         ranking = r.score(bare, exclude)
-        with r.settings(use_family=False):
-            share = cps.share(r.score(bare, exclude).probs)
         s0 = self.combined(c, exclude, genes=False)
         order, cal = self.ids(s0), calibrated(s0)
         near = self.library.nearest(bare)
         pos = {d: i for i, d in enumerate(order, 1)}
         tum = set(cps.tumours(c))
-        rel, marks = pr.with_side(r.relatives(c)), c.meta.get("markers") or []
-        age = re.search(r"\d+(?:\.\d+)?", str(c.meta.get("age") or ""))
-        age = float(age.group()) if age else None
-        rules = fh.rules(self.ont, cps.tumours(c), rel, age) if rel else []
-        whole = pr.patient_rules(self.ont, r.terms(c), cps.tumours(c), age, c.meta.get("text") or "", rel)
-        sex = str(c.meta.get("sex") or "").lower()
-        pm = pr.premm5(self.ont, cps.tumours(c), age, sex, c.meta.get("text") or "", rel)
-        if pm and pm["test"]:
-            whole.append({"rule": "PREMM5 2.5% or more (Lynch)", "genes": ["MLH1", "MSH2", "MSH6", "PMS2", "EPCAM"],
-                          "source": pr.PREMM5_SRC, "reason": f"PREMM5 {pm['probability']:.1%}"})
+        flag = self.referral(c, exclude)
+        rel, rules, whole, marks = flag.pop("relatives"), flag["rules"], flag["patient_rules"], flag["markers"]
         extra = {g for x in rules + whole for g in x["genes"]} | {g for m in marks for f in m["families"]
                                                                   for g in MARKER_GENES.get(f, [])}
 
@@ -118,8 +126,7 @@ class Engine:
             "truth": [{"id": t, "name": r.db.names.get(t, t)} for t in c.truth],
             "present": [{"id": t, "term": self.ont.name(t), "tumour": t in tum} for t in r.terms(c)],
             "absent": [{"id": t, "term": self.ont.name(t)} for t in r.terms(c, absent=True)],
-            "flag": {"share": share, "refer": share >= FLAG or bool(rules or marks or whole), "threshold": FLAG,
-                     "rules": rules, "markers": marks, "patient_rules": whole, "premm5": pm},
+            "flag": flag,
             "syndromes": [family(g) for g in groups[:5]],
             "syndromes_only": [family(g) for g in groups[:10]],
             "n_diseases": len(r.diseases), "n_syndromes": len(cps.diseases),
