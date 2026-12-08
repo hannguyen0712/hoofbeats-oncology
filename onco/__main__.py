@@ -41,6 +41,10 @@ def main(argv=None):
     a.add_argument("files", nargs="+")
     a.add_argument("--json")
     a.add_argument("--html")
+    n = sub.add_parser("note", help="assess clinical notes (plain text), read by the hoofbeats rules reader")
+    n.add_argument("files", nargs="+")
+    n.add_argument("--json")
+    n.add_argument("--html")
     sub.add_parser("evaluate", help="held-out oncology evaluation").add_argument("--out", default="results")
     m = sub.add_parser("demo", help="assess the reviewed published cases and build the review page")
     m.add_argument("--cases", default="configs/demo_cases.json")
@@ -51,7 +55,17 @@ def main(argv=None):
         return download(a.dest)
     from .engine import Engine, text
     e = Engine(a.kb, a.library)
-    if a.cmd == "assess":
+    if a.cmd == "note":
+        from .reader import case_from_text
+        res = []
+        for f in a.files:
+            res.append(e.assess(case_from_text(Path(f).read_text(encoding="utf-8"), Path(f).stem, obo=Path(a.kb, "hp.obo"))))
+            print(text(res[-1]) + "\n")
+        if a.json:
+            Path(a.json).write_text(json.dumps(res, indent=1))
+        if a.html:
+            page(res, a.html)
+    elif a.cmd == "assess":
         from .cases import read_case
         res = []
         for f in a.files:
