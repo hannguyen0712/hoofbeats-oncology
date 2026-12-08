@@ -17,9 +17,14 @@ def half_of(paper) -> str:
     return "dev" if int(hashlib.md5(str(paper).encode()).hexdigest(), 16) % 2 == 0 else "test"
 
 
+FILES = ("pmc_selected.jsonl", "multicare_selected.jsonl")
+FRESH = ("pmc_fresh.jsonl", "multicare_fresh.jsonl")
+
+
 def records(folder, half: str):
+    # dev / test: the parent repo's selected notes split by paper; fresh: every note in the *_fresh.jsonl files
     seen = {}
-    for f in ("pmc_selected.jsonl", "multicare_selected.jsonl"):
+    for f in FRESH if half == "fresh" else FILES:
         path = Path(folder, f)
         if not path.exists():
             continue
@@ -28,7 +33,7 @@ def records(folder, half: str):
                 continue
             x = json.loads(line)
             k = x.get("paper") or x["id"]
-            if seen.setdefault(k, x["source"]) == x["source"] and half_of(k) == half:
+            if seen.setdefault(k, x["source"]) == x["source"] and (half == "fresh" or half_of(k) == half):
                 yield x
 
 
@@ -42,15 +47,21 @@ def note_case(e, x, cs, obo):
     return replace(c, truth=list(x["truth"]), papers=[f"PMID:{x['pmid']}"] if x.get("pmid") else [])
 
 
+def _ranks(e, s0, truth) -> tuple[float, float]:
+    g = np.array([d in truth for d in e.rc.diseases])
+    if not g.any():
+        return math.nan, math.nan
+    fam = e.cps.family_rank(e.ids(s0), truth)
+    return int((s0[~g] >= s0[g].max()).sum()) + 1, fam if fam is not None else math.inf
+
+
 def score(e, c) -> dict:
     ex = c.leak
     f = e.referral(c, ex)
-    s0 = e.combined(c, ex, genes=False)
-    order = e.ids(s0)
-    g = np.array([d in c.truth for d in e.rc.diseases])
-    rank = int((s0[~g] >= s0[g].max()).sum()) + 1 if g.any() else math.nan
-    fam = e.cps.family_rank(order, c.truth) if c.truth else None
-    return {"rank": rank, "family_rank": fam if fam is not None else math.nan, "refer": f["refer"],
+    rank, fam = _ranks(e, e.combined(c, ex, genes=False), c.truth)
+    rank0, fam0 = _ranks(e, e.combined(c, ex, genes=False, evidence=False), c.truth)
+    return {"rank": rank, "family_rank": fam, "rank_without_evidence": rank0, "family_rank_without_evidence": fam0,
+            "family_rules": bool(f["rules"]), "markers": bool(f["markers"]), "refer": f["refer"],
             "share_flag": f["share"] >= f["threshold"], "patient_rules": bool(f["patient_rules"]),
             "premm5": f["premm5"]["probability"] if f["premm5"] else math.nan, "relatives": len(f["relatives"]),
             "yield": f["yield"]["yield"] if f["yield"] else math.nan, "share": f["share"]}
@@ -106,9 +117,21 @@ def tune(e, folder, names: list[str], half="dev", obo="data/kb/hp.obo", limit=No
     return df, {n: float(best[n]) for n in names}
 
 
-def run(e, folder, half="dev", out="results", obo="data/kb/hp.obo", limit=None, log=print) -> pd.DataFrame:
+def run(e, folder, half="dev", out="results", obo="data/kb/hp.obo", limit=None, log=print, again=False) -> pd.DataFrame:
     if half == "test":
-        raise SystemExit("the notes test half was read once in the parent repo; changes made here need a new locked test set")
+        raise SystemExit("the notes test half was read once in the parent repo; build a fresh set (eval_cancer_sets.py "
+                         "filter --fresh) and run --half fresh once")
+    if half == "fresh":
+        if not any(Path(folder, f).exists() for f in FRESH):
+            raise SystemExit(f"no {' or '.join(FRESH)} in {folder}: run eval_cancer_sets.py filter <source> <path> --fresh")
+        guard = Path(out, "notes_fresh_started.json")
+        if guard.exists() and not again:
+            raise SystemExit(f"the fresh set was already run ({guard}); it is a one-time test. --again reruns it and "
+                             "records the rerun")
+        Path(out).mkdir(parents=True, exist_ok=True)
+        runs = json.loads(guard.read_text())["runs"] if guard.exists() else []
+        guard.write_text(json.dumps({"runs": runs + [{"time": pd.Timestamp.now().isoformat(timespec="minutes"),
+                                                      "weights": e.weights}]}, indent=1))
     rows = []
     for x, c in cases(e, folder, half, obo, limit, log):
         rows.append({"case": x["id"], "group": "syndrome" if x["label"] else "other tumour", "label": x["label"] or "",
@@ -140,8 +163,9 @@ def auc(pos, neg) -> float:
 
 
 def report(df, half) -> str:
-    syn, oth = df[df.group == "syndrome"], df[df.group == "other tumour"]
     pct = lambda v: f"{100 * v.mean():.1f}" if len(v) else "-"
+    df = df.assign(**{c: df[c].astype(bool) for c in ("share_flag", "family_rules", "markers", "patient_rules", "refer")})
+    syn, oth = df[df.group == "syndrome"], df[df.group == "other tumour"]
     rows = [["syndrome notes", len(syn), pct(syn["rank"] <= 10), pct(syn.family_rank <= 1), pct(syn.family_rank <= 3),
              pct(syn.family_rank <= 10), pct(syn.refer)],
             ["other tumour notes", len(oth), "-", "-", "-", "-", pct(oth.refer)]]
@@ -153,12 +177,36 @@ def report(df, half) -> str:
               ["expected testing yield", auc(syn["yield"].dropna(), oth["yield"].dropna())],
               ["PREMM5 (Lynch, Muir-Torre, CMMRD notes against other tumour notes)",
                auc(syn[syn.label.isin(["Lynch", "Muir-Torre", "CMMRD"])].premm5.dropna(), oth.premm5.dropna())]]
+    both = lambda col: f"{100 * (syn[col] <= 1).mean():.1f} / {100 * (syn[col] <= 3).mean():.1f} / {100 * (syn[col] <= 10).mean():.1f}"
+    ablation = [["combined ranking, no tumour-age or pedigree evidence", both("family_rank_without_evidence"),
+                 f"{100 * (syn.rank_without_evidence <= 10).mean():.1f}"],
+                ["with the evidence (current weights)", both("family_rank"), f"{100 * (syn['rank'] <= 10).mean():.1f}"]]
+    tgt = syn[syn.label.isin(["Li-Fraumeni", "Lynch", "HBOC"])]
+    if len(tgt):
+        ablation += [["Li-Fraumeni, Lynch, HBOC notes only: without", f"{100 * (tgt.family_rank_without_evidence <= 1).mean():.1f} / "
+                      f"{100 * (tgt.family_rank_without_evidence <= 3).mean():.1f} / -", "-"],
+                     ["Li-Fraumeni, Lynch, HBOC notes only: with", f"{100 * (tgt.family_rank <= 1).mean():.1f} / "
+                      f"{100 * (tgt.family_rank <= 3).mean():.1f} / -", "-"]]
+    sens = lambda m: f"{100 * m[df.group == 'syndrome'].mean():.1f}"
+    spec = lambda m: f"{100 * (1 - m[df.group == 'other tumour'].mean()):.1f}"
+    signals = [("probability share on syndromes >= threshold", df.share_flag), ("family history criteria", df.family_rules),
+               ("tumour result", df.markers), ("whole-patient criteria (incl. PREMM5)", df.patient_rules),
+               ("any of these (the referral flag)", df.refer)] + [
+              (f"expected yield >= {t:.0%}", df["yield"].fillna(0) >= t) for t in (0.15, 0.2, 0.3, 0.5)]
+    referral = [[n, sens(m), spec(m)] for n, m in signals]
     return "\n\n".join([
-        f"# Case-report notes ({half} half)",
+        f"# Case-report notes ({half})",
+        ("A fresh set: papers never used before, selected by eval_cancer_sets.py filter --fresh; run once. " if half == "fresh" else "") +
         "Masked case-report notes from the parent repo (data/cancer_sets: PMC-Patients, MultiCaRe), read by the hoofbeats "
         "rules reader; each note's own paper is removed from the knowledge base. A hit is any disease of the syndrome the "
         "title names. Referral: the flag (probability share, family criteria, tumour results, whole-patient criteria).",
         table(["", "notes", "Top-10 %", "family Top-1 %", "family Top-3 %", "family Top-10 %", "referred %"], rows),
+        "## Ranking: with and without the tumour-age and pedigree evidence",
+        table(["", "family Top-1 / Top-3 / Top-10 %", "Top-10 %"], ablation),
+        "## Referral: syndrome notes referred (sensitivity) and other tumour notes not referred (specificity)",
+        table(["signal", "sensitivity %", "specificity %"], referral),
+        "Other tumour notes name no syndrome or predisposition gene, but some of those patients may carry one, so "
+        "specificity is a lower bound.",
         "## Separating syndrome notes from other tumour notes (AUC)",
         table(["score", "AUC"], [[n, f"{v:.2f}"] for n, v in ranked]),
         "## By syndrome",

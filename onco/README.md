@@ -127,6 +127,28 @@ dev numbers; the notes' test half was read once in the parent repo, so a new loc
 this counts as tested. The held-out Phenopacket Store results below are unchanged: those patients have no ages or
 families.
 
+## Evaluation runs
+
+Each run answers one question. All of them remove a patient's own papers from the knowledge base before scoring.
+
+| run | question | data | tuned on it? |
+|---|---|---|---|
+| `python -m onco evaluate` | ranking, referral flag and gene panel on published patients | Phenopacket Store, held-out diseases | flag threshold on the dev diseases |
+| `python -m onco notes` | ranking and referral from free-text case reports, with and without the tumour-age and pedigree evidence | `data/cancer_sets`, dev half | the evidence weights |
+| `python -m onco notes --half fresh` | the same on papers never used before, once | `data/cancer_sets/*_fresh.jsonl` | no: one-time test |
+| `python -m onco tp53 <csv>` | Li-Fraumeni from tumours, ages and relatives; Chompret; expected yield | NCI TP53 database, test families | the ranker's family weight (dev families) |
+| `python -m onco demo` | the six reviewed cases, read by a person | Phenopacket Store | no |
+| `python eval_tumour_rules.py notes` | how often the parent repo's tumour testing rules fire | `data/cancer_sets`, dev half | no |
+| `python scripts/adversarial_onco.py`, `scripts/nli_onco.py` | whether explanations survive misleading findings | Phenopacket Store | no |
+
+A fresh notes set is built once from the raw datasets, leaving out every paper already in `*_selected.jsonl`:
+
+```
+python eval_cancer_sets.py filter pmc PMC-Patients-V2.json --fresh --seed 11
+python eval_cancer_sets.py filter multicare <MultiCaRe folder> --fresh --seed 11
+python -m onco notes --half fresh          # writes results/notes_fresh_started.json; a second run needs --again
+```
+
 ## Layout
 
 | file | what it does |
@@ -139,7 +161,8 @@ families.
 | `onco/markers.py` | tumour results in notes (MMR, SDHB, SMARCB1/SMARCA4, DICER1) |
 | `onco/predisposition.py` | whole-patient criteria, relatives from notes, PREMM5, tumour-age and pedigree evidence, expected yield |
 | `onco/age_risk.tsv`, `onco/population_cancers.tsv`, `scripts/build_age_risk.py` | carrier risks by age and SEER, with sources |
-| `onco/notes.py` | the parent repo's case-report notes (dev half) and weight tuning |
+| `onco/notes.py` | the parent repo's case-report notes (dev half or a fresh set), weight tuning, referral table |
+| `onco/tp53.py` | NCI TP53 database carriers with and without the tumour-age and pedigree evidence |
 | `onco/tumour_markers.tsv` | germline fraction by tumour result and tumour type, with sources |
 | `onco/engine.py` | the two rankers, the combined score and the assessment report |
 | `streamlit_app.py`, `onco/ui.py` | the web app and its input helpers |

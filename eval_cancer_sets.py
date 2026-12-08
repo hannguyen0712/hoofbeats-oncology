@@ -132,11 +132,14 @@ def cmd_filter(a):
             if rec.get("pmid") and f"PMID:{rec['pmid']}" in store:
                 pairs.append(rec)
             yield rec
-    kept = cs.select(tee(recs), e_r, a.per_label, a.negatives, min_words=a.min_words)
-    out = DATA / f"{a.source}_selected.jsonl"
+    if a.fresh:
+        used = {x.get("paper") or x["id"] for f in DATA.glob("*_selected.jsonl") for x in read_jsonl([f])}
+        recs = (x for x in recs if (x.get("pmid") or x.get("pmcid") or x["id"]) not in used)
+    kept = cs.select(tee(recs), e_r, a.per_label, a.negatives, seed=a.seed, min_words=a.min_words)
+    out = DATA / f"{a.source}_{'fresh' if a.fresh else 'selected'}.jsonl"
     out.write_text("".join(json.dumps(x) + "\n" for x in kept))
     print(f"[filter] {sum(bool(x['label']) for x in kept)} syndrome notes, {sum(not x['label'] for x in kept)} other tumour notes -> {out}")
-    if pairs:
+    if pairs and not a.fresh:
         (DATA / "pmc_phenopacket_pairs.jsonl").write_text("".join(json.dumps(x) + "\n" for x in pairs))
         print(f"[filter] {len(pairs)} notes from Phenopacket Store papers -> {DATA / 'pmc_phenopacket_pairs.jsonl'}")
 
@@ -584,6 +587,9 @@ def main():
     s.add_argument("--per-label", type=int, default=60)
     s.add_argument("--negatives", type=int, default=600)
     s.add_argument("--min-words", type=int, default=60)
+    s.add_argument("--fresh", action="store_true",
+                   help="leave out every paper in data/cancer_sets/*_selected.jsonl and write <source>_fresh.jsonl (a new test set)")
+    s.add_argument("--seed", type=int, default=7)
     s = sub.add_parser("notes")
     s.add_argument("files", nargs="+")
     s.add_argument("--half", choices=["all", "dev", "test"], default="all",
