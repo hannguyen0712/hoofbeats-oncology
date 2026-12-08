@@ -22,7 +22,9 @@ For each patient it reports:
 - **After a gene result.** The re-ranked list, once the reported gene is added to the combined ranking.
 - **Whole-patient criteria and PREMM5.** Two or more primary cancers, bilateral breast cancer, two tumours of one
   syndrome (MEN1, MEN2, VHL, breast and ovarian), polyp counts, the Jongmans checklist for children, and PREMM5 for
-  Lynch syndrome. Each raises the referral flag, with its source.
+  Lynch syndrome. The published clinical diagnostic criteria for NF1, tuberous sclerosis, NF2-related
+  schwannomatosis, Birt-Hogg-Dube and HLRCC are counted from the findings, as major and minor features.
+  Each raises the referral flag, with its source.
 - **Expected testing yield.** The chance that a germline panel finds a pathogenic variant, from published yields
   in unselected patients with cancer, updated by the tumour, age and family evidence below.
 

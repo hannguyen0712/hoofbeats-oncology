@@ -60,6 +60,55 @@ JONGMANS_FEATURES = {"HP:0001249": "intellectual disability", "HP:0001507": "gro
                      "HP:0001528": "hemihypertrophy", "HP:0000957": "cafe-au-lait macules", "HP:0002721": "immunodeficiency",
                      "HP:0000256": "macrocephaly", "HP:0001999": "facial dysmorphism", "HP:0025820": "consanguineous parents"}
 
+NF1_CRIT = "NF1 revised diagnostic criteria (Legius et al., Genet Med 2021;23:1506-13): two or more features"
+TSC_CRIT = "TSC diagnostic criteria (Northrup et al., Pediatr Neurol 2021;123:50-66): two major, or one major and two minor features"
+NF2_CRIT = "NF2-related schwannomatosis criteria (Plotkin et al., Genet Med 2022;24:1967-77): two major, or one major and two minor features"
+BHD_CRIT = "Birt-Hogg-Dube criteria (Menko et al., Lancet Oncol 2009;10:1199-206): one major or two minor features"
+HLRCC_CRIT = "HLRCC criteria (Menko et al., Fam Cancer 2014;13:637-44): multiple cutaneous leiomyomas, or two minor features"
+# feature: (label, HPO roots, roots that do not count for it)
+# rule: name, genes, source, major, minor, majors needed, minors needed with one major, minors needed alone
+DIAGNOSTIC = [
+    ("NF1: two or more NIH features", ["NF1"], NF1_CRIT,
+     [("multiple cafe-au-lait macules", ("HP:0007565",), ()), ("axillary or inguinal freckling", ("HP:0000997", "HP:0030052"), ()),
+      ("neurofibromas", ("HP:0001067",), ()), ("optic pathway glioma", ("HP:0009734",), ()), ("Lisch nodules", ("HP:0009737",), ()),
+      ("sphenoid dysplasia or tibial bowing", ("HP:6001124", "HP:0009736", "HP:0002982"), ())],
+     [], 2, 0, 0),
+    ("Tuberous sclerosis: major and minor features", ["TSC1", "TSC2"], TSC_CRIT,
+     [("hypomelanotic macules", ("HP:0009719",), ()), ("angiofibromas", ("HP:0010615",), ()),
+      ("ungual fibromas", ("HP:0100804", "HP:0009724"), ()), ("shagreen patch", ("HP:0009721",), ()),
+      ("retinal hamartomas", ("HP:0009594",), ()), ("cortical tubers", ("HP:0009717",), ()),
+      ("subependymal nodules", ("HP:0009716",), ()), ("subependymal giant-cell astrocytoma", ("HP:0009718",), ()),
+      ("cardiac rhabdomyoma", ("HP:0009729",), ()),
+      ("lymphangioleiomyomatosis or angiomyolipomas", ("HP:0012798", "HP:0006772"), ())],
+     [("confetti skin lesions", ("HP:0007449",), ()), ("dental enamel pits", ("HP:0009722",), ()),
+      ("multiple renal cysts", ("HP:0005562",), ())], 2, 2, 0),
+    ("NF2-related schwannomatosis: major and minor features", ["NF2"], NF2_CRIT,
+     [("vestibular schwannoma", ("HP:0009588",), ()), ("two or more meningiomas", ("HP:0033714",), ())],
+     [("ependymoma", ("HP:0002888",), ()), ("single meningioma", ("HP:0002858",), ("HP:0033714",)),
+      ("other schwannoma", ("HP:0100008",), ("HP:0009588",)), ("juvenile cataract", ("HP:0001118",), ())], 2, 2, 0),
+    ("Birt-Hogg-Dube: fibrofolliculomas, or lung cysts with renal cancer", ["FLCN"], BHD_CRIT,
+     [("fibrofolliculomas or trichodiscomas", ("HP:0030436", "HP:0032228"), ())],
+     [("lung cysts or spontaneous pneumothorax", ("HP:0005948", "HP:0032445", "HP:0002108"), ()),
+      ("renal cell carcinoma", ("HP:0005584",), ())], 1, 0, 2),
+    ("HLRCC: cutaneous leiomyomas, or uterine leiomyomas with papillary renal cancer", ["FH"], HLRCC_CRIT,
+     [("cutaneous leiomyomas", ("HP:0007437", "HP:0007620"), ())],
+     [("uterine leiomyomas", ("HP:0000131",), ()), ("papillary renal cell carcinoma", ("HP:0006766",), ())], 1, 0, 2)]
+
+
+def features(ont, present, feats) -> list[str]:
+    return [label for label, roots, skip in feats
+            if any(under(ont, t, roots) and not (skip and under(ont, t, skip)) for t in present)]
+
+
+def diagnostic(ont, present) -> list[dict]:
+    out = []
+    for name, genes, src, major, minor, need, with_major, alone in DIAGNOSTIC:
+        big, small = features(ont, present, major), features(ont, present, minor)
+        if len(big) >= need or (big and with_major and len(small) >= with_major) or (alone and len(small) >= alone):
+            out.append({"rule": name, "genes": genes, "source": src, "reason": ", ".join(big + small)})
+    return out
+
+
 WORDS = {"ten": 10, "eleven": 11, "twelve": 12, "fifteen": 15, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
          "dozens": 24, "dozens of": 24, "hundreds": 100, "hundreds of": 100, "thousands": 1000, "thousands of": 1000,
          "numerous": 100, "innumerable": 100, "countless": 100, "carpeting": 100, "more than 100": 101,
@@ -206,6 +255,7 @@ def patient_rules(ont, present: list[str], tumours: list[str], age, text: str, r
         hit = [label for label, roots in groups if any(under(ont, t, roots) for t in present)]
         if len(hit) >= 2:
             out.append({"rule": name, "genes": genes, "source": src, "reason": " and ".join(hit)})
+    out += diagnostic(ont, present)
     pc = polyp_counts(text)
     if pc["adenomas"] >= 10 or any(under(ont, t, ("HP:0005227",)) for t in present):
         out.append({"rule": "10 or more colorectal adenomas", "genes": ["APC", "MUTYH", "POLE", "POLD1", "NTHL1", "MSH3"],
