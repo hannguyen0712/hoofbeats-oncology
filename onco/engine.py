@@ -22,6 +22,7 @@ BETA, LAMBDA, GENE_LR = 48.0, 48.0, 1e10
 WEIGHTS = {"tumour_age": 4.0, "pedigree": 8.0}             # tuned on the dev case-report notes (onco notes --tune)
 CALIB, DIFFERENTIAL = (5.18, 0.667), 20
 USE_MARKERS = False
+TIER2_SHARE = 0.85      # no criterion met: share on syndromes for "consider review"; best sensitivity at >= 85% dev specificity
 
 
 def calibrated(s: np.ndarray, calib=CALIB, k=DIFFERENTIAL) -> np.ndarray:
@@ -120,8 +121,10 @@ class Engine:
                           "source": pr.PREMM5_SRC, "reason": f"PREMM5 {pm['probability']:.1%}"})
         age_ev = [{"gene": g, "tumour": self.ont.name(t), "lr": lr} for g in pr.risk_genes() for t in tumours
                   if (lr := pr.age_lr(self.ont, g, t, age, sex)) is not None]
-        return {"share": share, "refer": share >= FLAG or bool(rules or marks or whole), "threshold": FLAG, "rules": rules,
-                "markers": marks, "patient_rules": whole, "premm5": pm, "relatives": rel,
+        alone = tumour_guidelines(r, c)
+        tier = "criteria" if (rules or marks or whole or alone) else "pattern" if share >= TIER2_SHARE else "low"
+        return {"share": share, "refer": tier != "low", "tier": tier, "tier_threshold": TIER2_SHARE, "threshold": FLAG,
+                "rules": rules, "markers": marks, "patient_rules": whole, "tumour_rules": alone, "premm5": pm, "relatives": rel,
                 "age_evidence": sorted(age_ev, key=lambda x: -x["lr"]),
                 "yield": self._yield(tumours, age, sex, rel, marks, pm) if tumours else None,
                 "pedigree_evidence": sorted(({"gene": g, "lr": math.exp(pr.pedigree_log_lr(self.ont, g, rel))}
@@ -218,8 +221,11 @@ def text(a: dict) -> str:
             f"{x['relative'] or 'relative'}" + (f" (degree {x['degree']})" if x["degree"] else " (degree unknown)")
             + ": " + ", ".join(x["terms"]) + (f" at {x['age']:g}" if x["age"] is not None else "") for x in a["relatives"]))
     f = a["flag"]
+    tier = {"criteria": "REFER: a guideline criterion is met", "pattern": "CONSIDER GENETICS REVIEW: no criterion met, but "
+            f"{f['share']:.0%} of the probability is on syndromes (at least {f.get('tier_threshold', 0):.0%})",
+            "low": "LOW: no criterion met"}.get(f.get("tier"))
     L.append(f"\nCancer predisposition: {f['share']:.1%} of probability on syndromes; "
-             + ("GERMLINE REVIEW SUGGESTED" if f["refer"] else "below the referral threshold") + f" ({f['threshold']:.1%})")
+             + (tier or ("GERMLINE REVIEW SUGGESTED" if f["refer"] else "below the referral threshold") + f" ({f['threshold']:.1%})"))
     for x in f.get("rules", []):
         L.append(f"  Family history criterion met: {x['rule']}: {x['reason']} ({', '.join(x['genes'])})")
     if f.get("premm5"):

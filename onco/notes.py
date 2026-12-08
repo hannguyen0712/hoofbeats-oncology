@@ -61,7 +61,8 @@ def score(e, c) -> dict:
     rank, fam = _ranks(e, e.combined(c, ex, genes=False), c.truth)
     rank0, fam0 = _ranks(e, e.combined(c, ex, genes=False, evidence=False), c.truth)
     return {"rank": rank, "family_rank": fam, "rank_without_evidence": rank0, "family_rank_without_evidence": fam0,
-            "family_rules": bool(f["rules"]), "markers": bool(f["markers"]), "refer": f["refer"],
+            "family_rules": bool(f["rules"]), "markers": bool(f["markers"]), "tumour_rules": bool(f.get("tumour_rules")),
+            "tier": f.get("tier", ""), "refer": f["refer"],
             "share_flag": f["share"] >= f["threshold"], "patient_rules": bool(f["patient_rules"]),
             "premm5": f["premm5"]["probability"] if f["premm5"] else math.nan, "relatives": len(f["relatives"]),
             "yield": f["yield"]["yield"] if f["yield"] else math.nan, "share": f["share"]}
@@ -164,7 +165,7 @@ def auc(pos, neg) -> float:
 
 def report(df, half) -> str:
     pct = lambda v: f"{100 * v.mean():.1f}" if len(v) else "-"
-    df = df.assign(**{c: df[c].astype(bool) for c in ("share_flag", "family_rules", "markers", "patient_rules", "refer")})
+    df = df.assign(**{c: df[c].astype(bool) for c in ("share_flag", "family_rules", "markers", "tumour_rules", "patient_rules", "refer")})
     syn, oth = df[df.group == "syndrome"], df[df.group == "other tumour"]
     rows = [["syndrome notes", len(syn), pct(syn["rank"] <= 10), pct(syn.family_rank <= 1), pct(syn.family_rank <= 3),
              pct(syn.family_rank <= 10), pct(syn.refer)],
@@ -189,9 +190,12 @@ def report(df, half) -> str:
                       f"{100 * (tgt.family_rank <= 3).mean():.1f} / -", "-"]]
     sens = lambda m: f"{100 * m[df.group == 'syndrome'].mean():.1f}"
     spec = lambda m: f"{100 * (1 - m[df.group == 'other tumour'].mean()):.1f}"
-    signals = [("probability share on syndromes >= threshold", df.share_flag), ("family history criteria", df.family_rules),
-               ("tumour result", df.markers), ("whole-patient criteria (incl. PREMM5)", df.patient_rules),
-               ("any of these (the referral flag)", df.refer)] + [
+    signals = [("probability share on syndromes >= 1.4% (the earlier flag)", df.share_flag),
+               ("family history criteria", df.family_rules), ("tumour result", df.markers),
+               ("tumour testing guidelines (germline_tumours.tsv, Revised Bethesda)", df.tumour_rules),
+               ("whole-patient criteria (incl. PREMM5)", df.patient_rules),
+               ("tier 1: any criterion (refer)", df.tier == "criteria"),
+               ("tiers 1 and 2: a criterion, or a high share (refer or consider)", df.refer)] + [
               (f"expected yield >= {t:.0%}", df["yield"].fillna(0) >= t) for t in (0.15, 0.2, 0.3, 0.5)]
     referral = [[n, sens(m), spec(m)] for n, m in signals]
     return "\n\n".join([
@@ -199,7 +203,7 @@ def report(df, half) -> str:
         ("A fresh set: papers never used before, selected by eval_cancer_sets.py filter --fresh; run once. " if half == "fresh" else "") +
         "Masked case-report notes from the parent repo (data/cancer_sets: PMC-Patients, MultiCaRe), read by the hoofbeats "
         "rules reader; each note's own paper is removed from the knowledge base. A hit is any disease of the syndrome the "
-        "title names. Referral: the flag (probability share, family criteria, tumour results, whole-patient criteria).",
+        "title names. Referral: tier 1, a guideline criterion (family history, tumour result, tumour testing guideline, whole-patient); tier 2, no criterion but a high probability share on syndromes.",
         table(["", "notes", "Top-10 %", "family Top-1 %", "family Top-3 %", "family Top-10 %", "referred %"], rows),
         "## Ranking: with and without the tumour-age and pedigree evidence",
         table(["", "family Top-1 / Top-3 / Top-10 %", "Top-10 %"], ablation),

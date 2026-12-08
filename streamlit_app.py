@@ -427,6 +427,12 @@ def evidence_links(x, key, quotes):
 ONC_LEVEL = {"suggested": ("Germline review suggested", "#A93A63", "#F8EAF0"),
              "raised": ("Germline review suggested", "#3B3486", "#EEEDF8"),
              "low": ("Low", "#1C6B4F", "#E3F2EB")}
+TIERS = {"criteria": ("Refer: guideline criterion met", "#A93A63", "#F8EAF0",
+                      "A testing guideline or criterion below is met; each one names its source."),
+         "pattern": ("Consider genetics review", "#3B3486", "#EEEDF8",
+                     "No guideline criterion is met, but the findings point to a cancer predisposition syndrome."),
+         "low": ("Low", "#1C6B4F", "#E3F2EB",
+                 "No criterion is met and the findings do not point to a syndrome. This does not rule one out.")}
 
 
 def level_note(level):
@@ -460,15 +466,21 @@ def syndrome_row(x, k):
 def oncology_card(a):
     fl = a["flag"]
     tumours = [t["term"] for t in a["present"] if t["tumour"]]
-    level = "suggested" if fl["share"] >= fl["threshold"] else "raised" if fl["refer"] else "low"
-    label, fg, bg = ONC_LEVEL[level]
+    if fl.get("tier") in TIERS:
+        level = fl["tier"]
+        label, fg, bg, tier_note = TIERS[level]
+    else:
+        level = "suggested" if fl["share"] >= fl["threshold"] else "raised" if fl["refer"] else "low"
+        (label, fg, bg), tier_note = ONC_LEVEL[level], None
     quiet = level == "low" and not tumours
     box = st.expander(f"Cancer predisposition check: {label.lower()}") if quiet else st.container(border=True)
     with box:
         st.markdown(f"<div class='sect' style='margin-top:0'>Cancer predisposition check "
                     f"<span class='pill' style='color:{fg};background:{bg}'>{html.escape(label)}</span></div>"
-                    f"<div class='muted'>{html.escape(level_note(level))} {fl['share']:.0%} of the ranker's probability "
-                    f"is on cancer predisposition syndromes (referral threshold {fl['threshold']:.1%})"
+                    f"<div class='muted'>{html.escape(tier_note or level_note(level))} {fl['share']:.0%} of the ranker's probability "
+                    f"is on cancer predisposition syndromes ("
+                    + (f"consider review from {fl['tier_threshold']:.0%} when no criterion is met" if "tier" in fl
+                       else f"referral threshold {fl['threshold']:.1%}") + ")"
                     + (f"; tumours read: {html.escape(', '.join(tumours))}" if tumours else "; no tumour read")
                     + ".</div>", unsafe_allow_html=True)
         st.markdown(f"<div class='sharebar'><div style='width:{max(1, fl['share'] * 100):.0f}%;background:{fg}'></div></div>"
