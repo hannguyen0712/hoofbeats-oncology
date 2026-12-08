@@ -35,7 +35,9 @@ def patient_items(r, case) -> dict[str, Item]:
     for status, terms in (("present", r.terms(case)), ("absent", r.terms(case, absent=True))):
         for t in terms:
             pid = f"P{len(items) + 1}"
-            items[pid] = Item(pid, "patient", f"Patient: '{r.ont.name(t)}' is {status}", t, status)
+            quote = (case.meta or {}).get("quotes", {}).get(f"{t}|{status}", "")
+            src = f" (note: \"{quote.strip()}\")" if quote else ""
+            items[pid] = Item(pid, "patient", f"Patient: '{r.ont.name(t)}' is {status}{src}", t, status)
     return items
 
 

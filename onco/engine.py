@@ -90,7 +90,11 @@ class Engine:
 
 def text(a: dict) -> str:
     L = [f"Case {a['case']}" + (f" ({', '.join(a['papers'])})" if a["papers"] else "")]
-    L += [f"  {k}: {v}" for k, v in a["meta"].items() if k != "path"]
+    L += [f"  {k}: {v}" for k, v in a["meta"].items()
+          if k not in ("path", "quotes", "family_findings", "uncertain_findings", "source")]
+    for k, label in (("family_findings", "Family history (shown, not scored)"), ("uncertain_findings", "Uncertain (not scored)")):
+        if a["meta"].get(k):
+            L.append(f"  {label}: " + "; ".join(a["meta"][k]))
     L.append("Findings: " + "; ".join(t["term"] + (" [tumour]" if t["tumour"] else "") for t in a["present"]))
     if a["absent"]:
         L.append("Absent: " + "; ".join(t["term"] for t in a["absent"]))
