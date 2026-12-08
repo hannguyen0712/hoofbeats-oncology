@@ -20,6 +20,11 @@ For each patient it reports:
 - **Ranker probabilities.** Each disease's probability, with evidence lines that cite their papers.
 - **Next findings.** The findings that would best separate the leading diagnoses.
 - **After a gene result.** The re-ranked list, once the reported gene is added to the combined ranking.
+- **Whole-patient criteria and PREMM5.** Two or more primary cancers, bilateral breast cancer, two tumours of one
+  syndrome (MEN1, MEN2, VHL, breast and ovarian), polyp counts, the Jongmans checklist for children, and PREMM5 for
+  Lynch syndrome. Each raises the referral flag, with its source.
+- **Expected testing yield.** The chance that a germline panel finds a pathogenic variant, from published yields
+  in unselected patients with cancer, updated by the tumour, age and family evidence below.
 
 Not for clinical use. This is a research tool built on open data.
 
@@ -74,9 +79,53 @@ inheritance) times 4, capped at 1. The weight was tuned on 704 TP53 database fam
 on 714 others (Li-Fraumeni Top-10 19.6% → 35.7%). It can also be a list of `{"relative", "cancer", "age"}`.
 Tumour results in `notes` are read with their tumour type and weighted by the published germline fraction in
 `onco/tumour_markers.tsv`; they raise the referral flag and add their genes, but do not change the ranking
-(`USE_MARKERS` in `onco/engine.py`). `age` and the rest of `notes` are shown but not scored. A Phenopacket is read as it is. When a
+(`USE_MARKERS` in `onco/engine.py`). `age` (taken as the age at diagnosis) and `sex` feed the tumour-age evidence,
+PREMM5 and the whole-patient criteria; the rest of `notes` is read for polyp counts, relatives and those criteria. A Phenopacket is read as it is. When a
 patient comes from a published paper, its references are removed from the knowledge base before scoring (leakage
 control).
+
+## Tumour, age and family evidence
+
+`onco/age_risk.tsv` (built by `scripts/build_age_risk.py`, which holds every cited input) gives, by age, how much
+more often carriers develop each cancer than the population: Lynch syndrome by gene from the Prospective Lynch
+Syndrome Database (Dominguez-Valentin et al., Genet Med 2020) against SEER incidence; BRCA1 and BRCA2 from Antoniou
+et al. (Am J Hum Genet 2003); Li-Fraumeni from the first cancers of 286 TP53 carriers (Mai et al., Cancer 2016)
+against the age distribution of all US cancers (SEER, `onco/population_cancers.tsv`). Three uses:
+
+- **Tumour and age.** A cancer patient's tumour at their age gives a likelihood ratio for each gene, compared with
+  other cancers at the same age. It is added to the combined ranking of the matching syndromes.
+- **Pedigree.** Each relative's cancers are scored the same way and weighted by the chance that relative carries the
+  patient's variant, under dominant inheritance from either parent; relatives on one side of the family support the
+  variant coming from that side. Relatives are read from notes too, with degree, side and age.
+- **Expected yield.** 13.3% of unselected adults with cancer carry a pathogenic variant (INTERCEPT; odds x1.38 below
+  50) and 8.5% of children (Zhang et al., N Engl J Med 2015). The share of carriers by gene (Yap et al., JAMA Netw Open
+  2022; Zhang 2015 for children) turns the gene likelihood ratios into an updated yield; PREMM5, a tumour result's
+  germline fraction or TP53 in pediatric adrenocortical tumours (27 of 39) is used instead when it is higher.
+
+The two ranking weights (tumour and age 4, pedigree 8, in log-likelihood units; `WEIGHTS` in `onco/engine.py`) were
+chosen on the dev half of the parent repo's case-report notes, by syndrome-family mean reciprocal rank
+(`results/notes_tuning.md`):
+
+```
+python -m onco notes                       # dev half of data/cancer_sets -> results/notes_dev.md
+python -m onco notes --tune tumour_age pedigree
+```
+
+On those 775 syndrome notes (dev), against the same engine without this evidence:
+
+| | syndrome family Top-1 | Top-3 | Top-10 |
+|---|---|---|---|
+| all syndromes | 47.4 → 48.6 | 68.4 → 70.5 | 82.1 → 83.9 |
+| Lynch (46 notes) | 7 → 30 | 26 → 59 | |
+| HBOC (43) | 12 → 23 | 42 → 51 | |
+| Li-Fraumeni (28) | 32 → 36 | 50 → 57 | |
+
+Some other syndromes lose (Cowden family Top-1 51 → 43, CMMRD 44 → 33): their patients' breast or colon cancers
+now pull towards HBOC and Lynch. The expected yield separates syndrome from other tumour notes better than the
+probability share (AUC 0.67 against 0.62), and PREMM5 separates Lynch-family notes with an AUC of 0.83. These are
+dev numbers; the notes' test half was read once in the parent repo, so a new locked test set is needed before any of
+this counts as tested. The held-out Phenopacket Store results below are unchanged: those patients have no ages or
+families.
 
 ## Layout
 
@@ -88,6 +137,9 @@ control).
 | `onco/cps.py` | CPS definition, syndrome families, referral flag, gene panel, tumour annotations |
 | `onco/family.py` | relatives from family history, kinship weights, Chompret, Amsterdam II-style and NCCN-style criteria |
 | `onco/markers.py` | tumour results in notes (MMR, SDHB, SMARCB1/SMARCA4, DICER1) |
+| `onco/predisposition.py` | whole-patient criteria, relatives from notes, PREMM5, tumour-age and pedigree evidence, expected yield |
+| `onco/age_risk.tsv`, `onco/population_cancers.tsv`, `scripts/build_age_risk.py` | carrier risks by age and SEER, with sources |
+| `onco/notes.py` | the parent repo's case-report notes (dev half) and weight tuning |
 | `onco/tumour_markers.tsv` | germline fraction by tumour result and tumour type, with sources |
 | `onco/engine.py` | the two rankers, the combined score and the assessment report |
 | `streamlit_app.py`, `onco/ui.py` | the web app and its input helpers |
@@ -149,8 +201,13 @@ Three findings shape how to read this:
 
 - **Published case reports are not clinic patients.** Case reports are richer and more typical than a referral,
   and Phenopacket Store has no family history, so the held-out results here do not use it.
-- **Family criteria are approximations.** Without a pedigree, generations and sides of the family are not checked,
-  and their false-flag rate has not been measured. A note's family findings count as one relative of unknown degree.
+- **Family criteria are approximations.** Generations are not checked, and their false-flag rate has not been
+  measured. A note's relatives are read with degree, side and age where it says them; otherwise its family findings
+  count as one relative of unknown degree. A relative's unknown age is taken as 50 in the pedigree evidence.
+- **Carrier risk tables cover Li-Fraumeni, Lynch and BRCA1/2 only**, from cohorts with few carriers at some ages
+  (MSH6, PMS2); where a cohort saw no excess the ratio is 1. Male breast cancer and BRCA-related pancreatic and
+  prostate cancer are not in them yet. The expected yield is built from published cohorts and has not been calibrated
+  on clinic patients.
 - **Some syndromes are known only from one paper.** For those, leakage control leaves the system blind (demo case
   6, SMAD4 juvenile polyposis-HHT).
 - **Small numbers.** Only 17 CPS diseases have held-out patients, so the intervals are wide.

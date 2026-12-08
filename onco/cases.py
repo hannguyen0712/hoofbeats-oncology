@@ -76,6 +76,7 @@ def from_profile(obj: dict, ont, path="") -> Case:
         return got
     meta = {k: obj[k] for k in ("age", "sex", "family_history", "notes") if obj.get(k)}
     meta["relatives"], meta["markers"] = relatives(obj.get("family_history"), ont), tumour_markers(obj.get("notes") or "")
+    meta["text"] = obj.get("notes") or ""
     return Case(obj.get("id", Path(path).stem), terms(obj.get("present", [])), terms(obj.get("absent", [])),
                 obj.get("truth", []), obj.get("genes", []), obj.get("papers", []), {"path": str(path), **meta})
 

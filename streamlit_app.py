@@ -12,6 +12,7 @@ import streamlit as st
 
 from onco.cases import HPO_RELEASE, STORE_RELEASE, download, from_profile
 from onco.engine import Engine, text as summary
+from onco.predisposition import relatives_from_text
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("ONCO_DATA", ROOT / "data"))
@@ -188,20 +189,22 @@ def analyse(spec_json: str) -> dict:
         got = case_from_text(spec["note"], obo=str(DATA / "kb" / "hp.obo"))
         present += got.present
         absent += got.absent
-        family += [t for x in got.meta["relatives"] for t in x["terms"]]
+        family += [t for x in got.meta["relatives"] if not x["relative"] for t in x["terms"]]
         quotes, read = got.meta["quotes"], True
+    named = [] if spec["family"] else relatives_from_text(spec["note"])
     drop = set(spec["dropped"])
     keep = lambda xs: [t for t in dict.fromkeys(xs) if t not in drop]
     prof = {"id": spec["case_id"], "age": str(spec["age"] or ""), "sex": spec["sex"], "present": keep(present),
             "absent": [t for t in keep(absent) if t not in present], "genes": spec["genes"], "truth": spec["truth"],
             "papers": spec["papers"], "family_history": spec["family"], "notes": spec["note"]}
     c = from_profile({k: v for k, v in prof.items() if v not in ("", None)}, e.ont, spec["case_id"])
-    fam = keep(family)
+    c.meta["relatives"] = c.meta["relatives"] + named
+    fam = [] if named else keep(family)
     if fam:
         c.meta["relatives"] = c.meta["relatives"] + [{"relative": "", "degree": None, "sibling": False, "terms": fam, "age": None}]
         c.meta["family_findings"] = [e.ont.name(t) for t in fam]
     a = e.assess(c)
-    a["read"] = {"note_read": read, "reader": note_reader(), "quotes": quotes, "dropped": sorted(drop),
+    a["read"] = {"note_read": read, "reader": note_reader(), "quotes": quotes, "dropped": sorted(drop), "named": named,
                  "family_terms": [{"id": t, "term": e.ont.name(t)} for t in fam]}
     a["summary"] = summary(a)
     return a
@@ -488,6 +491,51 @@ def oncology_card(a):
                         + "</ul><div class='muted' style='font-size:0.85rem'>Approximations without a pedigree "
                           "(generations and sides of the family are not checked). Meeting one raises the level to "
                           "germline review suggested.</div>", unsafe_allow_html=True)
+        whole = fl.get("patient_rules") or []
+        if whole:
+            st.markdown("<div class='sub'>Whole-patient criteria met</div><ul style='margin:0;padding-left:20px'>"
+                        + "".join(f"<li><b>{html.escape(x['rule'])}</b>: {html.escape(x['reason'])} "
+                                  + (f"<span class='muted'>({html.escape(', '.join(x['genes']))})</span>" if x["genes"] else "")
+                                  + f"<br><span class='muted' style='font-size:0.8rem'><i>{html.escape(x['source'])}</i></span></li>"
+                                  for x in whole)
+                        + "</ul><div class='muted' style='font-size:0.85rem'>Each criterion raises the level to germline "
+                          "review suggested.</div>", unsafe_allow_html=True)
+        y = fl.get("yield")
+        if y:
+            top = sorted(y["by_gene"].items(), key=lambda kv: -kv[1])[:3]
+            st.markdown(f"<div class='sub'>Expected germline testing yield: {y['yield']:.0%}</div>"
+                        f"<div class='muted' style='font-size:0.85rem'>The chance a germline panel finds a pathogenic variant, "
+                        f"starting from {y['prior']:.0%} in unselected patients with cancer; driven by "
+                        f"{html.escape(y['driver'])}"
+                        + (" (largest contributions: " + ", ".join(f"{g} {v:.1%}" for g, v in top if v >= 0.005) + ")"
+                           if any(v >= 0.005 for _, v in top) else "")
+                        + ". Estimated from published cohorts, not calibrated on clinic patients.</div>", unsafe_allow_html=True)
+        ev = [x for x in fl.get("age_evidence") or [] if x["lr"] >= 1.5 or x["lr"] <= 0.67]
+        if ev:
+            st.markdown("<div class='sub'>Tumour type and age against published carrier risks</div>"
+                        "<div class='muted' style='font-size:0.85rem'>" + "; ".join(
+                            f"<b>{html.escape(x['gene'])}</b>: {html.escape(x['tumour'].lower())} "
+                            f"{'more' if x['lr'] > 1 else 'less'} likely in carriers ({x['lr']:.1f}x)" for x in ev[:6])
+                        + ". Among cancer patients of the same age, from carrier cohorts (Li-Fraumeni: Mai 2016; "
+                          "Lynch: Prospective Lynch Syndrome Database; BRCA1/2: Antoniou 2003) and SEER. These add to the "
+                          "ranking of the matching syndromes.</div>", unsafe_allow_html=True)
+        ped = [x for x in fl.get("pedigree_evidence") or [] if x["lr"] >= 1.5]
+        if ped:
+            st.markdown("<div class='sub'>Family history under dominant inheritance</div>"
+                        "<div class='muted' style='font-size:0.85rem'>How much more likely the relatives' cancers are if the "
+                        "patient carries each gene: " + "; ".join(f"<b>{html.escape(x['gene'])}</b> {x['lr']:.1f}x" for x in ped[:6])
+                        + ". Each relative's cancers are weighed by age, by the same tables, and by the chance that relative "
+                          "shares the variant; relatives on one side of the family support the variant coming from that "
+                          "side. Ages not given are taken as 50. This adds to the ranking of the matching syndromes.</div>",
+                        unsafe_allow_html=True)
+        pm = fl.get("premm5")
+        if pm and pm["lynch_cancer"]:
+            st.markdown(f"<div class='sub'>PREMM5 for Lynch syndrome: {pm['probability']:.1%} "
+                        + ("<span class='pill' style='color:#A93A63;background:#F8EAF0'>test</span>" if pm["test"] else "")
+                        + "</div><div class='muted' style='font-size:0.85rem'>Chance of a pathogenic variant in MLH1, "
+                          "MSH2/EPCAM, MSH6 or PMS2 from age, sex and the patient's and relatives' cancers (Kastrinos et "
+                          "al., J Clin Oncol 2017). Testing is supported from 2.5%. The record's age is taken as the age "
+                          "at diagnosis.</div>", unsafe_allow_html=True)
         rel = [x for x in a.get("relatives") or [] if x["relative"]]
         if rel:
             st.markdown("<div class='muted' style='font-size:0.85rem'>Relatives' cancers counted in the ranking: " + "; ".join(

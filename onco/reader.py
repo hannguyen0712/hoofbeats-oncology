@@ -1,8 +1,9 @@
 """Clinical text -> patient case, using the hoofbeats Stage 1 rules reader (imported, not copied).
 
 The main hoofbeats repo must be checked out next to this one (../hoofbeats), or its path set in HOOFBEATS_PATH.
-Findings keep their status and the sentence they were read from; family-history findings count as one relative of
-unknown degree, uncertain ones are shown but not scored. Tumour results are read from the note too.
+Findings keep their status and the sentence they were read from; relatives are read with their degree, side and
+age where the note gives them (otherwise family-history findings count as one relative of unknown degree); uncertain
+ones are shown but not scored. Tumour results are read from the note too.
 """
 from __future__ import annotations
 
@@ -11,6 +12,7 @@ import sys
 from pathlib import Path
 
 from .markers import read as tumour_markers
+from .predisposition import relatives_from_text
 from .ranker import Case
 
 _EXT = {}
@@ -47,6 +49,7 @@ def case_from_text(text: str, case_id="note", meta=None, obo="data/kb/hp.obo") -
     fam = list(dict.fromkeys(by["family"]))
     meta = {**(meta or {}), "source": "note", "quotes": quotes,
             "family_findings": [name(t) for t in fam], "uncertain_findings": [name(t) for t in by["uncertain"]],
-            "relatives": [{"relative": "", "degree": None, "sibling": False, "terms": fam, "age": None}] if fam else [],
-            "markers": tumour_markers(text)}
+            "relatives": relatives_from_text(text) or (
+                [{"relative": "", "degree": None, "sibling": False, "terms": fam, "age": None}] if fam else []),
+            "markers": tumour_markers(text), "text": text}
     return Case(case_id, list(dict.fromkeys(by["present"])), list(dict.fromkeys(by["absent"])), meta=meta)

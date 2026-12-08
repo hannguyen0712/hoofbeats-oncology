@@ -10,6 +10,7 @@ import numpy as np
 from .cases import load_phenopackets
 from . import part4
 from . import family as fh
+from . import predisposition as pr
 from .cps import CPS, FLAG
 from .markers import GENES as MARKER_GENES
 from .kb import AnnotationDB, Ontology
@@ -17,6 +18,7 @@ from .ranker import Case, LRRanker, gold_rank, next_findings
 from .similar import CaseLibrary, ProfileMatcher
 
 BETA, LAMBDA, GENE_LR = 48.0, 48.0, 1e10
+WEIGHTS = {"tumour_age": 4.0, "pedigree": 8.0}             # tuned on the dev case-report notes (onco notes --tune)
 CALIB, DIFFERENTIAL = (5.18, 0.667), 20
 USE_MARKERS = False
 
@@ -55,14 +57,31 @@ class Engine:
         self.cps = CPS(self.r)
         for x in (self.r, self.rc):
             x.use_family, x.use_markers = True, USE_MARKERS
+        self.weights = dict(WEIGHTS)
+        self.risk_genes = pr.syndrome_genes(self.rc)
         log(f"[kb] HPO {self.ont.version}, annotations {db.version}: {len(db.names)} diseases, "
             f"{len(self.cps.diseases)} cancer predisposition syndromes, {len(self.cases)} published patients")
 
-    def combined(self, c: Case, exclude=frozenset(), genes=True) -> np.ndarray:
+    def combined(self, c: Case, exclude=frozenset(), genes=True, evidence=True) -> np.ndarray:
         bare = replace(c, genes=[])
         s = (self.rc.score(bare, exclude).log_scores + BETA * self.profiles.scores(bare, exclude)
              + LAMBDA * self.library.disease_scores(bare))
+        if evidence:
+            s = s + sum(self.weights[k] * v for k, v in self.evidence(c).items() if self.weights.get(k))
         return s + math.log(GENE_LR) * self.rc.gene_vector(c.genes) if genes else s
+
+    def evidence(self, c: Case) -> dict[str, np.ndarray]:
+        # log likelihood ratios from published carrier risks, for the syndromes that have them (pr.syndrome_genes)
+        age = re.search(r"\d+(?:\.\d+)?", str(c.meta.get("age") or ""))
+        age, sex = (float(age.group()) if age else None), str(c.meta.get("sex") or "").lower()
+        tumours, rel = self.cps.tumours(c), pr.with_side(self.r.relatives(c))
+        out = {k: np.zeros(len(self.rc.diseases)) for k in ("tumour_age", "pedigree")}
+        per_gene = {"tumour_age": {g: pr.tumour_log_lr(self.ont, g, tumours, age, sex) for g in pr.risk_genes()},
+                    "pedigree": {g: pr.pedigree_log_lr(self.ont, g, rel) for g in pr.risk_genes()}}
+        for d, genes in self.risk_genes.items():
+            for k, by_gene in per_gene.items():
+                out[k][self.rc.d_index[d]] = math.log(sum(math.exp(by_gene[g]) for g in genes) / len(genes))
+        return out
 
     def ids(self, s: np.ndarray) -> list[str]:
         return [self.rc.diseases[i] for i in np.lexsort((np.arange(len(s)), -s))]
@@ -83,22 +102,61 @@ class Engine:
                 "among syndrome families": self.cps.family_rank(order, c.truth),
                 "share": self.cps.share(p.probs), "order": order}
 
+    def referral(self, c: Case, exclude=frozenset()) -> dict:
+        # the referral flag and everything that can raise it, without the ranking's explanations
+        r, cps = self.r, self.cps
+        with r.settings(use_family=False):
+            share = cps.share(r.score(replace(c, genes=[]), exclude).probs)
+        rel, marks = pr.with_side(r.relatives(c)), c.meta.get("markers") or []
+        age = re.search(r"\d+(?:\.\d+)?", str(c.meta.get("age") or ""))
+        age, sex, text = float(age.group()) if age else None, str(c.meta.get("sex") or "").lower(), c.meta.get("text") or ""
+        tumours = cps.tumours(c)
+        rules = fh.rules(self.ont, tumours, rel, age) if rel else []
+        whole = pr.patient_rules(self.ont, r.terms(c), tumours, age, text, rel)
+        pm = pr.premm5(self.ont, tumours, age, sex, text, rel)
+        if pm and pm["test"]:
+            whole.append({"rule": "PREMM5 2.5% or more (Lynch)", "genes": ["MLH1", "MSH2", "MSH6", "PMS2", "EPCAM"],
+                          "source": pr.PREMM5_SRC, "reason": f"PREMM5 {pm['probability']:.1%}"})
+        age_ev = [{"gene": g, "tumour": self.ont.name(t), "lr": lr} for g in pr.risk_genes() for t in tumours
+                  if (lr := pr.age_lr(self.ont, g, t, age, sex)) is not None]
+        return {"share": share, "refer": share >= FLAG or bool(rules or marks or whole), "threshold": FLAG, "rules": rules,
+                "markers": marks, "patient_rules": whole, "premm5": pm, "relatives": rel,
+                "age_evidence": sorted(age_ev, key=lambda x: -x["lr"]),
+                "yield": self._yield(tumours, age, sex, rel, marks, pm) if tumours else None,
+                "pedigree_evidence": sorted(({"gene": g, "lr": math.exp(pr.pedigree_log_lr(self.ont, g, rel))}
+                                             for g in pr.risk_genes()) if rel else [], key=lambda x: -x["lr"])}
+
+    def _yield(self, tumours, age, sex, rel, marks, pm) -> dict:
+        # the panel model, or a direct published estimate when one is higher: PREMM5 (Lynch), or the germline fraction of
+        # the tumour result updated by the family history for that syndrome's genes
+        y = pr.expected_yield(self.ont, tumours, age, sex, rel)
+        cands = [(pm["probability"], "PREMM5")] if pm and pm["lynch_cancer"] else []
+        for m in marks:
+            genes = [g for f in m["families"] for g in MARKER_GENES.get(f, []) if g in pr.risk_genes()]
+            lr = (sum(math.exp(pr.pedigree_log_lr(self.ont, g, rel)) for g in genes) / len(genes)) if genes else 1.0
+            odds = m["p"] / max(1e-9, 1 - m["p"]) * lr
+            cands.append((odds / (1 + odds), f"{m['marker']} with the family history"))
+        for p, why in cands:
+            if p > y["yield"]:
+                y["yield"], y["driver"] = p, why
+        return y
+
     def assess(self, c: Case, exclude=None, k=8) -> dict:
         exclude = c.leak if exclude is None else exclude
         bare, r, cps = replace(c, genes=[]), self.r, self.cps
         ranking = r.score(bare, exclude)
-        with r.settings(use_family=False):
-            share = cps.share(r.score(bare, exclude).probs)
         s0 = self.combined(c, exclude, genes=False)
         order, cal = self.ids(s0), calibrated(s0)
         near = self.library.nearest(bare)
         pos = {d: i for i, d in enumerate(order, 1)}
         tum = set(cps.tumours(c))
-        rel, marks = r.relatives(c), c.meta.get("markers") or []
-        age = re.search(r"\d+(?:\.\d+)?", str(c.meta.get("age") or ""))
-        rules = fh.rules(self.ont, cps.tumours(c), rel, float(age.group()) if age else None) if rel else []
-        alone = tumour_guidelines(r, c)
-        extra = ({g for x in rules for g in x["genes"]} | {g for m in marks for f in m["families"] for g in MARKER_GENES.get(f, [])}
+        flag = self.referral(c, exclude)
+        rel, rules, whole, marks = flag.pop("relatives"), flag["rules"], flag["patient_rules"], flag["markers"]
+        alone = tumour_guidelines(r, c)          # tumours that warrant germline testing on their own (hoofbeats)
+        flag["tumour_rules"] = alone
+        flag["refer"] = flag["refer"] or bool(alone)
+        extra = ({g for x in rules + whole for g in x["genes"]} | {g for m in marks for f in m["families"]
+                                                                   for g in MARKER_GENES.get(f, [])}
                  | {g for x in alone for g in x["genes"]})
 
         def similar(d):
@@ -118,13 +176,12 @@ class Engine:
         groups = cps.grouped(order)
         out = {
             "case": c.case_id, "papers": c.papers,
-            "meta": {k: v for k, v in c.meta.items() if k not in ("quotes", "relatives", "markers") and v not in ([], "", None)},
+            "meta": {k: v for k, v in c.meta.items() if k not in ("quotes", "relatives", "markers", "text") and v not in ([], "", None)},
             "genes": c.genes, "relatives": [dict(x, terms=[self.ont.name(t) for t in x["terms"]]) for x in rel],
             "truth": [{"id": t, "name": r.db.names.get(t, t)} for t in c.truth],
             "present": [{"id": t, "term": self.ont.name(t), "tumour": t in tum} for t in r.terms(c)],
             "absent": [{"id": t, "term": self.ont.name(t)} for t in r.terms(c, absent=True)],
-            "flag": {"share": share, "refer": share >= FLAG or bool(rules or marks or alone), "threshold": FLAG,
-                     "rules": rules, "markers": marks, "tumour_rules": alone},
+            "flag": flag,
             "syndromes": [family(g) for g in groups[:5]],
             "syndromes_only": [family(g) for g in groups[:10]],
             "n_diseases": len(r.diseases), "n_syndromes": len(cps.diseases),
@@ -163,6 +220,21 @@ def text(a: dict) -> str:
              + ("GERMLINE REVIEW SUGGESTED" if f["refer"] else "below the referral threshold") + f" ({f['threshold']:.1%})")
     for x in f.get("rules", []):
         L.append(f"  Family history criterion met: {x['rule']}: {x['reason']} ({', '.join(x['genes'])})")
+    if f.get("premm5"):
+        L.append(f"  PREMM5 (Lynch): {f['premm5']['probability']:.1%}" + ("" if f["premm5"]["lynch_cancer"] else
+                                                                       " (no Lynch-spectrum cancer, so not used)"))
+    if f.get("yield"):
+        y = f["yield"]
+        L.append(f"  Expected germline testing yield: {y['yield']:.1%} from {y['driver']} (unselected patients with cancer: "
+                 f"{y['prior']:.1%})")
+    if f.get("age_evidence"):
+        L.append("  Tumour type and age against published carrier risks: " + "; ".join(
+            f"{x['gene']} {x['tumour'].lower()} x{x['lr']:.1f}" for x in f["age_evidence"][:6]))
+    if f.get("pedigree_evidence"):
+        L.append("  Family history under dominant inheritance (either parent's side): " + "; ".join(
+            f"{x['gene']} x{x['lr']:.1f}" for x in f["pedigree_evidence"][:6]))
+    for x in f.get("patient_rules", []):
+        L.append(f"  Whole-patient criterion met: {x['rule']}: {x['reason']}" + (f" ({', '.join(x['genes'])})" if x["genes"] else ""))
     for m in f.get("markers", []):
         L.append(f"  Tumour result: {m['marker']} ({', '.join(m['families'])}; about {m['p']:.0%} germline in {m['context']}): "
                  f"\"{m['evidence']}\"")
