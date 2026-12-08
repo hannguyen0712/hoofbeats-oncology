@@ -65,7 +65,8 @@ class Engine:
         def similar(d):
             return near.get(self.rc.d_index[d])
         out = {
-            "case": c.case_id, "papers": c.papers, "meta": c.meta, "genes": c.genes,
+            "case": c.case_id, "papers": c.papers,
+            "meta": {k: v for k, v in c.meta.items() if k != "quotes" and v not in ([], "", None)}, "genes": c.genes,
             "truth": [{"id": t, "name": r.db.names.get(t, t)} for t in c.truth],
             "present": [{"id": t, "term": self.ont.name(t), "tumour": t in tum} for t in r.terms(c)],
             "absent": [{"id": t, "term": self.ont.name(t)} for t in r.terms(c, absent=True)],
