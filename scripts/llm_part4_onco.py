@@ -40,6 +40,7 @@ MODEL = os.environ.get("LLM_MODEL", "Qwen/Qwen2.5-7B-Instruct")
 ENDPOINT = os.environ.get("LLM_ENDPOINT", "http://127.0.0.1:8000/v1/chat/completions")
 OFFLINE = os.environ.get("LLM_OFFLINE") == "1"
 MAX_TOKENS = int(os.environ.get("LLM_MAX_TOKENS", "1500"))
+VERSION = os.environ.get("PROMPT_VERSION", "v3")     # v3 = the prompt behind the rare-disease results
 
 
 def pick_cases(e, which):
@@ -80,7 +81,9 @@ def main():
         top = ranking.top(a.top)
         for rank, (d, prob) in enumerate(top, 1):
             pack = g4.build_pack(r, bare, d, ex)
-            raw = llm.chat(hb_grounding.make_prompt(r, d, prob, pack, None))
+            make_prompt = {"v1": hb_grounding.make_prompt, "v2": hb_grounding.make_prompt_v2,
+                           "v3": hb_grounding.make_prompt_v3}[VERSION]
+            raw = llm.chat(make_prompt(r, d, prob, pack, None))
             trace = hb_grounding.parse_trace(raw)
             trace.pop("vs_runner_up", None)          # the oncology pack has no runner-up comparison items
             n = sum(len(v) for v in trace.values())
@@ -108,7 +111,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     for i, x in enumerate(rows, 1):
         x["id"] = f"S{i:04d}"
-    base = out / f"{a.set}_{slug}"
+    base = out / f"{a.set}_{slug}_{VERSION}"
     with open(f"{base}.jsonl", "w") as f:
         for x in rows:
             f.write(json.dumps(x) + "\n")
@@ -122,7 +125,7 @@ def main():
             w.writerow([x["id"], x["disease_name"], x["text"],
                         "\n".join(f"[{k}] {v}" for k, v in x["evidence"].items()), "", ""])
     W = stats["written"] or 1
-    print(f"\nmodel {MODEL} | {a.set} set | {len(cases)} cases, {stats['explanations']} explanations in "
+    print(f"\nmodel {MODEL} | prompt {VERSION} | {a.set} set | {len(cases)} cases, {stats['explanations']} explanations in "
           f"{time.time() - t0:.0f}s | no usable reply: {stats['no usable reply']}")
     print(f"sentences written {stats['written']}, kept {stats['written'] - stats['removed']}, removed "
           f"{stats['removed']} ({stats['removed'] / W:.1%})")
