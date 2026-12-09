@@ -104,16 +104,32 @@
  ],
  "dev flag": [
   [
-   "sensitivity, CPS patients",
+   "share flag: sensitivity, CPS patients",
    "90.1 (76.0 to 100.0)"
   ],
   [
-   "specificity, other tumour patients",
+   "share flag: specificity, other tumour patients",
    "76.5 (50.0 to 100.0)"
   ],
   [
-   "AUC",
+   "share flag: AUC",
    "0.93"
+  ],
+  [
+   "tier 1 (a criterion): sensitivity, CPS patients",
+   "16.2 (0.0 to 38.3)"
+  ],
+  [
+   "tier 1 (a criterion): specificity, other tumour patients",
+   "100.0 (100.0 to 100.0)"
+  ],
+  [
+   "tiers 1 and 2: sensitivity, CPS patients",
+   "27.9 (12.1 to 50.0)"
+  ],
+  [
+   "tiers 1 and 2: specificity, other tumour patients",
+   "100.0 (100.0 to 100.0)"
   ],
   [
    "causal gene in panel (top)",
@@ -236,16 +252,32 @@
  ],
  "held flag": [
   [
-   "sensitivity, CPS patients",
+   "share flag: sensitivity, CPS patients",
    "89.2 (78.6 to 100.0)"
   ],
   [
-   "specificity, other tumour patients",
+   "share flag: specificity, other tumour patients",
    "60.3 (42.6 to 80.9)"
   ],
   [
-   "AUC",
+   "share flag: AUC",
    "0.86"
+  ],
+  [
+   "tier 1 (a criterion): sensitivity, CPS patients",
+   "38.5 (8.3 to 65.8)"
+  ],
+  [
+   "tier 1 (a criterion): specificity, other tumour patients",
+   "96.0 (86.8 to 100.0)"
+  ],
+  [
+   "tiers 1 and 2: sensitivity, CPS patients",
+   "58.5 (33.3 to 82.5)"
+  ],
+  [
+   "tiers 1 and 2: specificity, other tumour patients",
+   "95.2 (85.7 to 100.0)"
   ],
   [
    "causal gene in panel (top)",

@@ -1,0 +1,261 @@
+from __future__ import annotations
+
+import json
+import math
+import re
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from .evaluate import table
+from .notes import _boot, auc, paper_of
+from .tp53 import SUBSETS
+
+# Every number quoted in the README and the paper, read from the saved results: results/numbers.md (with the file each
+# comes from), numbers.json and numbers.tex (LaTeX macros, \hb<Key>). Nothing is scored again.
+
+TIER1, BOTH = "referral, tier 1 (a criterion)", "referral, tiers 1 and 2"
+TARGETS = ("Li-Fraumeni", "Lynch", "HBOC")
+
+
+class Numbers:
+    def __init__(self):
+        self.rows: dict[str, dict] = {}
+
+    def add(self, key, value, what, source):
+        self.rows[key] = {"value": value, "what": what, "source": str(source)}
+
+    def __getitem__(self, key):
+        return self.rows[key]["value"]
+
+    def get(self, key, default="–"):
+        return self.rows[key]["value"] if key in self.rows else default
+
+
+def cap(half: str) -> str:
+    # "fresh2" -> "FreshTwo", for keys that are also LaTeX macro names (letters only)
+    h = re.sub(r"\d", lambda m: ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"][int(m.group())], half)
+    return h[0].upper() + h[1:]
+
+
+def _f(v, d=1):
+    return "–" if v is None or (isinstance(v, float) and math.isnan(v)) else f"{v:.{d}f}"
+
+
+def _ci(values, groups):
+    v = np.asarray(values, float)
+    if not len(v):
+        return "–", "–"
+    lo, hi = _boot(v, np.asarray(groups))
+    return _f(100 * v.mean()), f"{100 * lo:.1f} to {100 * hi:.1f}"
+
+
+def _bool(s):
+    return s.astype(str).str.lower().eq("true")
+
+
+def phenopacket(N: Numbers, res: Path):
+    src = res / "evaluation.json"
+    if not src.exists():
+        return
+    js = json.loads(src.read_text())
+    for split in ("dev", "held"):
+        ref = js.get(f"{split} referral")
+        if not ref:
+            continue
+        S = split.capitalize()
+        for name, key in ((TIER1, "TierOne"), (BOTH, "TierBoth")):
+            for m, short in (("sensitivity, CPS patients", "Sens"), ("specificity, other tumour patients", "Spec")):
+                v = ref.get(f"{name}: {m}", "")
+                N.add(f"pp{S}{key}{short}", v.split(" (")[0], f"Phenopacket Store {split}: {name}, {m}", src)
+                N.add(f"pp{S}{key}{short}CI", v[v.find("(") + 1:-1] if "(" in v else "–", "95% interval of the above", src)
+        for n in ("top", "families"):
+            N.add(f"pp{S}Panel{n.capitalize()}", ref.get(f"causal gene in panel ({n})", "").split(" (")[0],
+                  f"Phenopacket Store {split}: causal gene in the suggested genes ({n})", src)
+        for grp, g in (("cps", "Cps"), ("cps + tumour", "CpsTumour"), ("other + tumour", "Other")):
+            for r in js.get(f"{split} {grp}", []):
+                m = {"ranker": "Ranker", "combined": "Combined", "ranker + gene": "RankerGene", "combined + gene": "CombinedGene",
+                     "combined, rank among syndromes only": "AmongSyndromes",
+                     "combined, rank among syndrome families": "AmongFamilies"}[r[0]]
+                N.add(f"pp{S}{g}{m}TopOne", r[1].split(" (")[0], f"Phenopacket Store {split}, {grp}: {r[0]}, Top-1 %", src)
+                N.add(f"pp{S}{g}{m}TopTen", r[2].split(" (")[0], f"Phenopacket Store {split}, {grp}: {r[0]}, Top-10 %", src)
+    c = js.get("control")
+    if c:
+        N.add("ppControlN", str(c["patients"]), "published patients without cancer (control)", src)
+        N.add("ppControlReferred", str(c["referred"]), "of those, referred (tiers 1 and 2)", src)
+        N.add("ppControlPct", _f(100 * c["referred"] / c["patients"]), "control referred %", src)
+
+
+def notes(N: Numbers, res: Path, half: str):
+    src = res / f"notes_{half}_cases.csv"
+    if not src.exists():
+        return
+    d = pd.read_csv(src)
+    extra = res / f"notes_{half}_cues.csv"
+    if "cues" not in d and extra.exists():
+        d = d.merge(pd.read_csv(extra), on="case", how="left")     # scripts/cue_subset.py, for runs made before the cues
+    for col in ("refer", "share_flag", "family_rules", "markers", "tumour_rules", "patient_rules"):
+        if col in d:
+            d[col] = _bool(d[col])
+    d["paper"] = d.case.map(paper_of)
+    syn, oth = d[d.group == "syndrome"], d[d.group != "syndrome"]
+    H = cap(half)
+    what = lambda x: f"case-report notes, {half}: {x}"
+    N.add(f"notes{H}Syndrome", str(len(syn)), what("syndrome notes"), src)
+    N.add(f"notes{H}Other", str(len(oth)), what("other tumour notes"), src)
+    N.add(f"notes{H}Papers", str(d.paper.nunique()), what("papers"), src)
+    for name, m in (("TierOne", d.tier.eq("criteria")), ("TierBoth", d.refer), ("ShareFlag", d.share_flag)):
+        v, ci = _ci(m[syn.index], syn.label)
+        N.add(f"notes{H}{name}Sens", v, what(f"{name} sensitivity %"), src)
+        N.add(f"notes{H}{name}SensCI", ci, what(f"{name} sensitivity, 95% interval over syndromes"), src)
+        v, ci = _ci(~m[oth.index], oth.paper)
+        N.add(f"notes{H}{name}Spec", v, what(f"{name} specificity %"), src)
+        N.add(f"notes{H}{name}SpecCI", ci, what(f"{name} specificity, 95% interval over papers"), src)
+    N.add(f"notes{H}AucShare", _f(auc(syn.share, oth.share), 2), what("AUC, probability share on syndromes"), src)
+    N.add(f"notes{H}AucYield", _f(auc(syn["yield"].dropna(), oth["yield"].dropna()), 2), what("AUC, expected yield"), src)
+    lyn = syn[syn.label.isin(["Lynch", "Muir-Torre", "CMMRD"])]
+    N.add(f"notes{H}AucPremm", _f(auc(lyn.premm5.dropna(), oth.premm5.dropna()), 2), what("AUC, PREMM5 (Lynch-family notes)"), src)
+    for k, col in (("Without", "family_rank_without_evidence"), ("With", "family_rank")):
+        for t in (1, 3, 10):
+            N.add(f"notes{H}Fam{k}Top{['', 'One', '', 'Three'][t] if t < 10 else 'Ten'}", _f(100 * (syn[col] <= t).mean()),
+                  what(f"family Top-{t} %, {k.lower()} the tumour-age and pedigree evidence"), src)
+        tgt = syn[syn.label.isin(TARGETS)]
+        N.add(f"notes{H}Target{k}TopOne", _f(100 * (tgt[col] <= 1).mean()),
+              what(f"Li-Fraumeni, Lynch and HBOC notes ({len(tgt)}): family Top-1 %, {k.lower()} the evidence"), src)
+    N.add(f"notes{H}TargetN", str(int(syn.label.isin(TARGETS).sum())), what("Li-Fraumeni, Lynch and HBOC notes"), src)
+    if "cues" in d:
+        cue = d.cues.fillna("").astype(str).str.len() > 0
+        N.add(f"notes{H}CuePct", _f(100 * cue[syn.index].mean()), what("syndrome notes with a cue %"), src)
+        for k, m in (("NoCue", ~cue), ("Cue", cue)):
+            s = syn[m[syn.index]]
+            v, ci = _ci(s.tier.eq("criteria"), s.label) if len(s) else ("–", "–")
+            N.add(f"notes{H}{k}N", str(len(s)), what(f"syndrome notes, {k}"), src)
+            N.add(f"notes{H}{k}TierOneSens", v, what(f"tier 1 sensitivity %, {k}"), src)
+            N.add(f"notes{H}{k}TierOneSensCI", ci, what(f"tier 1 sensitivity, 95% interval, {k}"), src)
+    if {"tumour_rules", "markers", "family_rules"} <= set(d):
+        pub = d.tumour_rules | d.markers | d.family_rules
+        v, _ = _ci(pub[syn.index], syn.label)
+        N.add(f"notes{H}PublishedSens", v, what("published guideline rules alone: sensitivity %"), src)
+        v, _ = _ci(~pub[oth.index], oth.paper)
+        N.add(f"notes{H}PublishedSpec", v, what("published guideline rules alone: specificity %"), src)
+
+
+def tp53(N: Numbers, res: Path):
+    src = res / "tp53_test_cases.csv"
+    if not src.exists():
+        return
+    d = pd.read_csv(src)
+    for col in ("proband", "chompret", "refer", "whole"):
+        d[col] = _bool(d[col])
+    for name, keep in SUBSETS:
+        s, k = d[keep(d)], re.sub(r"[^A-Za-z]", "", name.title())
+        N.add(f"tp{k}N", str(len(s)), f"TP53 test families, {name}: carriers", src)
+        for col, w in (("without the evidence", "Without"), ("both (current weights)", "With")):
+            for t, tn in ((1, "One"), (3, "Three"), (10, "Ten")):
+                N.add(f"tp{k}{w}Top{tn}", _f(100 * (s[col] <= t).mean()), f"TP53, {name}: Li-Fraumeni family Top-{t} %, {w.lower()} the evidence", src)
+        N.add(f"tp{k}Referred", _f(100 * s.refer.mean()), f"TP53, {name}: referred %", src)
+        N.add(f"tp{k}Chompret", _f(100 * s.chompret.mean()), f"TP53, {name}: Chompret met %", src)
+
+
+def llm(N: Numbers, res: Path):
+    for f in sorted((res / "llm_referral").glob("notes_*_*.csv")):
+        half = f.stem.split("_")[1]
+        sysf = res / f"notes_{half}_cases.csv"
+        d = pd.read_csv(f)
+        d = d[_bool(d.parsed)]
+        if sysf.exists():
+            d = d.merge(pd.read_csv(sysf)[["case"]], on="case")
+        d["paper"], d["llm"] = d.case.map(paper_of), _bool(d.llm_refer)
+        H = cap(half)
+        for k, s in (("", d), ("NoCue", d[(d.group != "syndrome") | ~_bool(d.cue)])):
+            syn, oth = s[s.group == "syndrome"], s[s.group != "syndrome"]
+            v, ci = _ci(syn.llm, syn.label)
+            N.add(f"llm{H}{k}Sens", v, f"language model alone, {half} notes{' without a cue' if k else ''}: sensitivity %", f)
+            N.add(f"llm{H}{k}SensCI", ci, "95% interval over syndromes", f)
+            v, ci = _ci(~oth.llm, oth.paper)
+            N.add(f"llm{H}{k}Spec", v, f"language model alone, {half} notes: specificity %", f)
+            N.add(f"llm{H}{k}SpecCI", ci, "95% interval over papers", f)
+        N.add(f"llm{H}Notes", str(len(d)), f"language model, {half}: notes with a parsed reply", f)
+
+
+COLLECT = [phenopacket, lambda N, r: [notes(N, r, h) for h in ("dev", "fresh", "fresh2", "fresh3")], tp53, llm]
+
+
+def collect(res="results") -> Numbers:
+    N = Numbers()
+    for f in COLLECT:
+        f(N, Path(res))
+    return N
+
+
+def tables(N: Numbers) -> dict[str, str]:
+    g = N.get
+    H = cap
+    halves = [h for h in ("dev", "fresh", "fresh2", "fresh3") if f"notes{H(h)}Syndrome" in N.rows]
+    pair = lambda a, b: f"{a} / {b}"
+    rows = [
+        ["syndrome / other tumour notes"] + [pair(g(f"notes{H(h)}Syndrome"), g(f"notes{H(h)}Other")) for h in halves],
+        ["tier 1 (refer): sensitivity / specificity %"] + [pair(g(f"notes{H(h)}TierOneSens"), g(f"notes{H(h)}TierOneSpec")) for h in halves],
+        ["tiers 1 and 2: sensitivity / specificity %"] + [pair(g(f"notes{H(h)}TierBothSens"), g(f"notes{H(h)}TierBothSpec")) for h in halves],
+        ["tier 1 sensitivity, notes without / with a cue %"] + [pair(g(f"notes{H(h)}NoCueTierOneSens"), g(f"notes{H(h)}CueTierOneSens")) for h in halves],
+        ["earlier share flag (superseded): sensitivity / specificity %"] + [pair(g(f"notes{H(h)}ShareFlagSens"), g(f"notes{H(h)}ShareFlagSpec")) for h in halves],
+        ["AUC: probability share / expected yield / PREMM5"] + [" / ".join(g(f"notes{H(h)}Auc{k}") for k in ("Share", "Yield", "Premm")) for h in halves],
+        ["family Top-1 / Top-3 %, without → with the tumour-age and pedigree evidence"] + [
+            f"{g(f'notes{H(h)}FamWithoutTopOne')} → {g(f'notes{H(h)}FamWithTopOne')} / {g(f'notes{H(h)}FamWithoutTopThree')} → {g(f'notes{H(h)}FamWithTopThree')}" for h in halves],
+        ["Li-Fraumeni, Lynch and HBOC notes: family Top-1 %"] + [
+            f"{g(f'notes{H(h)}TargetWithoutTopOne')} → {g(f'notes{H(h)}TargetWithTopOne')} (n = {g(f'notes{H(h)}TargetN')})" for h in halves]]
+    if any(f"llm{H(h)}Sens" in N.rows for h in halves):
+        rows.append(["language model alone: sensitivity / specificity %"] + [pair(g(f"llm{H(h)}Sens"), g(f"llm{H(h)}Spec")) for h in halves])
+    out = {"onetime": table([""] + halves, rows)}
+    pp = lambda grp, m: f"{g(f'ppHeld{grp}{m}TopOne')} / {g(f'ppHeld{grp}{m}TopTen')}"
+    out["heldout"] = table(["method", "CPS, tumour reported", "CPS, no tumour yet", "other tumour patients"], [
+        ["ranker", pp("CpsTumour", "Ranker"), pp("Cps", "Ranker"), pp("Other", "Ranker")],
+        ["combined", pp("CpsTumour", "Combined"), pp("Cps", "Combined"), pp("Other", "Combined")],
+        ["combined, rank among CPS only", pp("CpsTumour", "AmongSyndromes"), pp("Cps", "AmongSyndromes"), "–"],
+        ["combined, rank among syndrome families", pp("CpsTumour", "AmongFamilies"), pp("Cps", "AmongFamilies"), "–"],
+        ["ranker + gene", pp("CpsTumour", "RankerGene"), pp("Cps", "RankerGene"), pp("Other", "RankerGene")],
+        ["combined + gene", pp("CpsTumour", "CombinedGene"), pp("Cps", "CombinedGene"), pp("Other", "CombinedGene")]])
+    ci = lambda k: f"{g(k)}% ({g(k + 'CI')})"
+    out["heldout-referral"] = table(["held-out measure", "value"], [
+        ["referral, tier 1 (a criterion): sensitivity, CPS patients", ci("ppHeldTierOneSens")],
+        ["referral, tier 1: specificity, other tumour patients", ci("ppHeldTierOneSpec")],
+        ["referral, tiers 1 and 2: sensitivity, CPS patients", ci("ppHeldTierBothSens")],
+        ["referral, tiers 1 and 2: specificity, other tumour patients", ci("ppHeldTierBothSpec")],
+        ["published patients without cancer referred (control)", f"{g('ppControlPct')}% ({g('ppControlReferred')} of {g('ppControlN')})"],
+        ["causal gene among suggested genes, top 10 only", f"{g('ppHeldPanelTop')}%"],
+        ["causal gene among suggested genes, with syndrome families", f"{g('ppHeldPanelFamilies')}% (dev {g('ppDevPanelFamilies')}%)"]])
+    tp = [(n, re.sub(r"[^A-Za-z]", "", n.title())) for n, _ in SUBSETS]
+    out["tp53"] = table(["carriers", "n", "Top-1 %", "Top-3 %", "Top-10 %", "referred %", "Chompret met %"], [
+        [n, g(f"tp{k}N")] + [f"{g(f'tp{k}WithoutTop{t}')} → {g(f'tp{k}WithTop{t}')}" for t in ("One", "Three", "Ten")]
+        + [g(f"tp{k}Referred"), g(f"tp{k}Chompret")] for n, k in tp if f"tp{k}N" in N.rows])
+    return out
+
+
+REGION = re.compile(r"(<!-- numbers:([\w-]+) -->\n)(?:(?:(?!<!-- numbers:).)*?\n)?(<!-- /numbers -->)", re.S)
+
+
+def fill(path, T: dict[str, str]) -> int:
+    # replace each <!-- numbers:NAME --> ... <!-- /numbers --> region with the generated table NAME
+    p = Path(path)
+    text = p.read_text()
+    p.write_text(REGION.sub(lambda m: m.group(1) + T[m.group(2)] + "\n" + m.group(3) if m.group(2) in T else m.group(0), text))
+    return sum(m.group(2) in T for m in REGION.finditer(text))
+
+
+def write(res="results", readme=None) -> Numbers:
+    N, res = collect(res), Path(res)
+    T = tables(N)
+    md = ["# Numbers", "Every number quoted in the README and the paper, with the results file it comes from "
+          "(`python -m onco numbers`). Nothing is scored again.",
+          table(["key", "value", "what", "source"], [[k, v["value"], v["what"], v["source"]] for k, v in N.rows.items()])]
+    md += [f"## {k}\n\n{v}" for k, v in T.items()]
+    (res / "numbers.md").write_text("\n\n".join(md) + "\n")
+    (res / "numbers.json").write_text(json.dumps(N.rows, indent=1))
+    tex = lambda v: str(v).replace("%", r"\%").replace("–", "--")
+    (res / "numbers.tex").write_text("% generated by python -m onco numbers from the results files; do not edit\n" + "".join(
+        f"\\newcommand{{\\hb{k[0].upper() + k[1:]}}}{{{tex(v['value'])}}}\n" for k, v in N.rows.items()))
+    if readme:
+        print(f"filled {fill(readme, T)} regions in {readme}")
+    print(f"{len(N.rows)} numbers -> {res / 'numbers.md'}, numbers.json, numbers.tex")
+    return N

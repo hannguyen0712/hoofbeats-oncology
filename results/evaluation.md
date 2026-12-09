@@ -1,6 +1,6 @@
 # Oncology evaluation (2026-12-08)
 
-304 cancer predisposition syndromes (CPS). Up to 10 published patients per disease and group; dev = diseases on the dev side of configs/split.json, held = the rest. Each patient's own papers are removed from the knowledge base before scoring. Referral threshold for 90% dev sensitivity: 0.014 (shipped: 0.014). Intervals: 95% bootstrap over diseases.
+304 cancer predisposition syndromes (CPS). Up to 10 published patients per disease and group; dev = diseases on the dev side of configs/split.json, held = the rest. Each patient's own papers are removed from the knowledge base before scoring. Referral: tier 1, a published criterion (family history, tumour result, tumour testing guideline, whole-patient); tier 2, no criterion but 85% or more of the probability on syndromes. The earlier share flag is kept for comparison (threshold for 90% dev sensitivity: 0.014; shipped: 0.014). Patients come with findings only (no notes, relatives or tumour results). Intervals: 95% bootstrap over diseases.
 
 ## dev, cps (63 patients, 7 diseases)
 
@@ -33,13 +33,17 @@
 | ranker + gene | 11.8 (0.0 to 27.8) | 29.4 (6.2 to 52.9) | 16.6 (3.3 to 32.2) |
 | combined + gene | 35.3 (12.5 to 60.0) | 41.2 (17.6 to 66.7) | 36.6 (13.9 to 60.5) |
 
-## dev: referral flag and germline genes
+## dev: referral and germline genes
 
 | measure | value |
 |---|---|
-| sensitivity, CPS patients | 90.1 (76.0 to 100.0) |
-| specificity, other tumour patients | 76.5 (50.0 to 100.0) |
-| AUC | 0.93 |
+| share flag: sensitivity, CPS patients | 90.1 (76.0 to 100.0) |
+| share flag: specificity, other tumour patients | 76.5 (50.0 to 100.0) |
+| share flag: AUC | 0.93 |
+| tier 1 (a criterion): sensitivity, CPS patients | 16.2 (0.0 to 38.3) |
+| tier 1 (a criterion): specificity, other tumour patients | 100.0 (100.0 to 100.0) |
+| tiers 1 and 2: sensitivity, CPS patients | 27.9 (12.1 to 50.0) |
+| tiers 1 and 2: specificity, other tumour patients | 100.0 (100.0 to 100.0) |
 | causal gene in panel (top) | 68.5 (42.4 to 86.9) |
 | median panel size (top) | 4 genes |
 | causal gene in panel (families) | 93.7 (82.9 to 100.0) |
@@ -76,13 +80,17 @@
 | ranker + gene | 23.0 (10.4 to 37.8) | 32.5 (17.4 to 48.8) | 25.5 (12.7 to 39.8) |
 | combined + gene | 33.3 (18.0 to 51.2) | 75.4 (61.3 to 85.7) | 44.7 (30.9 to 58.5) |
 
-## held: referral flag and germline genes
+## held: referral and germline genes
 
 | measure | value |
 |---|---|
-| sensitivity, CPS patients | 89.2 (78.6 to 100.0) |
-| specificity, other tumour patients | 60.3 (42.6 to 80.9) |
-| AUC | 0.86 |
+| share flag: sensitivity, CPS patients | 89.2 (78.6 to 100.0) |
+| share flag: specificity, other tumour patients | 60.3 (42.6 to 80.9) |
+| share flag: AUC | 0.86 |
+| tier 1 (a criterion): sensitivity, CPS patients | 38.5 (8.3 to 65.8) |
+| tier 1 (a criterion): specificity, other tumour patients | 96.0 (86.8 to 100.0) |
+| tiers 1 and 2: sensitivity, CPS patients | 58.5 (33.3 to 82.5) |
+| tiers 1 and 2: specificity, other tumour patients | 95.2 (85.7 to 100.0) |
 | causal gene in panel (top) | 69.2 (42.8 to 92.0) |
 | median panel size (top) | 4 genes |
 | causal gene in panel (families) | 76.9 (50.0 to 97.4) |

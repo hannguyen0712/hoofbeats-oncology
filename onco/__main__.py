@@ -12,13 +12,15 @@ def page(cases: list[dict], path, title=None, results="results"):
     ev = Path(results, "evaluation.json")
     if ev.exists():
         js = json.loads(ev.read_text())
-        flag = dict(js["held flag"])
+        flag = js["held referral"]
         top = lambda rows, m: next(r for r in rows if r[0] == m)
         cut = lambda s: s.split(" (")[0]
-        groups = [k for k in js if k.startswith("held ") and k != "held flag"]
+        groups = [k for k in js if k.startswith("held ") and k != "held referral"]
+        both = "referral, tiers 1 and 2"
         data["figures"] = [
-            {"value": cut(flag["sensitivity, CPS patients"]) + "%", "label": "held-out CPS patients flagged for germline review "
-             f"(specificity {cut(flag['specificity, other tumour patients'])}% against other tumour patients; AUC {flag['AUC']})"},
+            {"value": cut(flag[f"{both}: sensitivity, CPS patients"]) + "%", "label": "held-out CPS patients referred "
+             f"(tier 1 alone: {cut(flag['referral, tier 1 (a criterion): sensitivity, CPS patients'])}%; specificity "
+             f"{cut(flag[f'{both}: specificity, other tumour patients'])}% against other tumour patients)"},
             {"value": cut(flag["causal gene in panel (families)"]) + "%", "label": "of CPS patients have the causal gene among the "
              f"suggested genes (median {flag['median panel size (families)']})"}]
         names = {"cps": "CPS, no tumour reported", "cps + tumour": "CPS, tumour reported", "other + tumour": "other tumour patients"}
@@ -63,6 +65,9 @@ def main(argv=None):
     t.add_argument("--tune", nargs="+", metavar="EVIDENCE", help="tune these evidence weights on dev (e.g. tumour_age)")
     b = sub.add_parser("ablation", help="referral signals one at a time, from a saved notes_<half>_cases.csv (no rescoring)")
     b.add_argument("csv")
+    u = sub.add_parser("numbers", help="every quoted number from the saved results: results/numbers.md, .json, .tex")
+    u.add_argument("--results", default="results")
+    u.add_argument("--readme", help="also fill the <!-- numbers:NAME --> tables of this README")
     m = sub.add_parser("demo", help="assess the reviewed published cases and build the review page")
     m.add_argument("--cases", default="configs/demo_cases.json")
     m.add_argument("--out", default="results")
@@ -76,6 +81,10 @@ def main(argv=None):
         md = "\n\n".join([f"# Referral ablation ({Path(a.csv).name})"] + ablation_section(pd.read_csv(a.csv)))
         Path(a.csv).with_name(Path(a.csv).stem.replace("_cases", "") + "_ablation.md").write_text(md + "\n")
         return print(md)
+    if a.cmd == "numbers":
+        from .numbers import write
+        write(a.results, a.readme)
+        return
     from .engine import Engine, text
     e = Engine(a.kb, a.library)
     if a.cmd == "note":

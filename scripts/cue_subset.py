@@ -11,17 +11,11 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from onco.evaluate import table      # noqa: E402
+from onco.notes import _boot         # noqa: E402
 from onco.reader import _hoofbeats   # noqa: E402
 
 _hoofbeats()
 from hoofbeats import cancer_sets as cs   # noqa: E402
-
-
-def boot(d, f, by="label", n=2000, seed=0):
-    rng, keys = np.random.default_rng(seed), d[by].unique()
-    parts = {k: g for k, g in d.groupby(by)}
-    vals = [f(pd.concat([parts[k] for k in rng.choice(keys, len(keys))])) for _ in range(n)]
-    return np.percentile(vals, [2.5, 97.5])
 
 
 def main(csv, *jsonl):
@@ -40,7 +34,7 @@ def main(csv, *jsonl):
     d["refer"] = d.refer.astype(str).str.lower().eq("true")
     syn, oth = d[d.group == "syndrome"], d[d.group != "syndrome"]
     pct = lambda v: f"{100 * np.mean(v):.1f}" if len(v) else "-"
-    ci = lambda s, col: "{:.1f} to {:.1f}".format(*(100 * boot(s, lambda x: x[col].mean())))
+    ci = lambda s, col: "{:.1f} to {:.1f}".format(*(100 * _boot(s[col], s.label)))
     rows = []
     for name, s in (("no cue", syn[~syn.cue]), ("a cue", syn[syn.cue]), ("all", syn)):
         rows.append([name, len(s), f"{pct(s.tier1)} ({ci(s, 'tier1')})", f"{pct(s.refer)} ({ci(s, 'refer')})",
@@ -65,6 +59,7 @@ def main(csv, *jsonl):
         "names the diagnosis describes it more fully. The no-cue row is the better estimate for an undiagnosed patient; "
         f"specificity is unchanged ({pct(~oth.tier1)}% tier 1, {pct(~oth.refer)}% tiers 1 and 2)."])
     Path(csv).with_name(Path(csv).stem.replace("_cases", "") + "_cues.md").write_text(out + "\n")
+    d[["case", "cues"]].to_csv(Path(csv).with_name(Path(csv).stem.replace("_cases", "") + "_cues.csv"), index=False)
     print(out)
 
 

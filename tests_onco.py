@@ -365,5 +365,37 @@ class TestNotesReport(unittest.TestCase):
         self.assertFalse(m.parse("no json here")["parsed"])
 
 
+class TestNumbers(unittest.TestCase):
+    def test_numbers_from_results(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        import pandas as pd
+        from onco.numbers import cap, collect, fill, tables
+        self.assertEqual(cap("fresh2"), "FreshTwo")
+        with tempfile.TemporaryDirectory() as d:
+            row = lambda case, group, label, tier, refer: {
+                "case": case, "group": group, "label": label, "tier": tier, "refer": refer, "share_flag": True, "share": 0.5,
+                "yield": 0.1, "premm5": float("nan"), "rank": 1, "family_rank": 1, "rank_without_evidence": 2,
+                "family_rank_without_evidence": 2, "tumour_rules": False, "markers": False, "family_rules": tier == "criteria"}
+            pd.DataFrame([row("a-1", "syndrome", "NF1", "criteria", True), row("b-1", "syndrome", "Lynch", "low", False),
+                          row("c-1", "other tumour", "", "low", False), row("d-1", "other tumour", "", "pattern", True)]
+                         ).to_csv(Path(d, "notes_fresh2_cases.csv"), index=False)
+            Path(d, "evaluation.json").write_text(json.dumps({
+                "held referral": {"referral, tier 1 (a criterion): sensitivity, CPS patients": "38.5 (8.3 to 65.8)"},
+                "control": {"patients": 500, "referred": 1}}))
+            N = collect(d)
+            self.assertEqual((N["notesFreshTwoTierOneSens"], N["notesFreshTwoTierBothSpec"], N["notesFreshTwoPublishedSens"]),
+                             ("50.0", "50.0", "50.0"))
+            self.assertEqual((N["ppHeldTierOneSens"], N["ppHeldTierOneSensCI"], N["ppControlPct"]), ("38.5", "8.3 to 65.8", "0.2"))
+            readme = Path(d, "README.md")
+            readme.write_text("a\n<!-- numbers:onetime -->\n<!-- /numbers -->\nb\n<!-- numbers:none -->\nold\n<!-- /numbers -->\nc\n")
+            self.assertEqual(fill(readme, tables(N)), 1)
+            self.assertEqual(fill(readme, tables(N)), 1)
+            text = readme.read_text()
+            self.assertIn("| tier 1 (refer): sensitivity / specificity % | 50.0 / 100.0 |", text)
+            self.assertTrue(text.endswith("b\n<!-- numbers:none -->\nold\n<!-- /numbers -->\nc\n"))
+
+
 if __name__ == "__main__":
     unittest.main()

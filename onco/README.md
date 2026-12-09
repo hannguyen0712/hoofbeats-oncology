@@ -6,10 +6,12 @@ oncology layer on top.
 
 For each patient it reports:
 
-- **Referral flag.** The share of the ranker's probability that falls on CPS, compared with a threshold set on dev
-  for 90% sensitivity (1.4%). Above the threshold, germline review is suggested. A family-history criterion
-  (Chompret, Amsterdam II-style, NCCN-style) or a tumour result that points to a germline cause (mismatch repair
-  deficiency, SDHB or SMARCB1/SMARCA4 loss, a DICER1 hotspot) also suggests review, with the reason shown.
+- **Referral, in two tiers.** Tier 1, *refer*: a published criterion is met, with its source: a family-history
+  criterion (Chompret, Amsterdam II-style, NCCN-style), a tumour result that points to a germline cause (mismatch
+  repair deficiency, SDHB or SMARCB1/SMARCA4 loss, a DICER1 hotspot), a tumour testing guideline, or a whole-patient
+  criterion below. Tier 2, *consider review*: no criterion, but 85% or more of the ranker's probability is on CPS.
+  The earlier flag (1.4% of the probability on CPS) referred about two thirds of other tumour patients and is kept
+  only for comparison.
 - **Leading syndrome families.** The top CPS grouped into syndrome families, wherever they fall in the full
   differential, each with its catalogue entries, genes and HPO tumour annotations, marked present or absent in the
   patient. These are annotations, not lifetime risks.
@@ -26,7 +28,7 @@ For each patient it reports:
   schwannomatosis, Birt-Hogg-Dube, HLRCC and Gorlin syndrome are counted from the findings, as major and minor
   features; counts and ages the findings cannot hold ("numerous cafe-au-lait spots", "freckling in the axilla",
   "a jaw cyst removed at the age of 8") are read from the note.
-  Each raises the referral flag, with its source.
+  Each is a tier 1 criterion, with its source.
 - **Expected testing yield.** The chance that a germline panel finds a pathogenic variant, from published yields
   in unselected patients with cancer, updated by the tumour, age and family evidence below.
 
@@ -82,7 +84,7 @@ the relative shares the cause (0.5 per degree of relationship for a dominant dis
 inheritance) times 4, capped at 1. The weight was tuned on 704 TP53 database families in the parent repo and tested
 on 714 others (Li-Fraumeni Top-10 19.6% → 35.7%). It can also be a list of `{"relative", "cancer", "age"}`.
 Tumour results in `notes` are read with their tumour type and weighted by the published germline fraction in
-`onco/tumour_markers.tsv`; they raise the referral flag and add their genes, but do not change the ranking
+`onco/tumour_markers.tsv`; they are tier 1 criteria and add their genes, but do not change the ranking
 (`USE_MARKERS` in `onco/engine.py`). `age` (taken as the age at diagnosis) and `sex` feed the tumour-age evidence,
 PREMM5 and the whole-patient criteria; the rest of `notes` is read for polyp counts, relatives and those criteria. A Phenopacket is read as it is. When a
 patient comes from a published paper, its references are removed from the knowledge base before scoring (leakage
@@ -136,7 +138,7 @@ Each run answers one question. All of them remove a patient's own papers from th
 
 | run | question | data | tuned on it? |
 |---|---|---|---|
-| `python -m onco evaluate` | ranking, referral (tiers, and the earlier share flag for comparison) and gene panel on published patients | Phenopacket Store, held-out diseases | flag threshold on the dev diseases |
+| `python -m onco evaluate` | ranking, referral and gene panel on published patients; referral of 500 published patients without cancer | Phenopacket Store, held-out diseases | no (the tier 2 threshold was set on the dev notes) |
 | `python -m onco notes` | ranking and referral from free-text case reports, with and without the tumour-age and pedigree evidence | `data/cancer_sets`, dev half | the evidence weights |
 | `python -m onco notes --half fresh` | the same on papers never used before, once | `data/cancer_sets/*_fresh.jsonl` | no: one-time test |
 | `python -m onco notes --half fresh2` | the same on a second set of unused papers, for changes made after the first fresh run | `data/cancer_sets/*_fresh2.jsonl` | no: one-time test |
@@ -145,6 +147,7 @@ Each run answers one question. All of them remove a patient's own papers from th
 | `python eval_tumour_rules.py notes` | how often the parent repo's tumour testing rules fire | `data/cancer_sets`, dev half | no |
 | `python scripts/adversarial_onco.py`, `scripts/nli_onco.py` | whether explanations survive misleading findings | Phenopacket Store | no |
 | `python scripts/llm_referral_onco.py --half dev` | baseline: does a language model alone, given the same masked note, refer as well? | `data/cancer_sets`, any set | no (the model is not tuned) |
+| `python -m onco numbers --readme onco/README.md` | every number quoted here and in the paper, from the saved results | `results/` | nothing is scored |
 
 A fresh notes set is built once from the raw datasets, leaving out every paper already in `*_selected.jsonl`:
 
@@ -176,7 +179,7 @@ The notes report also adds the referral signals one at a time: the published tum
 results and family history rules first, then this repo's whole-patient criteria, diagnostic criteria and PREMM5, then
 tier 2, with 95% intervals over syndromes (sensitivity) and papers (specificity) and the mean over syndromes.
 `python -m onco ablation results/notes_fresh_cases.csv` builds the same table from saved results (fresh set: the
-published rules alone refer 22.4% at 95.1% specificity; tier 1 refers 50.5% (37.7 to 64.7) at 90.5%).
+published rules alone refer 22.4% at 95.1% specificity; tier 1 refers 50.5% at 90.5%).
 
 The language-model baseline (`scripts/llm_referral_onco.py`; on Sol, `sbatch scripts/sol_llm_referral_onco.sbatch`
 or `ARGS="--half fresh" sbatch ...`) asks the model whether to refer and for the chance of a germline finding, and
@@ -190,14 +193,24 @@ in training, which favours it.
 **Fresh notes**: 392 syndrome notes and 1,195 other tumour notes from 1,587 papers (PMC-Patients and MultiCaRe)
 that were never used before, run once with the weights, thresholds and criteria fixed on dev.
 
-| | dev | fresh |
+<!-- numbers:onetime -->
+|  | dev | fresh |
 |---|---|---|
-| tier 1 (refer): sensitivity / specificity % | 53.9 / 89.8 | 50.5 / 90.5 |
-| tiers 1 and 2: sensitivity / specificity % | 61.9 / 85.3 | 57.7 / 87.1 |
-| earlier share flag (≥ 1.4%): sensitivity / specificity % | 73.2 / 33.6 | 76.5 / 35.5 |
+| syndrome / other tumour notes | 775 / 577 | 392 / 1195 |
+| tier 1 (refer): sensitivity / specificity % | 55.7 / 89.8 | 50.5 / 90.5 |
+| tiers 1 and 2: sensitivity / specificity % | 63.0 / 85.3 | 57.7 / 87.1 |
+| tier 1 sensitivity, notes without / with a cue % | 51.7 / 59.1 | 41.3 / 62.1 |
+| earlier share flag (superseded): sensitivity / specificity % | 73.2 / 33.6 | 76.5 / 35.5 |
 | AUC: probability share / expected yield / PREMM5 | 0.62 / 0.67 / 0.83 | 0.65 / 0.68 / 0.90 |
 | family Top-1 / Top-3 %, without → with the tumour-age and pedigree evidence | 47.4 → 48.6 / 68.4 → 70.5 | 61.0 → 64.5 / 74.5 → 77.3 |
-| Li-Fraumeni, Lynch and HBOC notes: family Top-1 % | 14.5 → 29.1 | 13.8 → 58.6 |
+| Li-Fraumeni, Lynch and HBOC notes: family Top-1 % | 14.5 → 29.1 (n = 117) | 13.8 → 58.6 (n = 29) |
+<!-- /numbers -->
+
+The table is generated by `python -m onco numbers --readme onco/README.md` from `results/notes_<half>_cases.csv`
+(`results/numbers.md` lists every number with its file). The dev column is the current system; each fresh column
+is the system as it was on the day of that run (`results/notes_<half>_started.json`), so the fresh column does not
+include the NF1 text cues or the Gorlin criteria, which were added afterwards on dev. The fresh cue split comes from
+`scripts/cue_subset.py`, which saves `notes_fresh_cues.csv` next to the results.
 
 Referral held on new papers. The ranking numbers are higher on fresh because half its syndrome notes are NF1 or
 tuberous sclerosis (192 of 392), which rank well; compare with and without the evidence, not dev with fresh. The
@@ -208,12 +221,16 @@ Li-Fraumeni, Lynch and HBOC subset is small on fresh (29 notes, 24 of them Lynch
 were used twice before, to test the ranker's family weight; the tumour-age and pedigree evidence was not tuned on
 them. Li-Fraumeni family rank, without → with the evidence:
 
+<!-- numbers:tp53 -->
 | carriers | n | Top-1 % | Top-3 % | Top-10 % | referred % | Chompret met % |
 |---|---|---|---|---|---|---|
-| all | 890 | 16.0 → 26.0 | 25.4 → 41.0 | 81.1 → 86.2 | 66.0 | 25.1 |
-| with relatives' cancers | 426 | 17.1 → 35.9 | 30.8 → 59.4 | 86.4 → 94.1 | 73.9 | 52.3 |
+| all carriers | 890 | 16.0 → 26.0 | 25.4 → 41.0 | 81.1 → 86.2 | 66.0 | 25.1 |
+| probands | 628 | 17.8 → 25.3 | 24.5 → 37.9 | 79.6 → 82.5 | 64.3 | 22.3 |
+| one tumour | 604 | 16.7 → 22.8 | 24.3 → 36.6 | 81.3 → 86.6 | 60.3 | 21.9 |
 | two or more tumours | 286 | 14.3 → 32.5 | 27.6 → 50.3 | 80.8 → 85.3 | 78.0 | 31.8 |
 | first tumour before 18 | 301 | 36.5 → 46.2 | 50.5 → 65.1 | 79.7 → 85.7 | 74.8 | 38.2 |
+| with relatives' cancers | 426 | 17.1 → 35.9 | 30.8 → 59.4 | 86.4 → 94.1 | 73.9 | 52.3 |
+<!-- /numbers -->
 
 Tumour and age alone and pedigree alone each give about half of the gain (all carriers, Top-3 33.1 and 35.5). The
 median expected yield is 20% (44% for carriers whose first tumour was before 18); among the fresh other tumour notes
@@ -258,24 +275,35 @@ predisposition genes (`CPS_GENES`) or a cancer word in its name. Every Fanconi a
 ## Results (HPO 2026-09-01, Phenopacket Store 0.1.27)
 
 The test set is published patients from diseases never used for tuning, at most 10 per disease. The table gives the
-percentage with the correct syndrome in the Top-1 / Top-10. Full intervals are in `results/evaluation.md`.
+percentage with the correct syndrome in the Top-1 / Top-10 (CPS, tumour reported: 42 patients, 10 diseases; no
+tumour yet: 23 / 7; other tumour patients: 126 / 52). Full intervals are in `results/evaluation.md`.
 
-| method | CPS, tumour reported (42 / 10 diseases) | CPS, no tumour yet (23 / 7) | other tumour patients (126 / 52) |
+<!-- numbers:heldout -->
+| method | CPS, tumour reported | CPS, no tumour yet | other tumour patients |
 |---|---|---|---|
-| ranker | 52 / 67 | 26 / 52 | 18 / 24 |
-| combined | 26 / 67 | 35 / 48 | 21 / 29 |
-| combined, rank among CPS only | 52 / 69 | 35 / 78 | – |
-| combined, rank among syndrome families | 62 / 71 | 87 / 96 | – |
-| ranker + gene | 60 / 69 | 39 / 78 | 23 / 33 |
-| combined + gene | 57 / 76 | 57 / 91 | 33 / 75 |
+| ranker | 52.4 / 66.7 | 26.1 / 52.2 | 18.3 / 23.8 |
+| combined | 26.2 / 66.7 | 34.8 / 47.8 | 21.4 / 28.6 |
+| combined, rank among CPS only | 52.4 / 69.0 | 34.8 / 78.3 | – |
+| combined, rank among syndrome families | 61.9 / 71.4 | 87.0 / 95.7 | – |
+| ranker + gene | 59.5 / 69.0 | 39.1 / 78.3 | 23.0 / 32.5 |
+| combined + gene | 57.1 / 76.2 | 56.5 / 91.3 | 33.3 / 75.4 |
+<!-- /numbers -->
 
+<!-- numbers:heldout-referral -->
 | held-out measure | value |
 |---|---|
-| referral flag, sensitivity (CPS patients) | 89% (79 to 100) |
-| referral flag, specificity (other tumour patients) | 60% (43 to 81) |
-| AUC | 0.86 |
-| causal gene among suggested genes, top 10 only | 69%, median 4 genes |
-| causal gene among suggested genes, with syndrome families | 77%, median 4 genes (dev: 69% → 94%, median 5) |
+| referral, tier 1 (a criterion): sensitivity, CPS patients | 38.5% (8.3 to 65.8) |
+| referral, tier 1: specificity, other tumour patients | 96.0% (86.8 to 100.0) |
+| referral, tiers 1 and 2: sensitivity, CPS patients | 58.5% (33.3 to 82.5) |
+| referral, tiers 1 and 2: specificity, other tumour patients | 95.2% (85.7 to 100.0) |
+| published patients without cancer referred (control) | 0.2% (1 of 500) |
+| causal gene among suggested genes, top 10 only | 69.2% |
+| causal gene among suggested genes, with syndrome families | 76.9% (dev 93.7%) |
+<!-- /numbers -->
+
+These patients come with findings only, so the family, tumour-result and note-based criteria cannot fire; the
+case-report notes above test them. The control is a seeded sample of 500 published patients whose disease is not a
+CPS and who have no tumour (they have no ages either, so the childhood checklist cannot fire).
 
 Three findings shape how to read this:
 

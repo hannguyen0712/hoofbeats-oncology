@@ -846,8 +846,9 @@ ONC_LEVEL = {"suggested": ("Refer", "refer"), "raised": ("Refer", "refer"), "low
 
 
 def level_note(level):
-    flag = dict(evaluation().get("held flag", []))
-    sens, spec = number(flag.get("sensitivity, CPS patients")), number(flag.get("specificity, other tumour patients"))
+    flag = evaluation().get("held referral", {})
+    sens = number(flag.get("referral, tiers 1 and 2: sensitivity, CPS patients"))
+    spec = number(flag.get("referral, tiers 1 and 2: specificity, other tumour patients"))
     if sens is None or spec is None:
         return "Run python -m onco evaluate to measure this level."
     if level == "low":
@@ -1559,9 +1560,10 @@ def ranking_table(rows):
             f"<th>MRR</th></tr></thead><tbody>{body}</tbody></table>")
 
 
-def kpis(flag):
-    f = dict(flag)
-    sens, spec = number(f.get("sensitivity, CPS patients")), number(f.get("specificity, other tumour patients"))
+def kpis(flag, control=None):
+    f, both, one = dict(flag), "referral, tiers 1 and 2", "referral, tier 1 (a criterion)"
+    sens, spec = number(f.get(f"{both}: sensitivity, CPS patients")), number(f.get(f"{both}: specificity, other tumour patients"))
+    sens1 = number(f.get(f"{one}: sensitivity, CPS patients"))
 
     def rng(k):
         m = re.search(r"\(([\d.]+) to ([\d.]+)\)", f.get(k, ""))
@@ -1572,12 +1574,16 @@ def kpis(flag):
         return f"95% interval {100 - float(m.group(2)):.0f}–{100 - float(m.group(1)):.0f}%" if m else ""
     tiles = []
     if sens is not None:
-        tiles.append((f"{sens:.0f}%", "of syndrome patients reach a referral level", rng("sensitivity, CPS patients")))
+        tiles.append((f"{sens:.0f}%", "of syndrome patients reach Refer or Consider review",
+                      rng(f"{both}: sensitivity, CPS patients")))
+    if sens1 is not None:
+        tiles.append((f"{sens1:.0f}%", "reach Refer (a published criterion)", rng(f"{one}: sensitivity, CPS patients")))
     if spec is not None:
-        tiles.append((f"{100 - spec:.0f}%", "of other tumour patients are flagged too (false flags)",
-                      rng_inv("specificity, other tumour patients")))
-    if f.get("AUC"):
-        tiles.append((f["AUC"], "AUC: syndrome against other tumour patients", ""))
+        tiles.append((f"{100 - spec:.0f}%", "of other tumour patients are referred too (false referrals)",
+                      rng_inv(f"{both}: specificity, other tumour patients")))
+    if control and control.get("patients"):
+        tiles.append((f"{100 * control['referred'] / control['patients']:.1f}%",
+                      "of published patients without cancer are referred", f"{control['referred']} of {control['patients']}"))
     for k, size, label in [("causal gene in panel (top)", "median panel size (top)", "best-fit syndrome"),
                            ("causal gene in panel (families)", "median panel size (families)", "syndrome family")]:
         if number(f.get(k)) is not None:
@@ -1600,11 +1606,11 @@ def page_validation():
                 "patient.</p>", unsafe_allow_html=True)
 
     st.markdown("<div class='sect'>Referral and genes to test</div>", unsafe_allow_html=True)
-    st.markdown(kpis(ev.get("held flag") or []), unsafe_allow_html=True)
-    st.markdown(f"<div class='small' style='margin-top:6px'>Referral threshold: {ev.get('threshold', 0):.1%} of the "
-                "probability on syndromes, set for 90% sensitivity on the tuning side and tested once here. Family "
-                "history criteria and tumour results raise the level too; they were not part of this test. The level "
-                "is a prompt to look closer, not a screening test.</div>", unsafe_allow_html=True)
+    st.markdown(kpis(ev.get("held referral") or {}, ev.get("control")), unsafe_allow_html=True)
+    st.markdown("<div class='small' style='margin-top:6px'>Refer: a published criterion is met. Consider review: no "
+                "criterion, but 85% or more of the probability is on syndromes. These patients come with findings only, "
+                "so family history criteria and tumour results cannot fire here; the case-report notes test them. The "
+                "level is a prompt to look closer, not a screening test.</div>", unsafe_allow_html=True)
 
     md = (ROOT / "results/evaluation.md").read_text() if (ROOT / "results/evaluation.md").exists() else ""
 
@@ -1683,7 +1689,7 @@ def page_validation():
 
     with st.expander("Tuning side (used to set the system up)"):
         ranking_tabs("dev")
-        st.markdown(kpis(ev.get("dev flag") or []), unsafe_allow_html=True)
+        st.markdown(kpis(ev.get("dev referral") or {}), unsafe_allow_html=True)
 
 
 warm_up()

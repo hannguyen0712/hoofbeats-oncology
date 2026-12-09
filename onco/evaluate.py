@@ -14,6 +14,7 @@ from .cps import FLAG
 from .engine import Engine
 
 CAP = 10
+CONTROLS = 500
 METHODS = ["ranker", "combined", "ranker + gene", "combined + gene"]
 
 
@@ -53,6 +54,13 @@ def pool(e: Engine, split_file="configs/split.json"):
     return out
 
 
+def controls(e: Engine, n=CONTROLS) -> list:
+    # published patients with a rare disease that is not a CPS and no tumour: how often the oncology layer refers them
+    cs = sorted((c for c in e.cases if c.truth[0] not in e.cps.diseases and not e.cps.tumours(c)), key=lambda c: c.case_id)
+    random.Random("oncology:controls").shuffle(cs)
+    return cs[:n]
+
+
 def run(e: Engine, out="results", split_file="configs/split.json"):
     rows = []
     for i, (split, kind, c) in enumerate(pool(e, split_file)):
@@ -66,6 +74,10 @@ def run(e: Engine, out="results", split_file="configs/split.json"):
                      **{f"panel {n} size": len(e.cps.panel(order, families=f)) for n, f in (("top", False), ("families", True))}})
         if i % 50 == 0:
             print(f"[evaluate] {i} patients", flush=True)
+    for c in controls(e):
+        f = e.referral(c, c.leak)
+        rows.append({"split": "control", "group": "other, no tumour", "case": c.case_id, "truth": c.truth[0],
+                     "tier": f["tier"], "refer": f["refer"], "share": f["share"]})
     df = pd.DataFrame(rows)
     Path(out).mkdir(parents=True, exist_ok=True)
     df.to_csv(Path(out, "cases.csv"), index=False)
@@ -85,11 +97,11 @@ def report(df, e: Engine, out):
     parts = [f"# Oncology evaluation ({time.strftime('%Y-%m-%d')})",
              f"{len(e.cps.diseases)} cancer predisposition syndromes (CPS). Up to {CAP} published patients per disease "
              "and group; dev = diseases on the dev side of configs/split.json, held = the rest. Each patient's own papers "
-             f"are removed from the knowledge base before scoring. Referral: tier 1, a published criterion (family history, "
+             "are removed from the knowledge base before scoring. Referral: tier 1, a published criterion (family history, "
              "tumour result, tumour testing guideline, whole-patient); tier 2, no criterion but 85% or more of the "
-             "probability on syndromes. The earlier share flag is kept for comparison (threshold for 90% dev sensitivity: "
-             f"{t:.3f}; shipped: {FLAG}). Patients come with findings only (no notes, relatives or tumour results). "
-             "Intervals: 95% bootstrap over diseases."]
+             "probability on syndromes. Patients come with findings only (no notes, relatives or tumour results). "
+             f"The earlier share flag (threshold for 90% dev sensitivity: {t:.3f}; shipped: {FLAG}) is superseded by the "
+             "tiers and kept only for comparison. Intervals: 95% bootstrap over diseases."]
     js = {"threshold": t}
     for split in ("dev", "held"):
         s = df[df.split == split]
@@ -109,18 +121,29 @@ def report(df, e: Engine, out):
         cp, ot = s[s.group.str.startswith("cps")], s[s.group == "other + tumour"]
         auc = float(((cp.share.values[:, None] > ot.share.values[None]).mean()
                      + 0.5 * (cp.share.values[:, None] == ot.share.values[None]).mean()))
-        rows = [["share flag: sensitivity, CPS patients", pct(boot_ci(cp.share >= t, cp.truth))],
-                ["share flag: specificity, other tumour patients", pct(boot_ci(ot.share < t, ot.truth))],
-                ["share flag: AUC", f"{auc:.2f}"]]
-        if "tier" in s:
-            for name, m in (("tier 1 (a criterion)", lambda x: x.tier == "criteria"), ("tiers 1 and 2", lambda x: x.refer.astype(bool))):
-                rows += [[f"{name}: sensitivity, CPS patients", pct(boot_ci(m(cp), cp.truth))],
-                         [f"{name}: specificity, other tumour patients", pct(boot_ci(~m(ot), ot.truth))]]
+        rows = []
+        for name, m in (("referral, tier 1 (a criterion)", lambda x: x.tier == "criteria"),
+                        ("referral, tiers 1 and 2", lambda x: x.refer.astype(bool))):
+            rows += [[f"{name}: sensitivity, CPS patients", pct(boot_ci(m(cp), cp.truth))],
+                     [f"{name}: specificity, other tumour patients", pct(boot_ci(~m(ot), ot.truth))]]
+        rows += [["earlier share flag (superseded): sensitivity, CPS patients", pct(boot_ci(cp.share >= t, cp.truth))],
+                 ["earlier share flag (superseded): specificity, other tumour patients", pct(boot_ci(ot.share < t, ot.truth))],
+                 ["earlier share flag (superseded): AUC", f"{auc:.2f}"]]
         for n in ("top", "families"):
             rows.append([f"causal gene in panel ({n})", pct(boot_ci(cp[f"panel {n}"], cp.truth))])
             rows.append([f"median panel size ({n})", f"{cp[f'panel {n} size'].median():.0f} genes"])
-        js[f"{split} flag"] = rows
+        js[f"{split} referral"] = dict(rows)
         parts.append(f"## {split}: referral and germline genes\n\n" + table(["measure", "value"], rows))
+    c = df[df.split == "control"]
+    if len(c):
+        rows = [["referral, tier 1 (a criterion)", pct(boot_ci(c.tier == "criteria", c.truth))],
+                ["referral, tiers 1 and 2", pct(boot_ci(c.refer.astype(bool), c.truth))]]
+        js["control"] = {"patients": len(c), "diseases": int(c.truth.nunique()),
+                         "referred": int(c.refer.astype(bool).sum()), **dict(rows)}
+        parts.append(f"## Control: published patients without cancer ({len(c)} patients, {c.truth.nunique()} diseases)\n\n"
+                     "A seeded sample of patients whose disease is not a CPS and who have no tumour; the share referred "
+                     "is the false referral rate outside oncology. They have no ages, notes or relatives, so the "
+                     "childhood, family and note-based rules cannot fire.\n\n" + table(["measure", "referred"], rows))
     Path(out, "evaluation.md").write_text("\n\n".join(parts) + "\n")
     Path(out, "evaluation.json").write_text(json.dumps(js, indent=1))
     print("\n\n".join(parts))

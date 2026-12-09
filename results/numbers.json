@@ -1,0 +1,597 @@
+{
+ "notesDevSyndrome": {
+  "value": "775",
+  "what": "case-report notes, dev: syndrome notes",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevOther": {
+  "value": "577",
+  "what": "case-report notes, dev: other tumour notes",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevPapers": {
+  "value": "1256",
+  "what": "case-report notes, dev: papers",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevTierOneSens": {
+  "value": "55.7",
+  "what": "case-report notes, dev: TierOne sensitivity %",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevTierOneSensCI": {
+  "value": "49.1 to 61.5",
+  "what": "case-report notes, dev: TierOne sensitivity, 95% interval over syndromes",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevTierOneSpec": {
+  "value": "89.8",
+  "what": "case-report notes, dev: TierOne specificity %",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevTierOneSpecCI": {
+  "value": "87.2 to 92.2",
+  "what": "case-report notes, dev: TierOne specificity, 95% interval over papers",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevTierBothSens": {
+  "value": "63.0",
+  "what": "case-report notes, dev: TierBoth sensitivity %",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevTierBothSensCI": {
+  "value": "57.9 to 67.4",
+  "what": "case-report notes, dev: TierBoth sensitivity, 95% interval over syndromes",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevTierBothSpec": {
+  "value": "85.3",
+  "what": "case-report notes, dev: TierBoth specificity %",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevTierBothSpecCI": {
+  "value": "82.2 to 88.3",
+  "what": "case-report notes, dev: TierBoth specificity, 95% interval over papers",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevShareFlagSens": {
+  "value": "73.2",
+  "what": "case-report notes, dev: ShareFlag sensitivity %",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevShareFlagSensCI": {
+  "value": "67.3 to 78.2",
+  "what": "case-report notes, dev: ShareFlag sensitivity, 95% interval over syndromes",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevShareFlagSpec": {
+  "value": "33.6",
+  "what": "case-report notes, dev: ShareFlag specificity %",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevShareFlagSpecCI": {
+  "value": "29.9 to 37.7",
+  "what": "case-report notes, dev: ShareFlag specificity, 95% interval over papers",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevAucShare": {
+  "value": "0.62",
+  "what": "case-report notes, dev: AUC, probability share on syndromes",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevAucYield": {
+  "value": "0.67",
+  "what": "case-report notes, dev: AUC, expected yield",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevAucPremm": {
+  "value": "0.83",
+  "what": "case-report notes, dev: AUC, PREMM5 (Lynch-family notes)",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevFamWithoutTopOne": {
+  "value": "47.4",
+  "what": "case-report notes, dev: family Top-1 %, without the tumour-age and pedigree evidence",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevFamWithoutTopThree": {
+  "value": "68.4",
+  "what": "case-report notes, dev: family Top-3 %, without the tumour-age and pedigree evidence",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevFamWithoutTopTen": {
+  "value": "82.1",
+  "what": "case-report notes, dev: family Top-10 %, without the tumour-age and pedigree evidence",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevTargetWithoutTopOne": {
+  "value": "14.5",
+  "what": "case-report notes, dev: Li-Fraumeni, Lynch and HBOC notes (117): family Top-1 %, without the evidence",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevFamWithTopOne": {
+  "value": "48.6",
+  "what": "case-report notes, dev: family Top-1 %, with the tumour-age and pedigree evidence",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevFamWithTopThree": {
+  "value": "70.5",
+  "what": "case-report notes, dev: family Top-3 %, with the tumour-age and pedigree evidence",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevFamWithTopTen": {
+  "value": "83.9",
+  "what": "case-report notes, dev: family Top-10 %, with the tumour-age and pedigree evidence",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevTargetWithTopOne": {
+  "value": "29.1",
+  "what": "case-report notes, dev: Li-Fraumeni, Lynch and HBOC notes (117): family Top-1 %, with the evidence",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevTargetN": {
+  "value": "117",
+  "what": "case-report notes, dev: Li-Fraumeni, Lynch and HBOC notes",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevCuePct": {
+  "value": "54.6",
+  "what": "case-report notes, dev: syndrome notes with a cue %",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevNoCueN": {
+  "value": "352",
+  "what": "case-report notes, dev: syndrome notes, NoCue",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevNoCueTierOneSens": {
+  "value": "51.7",
+  "what": "case-report notes, dev: tier 1 sensitivity %, NoCue",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevNoCueTierOneSensCI": {
+  "value": "43.3 to 59.5",
+  "what": "case-report notes, dev: tier 1 sensitivity, 95% interval, NoCue",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevCueN": {
+  "value": "423",
+  "what": "case-report notes, dev: syndrome notes, Cue",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevCueTierOneSens": {
+  "value": "59.1",
+  "what": "case-report notes, dev: tier 1 sensitivity %, Cue",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevCueTierOneSensCI": {
+  "value": "50.5 to 66.5",
+  "what": "case-report notes, dev: tier 1 sensitivity, 95% interval, Cue",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevPublishedSens": {
+  "value": "30.7",
+  "what": "case-report notes, dev: published guideline rules alone: sensitivity %",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevPublishedSpec": {
+  "value": "94.8",
+  "what": "case-report notes, dev: published guideline rules alone: specificity %",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesFreshSyndrome": {
+  "value": "392",
+  "what": "case-report notes, fresh: syndrome notes",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshOther": {
+  "value": "1195",
+  "what": "case-report notes, fresh: other tumour notes",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshPapers": {
+  "value": "1544",
+  "what": "case-report notes, fresh: papers",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshTierOneSens": {
+  "value": "50.5",
+  "what": "case-report notes, fresh: TierOne sensitivity %",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshTierOneSensCI": {
+  "value": "37.7 to 64.7",
+  "what": "case-report notes, fresh: TierOne sensitivity, 95% interval over syndromes",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshTierOneSpec": {
+  "value": "90.5",
+  "what": "case-report notes, fresh: TierOne specificity %",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshTierOneSpecCI": {
+  "value": "88.8 to 92.2",
+  "what": "case-report notes, fresh: TierOne specificity, 95% interval over papers",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshTierBothSens": {
+  "value": "57.7",
+  "what": "case-report notes, fresh: TierBoth sensitivity %",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshTierBothSensCI": {
+  "value": "47.0 to 69.6",
+  "what": "case-report notes, fresh: TierBoth sensitivity, 95% interval over syndromes",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshTierBothSpec": {
+  "value": "87.1",
+  "what": "case-report notes, fresh: TierBoth specificity %",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshTierBothSpecCI": {
+  "value": "85.1 to 89.0",
+  "what": "case-report notes, fresh: TierBoth specificity, 95% interval over papers",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshShareFlagSens": {
+  "value": "76.5",
+  "what": "case-report notes, fresh: ShareFlag sensitivity %",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshShareFlagSensCI": {
+  "value": "71.0 to 81.6",
+  "what": "case-report notes, fresh: ShareFlag sensitivity, 95% interval over syndromes",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshShareFlagSpec": {
+  "value": "35.5",
+  "what": "case-report notes, fresh: ShareFlag specificity %",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshShareFlagSpecCI": {
+  "value": "32.8 to 38.2",
+  "what": "case-report notes, fresh: ShareFlag specificity, 95% interval over papers",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshAucShare": {
+  "value": "0.65",
+  "what": "case-report notes, fresh: AUC, probability share on syndromes",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshAucYield": {
+  "value": "0.68",
+  "what": "case-report notes, fresh: AUC, expected yield",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshAucPremm": {
+  "value": "0.90",
+  "what": "case-report notes, fresh: AUC, PREMM5 (Lynch-family notes)",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshFamWithoutTopOne": {
+  "value": "61.0",
+  "what": "case-report notes, fresh: family Top-1 %, without the tumour-age and pedigree evidence",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshFamWithoutTopThree": {
+  "value": "74.5",
+  "what": "case-report notes, fresh: family Top-3 %, without the tumour-age and pedigree evidence",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshFamWithoutTopTen": {
+  "value": "87.0",
+  "what": "case-report notes, fresh: family Top-10 %, without the tumour-age and pedigree evidence",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshTargetWithoutTopOne": {
+  "value": "13.8",
+  "what": "case-report notes, fresh: Li-Fraumeni, Lynch and HBOC notes (29): family Top-1 %, without the evidence",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshFamWithTopOne": {
+  "value": "64.5",
+  "what": "case-report notes, fresh: family Top-1 %, with the tumour-age and pedigree evidence",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshFamWithTopThree": {
+  "value": "77.3",
+  "what": "case-report notes, fresh: family Top-3 %, with the tumour-age and pedigree evidence",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshFamWithTopTen": {
+  "value": "87.2",
+  "what": "case-report notes, fresh: family Top-10 %, with the tumour-age and pedigree evidence",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshTargetWithTopOne": {
+  "value": "58.6",
+  "what": "case-report notes, fresh: Li-Fraumeni, Lynch and HBOC notes (29): family Top-1 %, with the evidence",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshTargetN": {
+  "value": "29",
+  "what": "case-report notes, fresh: Li-Fraumeni, Lynch and HBOC notes",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshPublishedSens": {
+  "value": "22.4",
+  "what": "case-report notes, fresh: published guideline rules alone: sensitivity %",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshPublishedSpec": {
+  "value": "95.1",
+  "what": "case-report notes, fresh: published guideline rules alone: specificity %",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "tpAllCarriersN": {
+  "value": "890",
+  "what": "TP53 test families, all carriers: carriers",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpAllCarriersWithoutTopOne": {
+  "value": "16.0",
+  "what": "TP53, all carriers: Li-Fraumeni family Top-1 %, without the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpAllCarriersWithoutTopThree": {
+  "value": "25.4",
+  "what": "TP53, all carriers: Li-Fraumeni family Top-3 %, without the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpAllCarriersWithoutTopTen": {
+  "value": "81.1",
+  "what": "TP53, all carriers: Li-Fraumeni family Top-10 %, without the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpAllCarriersWithTopOne": {
+  "value": "26.0",
+  "what": "TP53, all carriers: Li-Fraumeni family Top-1 %, with the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpAllCarriersWithTopThree": {
+  "value": "41.0",
+  "what": "TP53, all carriers: Li-Fraumeni family Top-3 %, with the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpAllCarriersWithTopTen": {
+  "value": "86.2",
+  "what": "TP53, all carriers: Li-Fraumeni family Top-10 %, with the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpAllCarriersReferred": {
+  "value": "66.0",
+  "what": "TP53, all carriers: referred %",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpAllCarriersChompret": {
+  "value": "25.1",
+  "what": "TP53, all carriers: Chompret met %",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpProbandsN": {
+  "value": "628",
+  "what": "TP53 test families, probands: carriers",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpProbandsWithoutTopOne": {
+  "value": "17.8",
+  "what": "TP53, probands: Li-Fraumeni family Top-1 %, without the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpProbandsWithoutTopThree": {
+  "value": "24.5",
+  "what": "TP53, probands: Li-Fraumeni family Top-3 %, without the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpProbandsWithoutTopTen": {
+  "value": "79.6",
+  "what": "TP53, probands: Li-Fraumeni family Top-10 %, without the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpProbandsWithTopOne": {
+  "value": "25.3",
+  "what": "TP53, probands: Li-Fraumeni family Top-1 %, with the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpProbandsWithTopThree": {
+  "value": "37.9",
+  "what": "TP53, probands: Li-Fraumeni family Top-3 %, with the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpProbandsWithTopTen": {
+  "value": "82.5",
+  "what": "TP53, probands: Li-Fraumeni family Top-10 %, with the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpProbandsReferred": {
+  "value": "64.3",
+  "what": "TP53, probands: referred %",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpProbandsChompret": {
+  "value": "22.3",
+  "what": "TP53, probands: Chompret met %",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpOneTumourN": {
+  "value": "604",
+  "what": "TP53 test families, one tumour: carriers",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpOneTumourWithoutTopOne": {
+  "value": "16.7",
+  "what": "TP53, one tumour: Li-Fraumeni family Top-1 %, without the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpOneTumourWithoutTopThree": {
+  "value": "24.3",
+  "what": "TP53, one tumour: Li-Fraumeni family Top-3 %, without the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpOneTumourWithoutTopTen": {
+  "value": "81.3",
+  "what": "TP53, one tumour: Li-Fraumeni family Top-10 %, without the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpOneTumourWithTopOne": {
+  "value": "22.8",
+  "what": "TP53, one tumour: Li-Fraumeni family Top-1 %, with the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpOneTumourWithTopThree": {
+  "value": "36.6",
+  "what": "TP53, one tumour: Li-Fraumeni family Top-3 %, with the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpOneTumourWithTopTen": {
+  "value": "86.6",
+  "what": "TP53, one tumour: Li-Fraumeni family Top-10 %, with the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpOneTumourReferred": {
+  "value": "60.3",
+  "what": "TP53, one tumour: referred %",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpOneTumourChompret": {
+  "value": "21.9",
+  "what": "TP53, one tumour: Chompret met %",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpTwoOrMoreTumoursN": {
+  "value": "286",
+  "what": "TP53 test families, two or more tumours: carriers",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpTwoOrMoreTumoursWithoutTopOne": {
+  "value": "14.3",
+  "what": "TP53, two or more tumours: Li-Fraumeni family Top-1 %, without the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpTwoOrMoreTumoursWithoutTopThree": {
+  "value": "27.6",
+  "what": "TP53, two or more tumours: Li-Fraumeni family Top-3 %, without the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpTwoOrMoreTumoursWithoutTopTen": {
+  "value": "80.8",
+  "what": "TP53, two or more tumours: Li-Fraumeni family Top-10 %, without the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpTwoOrMoreTumoursWithTopOne": {
+  "value": "32.5",
+  "what": "TP53, two or more tumours: Li-Fraumeni family Top-1 %, with the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpTwoOrMoreTumoursWithTopThree": {
+  "value": "50.3",
+  "what": "TP53, two or more tumours: Li-Fraumeni family Top-3 %, with the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpTwoOrMoreTumoursWithTopTen": {
+  "value": "85.3",
+  "what": "TP53, two or more tumours: Li-Fraumeni family Top-10 %, with the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpTwoOrMoreTumoursReferred": {
+  "value": "78.0",
+  "what": "TP53, two or more tumours: referred %",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpTwoOrMoreTumoursChompret": {
+  "value": "31.8",
+  "what": "TP53, two or more tumours: Chompret met %",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpFirstTumourBeforeN": {
+  "value": "301",
+  "what": "TP53 test families, first tumour before 18: carriers",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpFirstTumourBeforeWithoutTopOne": {
+  "value": "36.5",
+  "what": "TP53, first tumour before 18: Li-Fraumeni family Top-1 %, without the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpFirstTumourBeforeWithoutTopThree": {
+  "value": "50.5",
+  "what": "TP53, first tumour before 18: Li-Fraumeni family Top-3 %, without the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpFirstTumourBeforeWithoutTopTen": {
+  "value": "79.7",
+  "what": "TP53, first tumour before 18: Li-Fraumeni family Top-10 %, without the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpFirstTumourBeforeWithTopOne": {
+  "value": "46.2",
+  "what": "TP53, first tumour before 18: Li-Fraumeni family Top-1 %, with the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpFirstTumourBeforeWithTopThree": {
+  "value": "65.1",
+  "what": "TP53, first tumour before 18: Li-Fraumeni family Top-3 %, with the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpFirstTumourBeforeWithTopTen": {
+  "value": "85.7",
+  "what": "TP53, first tumour before 18: Li-Fraumeni family Top-10 %, with the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpFirstTumourBeforeReferred": {
+  "value": "74.8",
+  "what": "TP53, first tumour before 18: referred %",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpFirstTumourBeforeChompret": {
+  "value": "38.2",
+  "what": "TP53, first tumour before 18: Chompret met %",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpWithRelativesCancersN": {
+  "value": "426",
+  "what": "TP53 test families, with relatives' cancers: carriers",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpWithRelativesCancersWithoutTopOne": {
+  "value": "17.1",
+  "what": "TP53, with relatives' cancers: Li-Fraumeni family Top-1 %, without the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpWithRelativesCancersWithoutTopThree": {
+  "value": "30.8",
+  "what": "TP53, with relatives' cancers: Li-Fraumeni family Top-3 %, without the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpWithRelativesCancersWithoutTopTen": {
+  "value": "86.4",
+  "what": "TP53, with relatives' cancers: Li-Fraumeni family Top-10 %, without the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpWithRelativesCancersWithTopOne": {
+  "value": "35.9",
+  "what": "TP53, with relatives' cancers: Li-Fraumeni family Top-1 %, with the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpWithRelativesCancersWithTopThree": {
+  "value": "59.4",
+  "what": "TP53, with relatives' cancers: Li-Fraumeni family Top-3 %, with the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpWithRelativesCancersWithTopTen": {
+  "value": "94.1",
+  "what": "TP53, with relatives' cancers: Li-Fraumeni family Top-10 %, with the evidence",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpWithRelativesCancersReferred": {
+  "value": "73.9",
+  "what": "TP53, with relatives' cancers: referred %",
+  "source": "results/tp53_test_cases.csv"
+ },
+ "tpWithRelativesCancersChompret": {
+  "value": "52.3",
+  "what": "TP53, with relatives' cancers: Chompret met %",
+  "source": "results/tp53_test_cases.csv"
+ }
+}
