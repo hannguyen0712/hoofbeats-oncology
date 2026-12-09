@@ -232,6 +232,35 @@ def check_one(spec_json: str, d: str, section: str, sentence: str, other: str | 
             "mistakes": mistakes(sentence, pack, name, other)}
 
 
+@st.cache_data(show_spinner=False)
+def model_traces() -> dict:
+    """Model-written explanations of the examples' top diseases (scripts/llm_examples_onco.py), by (example, disease)."""
+    out = {}
+    for f in sorted((ROOT / "results/llm_onco").glob("examples_*.jsonl")):
+        if f.name == "examples_prompts.jsonl":
+            continue
+        for line in f.read_text().splitlines():
+            if line.strip():
+                x = json.loads(line)
+                if any(x["trace"].values()):
+                    out.setdefault((x["example"], x["disease"]), []).append(x)
+    return out
+
+
+@st.cache_data(show_spinner="Checking the model's sentences...", max_entries=64)
+def model_checked(spec_json: str, d: str, trace_json: str, pack_json: str) -> dict:
+    """The current Part 4 checks on a model's explanation, against this patient's evidence as it is now."""
+    from dataclasses import replace
+    from onco import part4
+    e, c = engine(), case_for(spec_json)
+    r, bare = e.r, replace(c, genes=[])
+    pack = part4.build_pack(r, bare, d, c.leak)
+    kept, removed = part4.check_trace(json.loads(trace_json), pack, r, bare, [r.db.names[d]], c.leak,
+                                      sorted(r.db.disease_genes.get(d, ())))
+    return {"kept": kept, "removed": removed,
+            "same_evidence": {k: v.text for k, v in pack.items()} == json.loads(pack_json)}
+
+
 @st.cache_data(show_spinner="Reading the findings and ranking the diseases...", max_entries=64)
 def analyse(spec_json: str) -> dict:
     spec, e = json.loads(spec_json), engine()
@@ -856,8 +885,42 @@ def page_results():
                 with st.expander(f"Hidden by the checks ({k_rm})"):
                     for x in d["removed"]:
                         st.caption(f"{x['text']}  ({x['reason']})")
+        model_view(d)
         if first:
             try_checker(d, g)
+
+    def model_view(d):
+        from onco.try_checker import readable
+        rows = model_traces().get((ss.form.get("example"), d["id"])) if ss.get("spec") else None
+        if not rows:
+            return
+        with st.expander("Written by a language model, then checked"):
+            names = [x["model"] for x in rows]
+            m = (st.radio("Model", names, horizontal=True, key=f"mv-m-{d['id']}",
+                          format_func=lambda n: n.split("/")[-1]) if len(rows) > 1 else names[0])
+            x = rows[names.index(m)]
+            res = model_checked(json.dumps(ss.spec, sort_keys=True), d["id"], json.dumps(x["trace"], sort_keys=True),
+                                json.dumps(x["pack"], sort_keys=True))
+            n_k = sum(len(v) for v in res["kept"].values())
+            n_r = len(res["removed"])
+            st.caption(f"{m.split('/')[-1]} wrote these sentences from the same numbered evidence. The checks kept "
+                       f"{n_k} and removed {n_r}; only the kept ones would be shown to a clinician."
+                       + ("" if res["same_evidence"] else " The findings have changed since it wrote them, so they "
+                          "were checked against the current evidence."))
+            for sec, title in SECTIONS.items():
+                if not res["kept"].get(sec):
+                    continue
+                st.markdown(f"<div class='sub'>{title}</div>", unsafe_allow_html=True)
+                for y in res["kept"][sec]:
+                    fix = (f"<br><span class='muted'>Repaired: {html.escape('; '.join(y['repaired']))}</span>"
+                           if y.get("repaired") else "")
+                    st.markdown(f"✓ {html.escape(y['text'])}{fix}", unsafe_allow_html=True)
+            if res["removed"]:
+                st.markdown("<div class='sub'>Removed by the checks</div>", unsafe_allow_html=True)
+                for y in res["removed"]:
+                    st.markdown(f"<span style='color:#9B1C1C'>✗ <s>{html.escape(y['text'])}</s></span><br>"
+                                f"<span class='muted'>{html.escape(readable(y['reason']))}</span>",
+                                unsafe_allow_html=True)
 
     def try_checker(d, g):
         from onco.try_checker import readable
@@ -884,8 +947,7 @@ def page_results():
                         msg += " Shown after a harmless repair: " + "; ".join(res["repaired"]) + "."
                     st.success(msg)
                 else:
-                    kind_, detail = readable(res["reason"])
-                    st.error(f"Removed. {kind_}: {detail}.")
+                    st.error(f"Removed. {readable(res['reason'])}.")
 
     def compare(top, second):
         with st.expander(f"Compare with number 2, {short(second['name'], 40)}"):
