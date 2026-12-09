@@ -152,6 +152,15 @@ python eval_cancer_sets.py filter multicare <MultiCaRe folder> --fresh --seed 11
 python -m onco notes --half fresh          # writes results/notes_fresh_started.json; a second run needs --again
 ```
 
+Many case reports of a syndrome were written after the diagnosis: besides the masked syndrome name they may carry an
+abbreviation or eponym (TSC, BHD, Birt-Hogg-Dubé with en dashes, Gorlin-Goltz), inheritance wording or a genetic test
+result. Masking now hides the abbreviations and eponyms too, and `hoofbeats/cancer_sets.cues` records what is left per
+note. The rules reader takes no findings from these words, but such notes describe a known diagnosis more fully, so
+the notes report gives referral for notes with and without a cue; the no-cue row is the better estimate for an
+undiagnosed patient. For a run made before this, `python scripts/cue_subset.py results/notes_fresh_cases.csv
+data/cancer_sets/pmc_fresh.jsonl data/cancer_sets/multicare_fresh.jsonl` splits the saved results without scoring
+again (fresh set: tier-1 sensitivity 41.3% without a cue, 62.1% with one, 50.5% overall).
+
 ### One-time results (2026-12-08)
 
 **Fresh notes**: 392 syndrome notes and 1,195 other tumour notes from 1,587 papers (PMC-Patients and MultiCaRe)

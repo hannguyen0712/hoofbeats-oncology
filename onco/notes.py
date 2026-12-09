@@ -44,6 +44,7 @@ def note_case(e, x, cs, obo):
         meta["age"] = f"{meta['age']:g}" if isinstance(meta["age"], (int, float)) else str(meta["age"])
     c = case_from_text(cs.mask(x["text"]), x["id"], meta, obo=obo)
     c.meta["text"] = cs.mask(x["text"])
+    c.meta["cues"] = cs.cues(x["text"])
     return replace(c, truth=list(x["truth"]), papers=[f"PMID:{x['pmid']}"] if x.get("pmid") else [])
 
 
@@ -136,7 +137,7 @@ def run(e, folder, half="dev", out="results", obo="data/kb/hp.obo", limit=None, 
     rows = []
     for x, c in cases(e, folder, half, obo, limit, log):
         rows.append({"case": x["id"], "group": "syndrome" if x["label"] else "other tumour", "label": x["label"] or "",
-                     **score(e, c)})
+                     **score(e, c), "cues": "; ".join(c.meta.get("cues", []))})
     df = pd.DataFrame(rows)
     Path(out).mkdir(parents=True, exist_ok=True)
     df.to_csv(Path(out, f"notes_{half}_cases.csv"), index=False)
@@ -161,6 +162,24 @@ def auc(pos, neg) -> float:
         ranks[order[i:j + 1]] = (i + j) / 2 + 1
         i = j + 1
     return float((ranks[:len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
+
+
+def cue_section(syn, oth) -> list[str]:
+    # syndrome notes that say no more than the masked note shows: no leftover abbreviation, inheritance wording or test result
+    if "cues" not in syn:
+        return []
+    has = lambda d: d.cues.fillna("").astype(str).str.len() > 0
+    pct = lambda v: f"{100 * v.mean():.1f}" if len(v) else "-"
+    rows = []
+    for name, d in (("no cue (closest to an undiagnosed patient)", syn[~has(syn)]), ("a cue", syn[has(syn)]), ("all", syn)):
+        rows.append([name, len(d), pct(d.tier == "criteria"), pct(d.refer.astype(bool)), pct(d.family_rank <= 1),
+                     pct(d.family_rank <= 3)])
+    return ["## Syndrome notes that already reveal the diagnosis",
+            f"A cue is a syndrome abbreviation or eponym, inheritance wording or a genetic test result in the note "
+            f"(hoofbeats/cancer_sets.cues). {pct(has(syn))}% of syndrome notes and {pct(has(oth))}% of other tumour notes "
+            "have one. Notes with a cue describe a known diagnosis, usually more fully, so the no-cue row is the better "
+            "estimate for an undiagnosed patient.",
+            table(["syndrome notes", "notes", "tier 1 %", "tiers 1 and 2 %", "family Top-1 %", "family Top-3 %"], rows)]
 
 
 def report(df, half) -> str:
@@ -211,6 +230,7 @@ def report(df, half) -> str:
         table(["signal", "sensitivity %", "specificity %"], referral),
         "Other tumour notes name no syndrome or predisposition gene, but some of those patients may carry one, so "
         "specificity is a lower bound.",
+        *cue_section(syn, oth),
         "## Separating syndrome notes from other tumour notes (AUC)",
         table(["score", "AUC"], [[n, f"{v:.2f}"] for n, v in ranked]),
         "## By syndrome",
