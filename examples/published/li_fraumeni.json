@@ -1,0 +1,25 @@
+{
+ "case_id": "PMID_28356770_Case_4",
+ "age": 28,
+ "sex": "female",
+ "truth": [
+  "OMIM:151623",
+  "OMIM:609265"
+ ],
+ "source_pmids": [
+  "PMID:28356770"
+ ],
+ "policy": "open",
+ "source": {
+  "dataset": "MultiCaRe (PubMed Central open-access case reports)",
+  "case": "PMC5367777_04",
+  "pmid": "28356770",
+  "pmcid": "PMC5367777",
+  "licence": "CC BY-NC",
+  "citation": "Nandikolla AG, Venugopal S, Anampa J. Breast cancer in patients with Li-Fraumeni syndrome - a case-series study and review of literature. Breast Cancer (Dove Med Press). 2017;9:207-215. doi:10.2147/BCTT.S134241",
+  "note": "De-identified published patient. Case text from the article, unchanged except that syndrome names, their abbreviations, gene symbols and the variant are masked.",
+  "masked": true,
+  "text_sha1": "4ae52e12e396effe8f92fc232ff4be8bdd175ed0"
+ },
+ "note_text": "A 28-year-old Hispanic female presented with left breast malignant phyllodes tumor and was treated with surgical resection. At age 29 she noticed a right breast mass with right breast diagnostic mammogram and MRI revealing a 1.7 cm mass at the upper outer quadrant and prominent right axillary nodes. Breast mass core biopsy showed invasive mammary carcinoma, high nuclear grade with lymphoplasmacytic infiltrate, ER/PR/HER2 negative. She was referred for genetic counseling and was found to have a [masked] [masked] pathogenic mutation compatible with [masked]. She underwent right simple mastectomy with SLNB revealing a pT2N1mi ductal carcinoma. She then received adjuvant dose-dense doxorubicin/cyclophosphamide for 4 cycles and weekly paclitaxel for 12 cycles, followed by adjuvant radiotherapy to the chest wall. At age 33, a follow-up mammogram revealed a new left upper outer quadrant mass. Breast mass biopsy was consistent with highly cellular spindle cell neoplasm with moderate atypia. She underwent left mastectomy with SLNB and the surgical specimen was consistent with spindle cell sarcoma arising from the patient's prior phyllodes tumor. At age 36, annual surveillance with PET-CT revealed avid uptake in the uterus (Figure 2). Given the diagnosis of [masked] and concern for malignancy, she underwent total abdominal hysterectomy plus bilateral oophorectomy which revealed a 5 cm high-grade leiomyosarcoma (pT1aNx). Eighteen months later, a surveillance computed tomography (CT) of the chest showed multiple subcentimeter nodules in both lungs; a biopsy revealed metastatic leiomyosarcoma and she was started on gemcitabine/docetaxel for 8 cycles. Most recent imaging revealed stable disease. Of note, her daughter was recently diagnosed with rhabdomyosarcoma at age 3 years."
+}

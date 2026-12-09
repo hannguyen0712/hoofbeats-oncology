@@ -1,6 +1,12 @@
 [theme]
-primaryColor = "#3B3486"
 base = "light"
+primaryColor = "#D9645E"
+backgroundColor = "#FFF8F7"
+secondaryBackgroundColor = "#FDF3F2"
+textColor = "#2B1F1E"
+linkColor = "#9B2C27"
+borderColor = "#F2E1DE"
+baseRadius = "8px"
 
 [client]
 toolbarMode = "minimal"
@@ -12,3 +18,8 @@ gatherUsageStats = false
 [server]
 enableXsrfProtection = true
 maxUploadSize = 20
+
+[runner]
+# Streamlit runs a full garbage collection after every script run by default. With the knowledge base in memory
+# that takes about half a second and blocks the server, so every click showed the old page and then jumped.
+postScriptGC = false

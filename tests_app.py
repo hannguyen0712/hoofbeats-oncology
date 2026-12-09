@@ -1,0 +1,301 @@
+"""Click-through tests of the Streamlit app (streamlit_app.py).
+
+They drive the app the way a user does, through Streamlit's AppTest, and check that every page and action
+still works: the examples, manual entry and its validation, the results page, removing and restoring findings,
+picking and ruling out diseases, entering test and gene results, the evidence page, the try-to-break panel and the validation page.
+
+Needs the data in data/ (python -m onco download).  Run:  python tests_app.py
+"""
+import re
+import unittest
+from pathlib import Path
+
+from streamlit.testing.v1 import AppTest
+
+ROOT = Path(__file__).resolve().parent
+APP = str(ROOT / "streamlit_app.py")
+EXAMPLES = ["li_fraumeni", "carney_complex", "men2a", "men1", "peutz_jeghers", "rhabdoid_predisposition"]
+KINDS = ("markdown", "caption", "text", "info", "warning", "success", "error", "title", "header", "subheader",
+         "expander", "tabs", "popover", "metric")
+
+
+def new():
+    return AppTest.from_file(APP, default_timeout=600).run()
+
+
+def text(at):
+    out = []
+    for kind in KINDS:
+        for e in getattr(at, kind, []):
+            for attr in ("value", "label", "body"):
+                v = getattr(e, attr, None)
+                if isinstance(v, str):
+                    out.append(v)
+    return "\n".join(out)
+
+
+def button(at, label=None, prefix=None, key=None):
+    for b in at.button:
+        if (key and b.key == key) or (label and b.label == label) or (prefix and b.label.startswith(prefix)):
+            return b
+    raise AssertionError(f"no button {label or prefix or key!r}; have {[b.label for b in at.button]}")
+
+
+def has_button(at, label=None, prefix=None):
+    return any((label and b.label == label) or (prefix and b.label.startswith(prefix)) for b in at.button)
+
+
+def form_button(at, form_key):
+    for b in at.get("button"):
+        if getattr(b, "form_id", "") == form_key:
+            return b
+    raise AssertionError(f"no submit button in form {form_key!r}")
+
+
+def ok(tc, at):
+    tc.assertEqual([e.value for e in at.exception], [], "the app raised an exception")
+    tc.assertNotIn("Something went wrong while analysing", text(at))
+
+
+def open_example(name):
+    at = new()
+    button(at, key=f"ex-examples/published/{name}.json").click().run()
+    return at
+
+
+def results(name):
+    at = open_example(name)
+    button(at, "Find likely diagnoses").click().run()
+    return at
+
+
+class Landing(unittest.TestCase):
+    def test_examples_listed_li_fraumeni_first(self):
+        at = new()
+        ok(self, at)
+        keys = [b.key for b in at.button if (b.key or "").startswith("ex-")]
+        self.assertEqual(keys, [f"ex-examples/published/{n}.json" for n in EXAMPLES])
+
+    def test_validation_page_and_back(self):
+        at = new()
+        button(at, prefix="How well does").click().run()
+        ok(self, at)
+        self.assertIn("how well the cancer predisposition check works", text(at).lower())
+        button(at, "Back").click().run()
+        ok(self, at)
+        self.assertTrue(has_button(at, prefix="How well does"))
+
+
+class ManualEntry(unittest.TestCase):
+    def test_patient_id_required(self):
+        at = new()
+        form_button(at, "patient").click().run()
+        self.assertIn("Please enter a patient ID.", [e.value for e in at.error])
+
+    def test_findings_required_and_overlap_rejected_then_results(self):
+        at = new()
+        at.text_input[0].input("clinic 0042")            # widgets in a form are sent with its submit button
+        at.number_input[0].set_value(34)
+        at.selectbox[0].select("female")
+        form_button(at, "patient").click().run()
+        ok(self, at)
+        self.assertTrue(has_button(at, "Find likely diagnoses"))
+        self.assertEqual(at.session_state["form"]["case_id"], "clinic-0042")   # cleaned for use as an ID
+
+        button(at, "Find likely diagnoses").click().run()
+        self.assertIn("Please enter a note or some findings.", [e.value for e in at.error])
+
+        # the finding lists are sent to the browser only once their expander is opened
+        self.assertEqual(len(at.multiselect), 0)
+        at.session_state["findings-list"] = True
+        at.run()
+        self.assertEqual(len(at.multiselect), 2)
+        # the findings page is one form: values are sent together with its button
+        at.multiselect[0].select("Pheochromocytoma").select("Medullary thyroid carcinoma").select("Hyperparathyroidism")
+        at.multiselect[1].select("Pheochromocytoma")
+        button(at, "Find likely diagnoses").click().run()
+        self.assertTrue(any("Marked both present and absent" in e.value for e in at.error))
+
+        at.multiselect[1].unselect("Pheochromocytoma")
+        button(at, "Find likely diagnoses").click().run()
+        ok(self, at)
+        a = at.session_state["assessment"]
+        self.assertEqual(len(a["present"]), 3)
+        self.assertIn("Multiple endocrine neoplasia", " ".join(d["name"] for d in a["combined"][:3]))
+        self.assertIn("34-year-old", text(at))
+
+    def test_back_from_findings_keeps_patient(self):
+        at = open_example("men2a")
+        button(at, "Back").click().run()
+        ok(self, at)
+        self.assertTrue(has_button(at, prefix="How well does"))
+        self.assertEqual(at.session_state["form"]["example"], "examples/published/men2a.json")
+
+
+class Examples(unittest.TestCase):
+    def test_every_example_runs(self):
+        for name in EXAMPLES:
+            with self.subTest(name):
+                at = results(name)
+                ok(self, at)
+                a = at.session_state["assessment"]
+                self.assertTrue(a["present"])
+                self.assertTrue(a["combined"])
+                t = text(at)
+                self.assertIn(a["combined"][0]["name"], t)
+                self.assertTrue(has_button(at, "Start a new patient"))
+                self.assertTrue(any(d.label for d in at.get("download_button")))
+
+
+class LiFraumeni(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.at = results("li_fraumeni")
+
+    def test_example_fills_the_form(self):
+        f = self.at.session_state["form"]
+        self.assertEqual((f["age"], f["sex"]), (28, "female"))
+        self.assertIn("rhabdomyosarcoma", f["note"])
+
+    def test_results(self):
+        at = self.at
+        ok(self, at)
+        a, t = at.session_state["assessment"], text(at)
+        self.assertEqual(a["flag"]["tier"], "criteria")
+        self.assertIn("Refer", t)
+        self.assertIn("Li-Fraumeni", a["combined"][0]["name"])
+        self.assertIn("Diagnosis reported in the paper", t)
+        self.assertIn("TP53", t)
+        self.assertIn(f"{a['flag']['yield']['yield']:.0%}", t)
+        self.assertIn("daughter", t)
+        self.assertIn("PMID", t)
+
+
+class Actions(unittest.TestCase):
+    def test_gene_demo_before_after_and_clear(self):
+        at = results("li_fraumeni")
+        button(at, "Add TP53: pathogenic").click().run()
+        ok(self, at)
+        self.assertEqual(at.session_state["assessment"]["genes"], ["TP53"])
+        self.assertIn("Before and after", text(at))
+        self.assertIn("Li-Fraumeni", at.session_state["assessment"]["after_gene"][0]["name"])
+        button(at, "Clear gene results").click().run()
+        ok(self, at)
+        self.assertEqual(at.session_state["assessment"]["genes"], [])
+        self.assertTrue(has_button(at, "Add TP53: pathogenic"))
+
+    def test_remove_and_restore_finding(self):
+        at = results("men2a")
+        n = len(at.session_state["assessment"]["present"])
+        button(at, prefix="Remove").click().run()
+        ok(self, at)
+        self.assertEqual(len(at.session_state["assessment"]["read"]["dropped"]), 1)
+        self.assertEqual(len(at.session_state["assessment"]["present"]), n - 1)
+        button(at, "Restore all findings").click().run()
+        ok(self, at)
+        self.assertEqual(at.session_state["assessment"]["read"]["dropped"], [])
+        self.assertEqual(len(at.session_state["assessment"]["present"]), n)
+
+    def test_pick_unpick_rule_out_undo(self):
+        at = results("men1")
+        top = at.session_state["assessment"]["combined"][0]
+        case = at.session_state["assessment"]["case"]
+        button(at, key=f"pick-{top['id']}").click().run()
+        ok(self, at)
+        self.assertEqual(at.session_state["actions"][case]["picked"], top["id"])
+        self.assertIn("Your pick", text(at))
+        self.assertIn(f"To confirm or rule out", text(at))
+        button(at, key=f"unpick-{top['id']}").click().run()
+        self.assertIsNone(at.session_state["actions"][case]["picked"])
+        button(at, key=f"rej-{top['id']}").click().run()
+        ok(self, at)
+        self.assertIn(top["id"], at.session_state["actions"][case]["rejected"])
+        self.assertIn("Ruled out", text(at))
+        button(at, key=f"undo-{top['id']}").click().run()
+        ok(self, at)
+        self.assertNotIn(top["id"], at.session_state["actions"][case]["rejected"])
+
+    def test_enter_and_clear_test_result(self):
+        at = results("carney_complex")
+        sb = next(s for s in at.selectbox if s.label == "Test")
+        test = sb.options[0]
+        sb.select(test)
+        next(r for r in at.radio if r.label == "Result").set_value("negative")
+        form_button(at, "test_result").click().run()
+        ok(self, at)
+        self.assertEqual([x["test"] for x in at.session_state["spec"]["tests"]], [test])
+        self.assertIn("Test results entered", text(at))
+        button(at, "Clear test results").click().run()
+        ok(self, at)
+        self.assertEqual(at.session_state["spec"]["tests"], [])
+
+    def test_test_result_needs_a_choice(self):
+        at = results("carney_complex")
+        form_button(at, "test_result").click().run()
+        self.assertTrue(any("Choose a test and a result first" in e.value for e in at.error))
+
+    def test_enter_gene_result(self):
+        at = results("men1")
+        sb = next(s for s in at.selectbox if s.label.startswith("Gene with a pathogenic"))
+        sb.select("MEN1")
+        form_button(at, "result").click().run()
+        ok(self, at)
+        self.assertEqual(at.session_state["assessment"]["genes"], ["MEN1"])
+        self.assertIn("MEN1: pathogenic", text(at))
+
+    def test_gene_result_needs_a_choice(self):
+        at = results("men1")
+        form_button(at, "result").click().run()
+        self.assertTrue(any("Choose a gene first" in e.value for e in at.error))
+
+    def test_evidence_page_highlights_the_note(self):
+        at = results("li_fraumeni")
+        button(at, prefix="Show in the note").click().run()
+        ok(self, at)
+        self.assertTrue(any("<mark>" in m.value for m in at.markdown))
+        button(at, "Back to the diagnosis").click().run()
+        ok(self, at)
+        self.assertTrue(has_button(at, "Start a new patient"))
+
+    def test_edit_findings_keeps_them(self):
+        at = results("men2a")
+        n = len(at.session_state["form"]["present"])
+        button(at, "Edit findings").click().run()
+        ok(self, at)
+        self.assertTrue(has_button(at, "Find likely diagnoses"))
+        self.assertEqual(len(at.multiselect[0].value), n)
+
+    def test_start_new_patient_clears(self):
+        at = results("men2a")
+        button(at, "Start a new patient").click().run()
+        ok(self, at)
+        self.assertEqual(at.session_state["form"]["example"], "")
+        self.assertIsNone(at.session_state["assessment"])
+        self.assertTrue(has_button(at, prefix="How well does"))
+
+    def test_try_to_break_catches_a_planted_mistake(self):
+        at = results("li_fraumeni")
+        self.assertTrue(any(e.label.startswith("Try to break") for e in at.expander))
+        plant = next(r for r in at.radio if r.label == "Plant a mistake")
+        plant.set_value("Change the number").run()
+        button(at, key=next(b.key for b in at.button if (b.key or "").startswith("tc-b-"))).click().run()
+        ok(self, at)
+        self.assertTrue(at.error and at.error[0].value.startswith("Removed."))
+
+    def test_model_written_explanation_is_checked(self):
+        at = results("carney_complex")
+        ok(self, at)
+        self.assertTrue(any(e.label.startswith("Written by a language model") for e in at.expander))
+        self.assertTrue(any("wrote these sentences" in c.value for c in at.caption))
+
+    def test_validation_from_results_and_back(self):
+        at = results("li_fraumeni")
+        button(at, key="to-validation").click().run()
+        ok(self, at)
+        button(at, "Back").click().run()
+        ok(self, at)
+        self.assertTrue(has_button(at, "Start a new patient"))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
