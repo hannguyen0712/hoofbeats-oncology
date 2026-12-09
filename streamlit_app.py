@@ -62,7 +62,10 @@ html, body, p, li, label, input, textarea, button, h1, h2, h3, h4, summary,
 [data-testid="stMarkdownContainer"], [data-testid="stCaptionContainer"], [data-baseweb="tab"] {
   font-family:'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif !important}
 .stApp{background:var(--page)}
-.block-container{padding-top:1rem;padding-bottom:3rem;max-width:1180px}
+/* Streamlit's top bar (Fork / GitHub on Community Cloud) sits over the page: keep it slim, give it the page
+   colour, and start the content below it so no page is cut at the top */
+[data-testid="stHeader"]{height:2.75rem;min-height:2.75rem;background:var(--page)}
+.block-container{padding-top:3.25rem;padding-bottom:3rem;max-width:1180px}
 h1{font-family:'Fraunces', Georgia, serif !important;font-size:2rem !important;font-weight:600 !important;
    letter-spacing:-0.01em;color:var(--ink);padding:0 0 0.2rem 0 !important}
 [data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li{line-height:1.6;color:var(--text)}
