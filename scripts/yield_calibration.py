@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from scipy.stats import spearmanr
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -69,9 +70,10 @@ def run(kb="data/kb", out="results"):
         res.append({"type": name, "cohort": cohort, "published": pub, "published_relative": r_pub, "model": y,
                     "model_relative": r_mod, "tables": name in CARRIER_TABLES})
         rows.append([name, cohort, f"{pub:.1f}", f"{r_pub:.2f}", f"{y:.1f}", f"{r_mod:.2f}", f"{r_mod / r_pub:.2f}"])
-    rank = lambda v: np.argsort(np.argsort(v))
-    pr_, mr = np.array([x["published_relative"] for x in res]), np.array([x["model_relative"] for x in res])
-    rho = float(np.corrcoef(rank(pr_), rank(mr))[0, 1])
+    # rounded so that equal yields tie on every machine; ties share their average rank
+    pr_ = np.round([x["published_relative"] for x in res], 3)
+    mr = np.round([x["model_relative"] for x in res], 3)
+    rho = float(spearmanr(pr_, mr).statistic)
     err = np.abs(np.log(mr / pr_))
     tab = np.array([x["tables"] for x in res])
     summary = {"groups": len(res), "spearman_relative": rho,

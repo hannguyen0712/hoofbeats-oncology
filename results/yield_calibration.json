@@ -1,0 +1,174 @@
+{
+ "groups": [
+  {
+   "type": "ovarian",
+   "cohort": "INTERCEPT",
+   "published": 20.6,
+   "published_relative": 1.5488721804511278,
+   "model": 31.18919419574612,
+   "model_relative": 2.2291602261874375,
+   "tables": true
+  },
+  {
+   "type": "pancreatic",
+   "cohort": "INTERCEPT",
+   "published": 15.9,
+   "published_relative": 1.1954887218045112,
+   "model": 13.991454642580544,
+   "model_relative": 1.0,
+   "tables": false
+  },
+  {
+   "type": "colorectal",
+   "cohort": "INTERCEPT",
+   "published": 15.3,
+   "published_relative": 1.150375939849624,
+   "model": 16.20621779417449,
+   "model_relative": 1.1582939878784082,
+   "tables": true
+  },
+  {
+   "type": "lung",
+   "cohort": "INTERCEPT",
+   "published": 14.7,
+   "published_relative": 1.1052631578947367,
+   "model": 13.91684653011103,
+   "model_relative": 0.9946675943012775,
+   "tables": true
+  },
+  {
+   "type": "cholangiocarcinoma",
+   "cohort": "INTERCEPT",
+   "published": 14.5,
+   "published_relative": 1.0902255639097744,
+   "model": 13.991454642580544,
+   "model_relative": 1.0,
+   "tables": false
+  },
+  {
+   "type": "bladder",
+   "cohort": "INTERCEPT",
+   "published": 14.2,
+   "published_relative": 1.0676691729323307,
+   "model": 13.991454642580544,
+   "model_relative": 1.0,
+   "tables": false
+  },
+  {
+   "type": "prostate",
+   "cohort": "INTERCEPT",
+   "published": 13.7,
+   "published_relative": 1.0300751879699248,
+   "model": 13.838708392720022,
+   "model_relative": 0.9890828899665897,
+   "tables": true
+  },
+  {
+   "type": "endometrial",
+   "cohort": "INTERCEPT",
+   "published": 13.3,
+   "published_relative": 1.0,
+   "model": 16.626964663082173,
+   "model_relative": 1.1883656909039977,
+   "tables": true
+  },
+  {
+   "type": "melanoma",
+   "cohort": "INTERCEPT",
+   "published": 7.3,
+   "published_relative": 0.5488721804511277,
+   "model": 13.991454642580544,
+   "model_relative": 1.0,
+   "tables": false
+  },
+  {
+   "type": "ovarian",
+   "cohort": "Tempus",
+   "published": 13.788098693759071,
+   "published_relative": 1.884953886934498,
+   "model": 31.18919419574612,
+   "model_relative": 2.2291602261874375,
+   "tables": true
+  },
+  {
+   "type": "breast",
+   "cohort": "Tempus",
+   "published": 10.783671687404496,
+   "published_relative": 1.4742223938242565,
+   "model": 23.026766379479326,
+   "model_relative": 1.6457735787815366,
+   "tables": true
+  },
+  {
+   "type": "bladder",
+   "cohort": "Tempus",
+   "published": 6.64983164983165,
+   "published_relative": 0.9090902447256038,
+   "model": 13.991454642580544,
+   "model_relative": 1.0,
+   "tables": false
+  },
+  {
+   "type": "lung",
+   "cohort": "Tempus",
+   "published": 5.842462180490349,
+   "published_relative": 0.798715765021889,
+   "model": 13.91684653011103,
+   "model_relative": 0.9946675943012775,
+   "tables": true
+  },
+  {
+   "type": "solid tumours outside the CNS",
+   "cohort": "Zhang",
+   "published": 16.7,
+   "published_relative": 1.964705882352941,
+   "model": 14.38281627200286,
+   "model_relative": 1.5229069212629511,
+   "tables": true
+  },
+  {
+   "type": "CNS tumours",
+   "cohort": "Zhang",
+   "published": 8.6,
+   "published_relative": 1.011764705882353,
+   "model": 10.715747951198896,
+   "model_relative": 1.1346238742655925,
+   "tables": true
+  },
+  {
+   "type": "leukaemia",
+   "cohort": "Zhang",
+   "published": 4.4,
+   "published_relative": 0.5176470588235295,
+   "model": 6.809996906619645,
+   "model_relative": 0.7210681987962395,
+   "tables": true
+  }
+ ],
+ "summary": {
+  "groups": 16,
+  "spearman_relative": 0.6,
+  "median_fold_error": 1.1516127743964102,
+  "median_fold_error_with_tables": 1.1826072996473789,
+  "median_fold_error_without_tables": 1.1000008038826068,
+  "max_over": {
+   "type": "melanoma",
+   "cohort": "INTERCEPT",
+   "published": 7.3,
+   "published_relative": 0.5488721804511277,
+   "model": 13.991454642580544,
+   "model_relative": 1.0,
+   "tables": false
+  },
+  "max_under": {
+   "type": "solid tumours outside the CNS",
+   "cohort": "Zhang",
+   "published": 16.7,
+   "published_relative": 1.964705882352941,
+   "model": 14.38281627200286,
+   "model_relative": 1.5229069212629511,
+   "tables": true
+  },
+  "text": "Overstated by 1.3 times or more: ovarian (INTERCEPT, x1.44), melanoma (INTERCEPT, x1.82), leukaemia (Zhang, x1.39). Understated by 0.8 times or less: solid tumours outside the CNS (Zhang, x0.78)."
+ }
+}
