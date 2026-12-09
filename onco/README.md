@@ -139,6 +139,7 @@ Each run answers one question. All of them remove a patient's own papers from th
 | `python -m onco evaluate` | ranking, referral (tiers, and the earlier share flag for comparison) and gene panel on published patients | Phenopacket Store, held-out diseases | flag threshold on the dev diseases |
 | `python -m onco notes` | ranking and referral from free-text case reports, with and without the tumour-age and pedigree evidence | `data/cancer_sets`, dev half | the evidence weights |
 | `python -m onco notes --half fresh` | the same on papers never used before, once | `data/cancer_sets/*_fresh.jsonl` | no: one-time test |
+| `python -m onco notes --half fresh2` | the same on a second set of unused papers, for changes made after the first fresh run | `data/cancer_sets/*_fresh2.jsonl` | no: one-time test |
 | `python -m onco tp53 <csv>` | Li-Fraumeni from tumours, ages and relatives; Chompret; expected yield | NCI TP53 database, test families | the ranker's family weight (dev families) |
 | `python -m onco demo` | the six reviewed cases, read by a person | Phenopacket Store | no |
 | `python eval_tumour_rules.py notes` | how often the parent repo's tumour testing rules fire | `data/cancer_sets`, dev half | no |
@@ -150,6 +151,15 @@ A fresh notes set is built once from the raw datasets, leaving out every paper a
 python eval_cancer_sets.py filter pmc PMC-Patients-V2.json --fresh --seed 11
 python eval_cancer_sets.py filter multicare <MultiCaRe folder> --fresh --seed 11
 python -m onco notes --half fresh          # writes results/notes_fresh_started.json; a second run needs --again
+```
+
+Changes made after a fresh run (the NF1 text cues and Gorlin criteria, anything new) need a new set. It leaves out
+the papers of every earlier fresh set too, and refuses to overwrite one:
+
+```
+python eval_cancer_sets.py filter pmc PMC-Patients-V2.json --fresh --tag fresh2 --seed 13
+python eval_cancer_sets.py filter multicare <MultiCaRe folder> --fresh --tag fresh2 --seed 13
+python -m onco notes --half fresh2         # writes results/notes_fresh2_started.json
 ```
 
 Many case reports of a syndrome were written after the diagnosis: besides the masked syndrome name they may carry an

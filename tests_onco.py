@@ -338,6 +338,20 @@ class TestNotesReport(unittest.TestCase):
         self.assertEqual(sens, ["25.0", "25.0", "25.0", "25.0", "50.0", "75.0", "100.0", "100.0"])
         self.assertEqual([r[3].split(" ")[0] for r in ablation(df)][-2:], ["50.0", "0.0"])
 
+    def test_fresh_sets(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from onco.notes import fresh_files, records, run
+        self.assertEqual(fresh_files("fresh2"), ("pmc_fresh2.jsonl", "multicare_fresh2.jsonl"))
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "pmc_fresh2.jsonl").write_text(json.dumps({"id": "n1", "paper": "1", "source": "pmc", "label": ""}) + "\n")
+            self.assertEqual([x["id"] for x in records(d, "fresh2")], ["n1"])
+            self.assertEqual(list(records(d, "fresh3")), [])
+            Path(d, "notes_fresh2_started.json").write_text(json.dumps({"runs": []}))
+            with self.assertRaises(SystemExit):
+                run(None, d, "fresh2", out=d)          # a fresh set runs once
+
 
 if __name__ == "__main__":
     unittest.main()

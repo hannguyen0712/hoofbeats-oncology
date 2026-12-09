@@ -22,10 +22,15 @@ FILES = ("pmc_selected.jsonl", "multicare_selected.jsonl")
 FRESH = ("pmc_fresh.jsonl", "multicare_fresh.jsonl")
 
 
+def fresh_files(half: str) -> tuple[str, str]:
+    # "fresh" -> the first fresh set; "fresh2", "fresh3" ... -> later ones (eval_cancer_sets.py filter --fresh --tag fresh2)
+    return (f"pmc_{half}.jsonl", f"multicare_{half}.jsonl")
+
+
 def records(folder, half: str):
     # dev / test: the parent repo's selected notes split by paper; fresh: every note in the *_fresh.jsonl files
     seen = {}
-    for f in FRESH if half == "fresh" else FILES:
+    for f in fresh_files(half) if half.startswith("fresh") else FILES:
         path = Path(folder, f)
         if not path.exists():
             continue
@@ -34,7 +39,7 @@ def records(folder, half: str):
                 continue
             x = json.loads(line)
             k = x.get("paper") or x["id"]
-            if seen.setdefault(k, x["source"]) == x["source"] and (half == "fresh" or half_of(k) == half):
+            if seen.setdefault(k, x["source"]) == x["source"] and (half.startswith("fresh") or half_of(k) == half):
                 yield x
 
 
@@ -125,12 +130,13 @@ def run(e, folder, half="dev", out="results", obo="data/kb/hp.obo", limit=None, 
     if half == "test":
         raise SystemExit("the notes test half was read once in the parent repo; build a fresh set (eval_cancer_sets.py "
                          "filter --fresh) and run --half fresh once")
-    if half == "fresh":
-        if not any(Path(folder, f).exists() for f in FRESH):
-            raise SystemExit(f"no {' or '.join(FRESH)} in {folder}: run eval_cancer_sets.py filter <source> <path> --fresh")
-        guard = Path(out, "notes_fresh_started.json")
+    if half.startswith("fresh"):
+        if not any(Path(folder, f).exists() for f in fresh_files(half)):
+            raise SystemExit(f"no {' or '.join(fresh_files(half))} in {folder}: run eval_cancer_sets.py filter <source> "
+                             f"<path> --fresh --tag {half}")
+        guard = Path(out, f"notes_{half}_started.json")
         if guard.exists() and not again:
-            raise SystemExit(f"the fresh set was already run ({guard}); it is a one-time test. --again reruns it and "
+            raise SystemExit(f"the {half} set was already run ({guard}); it is a one-time test. --again reruns it and "
                              "records the rerun")
         Path(out).mkdir(parents=True, exist_ok=True)
         runs = json.loads(guard.read_text())["runs"] if guard.exists() else []
@@ -282,7 +288,8 @@ def report(df, half) -> str:
     referral = [[n, sens(m), spec(m)] for n, m in signals]
     return "\n\n".join([
         f"# Case-report notes ({half})",
-        ("A fresh set: papers never used before, selected by eval_cancer_sets.py filter --fresh; run once. " if half == "fresh" else "") +
+        (f"A fresh set ({half}): papers never used before, selected by eval_cancer_sets.py filter --fresh; run once. "
+         if half.startswith("fresh") else "") +
         "Masked case-report notes from the parent repo (data/cancer_sets: PMC-Patients, MultiCaRe), read by the hoofbeats "
         "rules reader; each note's own paper is removed from the knowledge base. A hit is any disease of the syndrome the "
         "title names. Referral: tier 1, a guideline criterion (family history, tumour result, tumour testing guideline, whole-patient); tier 2, no criterion but a high probability share on syndromes.",

@@ -54,8 +54,9 @@ def main(argv=None):
     t = sub.add_parser("notes", help="case-report notes from the parent repo (dev half), read by the hoofbeats reader")
     t.add_argument("--data", help="folder with pmc_selected.jsonl and multicare_selected.jsonl "
                                   "(default: data/cancer_sets of the hoofbeats repo)")
-    t.add_argument("--half", choices=["dev", "test", "fresh"], default="dev",
-                   help="fresh: the *_fresh.jsonl notes from eval_cancer_sets.py filter --fresh, run once")
+    t.add_argument("--half", choices=["dev", "test", "fresh", "fresh2", "fresh3"], default="dev",
+                   help="fresh, fresh2 ...: the <source>_<half>.jsonl notes from eval_cancer_sets.py filter --fresh "
+                        "[--tag fresh2], each run once")
     t.add_argument("--again", action="store_true", help="rerun the fresh set (recorded)")
     t.add_argument("--out", default="results")
     t.add_argument("--limit", type=int)
