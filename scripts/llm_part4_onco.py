@@ -51,6 +51,19 @@ def pick_cases(e, which):
     if which == "notes":
         from onco.reader import case_from_text
         return [case_from_text(p.read_text(encoding="utf-8"), p.stem) for p in sorted((ROOT / "examples").glob("*.txt"))]
+    if which == "fresh2":
+        # never used to design the checks: held-out patients 7-9 of each syndrome, plus the first ranker-development
+        # patient of each syndrome (used to tune the ranking, not the checks); the app's examples are left out
+        examples = {json.loads(p.read_text()).get("case_id") for p in (ROOT / "examples/published").glob("*.json")}
+        seen, out = Counter(), []
+        for split, kind, c in pool(e):
+            if not kind.startswith("cps") or c.case_id in demo or c.case_id in examples:
+                continue
+            seen[(split, c.truth[0])] += 1
+            n = seen[(split, c.truth[0])]
+            if (split == "held" and 6 < n <= 9) or (split == "dev" and n == 1):
+                out.append(c)
+        return out
     lo, hi = (0, 3) if which == "dev" else (3, 6)       # same patients as scripts/adversarial_onco.py
     seen, out = Counter(), []
     for split, kind, c in pool(e):
@@ -63,7 +76,7 @@ def pick_cases(e, which):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--set", choices=["fresh", "dev", "demo", "notes"], default="fresh")
+    p.add_argument("--set", choices=["fresh", "fresh2", "dev", "demo", "notes"], default="fresh")
     p.add_argument("--top", type=int, default=2, help="explain the top N ranker diseases of each case")
     p.add_argument("--out", default="results/llm_onco")
     a = p.parse_args()

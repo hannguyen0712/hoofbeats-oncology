@@ -282,6 +282,12 @@ class Actions(unittest.TestCase):
         ok(self, at)
         self.assertTrue(at.error and at.error[0].value.startswith("Removed."))
 
+    def test_model_written_explanation_is_checked(self):
+        at = results("carney_complex")
+        ok(self, at)
+        self.assertTrue(any(e.label.startswith("Written by a language model") for e in at.expander))
+        self.assertTrue(any("wrote these sentences" in c.value for c in at.caption))
+
     def test_validation_from_results_and_back(self):
         at = results("li_fraumeni")
         button(at, key="to-validation").click().run()

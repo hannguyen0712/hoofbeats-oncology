@@ -220,6 +220,31 @@ def says_absent(body, name):
 
 
 _NAMES = {}
+_HPO_NAMES = {}
+
+
+def _hpo_index(r):
+    # every HPO label and synonym, lowercased -> term ids
+    if id(r) not in _HPO_NAMES:
+        idx = {}
+        for t in r.ont.terms.values():
+            for n in [t.name, *t.synonyms]:
+                idx.setdefault(n.lower(), set()).add(t.id)
+        _HPO_NAMES[id(r)] = idx
+    return _HPO_NAMES[id(r)]
+
+
+def uncited_findings(s, items, r):
+    """Quoted finding names in the sentence that no cited item is about (its finding, its broader term, or a more
+    general term of either): 'shows X in ~93% [K1 about X], supporting the presence of 'Y' [P2 about X]'."""
+    covered = set()
+    for i in items:
+        for t in (i.hpo_id, i.via):
+            if t:
+                covered |= {t} | set(r.ont.ancestors(t))
+    idx = _hpo_index(r)
+    return [q for q in re.findall(r"'([^']{3,})'", strip_cites(s))
+            if q.lower() in idx and not idx[q.lower()] & covered]
 
 
 def _disease_index(r):
@@ -340,6 +365,10 @@ def check_sentence(s, pack, r, case, disease_names=(), section=None, ex=frozense
                 rest = rest.replace(n, " ")
             if not any(re.search(r"(?<!\w)" + re.escape(n) + r"(?!\w)", rest) for n in names_of(r, it.via)):
                 return {"ok": False, "reason": f"V3: drops the broader term '{r.ont.name(it.via)}' of {it.id}"}
+    # ... and (oncology) every finding it quotes is one a cited item is about
+    extra = uncited_findings(s, items, r) if onco else []
+    if extra:
+        return {"ok": False, "reason": f"V3: names '{extra[0]}', which no cited item is about"}
     # V4: numbers match by kind (percentages are cited frequencies, LRs are cited LRs)
     pct = {f"{i.freq:.0%}"[:-1] for i in items if i.freq is not None}
     lrs = {f"{i.lr:.2f}" for i in items if i.lr is not None}
