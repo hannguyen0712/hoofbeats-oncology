@@ -185,7 +185,8 @@ def _boot(values, groups, n=2000, seed=0):
     return np.percentile(sums[idx].sum(1) / counts[idx].sum(1), [2.5, 97.5])
 
 
-DIAGNOSTIC_RULES = ("NF1:", "Tuberous sclerosis:", "NF2-related", "Birt-Hogg-Dube:", "HLRCC:", "Gorlin:")
+DIAGNOSTIC_RULES = ("NF1:", "Tuberous sclerosis:", "NF2-related", "Birt-Hogg-Dube:", "HLRCC:", "Gorlin:", "Carney complex:",
+                    "Ataxia-telangiectasia:", "Dyskeratosis congenita:", "Hereditary diffuse gastric cancer:", "Juvenile polyposis:")
 
 
 def ablation(df) -> list[list[str]]:
@@ -207,7 +208,7 @@ def ablation(df) -> list[list[str]]:
         m = m | other
         steps.append(("+ several primaries, tumour pairs, polyp counts, childhood checklist", m.copy()))
         m = m | diag
-        steps.append(("+ syndrome diagnostic criteria (NF1, TSC, NF2, BHD, HLRCC, Gorlin)", m.copy()))
+        steps.append(("+ syndrome diagnostic criteria (NF1, TSC, NF2, BHD, HLRCC, Gorlin, Carney, A-T, DC, HDGC, JPS)", m.copy()))
         m = m | premm5
         steps.append(("+ PREMM5 = tier 1", m.copy()))
     else:

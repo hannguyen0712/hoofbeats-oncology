@@ -107,12 +107,12 @@ Every number quoted in the README and the paper, with the results file it comes 
 | notesDevSyndrome | 775 | case-report notes, dev: syndrome notes | results/notes_dev_cases.csv |
 | notesDevOther | 577 | case-report notes, dev: other tumour notes | results/notes_dev_cases.csv |
 | notesDevPapers | 1256 | case-report notes, dev: papers | results/notes_dev_cases.csv |
-| notesDevTierOneSens | 55.7 | case-report notes, dev: TierOne sensitivity % | results/notes_dev_cases.csv |
-| notesDevTierOneSensCI | 49.1 to 61.5 | case-report notes, dev: TierOne sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
+| notesDevTierOneSens | 58.6 | case-report notes, dev: TierOne sensitivity % | results/notes_dev_cases.csv |
+| notesDevTierOneSensCI | 52.8 to 63.8 | case-report notes, dev: TierOne sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
 | notesDevTierOneSpec | 89.8 | case-report notes, dev: TierOne specificity % | results/notes_dev_cases.csv |
 | notesDevTierOneSpecCI | 87.2 to 92.2 | case-report notes, dev: TierOne specificity, 95% interval over papers | results/notes_dev_cases.csv |
-| notesDevTierBothSens | 63.0 | case-report notes, dev: TierBoth sensitivity % | results/notes_dev_cases.csv |
-| notesDevTierBothSensCI | 57.9 to 67.4 | case-report notes, dev: TierBoth sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
+| notesDevTierBothSens | 64.5 | case-report notes, dev: TierBoth sensitivity % | results/notes_dev_cases.csv |
+| notesDevTierBothSensCI | 59.8 to 69.1 | case-report notes, dev: TierBoth sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
 | notesDevTierBothSpec | 85.3 | case-report notes, dev: TierBoth specificity % | results/notes_dev_cases.csv |
 | notesDevTierBothSpecCI | 82.2 to 88.3 | case-report notes, dev: TierBoth specificity, 95% interval over papers | results/notes_dev_cases.csv |
 | notesDevShareFlagSens | 73.2 | case-report notes, dev: ShareFlag sensitivity % | results/notes_dev_cases.csv |
@@ -133,11 +133,11 @@ Every number quoted in the README and the paper, with the results file it comes 
 | notesDevTargetN | 117 | case-report notes, dev: Li-Fraumeni, Lynch and HBOC notes | results/notes_dev_cases.csv |
 | notesDevCuePct | 54.6 | case-report notes, dev: syndrome notes with a cue % | results/notes_dev_cases.csv |
 | notesDevNoCueN | 352 | case-report notes, dev: syndrome notes, NoCue | results/notes_dev_cases.csv |
-| notesDevNoCueTierOneSens | 51.7 | case-report notes, dev: tier 1 sensitivity %, NoCue | results/notes_dev_cases.csv |
-| notesDevNoCueTierOneSensCI | 43.3 to 59.5 | case-report notes, dev: tier 1 sensitivity, 95% interval, NoCue | results/notes_dev_cases.csv |
+| notesDevNoCueTierOneSens | 53.7 | case-report notes, dev: tier 1 sensitivity %, NoCue | results/notes_dev_cases.csv |
+| notesDevNoCueTierOneSensCI | 45.8 to 60.7 | case-report notes, dev: tier 1 sensitivity, 95% interval, NoCue | results/notes_dev_cases.csv |
 | notesDevCueN | 423 | case-report notes, dev: syndrome notes, Cue | results/notes_dev_cases.csv |
-| notesDevCueTierOneSens | 59.1 | case-report notes, dev: tier 1 sensitivity %, Cue | results/notes_dev_cases.csv |
-| notesDevCueTierOneSensCI | 50.5 to 66.5 | case-report notes, dev: tier 1 sensitivity, 95% interval, Cue | results/notes_dev_cases.csv |
+| notesDevCueTierOneSens | 62.6 | case-report notes, dev: tier 1 sensitivity %, Cue | results/notes_dev_cases.csv |
+| notesDevCueTierOneSensCI | 54.9 to 69.9 | case-report notes, dev: tier 1 sensitivity, 95% interval, Cue | results/notes_dev_cases.csv |
 | notesDevPublishedSens | 30.7 | case-report notes, dev: published guideline rules alone: sensitivity % | results/notes_dev_cases.csv |
 | notesDevPublishedSpec | 94.8 | case-report notes, dev: published guideline rules alone: specificity % | results/notes_dev_cases.csv |
 | notesFreshSyndrome | 392 | case-report notes, fresh: syndrome notes | results/notes_fresh_cases.csv |
@@ -239,9 +239,9 @@ Every number quoted in the README and the paper, with the results file it comes 
 |  | dev | fresh |
 |---|---|---|
 | syndrome / other tumour notes | 775 / 577 | 392 / 1195 |
-| tier 1 (refer): sensitivity / specificity % | 55.7 / 89.8 | 50.5 / 90.5 |
-| tiers 1 and 2: sensitivity / specificity % | 63.0 / 85.3 | 57.7 / 87.1 |
-| tier 1 sensitivity, notes without / with a cue % | 51.7 / 59.1 | 41.3 / 62.1 |
+| tier 1 (refer): sensitivity / specificity % | 58.6 / 89.8 | 50.5 / 90.5 |
+| tiers 1 and 2: sensitivity / specificity % | 64.5 / 85.3 | 57.7 / 87.1 |
+| tier 1 sensitivity, notes without / with a cue % | 53.7 / 62.6 | 41.3 / 62.1 |
 | earlier share flag (superseded): sensitivity / specificity % | 73.2 / 33.6 | 76.5 / 35.5 |
 | AUC: probability share / expected yield / PREMM5 | 0.62 / 0.67 / 0.83 | 0.65 / 0.68 / 0.90 |
 | family Top-1 / Top-3 %, without → with the tumour-age and pedigree evidence | 47.4 → 48.6 / 68.4 → 70.5 | 61.0 → 64.5 / 74.5 → 77.3 |

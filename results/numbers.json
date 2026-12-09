@@ -515,12 +515,12 @@
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevTierOneSens": {
-  "value": "55.7",
+  "value": "58.6",
   "what": "case-report notes, dev: TierOne sensitivity %",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevTierOneSensCI": {
-  "value": "49.1 to 61.5",
+  "value": "52.8 to 63.8",
   "what": "case-report notes, dev: TierOne sensitivity, 95% interval over syndromes",
   "source": "results/notes_dev_cases.csv"
  },
@@ -535,12 +535,12 @@
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevTierBothSens": {
-  "value": "63.0",
+  "value": "64.5",
   "what": "case-report notes, dev: TierBoth sensitivity %",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevTierBothSensCI": {
-  "value": "57.9 to 67.4",
+  "value": "59.8 to 69.1",
   "what": "case-report notes, dev: TierBoth sensitivity, 95% interval over syndromes",
   "source": "results/notes_dev_cases.csv"
  },
@@ -645,12 +645,12 @@
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevNoCueTierOneSens": {
-  "value": "51.7",
+  "value": "53.7",
   "what": "case-report notes, dev: tier 1 sensitivity %, NoCue",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevNoCueTierOneSensCI": {
-  "value": "43.3 to 59.5",
+  "value": "45.8 to 60.7",
   "what": "case-report notes, dev: tier 1 sensitivity, 95% interval, NoCue",
   "source": "results/notes_dev_cases.csv"
  },
@@ -660,12 +660,12 @@
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevCueTierOneSens": {
-  "value": "59.1",
+  "value": "62.6",
   "what": "case-report notes, dev: tier 1 sensitivity %, Cue",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevCueTierOneSensCI": {
-  "value": "50.5 to 66.5",
+  "value": "54.9 to 69.9",
   "what": "case-report notes, dev: tier 1 sensitivity, 95% interval, Cue",
   "source": "results/notes_dev_cases.csv"
  },
