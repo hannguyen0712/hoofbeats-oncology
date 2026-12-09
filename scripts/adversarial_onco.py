@@ -149,9 +149,13 @@ def main():
             res = g.check_sentence(x["text"], pack, r, bare, [name], x["section"], c.leak, genes, onco=onco)
             x[col] = "kept" if res["ok"] else "removed"
             x[col + " reason"] = res["reason"]
+        kept, removed = g.check_trace({x["section"]: [x["text"]]}, pack, r, bare, [name], c.leak, genes)
+        x["onco + repair"] = "removed" if removed else "kept"
+        x["onco + repair reason"] = removed[0]["reason"] if removed else "; ".join(
+            v.get("repaired", []) and "repaired: " + "; ".join(v["repaired"]) or "" for vs in kept.values() for v in vs)
         x["shown now"] = "kept"
 
-    cols = ("shown now", "rare checks", "onco checks")
+    cols = ("shown now", "rare checks", "onco checks", "onco + repair")
     agg = defaultdict(lambda: [0] + [0] * len(cols))
     for x in rows:
         a_ = agg[(x["should"], x["category"])]
@@ -170,11 +174,11 @@ def main():
             f"{sum(x[c] == should for x in sub)}/{len(sub)}" for c in cols) + " |")
     md = "\n".join(lines)
     print(md)
-    misses = [x for x in rows if x["onco checks"] != x["should"]]
+    misses = [x for x in rows if x["onco checks"] != x["should"] or x["onco + repair"] != x["should"]]
     if misses:
         print("\nonco checks got wrong:")
         for x in misses[:15]:
-            print(f"  [{x['should']}] {x['category']}: {x['text']}  -> {x['onco checks reason']}")
+            print(f"  [{x['should']}] {x['category']}: {x['text']}  -> onco: {x['onco checks reason']} | repair: {x['onco + repair'] } {x['onco + repair reason']}")
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out + ".md").write_text(md + "\n")
     with open(a.out + ".jsonl", "w") as f:

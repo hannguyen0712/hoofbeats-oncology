@@ -34,6 +34,16 @@ def calibrated(s: np.ndarray, calib=CALIB, k=DIFFERENTIAL) -> np.ndarray:
     return np.where(top, p / p[top].sum() * inside, p / max(p[~top].sum(), 1e-300) * (1 - inside))
 
 
+def own_paper_only(r, c, d, exclude) -> list[str]:
+    """The patient's findings that link to disease d only through the patient's own papers (removed before scoring)."""
+    if not exclude:
+        return []
+    def hits(annos):
+        ids = {a.hpo_id for a in annos}
+        return {t for t in r.terms(c) if t in ids or ids & set(r.ont.ancestors(t))}
+    return [r.ont.name(t) for t in sorted(hits(r.db.annos.get(d, [])) - hits(r.db.annotations(d, exclude)))]
+
+
 def tumour_guidelines(r, c) -> list[dict]:
     """Tumours that warrant germline testing on their own, and the Revised Bethesda criteria (hoofbeats.oncology,
     resources/germline_tumours.tsv). Empty if the hoofbeats package is not available."""
@@ -182,7 +192,8 @@ class Engine:
             "case": c.case_id, "papers": c.papers,
             "meta": {k: v for k, v in c.meta.items() if k not in ("quotes", "relatives", "markers", "text") and v not in ([], "", None)},
             "genes": c.genes, "relatives": [dict(x, terms=[self.ont.name(t) for t in x["terms"]]) for x in rel],
-            "truth": [{"id": t, "name": r.db.names.get(t, t)} for t in c.truth],
+            "truth": [{"id": t, "name": r.db.names.get(t, t), "rank": pos.get(t),
+                       "own_paper_only": own_paper_only(r, c, t, exclude)} for t in c.truth],
             "present": [{"id": t, "term": self.ont.name(t), "tumour": t in tum} for t in r.terms(c)],
             "absent": [{"id": t, "term": self.ont.name(t)} for t in r.terms(c, absent=True)],
             "flag": flag,

@@ -860,6 +860,15 @@ def page_results():
             details(top, nxt, first=True)
             if len(lst) > 1 and top["id"] not in actions["rejected"]:
                 compare(top, lst[1])
+        for t in a["truth"]:
+            if t.get("own_paper_only") and (t.get("rank") or 0) > 1:
+                n = len(t["own_paper_only"])
+                st.markdown(f"<div class='how'><b>Why the diagnosis reported in the paper, {html.escape(t['name'])}, is "
+                            f"#{t['rank']} here:</b> {n} of this patient's {len(a['present'])} findings ("
+                            + html.escape(", ".join(x.lower() for x in t["own_paper_only"]))
+                            + f") are linked to {html.escape(t['name'])} only by this patient's own paper. That paper is "
+                            "removed before scoring, so the result cannot copy the answer from it.</div>",
+                            unsafe_allow_html=True)
         if len(lst) > 1:
             st.markdown("<div class='sect'>Other possibilities</div>", unsafe_allow_html=True)
             for n, d in enumerate(lst[1:], 2):
