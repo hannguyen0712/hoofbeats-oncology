@@ -105,13 +105,13 @@ class ManualEntry(unittest.TestCase):
         button(at, "Find likely diagnoses").click().run()
         self.assertIn("Please enter a note or some findings.", [e.value for e in at.error])
 
-        present, absent = at.multiselect[0], at.multiselect[1]
-        present.select("Pheochromocytoma").select("Medullary thyroid carcinoma").select("Hyperparathyroidism").run()
-        at.multiselect[1].select("Pheochromocytoma").run()
+        # the findings page is one form: values are sent together with its button
+        at.multiselect[0].select("Pheochromocytoma").select("Medullary thyroid carcinoma").select("Hyperparathyroidism")
+        at.multiselect[1].select("Pheochromocytoma")
         button(at, "Find likely diagnoses").click().run()
         self.assertTrue(any("Marked both present and absent" in e.value for e in at.error))
 
-        at.multiselect[1].unselect("Pheochromocytoma").run()
+        at.multiselect[1].unselect("Pheochromocytoma")
         button(at, "Find likely diagnoses").click().run()
         ok(self, at)
         a = at.session_state["assessment"]
@@ -245,7 +245,7 @@ class Actions(unittest.TestCase):
 
     def test_evidence_page_highlights_the_note(self):
         at = results("li_fraumeni")
-        button(at, prefix="📄 Clinical note").click().run()
+        button(at, prefix="Show in the note").click().run()
         ok(self, at)
         self.assertTrue(any("<mark>" in m.value for m in at.markdown))
         button(at, "Back to the diagnosis").click().run()

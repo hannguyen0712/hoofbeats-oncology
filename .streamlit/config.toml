@@ -1,6 +1,12 @@
 [theme]
-primaryColor = "#3B3486"
 base = "light"
+primaryColor = "#D9645E"
+backgroundColor = "#FFF8F7"
+secondaryBackgroundColor = "#FDF3F2"
+textColor = "#2B1F1E"
+linkColor = "#9B2C27"
+borderColor = "#F2E1DE"
+baseRadius = "8px"
 
 [client]
 toolbarMode = "minimal"

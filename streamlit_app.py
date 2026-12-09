@@ -4,6 +4,7 @@ import html
 import json
 import os
 import re
+import threading
 import time
 from pathlib import Path
 from urllib.parse import quote as urlquote
@@ -29,90 +30,253 @@ ONCOLOGY_EXAMPLES = {"examples/published/li_fraumeni.json": "Breast cancer and s
 GENE_DEMO = {"examples/published/li_fraumeni.json": "TP53", "examples/published/men2a.json": "RET", "examples/published/rhabdoid_predisposition.json": "SMARCB1"}
 # Colour is used only where it means something. Each pastel is a background; the text on it is the dark shade of the
 # same hue (contrast above 4.5:1). The brand teal is for buttons, links and the most-likely bar only.
-TONE = {"refer": ("#9F1239", "#FCE7EA"), "consider": ("#854D0E", "#FBF1C7"), "low": ("#1E4E79", "#E2EDF8"),
-        "supports": ("#3730A3", "#E7E8FB"), "against": ("#9A3412", "#FCE9DC"), "missing": ("#4B5563", "#EEF0F2"),
-        "record": ("#7A5417", "#F6EDDC"), "hpo": ("#6B21A8", "#F1E7FA"), "brand": ("#0B4A4C", "#E1F0EF")}
+# Neutral slate greys and one blue for actions. Colour carries meaning only for the referral level (red, amber, green);
+# everything else is neutral, with a small coloured dot where a category needs telling apart.
+TONE = {"refer": ("#B42318", "#FEF3F2", "#FECDCA"), "consider": ("#B54708", "#FFFAEB", "#FEDF89"),
+        "low": ("#067647", "#ECFDF3", "#ABEFC6"),
+        "supports": ("#E5837C",), "against": ("#B8433D",), "missing": ("#BEB1AF",), "record": ("#D9A441",),
+        "hpo": ("#9B7FD4",), "brand": ("#E5837C",)}
 SOURCE_STYLE = {"patient record": ("Patient record", "record"), "paper": ("HPO annotation · paper", "hpo"),
                 "database entry": ("HPO annotation · OMIM or Orphanet", "hpo")}
 SECTIONS = {"supports": ("What fits", "supports"), "against": ("What does not fit", "against"),
             "expected_but_missing": ("Usually present, not recorded", "missing")}
-DOTS = {"very strong": "●●●", "strong": "●●○", "moderate": "●○○", "weak": "○○○"}
+STRENGTH = {"very strong": ("Very strong", "#8E2A25", "#FADCD9"), "strong": ("Strong", "#9B3A34", "#FCE7E5"),
+            "moderate": ("Moderate", "#6F5B59", "#F5EEED"), "weak": ("Weak", "#867876", "#F5F1F0")}
+
+
+def strength_tag(level):
+    label, fg, bg = STRENGTH[level]
+    return f"<span class='str' style='color:{fg};background:{bg}'>{label}</span>"
 FORM = {"case_id": "", "age": None, "sex": "unknown", "setting": "", "example": "", "note": "", "present": [],
         "absent": [], "other_terms": [], "genes": "", "family": []}
 
-st.set_page_config(page_title="Hoofbeats Oncology · cancer predisposition", page_icon="🦓", layout="wide")
+st.set_page_config(page_title="Hoofbeats Oncology · cancer predisposition", page_icon="🦓", layout="wide",
+                   initial_sidebar_state="expanded")
 st.markdown("""<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-:root{--ink:#1C1F26;--muted:#5B6170;--faint:#80868F;--line:#E5E6E1;--page:#FAFAF7;--card:#FFFFFF;--panel:#F1F2EE;
-      --brand:#0F6466;--brand-ink:#0B4A4C;--brand-wash:#E1F0EF}
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap');
+:root{--ink:#2B1F1E;--text:#4B3B39;--muted:#7B6A68;--faint:#A99896;--line:#F2E1DE;--page:#FFF8F7;--card:#FFFFFF;
+      --soft:#FDF3F2;--mint:#FBE3E1;--mint-2:#F4C5C1;--accent:#C2413B;--accent-ink:#9B2C27;--side:#FDEEEC;
+      --btn:#E9928C;--btn-hover:#E27D76;--btn-ink:#3F1210}
 html, body, p, li, label, input, textarea, button, h1, h2, h3, h4, summary,
 [data-testid="stMarkdownContainer"], [data-testid="stCaptionContainer"], [data-baseweb="tab"] {
-  font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important}
+  font-family:'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif !important}
 .stApp{background:var(--page)}
-.block-container{padding-top:1.5rem;padding-bottom:3rem;max-width:1240px}
-h1{font-size:1.7rem !important;font-weight:700 !important;letter-spacing:-0.02em;color:var(--ink);padding:0.2rem 0 0.1rem 0 !important}
-[data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li{line-height:1.55}
+.block-container{padding-top:1rem;padding-bottom:3rem;max-width:1180px}
+h1{font-family:'Fraunces', Georgia, serif !important;font-size:2rem !important;font-weight:600 !important;
+   letter-spacing:-0.01em;color:var(--ink);padding:0 0 0.2rem 0 !important}
+[data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li{line-height:1.6;color:var(--text)}
+button [data-testid="stMarkdownContainer"] p, a [data-testid="stMarkdownContainer"] p{color:inherit !important}
+[data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"]{background:var(--btn) !important;
+      border:1px solid var(--btn) !important;color:var(--btn-ink) !important}
+[data-testid="stBaseButton-primary"]:hover, [data-testid="stBaseButton-primaryFormSubmit"]:hover{background:var(--btn-hover) !important;
+      border-color:var(--btn-hover) !important;color:var(--btn-ink) !important}
+.fitrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:2px 0}
+.fitrow b{color:var(--ink);font-weight:700;font-size:0.95rem}
+.fitrow .fq{flex-basis:100%;color:var(--muted);font-size:0.82rem}
+.str{display:inline-block;border-radius:999px;padding:1px 10px;font-size:0.72rem;font-weight:700;letter-spacing:0.01em}
 [data-testid="stCaptionContainer"]{color:var(--muted)}
-a{color:var(--brand)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:0 0 14px 0;
-     margin:0 0 20px 0;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:11px}
-.mark{width:30px;height:30px;border-radius:8px;flex:none;border:1.5px solid var(--brand);
-      background:repeating-linear-gradient(135deg,var(--brand) 0 4px,#FFFFFF 4px 8px)}
-.brand b{display:block;font-size:1.05rem;color:var(--ink);font-weight:700;letter-spacing:-0.01em;line-height:1.25}
-.brand span{display:block;font-size:0.8rem;color:var(--muted);line-height:1.3}
-.steps{display:flex;gap:6px;flex-wrap:wrap}
-.step{font-size:0.8rem;font-weight:500;padding:5px 12px;border-radius:999px;color:var(--muted);
-      border:1px solid var(--line);background:var(--card)}
-.step.on{background:var(--brand);border-color:var(--brand);color:#FFFFFF}
-.step.done{background:var(--brand-wash);border-color:transparent;color:var(--brand-ink)}
-[class*="st-key-card"]{background:var(--card);border-radius:12px !important;box-shadow:0 1px 2px rgba(28,31,38,0.04)}
-.eyebrow{font-size:0.7rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);margin:0 0 8px 0}
-.big{font-size:1.9rem;font-weight:700;line-height:1.1;color:var(--ink);letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
-.name{font-size:1.08rem;font-weight:700;line-height:1.3;color:var(--ink);letter-spacing:-0.01em}
-.lead{font-size:0.88rem;color:var(--ink);margin:8px 0 0 0;line-height:1.45}
+a{color:var(--accent-ink) !important;text-decoration:none;font-weight:500}
+a:hover{text-decoration:underline}
+[data-testid='stAppDeployButton']{display:none}
+
+/* sidebar */
+[data-testid="stSidebar"]{background:var(--side);border-right:1px solid var(--mint-2)}
+[data-testid="stSidebar"] [data-testid="stSidebarContent"]{padding-top:0.4rem}
+[data-testid="stSidebar"] .stButton button{background:#FFFFFF;border:1px solid var(--mint-2);color:var(--accent-ink);
+      font-weight:600}
+[data-testid="stSidebar"] .stButton button:hover{border-color:var(--accent);color:var(--accent-ink)}
+.brand{display:flex;align-items:center;gap:11px;margin:0 0 26px 0}
+.mark{width:36px;height:36px;border-radius:11px;flex:none;
+      background:repeating-linear-gradient(135deg,var(--accent) 0 5px,#FFFFFF 5px 10px);border:2px solid var(--accent)}
+.brand b svg{vertical-align:-3px;margin-left:5px}
+.brand b{display:block;font-family:'Fraunces', Georgia, serif;font-size:1.15rem;color:var(--ink);font-weight:600;line-height:1.15}
+.brand span{display:block;font-size:0.76rem;color:var(--muted);line-height:1.3}
+.navlbl{font-size:0.68rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--muted);margin:0 0 8px 2px}
+.st-key-navsteps{gap:3px}
+[class*="st-key-nav-"]{position:relative;gap:0}
+[class*="st-key-nav-"] > div:has(.stButton){position:absolute;inset:0;z-index:2;margin:0;width:100% !important;height:100% !important}
+[class*="st-key-nav-"] .stButton, [class*="st-key-nav-"] .stButton > div,
+[class*="st-key-nav-"] .stButton button{width:100% !important;height:100% !important;opacity:0;cursor:pointer}
+.nv.link{transition:background .15s}
+[class*="st-key-nav-"] > div:not(:has(.stButton)), [class*="st-key-pick-"] > div:not(:has(.stButton)){pointer-events:none}
+[class*="st-key-nav-"]:hover .nv.link{background:#FFFFFF}
+[class*="st-key-nav-"]:hover .nv.link b{color:var(--accent-ink)}
+.nv{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:11px;margin:0}
+.nv i{font-style:normal;width:24px;height:24px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      font-size:0.74rem;font-weight:700;border:1.5px solid var(--mint-2);color:var(--muted);background:#FFFFFF}
+.nv b{display:block;color:var(--muted);font-weight:600;font-size:0.9rem;line-height:1.25}
+.nv small{display:block;color:var(--faint);font-size:0.76rem;line-height:1.35}
+.nv.on{background:#FFFFFF;box-shadow:0 1px 3px rgba(90,35,30,0.08)}
+.nv.on i{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
+.nv.on b{color:var(--ink)}
+.nv.on small{color:var(--muted)}
+.nv.done i{background:var(--mint);border-color:var(--mint);color:var(--accent-ink)}
+.nv.done b{color:var(--text)}
+.sidenote{font-size:0.74rem;line-height:1.55;color:var(--muted);margin:26px 0 0 0;padding-top:14px;border-top:1px solid var(--mint-2)}
+
+/* landing */
+.hero-l{background:linear-gradient(135deg,#FBDEDB 0%,#FFF1EF 60%,#FFFFFF 100%);border:1px solid var(--mint-2);
+        border-radius:20px;padding:20px 28px 18px 28px}
+.hero-l .kicker{display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1px solid var(--mint-2);color:var(--accent-ink);
+        font-size:0.74rem;font-weight:700;border-radius:999px;padding:2px 11px;margin:0 0 10px 0}
+.hero-l h1{font-size:2.1rem !important;line-height:1.1;margin:0 0 6px 0;padding:0 !important}
+.hero-l p{font-size:1.04rem !important;color:var(--text);margin:0 !important;line-height:1.5}
+.preview{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 10px 0}
+.preview .row{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-end}
+.preview .k{font-size:0.68rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted)}
+.preview .v{font-weight:700;color:var(--ink);font-size:0.95rem}
+.flow{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:stretch;margin:10px 0 0 0}
+.flow .arrow{display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.st3{display:flex;align-items:center;gap:13px;background:#FFFFFF;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.st3 .ic{width:40px;height:40px;border-radius:12px;background:var(--mint);color:var(--accent-ink);display:flex;
+         align-items:center;justify-content:center;flex:none}
+.st3 small{display:block;font-size:0.66rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent)}
+.st3 b{display:block;color:var(--ink);font-size:0.98rem;font-weight:700;line-height:1.2}
+.st3 span{display:block;color:var(--muted);font-size:0.8rem;line-height:1.35;margin-top:1px}
+.h2{font-family:'Fraunces', Georgia, serif;font-size:1.25rem;font-weight:600;color:var(--ink);margin:12px 0 2px 0}
+/* published-patient cards: the whole card is the button (an invisible st.button laid over it) */
+[class*="st-key-pick-"]{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;
+      padding:10px 14px;box-shadow:0 1px 3px rgba(90,35,30,0.05);transition:border-color .15s, box-shadow .15s, transform .15s}
+[class*="st-key-pick-"]:hover{border-color:var(--accent);box-shadow:0 4px 14px rgba(90,35,30,0.10);transform:translateY(-1px)}
+[class*="st-key-pick-"]:has(button:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+[class*="st-key-pick-"] > div:has(.stButton){position:absolute;inset:0;z-index:2;margin:0;width:100% !important;height:100% !important}
+[class*="st-key-pick-"] .stButton, [class*="st-key-pick-"] .stButton > div,
+[class*="st-key-pick-"] .stButton button{width:100% !important;height:100% !important;opacity:0;cursor:pointer}
+.pick{display:flex;align-items:center;gap:12px}
+.pick > div:nth-child(2){min-width:0}
+.pick b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-weight:700;font-size:0.92rem;line-height:1.3}
+.pick span{display:block;color:var(--muted);font-size:0.8rem;margin-top:2px}
+/* Streamlit pulls every text block up by 1rem; HTML blocks (a div inside) keep their real height */
+[data-testid="stMarkdownContainer"]:has(> div){margin-bottom:0 !important}
+.pick .go{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;background:var(--mint);color:var(--accent);
+          display:flex;align-items:center;justify-content:center;transition:background .15s, color .15s, transform .15s}
+[class*="st-key-pick-"]:hover .go{background:var(--btn);color:#FFFFFF;transform:translateX(3px)}
+.avatar.sm{width:40px;height:40px;border-width:2px;box-shadow:none}
+/* validation page */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:4px 0 0 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-family:'Fraunces', Georgia, serif;font-size:1.75rem;font-weight:600;color:var(--accent-ink);line-height:1.1}
+.kpi span{display:block;font-size:0.83rem;color:var(--text);margin-top:5px;line-height:1.35}
+.kpi small{display:block;font-size:0.72rem;color:var(--faint);margin-top:6px}
+table.vt{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);
+         border-radius:14px;overflow:hidden;font-size:0.88rem;table-layout:fixed}
+.vt th{text-align:left;font-size:0.68rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);
+       background:var(--soft);padding:10px 16px;border-bottom:1px solid var(--line)}
+.vt th:first-child{width:32%}.vt th:last-child{width:18%}
+.vt td{padding:10px 16px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--text)}
+.vt tr:last-child td{border-bottom:none}
+.vt td:first-child{font-weight:600;color:var(--ink)}
+.vt tr.grp td{background:var(--page);font-size:0.68rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;
+              color:var(--muted);padding:7px 16px}
+.ci{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.ci b{font-weight:700;color:var(--ink);font-size:0.95rem}
+.ci span{font-size:0.74rem;color:var(--faint)}
+.cibar{position:relative;height:5px;border-radius:3px;background:var(--soft);margin-top:6px;max-width:150px}
+.cibar i{position:absolute;top:0;bottom:0;background:var(--mint-2);border-radius:3px}
+.cibar em{position:absolute;top:-2.5px;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-left:-5px;
+          border:2px solid #FFFFFF;box-sizing:border-box}
+.weak{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.weak > div{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--mint-2);border-radius:12px;
+          padding:12px 15px;font-size:0.84rem;color:var(--text);line-height:1.45}
+.weak > div > b{display:block;color:var(--ink);font-size:0.9rem;margin-bottom:3px}
+.case b{display:block;color:var(--ink);font-size:0.95rem;font-weight:700;line-height:1.3;margin:8px 0 2px 0}
+.case .small a{color:var(--accent-ink)}
+.vd{display:inline-block;border-radius:999px;padding:1px 10px;font-size:0.72rem;font-weight:700;background:#FBF1DC;color:#8A6514}
+.vd.ok{background:#E5F2E9;color:#2F6B45}.vd.bad{background:#FADCD9;color:#8E2A25}
+.how2{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.lv{display:flex;align-items:baseline;gap:4px;margin:3px 0}
+.lv .tag{flex:none}.lv span{font-size:0.8rem}
+/* equal-height cards in a row: the card's wrapper fills its column */
+[data-testid="stLayoutWrapper"]:has(> [class*="st-key-card-case-"]){flex:1 1 auto}
+[class*="st-key-card-case-"] > div:last-child{margin-top:auto}
+.ranks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.ranks div{background:var(--page);border-radius:8px;padding:5px 8px;text-align:center}
+.ranks span{display:block;font-size:0.66rem;color:var(--muted);white-space:nowrap}
+.ranks b{display:block;font-size:0.9rem;color:var(--ink);margin:0}
+@media (max-width:900px){.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);height:28px}}
+
+/* while the page reruns, keep the previous elements steady instead of fading them in and out */
+[data-stale="true"]{opacity:1 !important;transition:none !important}
+
+/* page parts */
+[class*="st-key-card"]{background:var(--card);border-radius:16px !important;border-color:var(--line) !important;
+      box-shadow:0 1px 3px rgba(90,35,30,0.05)}
+.lede{color:var(--muted);font-size:0.98rem;line-height:1.55;margin:0 0 20px 0;max-width:760px}
+.eyebrow{font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px 0}
+.sect{font-weight:700;color:var(--ink);font-size:1rem;margin:18px 0 8px 0}
+.sub{font-weight:700;color:var(--ink);font-size:0.92rem;margin:14px 0 4px 0}
+.sub .muted{font-weight:400}
 .muted{color:var(--muted);font-size:0.86rem}
 .small{font-size:0.8rem;color:var(--muted);line-height:1.5}
-.sect{font-weight:600;color:var(--ink);font-size:1.02rem;margin:18px 0 8px 0;letter-spacing:-0.005em}
-.sub{font-weight:600;color:var(--ink);font-size:0.92rem;margin:14px 0 4px 0}
-.sub .muted{font-weight:400}
-.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:0.74rem;font-weight:600;margin:2px 6px 2px 0;
-     line-height:1.6;white-space:nowrap}
-.tier{display:inline-block;border-radius:8px;padding:3px 12px;font-size:1.25rem;font-weight:700;letter-spacing:-0.01em}
+.rule{height:1px;background:var(--line);margin:2px 0}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:1px 10px 1px 8px;font-size:0.74rem;
+     font-weight:600;margin:2px 6px 2px 0;line-height:1.7;white-space:nowrap;background:var(--soft);color:var(--text)}
+.tag i{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.tier{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:3px 13px 3px 11px;font-size:1.15rem;
+      font-weight:800;border:1px solid}
+.tier i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .chips{margin:2px 0 6px 0}
-.chip{display:inline-block;border-radius:6px;padding:2px 9px;margin:4px 5px 0 0;font-size:0.82rem;background:var(--card);
-      border:1px solid var(--line);color:var(--ink)}
-.chip.no{background:#FCE9DC;border-color:transparent;color:#9A3412}
+.chip{display:inline-block;border-radius:8px;padding:2px 10px;margin:4px 5px 0 0;font-size:0.8rem;background:var(--card);
+      border:1px solid var(--line);color:var(--text)}
+.chip.no{color:var(--faint);text-decoration:line-through}
 .chip.more{background:transparent;border-style:dashed;color:var(--muted)}
-.chip.key{background:var(--brand-wash);border-color:transparent;color:var(--brand-ink);font-weight:600}
-.meter{height:6px;background:var(--panel);border-radius:3px;overflow:hidden;margin:12px 0 4px 0}
+.chip.key{border-color:var(--mint-2);background:var(--mint);color:var(--accent-ink);font-weight:700}
+.pt{display:flex;align-items:center;gap:16px}
+.avatar{width:64px;height:64px;border-radius:50%;flex:none;background:var(--mint);border:3px solid #FFFFFF;
+        box-shadow:0 2px 6px rgba(90,35,30,0.12);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pt h2{font-family:'Fraunces', Georgia, serif;font-size:1.7rem;margin:0;padding:0 !important;color:var(--ink);font-weight:600}
+.answer{background:var(--mint);border:1px solid var(--mint-2);border-radius:14px;padding:14px 18px;margin:6px 0 14px 0;
+        font-size:1rem;line-height:1.55;color:var(--ink)}
+.answer b{font-weight:700}
+
+/* verdict banner */
+.verdict{display:grid;grid-template-columns:1fr 1fr 1.5fr;background:var(--card);border:1px solid var(--line);
+         border-radius:16px;box-shadow:0 1px 3px rgba(90,35,30,0.05);overflow:hidden;margin:4px 0 18px 0}
+.verdict > div{padding:18px 20px;border-left:1px solid var(--line)}
+.verdict > div:first-child{border-left:none}
+.verdict .v{font-size:1.06rem;font-weight:700;color:var(--ink);line-height:1.3}
+.verdict .big{font-family:'Fraunces', Georgia, serif;font-size:2.2rem;font-weight:600;line-height:1.05;color:var(--ink);
+              font-variant-numeric:tabular-nums}
+.verdict .why{font-size:0.84rem;color:var(--text);margin:10px 0 0 0;line-height:1.45}
+.meter{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin:12px 0 5px 0}
 .meter > div{height:100%;border-radius:3px}
-.pt h2{font-size:1.45rem;margin:0;padding:0 !important;color:var(--ink);font-weight:700;letter-spacing:-0.02em}
+@media (max-width:1000px){.verdict{grid-template-columns:1fr}.verdict > div{border-left:none}}
+
+/* diseases */
 .hero .row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.hero .hname{font-size:1.4rem;font-weight:700;color:var(--ink);line-height:1.25;letter-spacing:-0.015em;margin:2px 0 6px 0}
+.hero .hname{font-family:'Fraunces', Georgia, serif;font-size:1.5rem;font-weight:600;color:var(--ink);line-height:1.2;margin:2px 0 6px 0}
 .hero .num{text-align:right;flex:none}
-.hero .num b{display:block;font-size:2rem;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums}
+.hero .num b{display:block;font-family:'Fraunces', Georgia, serif;font-size:2rem;font-weight:600;line-height:1;color:var(--accent-ink)}
 .hero .num span{color:var(--muted);font-size:0.74rem}
-.bar{height:6px;background:var(--panel);border-radius:3px;overflow:hidden;margin:10px 0}
-.bar > div{height:100%;background:var(--brand);border-radius:3px}
-.ratio{color:var(--brand-ink);font-size:0.84rem;font-weight:600}
-.notes{color:var(--muted);font-size:0.87rem;line-height:1.7;margin:8px 0 10px 0}
+.bar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin:10px 0}
+.bar > div{height:100%;background:var(--accent);border-radius:3px}
+.ratio{color:var(--muted);font-size:0.82rem;font-weight:500}
+.notes{color:var(--muted);font-size:0.86rem;line-height:1.8;margin:8px 0 10px 0}
 .notes b{color:var(--ink);font-weight:600}
 .cmp{line-height:1.65;margin:4px 0 8px 0;font-size:0.9rem}
 .rejected{opacity:0.45}
-.synrow{padding:10px 0;border-bottom:1px solid var(--line);font-size:0.92rem;line-height:1.5}
-.crit{padding:12px 0;border-bottom:1px solid var(--line);font-size:0.92rem;line-height:1.5}
+.synrow{padding:10px 0;border-bottom:1px solid var(--line);font-size:0.9rem;line-height:1.5}
+.crit{padding:12px 0;border-bottom:1px solid var(--line);font-size:0.9rem;line-height:1.5}
 .crit ul{margin:4px 0 0 0;padding-left:20px}
 .how{color:var(--muted);font-size:0.84rem;line-height:1.6;margin:14px 0 0 0}
+.ns{padding:8px 0;border-bottom:1px solid var(--line)}
+.ns:last-child{border-bottom:none}
+.ns b{display:block;font-weight:700;color:var(--ink);font-size:0.9rem;line-height:1.35}
+.ns span{display:block;font-size:0.8rem;color:var(--muted);line-height:1.45;margin-top:2px}
 .doc{font-family:ui-monospace,Menlo,monospace;font-size:0.84rem;line-height:1.65;white-space:pre-wrap;
-     background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--ink)}
-.doc mark{background:#FBF1C7;color:var(--ink);padding:0 2px;border-radius:3px;outline:2px solid #D9B44A}
-.disclaimer{color:var(--faint);font-size:0.78rem;line-height:1.5;margin:32px 0 0 0;padding-top:12px;border-top:1px solid var(--line)}
-[data-testid='stAppDeployButton']{display:none}
-[data-baseweb="tab-list"]{gap:6px}
-[data-baseweb="tab"]{font-weight:500}
-[data-testid="stExpander"] details{background:var(--card);border-radius:10px}
-.stButton button, .stDownloadButton button, [data-testid="stFormSubmitButton"] button, .stLinkButton a{border-radius:8px}
+     background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink)}
+.doc mark{background:#FEF0C7;color:var(--ink);padding:0 2px;border-radius:3px;outline:2px solid #FDB022}
+
+/* streamlit widgets */
+.stTextArea textarea{background:#FFFFFF !important;font-size:0.95rem !important;line-height:1.7 !important;
+      color:var(--ink) !important;padding:16px 18px !important}
+.stTextArea [data-baseweb="textarea"]{border-radius:14px !important;border:1px solid var(--mint-2) !important;background:#FFFFFF !important}
+[data-testid="stTabs"] [role="tab"]{font-weight:600;font-size:0.92rem}
+[data-testid="stTabs"] [role="tabpanel"]{padding-top:14px}
+[data-testid="stExpander"] details{background:var(--card);border-radius:12px;border-color:var(--line)}
+.stButton button, .stDownloadButton button, [data-testid="stFormSubmitButton"] button, .stLinkButton a{border-radius:10px;font-weight:600}
+.stButton button p, .stDownloadButton button p, [data-testid="stFormSubmitButton"] button p, .stLinkButton a p,
+[data-testid="stPopoverButton"] p{font-weight:700 !important}
 [data-testid='stPopoverButton'] > div{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left}
 [data-testid='stPopoverButton'] > div > div:first-child{flex:1;display:flex;justify-content:flex-start}
 [data-testid='stPopoverButton'] [data-testid='stMarkdownContainer'] p{text-align:left}
@@ -168,6 +332,13 @@ def go(page):
     st.rerun()
 
 
+def nav(page, **state):
+    """Button callback: runs before the script, so the next page is drawn in one pass instead of two."""
+    for k, v in state.items():
+        ss[k] = v
+    ss.page = page
+
+
 def load_json(p, default):
     try:
         return json.loads(Path(p).read_text())
@@ -180,15 +351,18 @@ def number(s):
     return float(m.group()) if m else None
 
 
-def fill_form(c, example=""):
-    f = ss.form
+def form_from_case(c, example=""):
     by_id = {v: k for k, v in hpo_terms(HPO_RELEASE).items()}
     terms = c.get("hpo_terms", [])
     pick = lambda st_: [by_id[t["id"]] for t in terms if t.get("status", "present") == st_ and t["id"] in by_id]
-    f.update(dict(FORM), example=example, case_id=c.get("case_id", ""), age=c.get("age"), sex=c.get("sex") or "unknown",
+    return dict(FORM, example=example, case_id=c.get("case_id", ""), age=c.get("age"), sex=c.get("sex") or "unknown",
              note=c.get("note_text", ""), genes=", ".join(c.get("genes", [])), present=pick("present"), absent=pick("absent"),
              other_terms=[t for t in terms if t.get("status", "present") not in ("present", "absent") or t["id"] not in by_id],
              family=[dict(x) for x in c.get("family_history", [])])
+
+
+def fill_form(c, example=""):
+    ss.form.update(form_from_case(c, example))
 
 
 @st.cache_data(show_spinner="Reading the findings and ranking the diseases...", max_entries=64)
@@ -227,8 +401,8 @@ def analyse(spec_json: str) -> dict:
     return a
 
 
-def spec_from_form(dropped=(), genes=None):
-    f, names = ss.form, hpo_terms(HPO_RELEASE)
+def spec_from_form(dropped=(), genes=None, f=None):
+    f, names = f or ss.form, hpo_terms(HPO_RELEASE)
     ex = load_json(ROOT / f["example"], {}) if f["example"] else {}
     return {"case_id": f["case_id"], "age": f["age"], "sex": f["sex"] if f["sex"] in ("female", "male") else "",
             "note": f["note"], "present": [names[n] for n in f["present"]], "absent": [names[n] for n in f["absent"]],
@@ -256,9 +430,28 @@ def run(spec):
 
 
 
+@st.cache_resource(show_spinner=False)
+def warm_up():
+    """Once per server: load the knowledge base and analyse the published examples in the background, so the first
+    visitor does not wait for them on the first click."""
+    def work():
+        try:
+            engine(), note_reader(), gene_names(HPO_RELEASE)
+            for ex in ONCOLOGY_EXAMPLES:
+                analyse(json.dumps(spec_from_form(f=form_from_case(load_json(ROOT / ex, {}), ex)), sort_keys=True))
+        except Exception:
+            pass
+    threading.Thread(target=work, name="hoofbeats-warm-up", daemon=True).start()
+    return True
+
+
 def tag(label, tone, cls="tag"):
-    fg, bg = TONE[tone]
-    return f"<span class='{cls}' style='color:{fg};background:{bg}'>{html.escape(label)}</span>"
+    """A neutral label with a coloured dot; the referral tiers alone get a tinted fill."""
+    c = TONE[tone]
+    if cls == "tier":
+        fg, bg, border = c
+        return f"<span class='tier' style='color:{fg};background:{bg};border-color:{border}'><i style='background:{fg}'></i>{html.escape(label)}</span>"
+    return f"<span class='{cls}'><i style='background:{c[0]}'></i>{html.escape(label)}</span>"
 
 
 def card(key):
@@ -268,132 +461,213 @@ def card(key):
         return st.container(border=True)
 
 
-def disclaimer():
-    st.markdown("<div class='disclaimer'>Decision support only: Hoofbeats Oncology helps you review a case; it does not "
-                "replace clinical judgement and gives no treatment advice. Validated on published case reports, not on "
-                "clinic patients. Nothing entered here is stored after the browser session ends.</div>",
-                unsafe_allow_html=True)
+STEPS = [("patient", "Patient", "Choose or enter"), ("clinical", "Findings", "Note and family"),
+         ("results", "Diagnosis", "Referral and genes")]
 
 
 def stepper(active):
-    if PUBLIC_DEMO:
-        st.warning("Public demo. Do not enter real patient information: anything typed here is processed on a "
-                   "shared cloud server. Use the examples or published cases.")
-    order = ["patient", "clinical", "results"]
-    labels = ["Patient", "Findings", "Diagnosis"]
-    steps = ""
-    if active in order:
-        idx = order.index(active)
-        steps = "<div class='steps'>" + "".join(
-            f"<span class='step {'on' if i == idx else 'done' if i < idx else ''}'>{'✓ ' if i < idx else f'{i + 1} · '}{b}</span>"
-            for i, b in enumerate(labels)) + "</div>"
-    st.markdown("<div class='top'><div class='brand'><span class='mark'></span><div><b>Hoofbeats Oncology</b>"
-                "<span>Cancer predisposition screening with every explanation checked against its evidence</span></div>"
-                f"</div>{steps}</div>", unsafe_allow_html=True)
+    with st.sidebar:
+        st.markdown(f"<div class='brand'><span class='mark'></span><div><b>Hoofbeats Oncology{ribbon(20)}</b>"
+                    "<span>Cancer predisposition screening</span></div></div>", unsafe_allow_html=True)
+        order = [s[0] for s in STEPS]
+        idx = order.index(active) if active in order else -1
+        st.markdown("<div class='navlbl'>Case</div>", unsafe_allow_html=True)
+        # each step is a link once it can be opened: the patient page always, findings once there is a patient,
+        # the diagnosis once there are results (an invisible button over the step, as on the example cards)
+        reach = {"patient": True, "clinical": bool(ss.form["case_id"]), "results": bool(ss.get("assessment"))}
+        steps = st.container(key="navsteps")
+        for i, (k, b, c) in enumerate(STEPS):
+            state = "on" if i == idx else "done" if i < idx else ""
+            link = reach[k] and i != idx
+            with steps, st.container(key=f"nav-{k}"):
+                st.markdown(f"<div class='nv {state}{' link' if link else ''}'><i>{'✓' if i < idx else i + 1}</i>"
+                            f"<div><b>{b}</b><small>{c}</small></div></div>", unsafe_allow_html=True)
+                if link:
+                    st.button(b, key=f"goto-{k}", on_click=nav, args=(k,))
+        st.markdown("<div style='height:16px'></div>", unsafe_allow_html=True)
+        st.markdown("<div class='navlbl'>About</div>", unsafe_allow_html=True)
+        if active != "validation":
+            st.button("How well does it work?", key="side-validation", width="stretch", on_click=nav,
+                      args=("validation",), kwargs={"back_to": active if active in order else
+                                                    "results" if ss.get("assessment") else "patient"})
+        if PUBLIC_DEMO:
+            st.warning("Public demo. Do not enter real patient information: anything typed here is processed on a "
+                       "shared cloud server. Use the examples or published cases.")
+        st.markdown("<div class='sidenote'>Decision support only, validated on published case reports. "
+                    "Nothing you enter is stored.</div>", unsafe_allow_html=True)
+
+
+RIBBON_SVG = re.sub(r"<!--.*?-->\s*", "", (ROOT / "assets/ribbon.svg").read_text(), flags=re.S)
+
+
+def asset_svg(name, size):
+    svg = re.sub(r"<!--.*?-->\s*", "", (ROOT / "assets" / name).read_text(), flags=re.S)
+    return svg.replace("<svg ", f'<svg width="{size}" height="{size}" ', 1)
+
+
+def ribbon(size):
+    return RIBBON_SVG.replace("<svg ", f'<svg width="{size}" height="{size}" ', 1)
+
+
+ICONS = {"doc": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>'
+                '<path d="M9 13h6M9 17h4"/>',
+         "search": '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+         "check": '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+         "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>'}
+
+
+def icon(name, size=20, stroke=1.9):
+    return (f'<svg viewBox="0 0 24 24" width="{size}" height="{size}" fill="none" stroke="currentColor" '
+            f'stroke-width="{stroke}" stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</svg>')
+
+
+FLOW_HTML = "<div class='flow'>" + f"<div class='arrow'>{icon('arrow', 22)}</div>".join(
+    f"<div class='st3'><div class='ic'>{icon(k)}</div><div><small>Step {n}</small><b>{t}</b><span>{d}</span></div></div>"
+    for n, (k, t, d) in enumerate([("doc", "Describe", "Paste the note and family history"),
+                                   ("search", "Analyse", "Guidelines checked, diseases ranked"),
+                                   ("check", "Decide", "Refer or not, genes to test, evidence")], 1)) + "</div>"
+# Card text for the published patients: a short title, and sex and age as reported in the source phenopacket.
+EXAMPLE_CARDS = {"examples/published/li_fraumeni.json": ("Cancers before age 40", "female", 28),
+                 "examples/published/carney_complex.json": ("Heart tumour, hormones", "male", 23),
+                 "examples/published/men2a.json": ("Thyroid, adrenal tumours", "female", 20),
+                 "examples/published/men1.json": ("Three gland tumours", "female", 54),
+                 "examples/published/peutz_jeghers.json": ("Lip freckles, gut polyps", "female", 20),
+                 "examples/published/rhabdoid_predisposition.json": ("Brain and nerve tumours", None, 18)}
+FIRST_EXAMPLE = next(iter(ONCOLOGY_EXAMPLES))
+
+
+def open_example(ex):
+    """Button callback: fill the form from a published example and open the findings page."""
+    fill_form(load_json(ROOT / ex, {}), example=ex)
+    ss.page = "clinical"
 
 
 def page_patient():
     stepper("patient")
-    st.title("Start a case")
-    st.markdown("<p class='muted' style='max-width:780px;font-size:0.95rem'>Enter who the patient is and what you found. "
-                "Hoofbeats Oncology checks for a cancer predisposition syndrome, says whether to refer for germline "
-                "testing, lists the likely diseases with the evidence for each, and suggests the genes to test.</p>",
-                unsafe_allow_html=True)
     f = ss.form
-    left, right = st.columns([3, 2], gap="large")
+    left, right = st.columns([1.55, 1], gap="large", vertical_alignment="center")
     with left:
-        st.markdown("<div class='sect' style='margin-top:6px'>Try a published patient</div>", unsafe_allow_html=True)
-        cols = []
-        for i, (ex, label) in enumerate(ONCOLOGY_EXAMPLES.items()):
-            c = load_json(ROOT / ex, {})
-            who = " ".join(x for x in (f"{c['age']}-year-old" if c.get("age") else "", c.get("sex") or "") if x)
-            kind = tag("Case text", "record") if c.get("note_text") else tag("Curated findings", "hpo")
-            if i % 2 == 0:
-                cols = st.columns(2)
-            with cols[i % 2]:
-                with card(f"ex{i}"):
-                    st.markdown(kind + (f"<span class='small'>{html.escape(who)}</span>" if who else ""),
-                                unsafe_allow_html=True)
-                    if st.button(label, key=f"ex-{ex}", width="stretch"):
-                        fill_form(c, example=ex)
-                        go("clinical")
-        st.caption("De-identified patients from published case reports. Case text is read from the report itself; "
-                   "curated findings come from Phenopacket Store. Syndrome names and gene symbols are masked, and each "
-                   "patient's own paper is removed from the knowledge base before scoring, so the system cannot "
-                   "recognise the paper instead of the patient.")
-        if st.button("How well does the cancer predisposition check work?"):
-            ss.back_to = "patient"
-            go("validation")
+        st.markdown(f"<div class='hero-l'><span class='kicker'>{ribbon(16)} For clinicians · research demo</span>"
+                    "<h1>Could this patient's cancer be inherited?</h1>"
+                    "<p>Paste a clinical note. Get a referral decision, the likely syndrome and the genes to test.</p>"
+                    "</div>", unsafe_allow_html=True)
     with right:
-        st.markdown("<div class='sect' style='margin-top:6px'>Or enter a new patient</div>", unsafe_allow_html=True)
-        with card("new"):
-            with st.form("patient", border=False):
-                case_id = st.text_input("Patient ID (no names)", value=f["case_id"], placeholder="e.g. clinic-0042")
-                c2, c3 = st.columns(2)
-                age = c2.number_input("Age (years)", min_value=0, max_value=120,
-                                      value=int(f["age"]) if f["age"] is not None else None, placeholder="e.g. 17")
-                sexes = ["unknown", "female", "male", "other"]
-                sex = c3.selectbox("Sex", sexes, index=sexes.index(f["sex"]) if f["sex"] in sexes else 0)
-                setting = st.text_input("Clinic or setting (optional)", value=f["setting"],
-                                        placeholder="e.g. cancer genetics clinic")
-                if st.form_submit_button("Next: enter the findings", type="primary", width="stretch"):
-                    if not case_id.strip():
-                        st.error("Please enter a patient ID.")
-                    else:
-                        f.update(case_id=re.sub(r"[^A-Za-z0-9_-]+", "-", case_id.strip()), age=age, sex=sex,
-                                 setting=setting, example="" if case_id.strip() != f["case_id"] else f["example"])
-                        go("clinical")
-    disclaimer()
+        st.markdown("<div class='preview'><div class='eyebrow'>Example answer</div>"
+                    f"<div style='margin:4px 0 8px 0'>{tag('Refer', 'refer', 'tier')}</div>"
+                    "<div class='row'><div><div class='k'>Best fit</div><div class='v'>Li-Fraumeni syndrome</div></div>"
+                    "<div><div class='k'>Yield</div><div class='v'>23%</div></div>"
+                    "<div><div class='k'>Test</div><div class='v'>TP53</div></div></div></div>",
+                    unsafe_allow_html=True)
+        st.button("Try this example →", key="hero-try", type="primary", width="stretch", on_click=open_example,
+                  args=(FIRST_EXAMPLE,))
+
+    st.markdown(FLOW_HTML, unsafe_allow_html=True)
+
+    st.markdown("<div class='h2'>Try a published patient</div>", unsafe_allow_html=True)
+    items = list(ONCOLOGY_EXAMPLES.items())
+    for r in range(0, len(items), 3):
+        cols = st.columns(3)
+        for i, (col, (ex, label)) in enumerate(zip(cols, items[r:r + 3]), r):
+            title, sex, age = EXAMPLE_CARDS.get(ex, (label, None, None))
+            who = {"female": "Woman", "male": "Man"}.get(sex, "Patient") + (f", {age}" if age else "")
+            face = {"female": "patient-female.svg", "male": "patient-male.svg"}.get(sex, "patient.svg")
+            with col, st.container(key=f"pick-{i}"):
+                st.markdown(f"<div class='pick'><div class='avatar sm'>{asset_svg(face, 27)}</div>"
+                            f"<div><b>{html.escape(title)}</b><span>{who}</span></div>"
+                            f"<div class='go'>{icon('arrow', 15, 2.6)}</div></div>", unsafe_allow_html=True)
+                st.button(title, key=f"ex-{ex}", help=label, on_click=open_example, args=(ex,))
+
+    with st.expander("Enter your own patient", expanded=bool(f["case_id"]) and not f["example"]):
+        with st.form("patient", border=False):
+            c1, c2, c3, c4, c5 = st.columns([1.3, 0.75, 0.8, 1.2, 0.85], vertical_alignment="bottom")
+            case_id = c1.text_input("Patient ID (no names)", value=f["case_id"], placeholder="e.g. clinic-0042")
+            age = c2.number_input("Age", min_value=0, max_value=120,
+                                  value=int(f["age"]) if f["age"] is not None else None, placeholder="e.g. 17")
+            sexes = ["unknown", "female", "male", "other"]
+            sex = c3.selectbox("Sex", sexes, index=sexes.index(f["sex"]) if f["sex"] in sexes else 0)
+            setting = c4.text_input("Setting (optional)", value=f["setting"], placeholder="e.g. genetics clinic")
+            if c5.form_submit_button("Continue →", type="primary", width="stretch"):
+                if not case_id.strip():
+                    st.error("Please enter a patient ID.")
+                else:
+                    f.update(case_id=re.sub(r"[^A-Za-z0-9_-]+", "-", case_id.strip()), age=age, sex=sex,
+                             setting=setting, example="" if case_id.strip() != f["case_id"] else f["example"])
+                    go("clinical")
+
+
+def lead_genes(a):
+    """The leading syndrome family's genes on the panel, largest contribution to the expected yield first."""
+    syn = a.get("syndromes") or []
+    by = ((a["flag"].get("yield") or {}).get("by_gene") or {})
+    genes = [g for g in (syn[0]["genes"] if syn else []) if g in a["panel"]]
+    return sorted(genes, key=lambda g: -by.get(g, 0))
+
+
+def answer_line(a):
+    """One plain sentence that says what the page means, for someone seeing it for the first time."""
+    fl = a["flag"]
+    label, tone, note = tier_of(fl)
+    met = criteria_met(fl)
+    syn = a.get("syndromes") or []
+    first = {"refer": "<b>Refer for germline genetic testing.</b> " + (f"{html.escape(met[0])} is met." if met else ""),
+             "consider": "<b>Consider a genetics review.</b> No testing guideline is met, but the findings point to an "
+                         "inherited cancer syndrome.",
+             "low": "<b>Low chance of an inherited cancer syndrome</b> on these findings. This does not rule one out."}[tone]
+    rest = ""
+    if syn:
+        genes = lead_genes(a)[:2]
+        rest = (f" The best fit is <b>{html.escape(syn[0].get('label') or syn[0]['name'])}</b>"
+                + (f", so test <b>{html.escape(', '.join(genes))}</b> first." if genes else "."))
+    st.markdown(f"<div class='answer'>{first}{rest}</div>", unsafe_allow_html=True)
 
 
 def page_clinical():
     stepper("clinical")
     f = ss.form
     who = " ".join(x for x in (f"{f['age']}-year-old" if f["age"] is not None else "", f["sex"] if f["sex"] != "unknown" else "") if x)
-    st.title("Findings")
+    st.title("Describe the patient")
     st.caption(f"Patient {f['case_id'] or 'unnamed'}" + (f" · {who}" if who else "") + (f" · {f['setting']}" if f["setting"] else ""))
     names = hpo_terms(HPO_RELEASE)
 
-    left, right = st.columns([3, 2], gap="large")
-    with left:
-        with card("note"):
-            st.markdown("<div class='sub' style='margin-top:0'>Clinical note</div><div class='small'>Write as you "
-                        "normally would. You can check and correct what was read on the next page.</div>",
-                        unsafe_allow_html=True)
-            note = st.text_area("Clinical note", value=f["note"], height=320, label_visibility="collapsed",
-                                placeholder="History, examination, pathology and anything else, in your own words. "
-                                            "Negations such as 'no café-au-lait macules' are understood.")
-            if not note_reader():
-                st.caption("On this server the note is read for tumour results (MMR, SDHB, INI1, BRG1, DICER1) only; "
-                           "pick the findings on the right. Findings are read from the note when the main hoofbeats "
-                           "repo is installed next to this one.")
-    with right:
-        with card("terms"):
-            st.markdown("<div class='sub' style='margin-top:0'>Structured findings</div><div class='small'>Optional "
-                        "when the note says it all.</div>", unsafe_allow_html=True)
-            present = st.multiselect("Symptoms, signs or tumours present", list(names), default=f["present"],
-                                     placeholder="Type to search")
-            absent = st.multiselect("Checked and absent", list(names), default=f["absent"], placeholder="Type to search")
+    # One form: typing does not reload the page, so a single click on the button sends everything.
+    with st.form("findings", border=False):
+        st.markdown("<div class='sub'>Clinical note</div>", unsafe_allow_html=True)
+        note = st.text_area("Clinical note", value=f["note"], height=150, label_visibility="collapsed",
+                            placeholder="Paste or type the note: history, pathology, family history. "
+                                        "Negations such as 'no café-au-lait macules' are understood.")
+        if not note_reader():
+            st.caption("On this server the note is read for tumour results only; pick the findings below.")
+
+        n_terms = len(f["present"]) + len(f["absent"])
+        with st.expander("Pick findings from a list" + (f" · {n_terms} chosen" if n_terms else " · optional"),
+                         expanded=bool(n_terms) and not f["note"]):
+            c1, c2 = st.columns(2)
+            present = c1.multiselect("Present", list(names), default=f["present"], placeholder="Type to search")
+            absent = c2.multiselect("Checked and absent", list(names), default=f["absent"], placeholder="Type to search")
             if f["other_terms"]:
                 st.caption(f"Also kept from the example: {len(f['other_terms'])} finding(s) marked as family history "
                            "or uncertain.")
-            genes = st.text_input("Known germline gene results (pathogenic variants)", value=f["genes"],
-                                  placeholder="e.g. TP53 (optional)")
+        with st.expander("Family history of cancer" + (" · entered" if f["family"] else " · optional"),
+                         expanded=bool(f["family"])):
+            family = []
+            for i, r in enumerate((f["family"] + [{}] * 4)[:max(4, len(f["family"]) + 1)]):
+                c1, c2, c3 = st.columns([1.2, 2, 0.8])
+                rel = c1.selectbox("Relative", RELATIVES, key=f"fam-rel-{i}", index=RELATIVES.index(r["relative"])
+                                   if r.get("relative") in RELATIVES else None, placeholder="Relative",
+                                   label_visibility="visible" if i == 0 else "collapsed")
+                cancer = c2.text_input("Cancer", value=r.get("cancer") or "", key=f"fam-cancer-{i}",
+                                       placeholder="e.g. breast cancer", label_visibility="visible" if i == 0 else "collapsed")
+                age = c3.number_input("Age at diagnosis", min_value=0, max_value=120, key=f"fam-age-{i}",
+                                      value=int(r["age"]) if r.get("age") is not None else None, placeholder="Age",
+                                      label_visibility="visible" if i == 0 else "collapsed")
+                family.append({"relative": rel, "cancer": cancer.strip(), "age": age})
+            st.caption("Leave rows empty if not needed. Relatives named in the note are read automatically.")
+        with st.expander("Known gene result" + (" · entered" if f["genes"] else " · optional"), expanded=bool(f["genes"])):
+            genes = st.text_input("Genes with a pathogenic variant", value=f["genes"], placeholder="e.g. TP53")
 
-    with st.expander("Family history of cancer (optional)" + (" · entered" if f["family"] else ""),
-                     expanded=bool(f["family"])):
-        family = st.data_editor(f["family"] or [{"relative": None, "cancer": None, "age": None}],
-                                num_rows="dynamic", width="stretch", key="family_editor",
-                                column_config={"relative": st.column_config.SelectboxColumn("Relative", options=RELATIVES),
-                                               "cancer": st.column_config.TextColumn("Cancer", help="e.g. breast cancer, osteosarcoma"),
-                                               "age": st.column_config.NumberColumn("Age at diagnosis", min_value=0, max_value=120)})
-        st.caption("Checked against the Chompret, Amsterdam II-style and NCCN-style criteria; meeting one raises the "
-                   "referral to Refer. Relatives' cancers also count in the disease ranking, weighted by how closely "
-                   "related they are. Relatives named in the note are read from it when this table is empty.")
-
-    b2, b1, _gap = st.columns([1.3, 0.6, 5])
-    submit = b2.button("Find likely diagnoses", type="primary", width="stretch")
-    back = b1.button("Back", width="stretch")
+        b2, b1, _gap = st.columns([1.3, 0.6, 5])
+        submit = b2.form_submit_button("Find likely diagnoses", type="primary", width="stretch")
+        back = b1.form_submit_button("Back", width="stretch")
     rows = [{k: x for k, x in r.items() if x not in (None, "")} for r in family if r.get("cancer")]
     if back:
         f.update(note=note, present=present, absent=absent, genes=genes, family=rows)
@@ -411,10 +685,9 @@ def page_clinical():
         ss.gene_demo = None
         if run(spec_from_form()):
             if not ss.assessment["present"]:
-                st.error("No findings were recognised. Pick them from the lists on the right.")
+                st.error("No findings were recognised. Pick them from the list.")
                 return
             go("results")
-    disclaimer()
 
 
 def plain(sentence):
@@ -441,11 +714,11 @@ def literature_link(ref, finding):
 
 def ref_link(ref, finding):
     if ref.startswith("PMID"):
-        return f"📚 Open {ref} on PubMed", literature_link(ref, finding)
+        return f"Open {ref} on PubMed ↗", literature_link(ref, finding)
     if ref.startswith("OMIM"):
-        return f"📚 Open {ref}", f"https://omim.org/entry/{ref.split(':')[-1]}"
+        return f"Open {ref} ↗", f"https://omim.org/entry/{ref.split(':')[-1]}"
     if ref.startswith("ORPHA"):
-        return f"📚 Open {ref}", f"https://www.orpha.net/en/disease/detail/{ref.split(':')[-1]}"
+        return f"Open {ref} ↗", f"https://www.orpha.net/en/disease/detail/{ref.split(':')[-1]}"
     return None
 
 
@@ -470,9 +743,8 @@ def evidence_links(x, key, quotes):
             q = next((v for kk, v in quotes.items() if hit and kk.endswith(("|present", "|absent"))
                       and engine().ont.name(kk.split("|")[0]) == hit.group(1)), None)
             if q:
-                if st.button(f"📄 Clinical note: “{q[:60]}”", key=f"{key}-q{k}", width="stretch"):
-                    ss.evidence = {"quote": q, "title": hit.group(1)}
-                    go("evidence")
+                st.button(f"Show in the note: “{q[:60]}”", key=f"{key}-q{k}", width="stretch", on_click=nav,
+                          args=("evidence",), kwargs={"evidence": {"quote": q, "title": hit.group(1)}})
             else:
                 st.caption("Entered directly as a finding.")
         else:
@@ -540,54 +812,27 @@ def syndrome_row(x, k):
 
 
 def decision_row(a):
-    """The answer first: referral level, leading syndrome, testing yield and genes, in four cards."""
+    """The answer at a glance, under the answer sentence: referral level, testing yield, genes to test."""
     fl = a["flag"]
-    label, tone, note = tier_of(fl)
-    met = criteria_met(fl)
-    fg, _bg = TONE[tone]
-    c1, c2, c3, c4 = st.columns([1.15, 1.15, 0.85, 1.25])
-    with c1, card("tier"):
-        reason = ("Met: " + "; ".join(html.escape(m) for m in met[:3]) + (f"; {len(met) - 3} more" if len(met) > 3 else "")
-                  if met else html.escape(note))
-        st.markdown(f"<div class='eyebrow'>Germline referral</div>{tag(label, tone, 'tier')}"
-                    f"<div class='lead'>{reason}</div>"
-                    f"<div class='meter'><div style='width:{max(1, fl['share'] * 100):.0f}%;background:{fg}'></div></div>"
-                    f"<div class='small'><b>{fl['share']:.0%}</b> of the probability is on cancer predisposition "
-                    "syndromes</div>", unsafe_allow_html=True)
-    with c2, card("lead"):
-        top = (a.get("syndromes") or [None])[0]
-        if top:
-            st.markdown("<div class='eyebrow'>Leading syndrome</div>"
-                        f"<div class='name'>{html.escape(top.get('label') or top['name'])}</div>"
-                        f"<div class='lead'>#{top['rank']} of {a['n_diseases']:,} diseases · "
-                        f"{html.escape(', '.join(top['genes'][:4]) or 'no gene')}</div>"
-                        + (f"<div class='small' style='margin-top:6px'>Next: {html.escape(a['syndromes'][1].get('label') or a['syndromes'][1]['name'])} "
-                           f"(#{a['syndromes'][1]['rank']})</div>" if len(a["syndromes"]) > 1 else ""),
-                        unsafe_allow_html=True)
-        else:
-            st.markdown("<div class='eyebrow'>Leading syndrome</div><div class='muted'>No cancer predisposition "
-                        "syndrome ranks near the top.</div>", unsafe_allow_html=True)
-    with c3, card("yield"):
-        y = fl.get("yield")
-        st.markdown("<div class='eyebrow'>Testing yield</div>"
-                    + (f"<div class='big'>{y['yield']:.0%}</div><div class='small' style='margin-top:6px'>Expected chance "
-                       f"a germline panel finds a pathogenic variant (baseline {y['prior']:.0%})</div>" if y else
-                       "<div class='big'>–</div><div class='small'>Not estimated without a tumour.</div>"),
-                    unsafe_allow_html=True)
-    with c4, card("genes"):
-        lead = set(g for s in (a.get("syndromes") or [])[:1] for g in s["genes"]) | set(a["genes"])
-        order = sorted(a["panel"], key=lambda g: (g not in lead, g))
-        st.markdown("<div class='eyebrow'>Germline genes to consider</div>"
-                    + ("<div class='chips'>" + "".join(
-                        f"<span class='chip{' key' if g in lead else ''}'>{html.escape(g)}</span>" for g in order) + "</div>"
-                       if order else "<span class='muted'>none</span>")
-                    + "<div class='small'>From the leading syndrome families and the criteria met; the leading "
-                      "family's genes are highlighted.</div>", unsafe_allow_html=True)
-        if a.get("after_gene"):
-            st.markdown(f"<div class='sub'>With the reported gene ({html.escape(', '.join(a['genes']))})</div>"
-                        "<ol style='margin:0;padding-left:20px;font-size:0.88rem'>"
-                        + "".join(f"<li>{html.escape(x['name'])}</li>" for x in a["after_gene"]) + "</ol>",
-                        unsafe_allow_html=True)
+    label, tone, _note = tier_of(fl)
+    fg = TONE[tone][0]
+    y = fl.get("yield")
+    yld = (f"<div class='big'>{y['yield']:.0%}</div><div class='why'>chance a gene panel finds a variant</div>") if y else \
+        "<div class='big'>–</div><div class='why'>Not estimated without a tumour.</div>"
+    key = lead_genes(a) + [g for g in a["genes"] if g not in a["panel"]]
+    rest = [g for g in a["panel"] if g not in key]
+    genes = ("<div class='chips'>" + "".join(f"<span class='chip key'>{html.escape(g)}</span>" for g in key[:6])
+             + "".join(f"<span class='chip'>{html.escape(g)}</span>" for g in rest[:max(0, 6 - len(key))])
+             + (f"<span class='chip more'>+{len(key) + len(rest) - 6} more</span>" if len(key) + len(rest) > 6 else "")
+             + "</div>") if a["panel"] else \
+        "<div class='why'>None</div>"
+    st.markdown("<div class='verdict'>"
+                f"<div><div class='eyebrow'>Germline referral</div>{tag(label, tone, 'tier')}"
+                f"<div class='meter'><div style='width:{max(1, fl['share'] * 100):.0f}%;background:{fg}'></div></div>"
+                f"<div class='small'>{fl['share']:.0%} syndrome share</div></div>"
+                f"<div><div class='eyebrow'>Testing yield</div>{yld}</div>"
+                f"<div><div class='eyebrow'>Genes to test first</div>{genes}</div>"
+                "</div>", unsafe_allow_html=True)
 
 
 def criteria_tab(a):
@@ -605,6 +850,17 @@ def criteria_tab(a):
     def block(title, body, met=False):
         st.markdown(f"<div class='crit'><div class='sub' style='margin-top:0'>{tag('Met', 'refer') if met else ''}"
                     f"{title}</div>{body}</div>", unsafe_allow_html=True)
+
+    lead = set(g for s in (a.get("syndromes") or [])[:1] for g in s["genes"]) | set(a["genes"])
+    if a["panel"]:
+        block(f"Germline gene panel ({len(a['panel'])} genes)", "<div class='chips'>" + "".join(
+            f"<span class='chip{' key' if g in lead else ''}'>{html.escape(g)}</span>"
+            for g in sorted(a["panel"], key=lambda g: (g not in lead, g))) + "</div><div class='small'>From the leading "
+            "syndrome families and the criteria met; the leading family's genes are highlighted.</div>")
+    if a.get("after_gene"):
+        block(f"Ranking with the reported gene ({html.escape(', '.join(a['genes']))})",
+              "<ol style='margin:4px 0 0 0;padding-left:20px'>" + "".join(f"<li>{html.escape(x['name'])}</li>"
+                                                                       for x in a["after_gene"]) + "</ol>")
 
     rules = fl.get("rules") or []
     if rules:
@@ -682,9 +938,8 @@ def criteria_tab(a):
         st.caption("Family history read from the note, counted as one relative of unknown degree: "
                    + ", ".join(x["term"] for x in a["read"]["family_terms"]) + ".")
     st.caption("Validated on published case reports, not on clinic patients. Decision support only.")
-    if st.button("See the evidence and the weak spots", key="to-validation"):
-        ss.back_to = "results"
-        go("validation")
+    st.button("See the evidence and the weak spots", key="to-validation", on_click=nav, args=("validation",),
+              kwargs={"back_to": "results"})
 
 
 def syndromes_tab(a):
@@ -707,7 +962,7 @@ def gene_demo(a):
         with card("genedemo"):
             st.markdown(f"<div class='sub' style='margin-top:0'>Before and after: {html.escape(shown['gene'])}: "
                         "pathogenic variant</div>", unsafe_allow_html=True)
-            b, c = st.columns(2)
+            b = c = st
             b.markdown("<div class='small'>Findings only</div><ol style='margin:4px 0 0 0;padding-left:20px'>" + "".join(
                 f"<li>{html.escape(x['name'])}</li>" for x in shown["before"]) + "</ol>", unsafe_allow_html=True)
             c.markdown(f"<div class='small'>With {html.escape(shown['gene'])}: pathogenic</div>"
@@ -717,16 +972,15 @@ def gene_demo(a):
                               if shown["ranks"].get(x["id"]) not in (None, i)
                               else " <span class='muted'>· new</span>" if x["id"] not in shown["ranks"] else "")
                            + "</li>" for i, x in enumerate(a["after_gene"], 1)) + "</ol>", unsafe_allow_html=True)
-            st.caption("A pathogenic variant supports a diagnosis but does not confirm it on its own: check the report "
-                       "against the findings. Clear the gene result in Next steps to go back.")
+            st.caption("A variant supports a diagnosis but does not confirm it. Clear it under Next steps.")
         return
     if not gene or a["genes"]:
         return
     with card("genedemo"):
-        c1, c2 = st.columns([3, 1], vertical_alignment="center")
-        c1.markdown(f"**Try the gene result.** The paper reports a pathogenic {gene} variant in this patient. Add it to "
-                    "see how the list changes.")
-        if c2.button(f"Add {gene}: pathogenic", type="primary", width="stretch"):
+        st.markdown(f"<div class='sub' style='margin-top:0'>What if we add the gene?</div><div class='small' "
+                    f"style='margin-bottom:8px'>The paper reports a {html.escape(gene)} variant.</div>",
+                    unsafe_allow_html=True)
+        if st.button(f"Add {gene}: pathogenic", type="primary", width="stretch"):
             before = a["combined"][:5]
             ss.gene_demo = {"gene": gene, "before": [{"id": x["id"], "name": x["name"]} for x in before],
                             "ranks": {x["id"]: i for i, x in enumerate(a["combined"], 1)}}
@@ -742,8 +996,7 @@ def page_results():
     a, spec = ss.get("assessment"), ss.get("spec")
     if not a:
         st.info("No results yet.")
-        if st.button("Start"):
-            go("patient")
+        st.button("Start", on_click=nav, args=("patient",))
         return
     key = a["case"]
     actions = ss.actions.setdefault(key, {"picked": None, "rejected": []})
@@ -755,25 +1008,26 @@ def page_results():
     by_id = {t["id"]: t for t in present}
 
     src = (load_json(ROOT / ss.form["example"], {}).get("source") or {}) if ss.form.get("example") else {}
-    cite = (f" · published patient, <a href='https://pubmed.ncbi.nlm.nih.gov/{html.escape(src['pmid'])}/' target='_blank'>"
-            f"PMID {html.escape(src['pmid'])}</a> ({html.escape(src.get('dataset', ''))})") if src.get("pmid") else ""
-    if src.get("licence"):
-        cite += (f" · case text from PubMed Central open access ({html.escape(src['licence'])})"
-                 + (", syndrome names and gene symbols masked" if src.get("masked") else ""))
-    h1, h3 = st.columns([6, 1], vertical_alignment="center")
-    h1.markdown(f"<div class='pt'><h2>{html.escape(who.capitalize() or 'Patient')}</h2>"
-                f"<div class='muted' style='margin-top:2px'>Patient {html.escape(key)} · {len(present)} finding"
-                f"{'' if len(present) == 1 else 's'} present, {len(absent)} checked and absent{cite}</div></div>",
+    cite = (f" · published case <a href='https://pubmed.ncbi.nlm.nih.gov/{html.escape(src['pmid'])}/' target='_blank'>"
+            f"PMID {html.escape(src['pmid'])}</a>" + (f" ({html.escape(src['licence'])})" if src.get("licence") else "")
+            ) if src.get("pmid") else ""
+    h1, h3, h4 = st.columns([5, 1.1, 1.4], vertical_alignment="center")
+    avatar = asset_svg({"female": "patient-female.svg", "male": "patient-male.svg"}.get((sex or "").lower(), "patient.svg"), 46)
+    h1.markdown(f"<div class='pt'><span class='avatar'>{avatar}</span><div><h2>{html.escape(who.capitalize() or 'Patient')}</h2>"
+                f"<div class='muted' style='margin-top:2px'>{len(present)} finding"
+                f"{'' if len(present) == 1 else 's'}" + (f", {len(absent)} absent" if absent else "") + f"{cite}</div></div></div>",
                 unsafe_allow_html=True)
-    if h3.button("Edit findings", width="stretch"):
-        go("clinical")
+    h3.button("Edit findings", width="stretch", on_click=nav, args=("clinical",))
+    h4.button("Start a new patient", type="primary", width="stretch", on_click=nav, args=("patient",),
+              kwargs={"form": {k: (list(v) if isinstance(v, list) else dict(v) if isinstance(v, dict) else v)
+                               for k, v in FORM.items()}, "assessment": None, "spec": None, "gene_demo": None})
     shown_chips = present[:10]
     chips = "".join(f"<span class='chip'>{html.escape(t['term'])}</span>" for t in shown_chips) + \
         "".join(f"<span class='chip no'>no {html.escape(t['term'].lower())}</span>" for t in absent[:4])
     more = len(present) - len(shown_chips) + max(0, len(absent) - 4)
     if more:
         chips += f"<span class='chip more'>{more} more</span>"
-    st.markdown(f"<div class='chips' style='margin-bottom:14px'>{chips}</div>", unsafe_allow_html=True)
+    st.markdown(f"<div class='chips' style='margin-bottom:6px'>{chips}</div>", unsafe_allow_html=True)
     if ss.get("stale"):
         st.warning("The last update failed, so these results are from before it. Fix the problem and run it again.")
     if spec and spec["note"].strip() and not a["read"]["note_read"]:
@@ -781,6 +1035,7 @@ def page_results():
     if len(present) < 3:
         st.warning(f"Insufficient evidence: only {len(present)} finding{'' if len(present) == 1 else 's'} present. "
                    "The list below is a weak starting point, not a differential; add more findings.")
+    answer_line(a)
     decision_row(a)
 
     def short(name, n=48):
@@ -809,16 +1064,17 @@ def page_results():
         ratio = (f"<span class='ratio'>{d['probability'] / nxt:.1f}× as likely as the next disease</span>"
                  if first and nxt and d["probability"] >= nxt else "")
         st.markdown(ground + ratio, unsafe_allow_html=True)
-        st.markdown("<div class='sub'>Why it fits <span class='muted'>· click a finding for its evidence</span></div>",
-                    unsafe_allow_html=True)
+        st.markdown("<div class='sub'>Why it fits</div>", unsafe_allow_html=True)
         fits = [fit(x) for x in g.get("supports", [])]
         for k, x in enumerate(fits[:3]):
             freq = ("" if x["freq"] is None else
-                    f", {x['freq']}% have '{x['via']}' (broader term)" if x["via"] else
-                    f", in {x['freq']}% of patients")
-            paper = "  📄" if any(r.startswith("PMID") for ev in x["item"].get("evidence", []) for r in ev.get("refs", [])) else ""
-            with st.popover(f"{DOTS[x['strength']]}  {x['finding']}{freq}{paper}", width="stretch"):
-                st.caption(f"{x['strength'].capitalize()} evidence")
+                    f"{x['freq']}% of patients with it have {x['via'].lower()} (a broader term)" if x["via"] else
+                    f"Seen in {x['freq']}% of patients with it")
+            c1, c2 = st.columns([4, 1.4], vertical_alignment="center")
+            c1.markdown(f"<div class='fitrow'><b>{html.escape(x['finding'])}</b>{strength_tag(x['strength'])}"
+                        + (f"<span class='fq'>{html.escape(freq)}</span>" if freq else "") + "</div>", unsafe_allow_html=True)
+            with c2.popover("Evidence", width="stretch"):
+                st.caption(f"{x['strength'].capitalize()} evidence for {d['name']}")
                 evidence_links(x["item"], f"{d['id']}-fit{k}", quotes)
         if not fits:
             st.caption("No finding points to this disease on its own; it is ranked on the profile and similar patients.")
@@ -887,7 +1143,7 @@ def page_results():
             c1, c2 = st.columns(2)
             for col, d in ((c1, top), (c2, second)):
                 fits = [fit(x) for x in (d.get("grounded") or {}).get("supports", [])]
-                rows = [f"{DOTS[x['strength']]} {html.escape(x['finding'])}"
+                rows = [f"{html.escape(x['finding'])} {strength_tag(x['strength'])}"
                         + (f" <span class='muted'>({x['freq']}%)</span>" if x["freq"] is not None else "") for x in fits[:4]]
                 miss = ", ".join(html.escape(fit(x)["finding"].lower())
                                  for x in (d.get("grounded") or {}).get("expected_but_missing", [])[:2])
@@ -920,9 +1176,14 @@ def page_results():
                             + f") are linked to {html.escape(t['name'])} only by this patient's own paper. That paper is "
                             "removed before scoring, so the result cannot copy the answer from it.</div>",
                             unsafe_allow_html=True)
+
+    def other_list():
+        lst = a["combined"]
         if len(lst) > 1:
-            st.markdown("<div class='sect'>Other possibilities</div>", unsafe_allow_html=True)
+            # The first three are always shown; the rest stay folded so the page does not run long.
             for n, d in enumerate(lst[1:], 2):
+                if n == 5 and not st.toggle(f"Show {len(lst) - 4} more", key=f"more-{key}"):
+                    break
                 tag_ = ("  · your pick" if actions["picked"] == d["id"] else "  · ruled out" if d["id"] in actions["rejected"]
                         else "  · reported in the paper" if d["id"] in {t["id"] for t in a["truth"]} else "")
                 syn = "  · cancer syndrome" if d["cps"] else ""
@@ -951,21 +1212,26 @@ def page_results():
                 st.rerun()
 
     def how_tab():
-        st.markdown("- **Germline referral** has three levels. **Refer**: a testing guideline or criterion is met. "
-                    "**Consider review**: no criterion is met, but most of the ranker's probability is on cancer "
-                    "predisposition syndromes. **Low**: neither.\n"
-                    "- **The order** combines the evidence of each finding, how well all the findings match each "
-                    "disease's known features, and published patients with the disease who had similar findings.\n"
-                    f"- **The %** is the model's estimate for each disease among {a['n_diseases']:,} rare diseases, "
-                    "calibrated on held-out published patients. It ranks the diseases; it is not a clinical "
-                    "probability. Look-alike diseases share the chance, so compare the diseases with each other.\n"
-                    "- **●●● ●●○ ●○○** show how strongly a finding points to the disease (likelihood ratio of at "
-                    "least 100, 10 or 3).\n"
-                    "- **✓ statements checked**: every sentence of the explanation was checked against the evidence "
-                    "it cites. Sentences that failed are hidden and listed with the reason.\n"
-                    "- **Pick as most likely** and **Rule out** record your judgement. Entering a test or gene result "
-                    "updates the list.")
-        st.markdown("<div class='how'>How this was produced: "
+        tiers = "".join(f"<div class='lv'>{tag(l, t)}<span>{d}</span></div>" for l, t, d in [
+            ("Refer", "refer", "A testing guideline or criterion is met."),
+            ("Consider review", "consider", "No criterion, but most of the probability is on cancer syndromes."),
+            ("Low", "low", "Neither.")])
+        strength = " ".join(strength_tag(k) for k in ("very strong", "strong", "moderate"))
+        tiles = [("Germline referral", tiers),
+                 ("The order", "Combines the evidence of each finding, how well all the findings match each disease's "
+                  "known features, and published patients with the disease who had similar findings."),
+                 ("The %", f"The model's estimate among {a['n_diseases']:,} rare diseases, calibrated on held-out "
+                  "published patients. It ranks the diseases; it is not a clinical probability. Look-alike diseases "
+                  "share the chance, so compare them with each other."),
+                 ("Strength of a finding", f"<div style='margin:2px 0 6px 0'>{strength}</div>How strongly a finding "
+                  "points to the disease: a likelihood ratio of at least 100, 10 or 3."),
+                 ("Checked statements", "Every sentence of the explanation was checked against the evidence it cites. "
+                  "Sentences that failed are hidden and listed with the reason."),
+                 ("Your judgement", "Pick as most likely and Rule out record your decision. Entering a test or gene "
+                  "result updates the list.")]
+        st.markdown("<div class='weak how2'>" + "".join(f"<div><b>{t}</b>{d}</div>" for t, d in tiles) + "</div>",
+                    unsafe_allow_html=True)
+        st.markdown("<div class='small' style='margin-top:12px'>How this was produced: "
                     + ("findings read from the note by the hoofbeats rules reader and entered by hand; "
                        if a["read"]["note_read"] else "findings entered by hand; ")
                     + "tumour results read from the note; diseases ordered by the combined ranker (findings, disease "
@@ -975,128 +1241,130 @@ def page_results():
                     unsafe_allow_html=True)
 
     st.write("")
-    left, right = st.columns([2.3, 1], gap="large")
+    left, right = st.columns([2.2, 1], gap="large")
     with left:
-        gene_demo(a)
-        tabs = st.tabs(["Diagnoses", "Cancer syndromes", "Guidelines and evidence",
-                        f"Findings read ({len(present) + len(absent)})", "How it works"])
+        disease_list()
+        st.markdown("<div class='sect'>Other possibilities</div>", unsafe_allow_html=True)
+        other_list()
+        st.markdown("<div class='sect'>Details</div>", unsafe_allow_html=True)
+        tabs = st.tabs(["Why refer?", f"What was read ({len(present) + len(absent)})", "All cancer syndromes",
+                        "How it works"])
         with tabs[0]:
-            disease_list()
-        with tabs[1]:
-            syndromes_tab(a)
-        with tabs[2]:
             criteria_tab(a)
-        with tabs[3]:
+        with tabs[1]:
             findings_tab()
-        with tabs[4]:
+        with tabs[2]:
+            syndromes_tab(a)
+        with tabs[3]:
             how_tab()
     with right:
-        st.markdown("<div class='eyebrow' style='margin-top:4px'>Next steps</div>", unsafe_allow_html=True)
-        nt = a.get("next_tests") or {"separate": [], "diseases": {}}
+        st.markdown("<div class='eyebrow' style='margin-top:4px'>Actions</div>", unsafe_allow_html=True)
+        top_box = st.container()
+        nc2 = st.container()
+        with top_box:
+            gene_demo(a)
+            nt = a.get("next_tests") or {"separate": [], "diseases": {}}
 
-        def test_line(x):
-            return (f"**{x['test'][:1].upper() + x['test'][1:]}**  \n<span class='small'>Looks for "
-                    + html.escape(", ".join(t["name"] for t in x["terms"][:2]).lower())
-                    + f". If positive: {x['post_test_if_positive']:.0%}. "
-                    f"If negative: {x['post_test_if_negative']:.1%}. Effort {x['burden']} of 5.</span>")
-        picked = next((d for d in a["combined"] if d["id"] == actions["picked"]), None)
-        with card("next"):
-            if a["genes"]:
-                st.markdown(f"A pathogenic variant was reported in **{', '.join(a['genes'])}**. It supports the "
-                            "diseases of that gene, but the ranking cannot confirm a diagnosis.")
-                st.caption("Check the report (variant, zygosity, inheritance) against the findings, then record your "
-                           "decision with Pick as most likely.")
-            elif picked:
-                genes = sorted(engine().r.db.disease_genes.get(picked["id"], ()))
-                st.markdown(f"To confirm or rule out **{picked['name']}**")
-                st.markdown(f"**Germline testing of {', '.join(genes)}**" if genes else "No gene is known for this disease.")
-                for x in nt["diseases"].get(picked["id"], [])[:3]:
-                    st.markdown(test_line(x), unsafe_allow_html=True)
-                miss = [fit(x)["finding"] for x in (picked.get("grounded") or {}).get("expected_but_missing", [])[:3]]
-                if miss:
-                    st.markdown("<span class='small'>Also check for: " + html.escape(", ".join(miss).lower()) + "</span>",
-                                unsafe_allow_html=True)
-            elif nt["separate"]:
-                st.markdown("<div class='sub' style='margin-top:0'>Tests that best tell the top diseases apart</div>",
-                            unsafe_allow_html=True)
-                names = {d["id"]: d["name"] for d in a["combined"]}
-                for x in nt["separate"]:
-                    parts = ", ".join(f"{short(names[d].split(',')[0], 28)} {pct(p)}" for d, p in x["p_pos"].items() if d in names)
-                    st.markdown(f"**{x['test'][:1].upper() + x['test'][1:]}**  \n<span class='small'>Looks for "
-                                + html.escape(", ".join(t["name"] for t in x["terms"][:2]).lower())
-                                + f". Positive in: {parts}. Effort {x['burden']} of 5.</span>", unsafe_allow_html=True)
-                st.caption("Pick a disease to see the tests that confirm or rule it out.")
-            else:
-                st.markdown("<div class='sub' style='margin-top:0'>Findings that best tell the top diseases apart</div>",
-                            unsafe_allow_html=True)
-                for x in a["next_findings"][:4]:
-                    st.markdown(f"**{x['term']}**  \n<span class='small'>{x['bits']:.2f} bits of information</span>",
-                                unsafe_allow_html=True)
-                st.caption("Pick a disease to see how to confirm it.")
-        offered = {x["test"]: x for x in (nt["diseases"].get(picked["id"], []) if picked else []) + nt["separate"]
-                   if x["terms"]}
-        done = {x["test"] for x in spec.get("tests", [])}
-        offered = {k: v for k, v in offered.items() if k not in done}
-        if offered:
-            with card("testform"):
-                with st.form("test_result", clear_on_submit=True, border=False):
-                    st.markdown("<div class='sub' style='margin-top:0'>Enter a test result</div>", unsafe_allow_html=True)
-                    name = st.selectbox("Test", list(offered), index=None, placeholder="Choose a suggested test")
-                    res = st.radio("Result", ["positive", "negative"], horizontal=True, index=None)
-                    if st.form_submit_button("Update the diagnosis", type="primary", width="stretch"):
-                        if not name or not res:
-                            st.error("Choose a test and a result first; nothing was changed.")
-                        else:
-                            x = offered[name]
-                            row = {"test": name, "result": res, "terms": [t["id"] for t in x["terms"]],
-                                   "finding": x["terms"][0]["name"] if res == "positive" else
-                                   ", ".join(t["name"] for t in x["terms"])}
-                            if run(dict(spec, tests=spec.get("tests", []) + [row])):
-                                st.rerun()
-        with card("geneform"):
-            with st.form("result", clear_on_submit=True, border=False):
-                st.markdown("<div class='sub' style='margin-top:0'>Enter a gene result</div>", unsafe_allow_html=True)
-                gene = st.selectbox("Gene with a pathogenic or likely pathogenic variant", gene_names(HPO_RELEASE),
-                                    index=None, placeholder="Choose a gene")
-                if st.form_submit_button("Update the diagnosis", type="primary", width="stretch"):
-                    if not gene:
-                        st.error("Choose a gene first; nothing was changed.")
-                    elif run(dict(spec, genes=sorted(set(spec["genes"]) | {gene}))):
-                        st.rerun()
-        if spec.get("tests") or a["genes"]:
-            with card("entered"):
-                if spec.get("tests"):
-                    st.markdown("<div class='sub' style='margin-top:0'>Test results entered</div>", unsafe_allow_html=True)
-                    for x in spec["tests"]:
-                        st.markdown(f"- {x['test']}: {x['result']} <span class='small'>(recorded as "
-                                    + ("present: " if x["result"] == "positive" else "absent: ")
-                                    + html.escape(x["finding"].lower()) + ")</span>", unsafe_allow_html=True)
-                    if st.button("Clear test results", width="stretch"):
-                        if run(dict(spec, tests=[])):
-                            st.rerun()
+            def test_line(x):
+                return (f"<div class='ns'><b>{html.escape(x['test'][:1].upper() + x['test'][1:])}</b><span>Looks for "
+                        + html.escape(", ".join(t["name"] for t in x["terms"][:2]).lower())
+                        + f". If positive: {x['post_test_if_positive']:.0%}. "
+                        f"If negative: {x['post_test_if_negative']:.1%}. Effort {x['burden']} of 5.</span></div>")
+            picked = next((d for d in a["combined"] if d["id"] == actions["picked"]), None)
+            title = ("About the gene result" if a["genes"] else f"How to confirm {short(picked['name'], 28)}" if picked
+                     else "Suggested next tests")
+            with card("next"):
+                st.markdown(f"<div class='sub' style='margin-top:0'>{html.escape(title)}</div>", unsafe_allow_html=True)
                 if a["genes"]:
-                    st.markdown("<div class='sub' style='margin-top:0'>Results entered</div>", unsafe_allow_html=True)
-                    for g in a["genes"]:
-                        st.markdown(f"- {g}: pathogenic")
-                    if st.button("Clear gene results", width="stretch"):
-                        ss.gene_demo = None
-                        if run(dict(spec, genes=[])):
+                    st.markdown(f"A pathogenic variant was reported in **{', '.join(a['genes'])}**. It supports the "
+                                "diseases of that gene, but the ranking cannot confirm a diagnosis.")
+                    st.caption("Check the report (variant, zygosity, inheritance) against the findings, then record your "
+                               "decision with Pick as most likely.")
+                elif picked:
+                    genes = sorted(engine().r.db.disease_genes.get(picked["id"], ()))
+                    st.markdown(f"To confirm or rule out **{picked['name']}**")
+                    st.markdown(f"**Germline testing of {', '.join(genes)}**" if genes else "No gene is known for this disease.")
+                    for x in nt["diseases"].get(picked["id"], [])[:3]:
+                        st.markdown(test_line(x), unsafe_allow_html=True)
+                    miss = [fit(x)["finding"] for x in (picked.get("grounded") or {}).get("expected_but_missing", [])[:3]]
+                    if miss:
+                        st.markdown("<span class='small'>Also check for: " + html.escape(", ".join(miss).lower()) + "</span>",
+                                    unsafe_allow_html=True)
+                elif nt["separate"]:
+                    st.markdown("<div class='small'>These best tell the top diseases apart.</div>", unsafe_allow_html=True)
+                    names = {d["id"]: d["name"] for d in a["combined"]}
+                    for x in nt["separate"]:
+                        parts = ", ".join(f"{short(names[d].split(',')[0], 28)} {pct(p)}" for d, p in x["p_pos"].items() if d in names)
+                        st.markdown(f"<div class='ns'><b>{html.escape(x['test'][:1].upper() + x['test'][1:])}</b><span>Looks for "
+                                    + html.escape(", ".join(t["name"] for t in x["terms"][:2]).lower())
+                                    + f". Positive in: {html.escape(parts)}. Effort {x['burden']} of 5.</span></div>",
+                                    unsafe_allow_html=True)
+                    st.caption("Pick a disease to see the tests that confirm or rule it out.")
+                else:
+                    st.markdown("<div class='small'>Check for these findings; they best tell the top diseases apart.</div>",
+                                unsafe_allow_html=True)
+                    for x in a["next_findings"][:4]:
+                        st.markdown(f"<div class='ns'><b>{html.escape(x['term'])}</b></div>", unsafe_allow_html=True)
+                    st.caption("Pick a disease to see how to confirm it.")
+            offered = {x["test"]: x for x in (nt["diseases"].get(picked["id"], []) if picked else []) + nt["separate"]
+                       if x["terms"]}
+            done = {x["test"] for x in spec.get("tests", [])}
+            offered = {k: v for k, v in offered.items() if k not in done}
+            results_box = nc2.expander("Enter a test or gene result")
+            if offered:
+                with results_box:
+                    with st.form("test_result", clear_on_submit=True, border=False):
+                        st.markdown("<div class='sub' style='margin-top:0'>Test result</div>", unsafe_allow_html=True)
+                        name = st.selectbox("Test", list(offered), index=None, placeholder="Choose a suggested test")
+                        res = st.radio("Result", ["positive", "negative"], horizontal=True, index=None)
+                        if st.form_submit_button("Update the diagnosis", type="primary", width="stretch"):
+                            if not name or not res:
+                                st.error("Choose a test and a result first; nothing was changed.")
+                            else:
+                                x = offered[name]
+                                row = {"test": name, "result": res, "terms": [t["id"] for t in x["terms"]],
+                                       "finding": x["terms"][0]["name"] if res == "positive" else
+                                       ", ".join(t["name"] for t in x["terms"])}
+                                if run(dict(spec, tests=spec.get("tests", []) + [row])):
+                                    st.rerun()
+            with results_box:
+                with st.form("result", clear_on_submit=True, border=False):
+                    st.markdown("<div class='sub' style='margin-top:0'>Gene result</div>", unsafe_allow_html=True)
+                    gene = st.selectbox("Gene with a pathogenic or likely pathogenic variant", gene_names(HPO_RELEASE),
+                                        index=None, placeholder="Choose a gene")
+                    if st.form_submit_button("Update the diagnosis", type="primary", width="stretch"):
+                        if not gene:
+                            st.error("Choose a gene first; nothing was changed.")
+                        elif run(dict(spec, genes=sorted(set(spec["genes"]) | {gene}))):
                             st.rerun()
-        st.download_button("Download a summary for the chart", a["summary"] + "\n\nDecision support only, not a diagnosis. "
-                           + time.strftime("Created %Y-%m-%d %H:%M") + "\n", width="stretch",
-                           file_name=f"hoofbeats_oncology_{key}.txt", mime="text/plain")
-        if st.button("Start a new patient", width="stretch"):
-            ss.form = {k: (list(v) if isinstance(v, list) else dict(v) if isinstance(v, dict) else v) for k, v in FORM.items()}
-            ss.assessment, ss.spec, ss.gene_demo = None, None, None
-            go("patient")
-    disclaimer()
+            if spec.get("tests") or a["genes"]:
+                with nc2, card("entered"):
+                    if spec.get("tests"):
+                        st.markdown("<div class='sub' style='margin-top:0'>Test results entered</div>", unsafe_allow_html=True)
+                        for x in spec["tests"]:
+                            st.markdown(f"- {x['test']}: {x['result']} <span class='small'>(recorded as "
+                                        + ("present: " if x["result"] == "positive" else "absent: ")
+                                        + html.escape(x["finding"].lower()) + ")</span>", unsafe_allow_html=True)
+                        if st.button("Clear test results", width="stretch"):
+                            if run(dict(spec, tests=[])):
+                                st.rerun()
+                    if a["genes"]:
+                        st.markdown("<div class='sub' style='margin-top:0'>Results entered</div>", unsafe_allow_html=True)
+                        for g in a["genes"]:
+                            st.markdown(f"- {g}: pathogenic")
+                        if st.button("Clear gene results", width="stretch"):
+                            ss.gene_demo = None
+                            if run(dict(spec, genes=[])):
+                                st.rerun()
+            nc2.download_button("Download a summary for the chart", a["summary"] + "\n\nDecision support only, not a diagnosis. "
+                               + time.strftime("Created %Y-%m-%d %H:%M") + "\n", width="stretch",
+                               file_name=f"hoofbeats_oncology_{key}.txt", mime="text/plain")
 
 
 def page_evidence():
-    stepper(None)
+    stepper("evidence")
     ev, spec = ss.get("evidence"), ss.get("spec") or {}
-    if st.button("Back to the diagnosis"):
-        go("results")
+    st.button("Back to the diagnosis", on_click=nav, args=("results",))
     if not ev:
         st.info("Choose a piece of evidence on the diagnosis page.")
         return
@@ -1110,105 +1378,167 @@ def page_evidence():
     st.caption("Highlighted: the sentence the system read this finding from.")
 
 
-def md_table(head, rows):
-    return ("| " + " | ".join(head) + " |\n|" + "---|" * len(head) + "\n"
-            + "\n".join("| " + " | ".join(str(x) for x in r) + " |" for r in rows))
-
-
 def top(cell):
     return cell.split(" (")[0]
 
 
+METHOD = {"ranker": "Findings only", "combined": "Full ranking", "ranker + gene": "Findings + gene result",
+          "combined + gene": "Full ranking + gene result",
+          "combined, rank among syndromes only": "Counted among syndromes only",
+          "combined, rank among syndrome families": "Counted by syndrome family"}
+VERDICT_TONE = [("works", "ok"), ("failure", "bad")]
+
+
+def ci(cell, unit="%"):
+    """'26.1 (6.7 to 63.6)' as a value, its 95% interval and a small interval bar."""
+    m = re.match(r"\s*([\d.]+)\s*\(([\d.]+) to ([\d.]+)\)", str(cell))
+    if not m:
+        return f"<div class='ci'><b>{html.escape(str(cell))}</b></div>"
+    v, lo, hi = map(float, m.groups())
+    return (f"<div class='ci'><b>{v:.0f}{unit}</b><span>{lo:.0f}–{hi:.0f}</span></div>"
+            f"<div class='cibar'><i style='left:{lo:.1f}%;width:{hi - lo:.1f}%'></i><em style='left:{v:.1f}%'></em></div>")
+
+
+def ranking_table(rows):
+    main = [r for r in rows if not r[0].startswith("combined, ")]
+    extra = [r for r in rows if r[0].startswith("combined, ")]
+    body = "".join(f"<tr><td>{html.escape(METHOD.get(r[0], r[0]))}</td><td>{ci(r[1])}</td><td>{ci(r[2])}</td>"
+                   f"<td>{ci(r[3], '')}</td></tr>" for r in main)
+    if extra:
+        body += "<tr class='grp'><td colspan='4'>Full ranking, counting only cancer syndromes</td></tr>" + "".join(
+            f"<tr><td>{html.escape(METHOD.get(r[0], r[0]))}</td><td>{ci(r[1])}</td><td>{ci(r[2])}</td>"
+            f"<td>{ci(r[3], '')}</td></tr>" for r in extra)
+    return ("<table class='vt'><thead><tr><th>Ranking</th><th>Right disease first</th><th>In the first ten</th>"
+            f"<th>MRR</th></tr></thead><tbody>{body}</tbody></table>")
+
+
+def kpis(flag):
+    f = dict(flag)
+    sens, spec = number(f.get("sensitivity, CPS patients")), number(f.get("specificity, other tumour patients"))
+
+    def rng(k):
+        m = re.search(r"\(([\d.]+) to ([\d.]+)\)", f.get(k, ""))
+        return f"95% interval {float(m.group(1)):.0f}–{float(m.group(2)):.0f}%" if m else ""
+
+    def rng_inv(k):
+        m = re.search(r"\(([\d.]+) to ([\d.]+)\)", f.get(k, ""))
+        return f"95% interval {100 - float(m.group(2)):.0f}–{100 - float(m.group(1)):.0f}%" if m else ""
+    tiles = []
+    if sens is not None:
+        tiles.append((f"{sens:.0f}%", "of syndrome patients reach a referral level", rng("sensitivity, CPS patients")))
+    if spec is not None:
+        tiles.append((f"{100 - spec:.0f}%", "of other tumour patients are flagged too (false flags)",
+                      rng_inv("specificity, other tumour patients")))
+    if f.get("AUC"):
+        tiles.append((f["AUC"], "AUC: syndrome against other tumour patients", ""))
+    for k, size, label in [("causal gene in panel (top)", "median panel size (top)", "best-fit syndrome"),
+                           ("causal gene in panel (families)", "median panel size (families)", "syndrome family")]:
+        if number(f.get(k)) is not None:
+            tiles.append((f"{number(f[k]):.0f}%", f"have the causal gene in the {label} panel",
+                          f"median {f.get(size, '?')}" + (" · " + rng(k).replace("95% interval ", "") if rng(k) else "")))
+    return "<div class='kpis'>" + "".join(f"<div class='kpi'><b>{v}</b><span>{l}</span><small>{s}</small></div>"
+                                          for v, l, s in tiles) + "</div>"
+
+
 def page_validation():
-    stepper(None)
-    if st.button("Back"):
-        go(ss.get("back_to", "patient"))
+    stepper("validation")
+    st.button("Back", on_click=nav, args=(ss.get("back_to", "patient"),))
     st.title("How well the cancer predisposition check works")
     ev = evaluation()
     if not ev:
         st.info("Run python -m onco evaluate to create results/evaluation.json.")
         return
-    st.markdown("<p class='muted' style='max-width:820px'>All results come from published patients in Phenopacket "
-                "Store, not clinic patients. Before a published patient is scored, every fact backed only by that "
-                "patient's own paper is removed, so the system cannot recognise the paper instead of the patient. The "
-                "tuning used the syndromes on the dev side of the split; the tables below use the other side. Top-1 / "
-                "Top-10: how often the right disease is first / in the first ten; brackets are 95% intervals.</p>",
-                unsafe_allow_html=True)
-    md = (ROOT / "results/evaluation.md").read_text() if (ROOT / "results/evaluation.md").exists() else ""
-    groups = [("held cps", "Syndrome patients without a tumour yet"), ("held cps + tumour", "Syndrome patients with a tumour"),
-              ("held other + tumour", "Tumour patients with another rare disease")]
-    cols = st.columns(3)
-    for col, (k, title) in zip(cols, groups):
-        rows = ev.get(k) or []
-        n = re.search(rf"## {re.escape(k.replace('held ', 'held, '))} \((\d+) patients, (\d+) diseases\)", md)
-        with col, card(f"val-{k}"):
-            st.markdown(f"<div class='sub' style='margin-top:0'>{title}</div>" + (
-                f"<div class='small'>{n.group(1)} patients, {n.group(2)} diseases</div>" if n else ""),
-                unsafe_allow_html=True)
-            st.markdown(md_table(["", "Top-1 %", "Top-10 %", "MRR"], rows))
+    st.markdown("<p class='lede'>Tested on published patients from Phenopacket Store that were kept apart from tuning. "
+                "Each patient's own paper is removed first, so the system cannot recognise the paper instead of the "
+                "patient.</p>", unsafe_allow_html=True)
 
-    st.markdown("<div class='sect'>Referral level and germline genes</div>", unsafe_allow_html=True)
-    c1, c2 = st.columns([2, 3], gap="large")
-    flag = ev.get("held flag") or []
-    c1.markdown(md_table(["Measure", "Held-out"], flag))
-    f = dict(flag)
-    sens, spec = number(f.get("sensitivity, CPS patients")), number(f.get("specificity, other tumour patients"))
-    c2.markdown(f"The referral threshold ({ev.get('threshold', 0):.1%} of the probability on syndromes) was set for "
-                "90% sensitivity on the dev syndromes and tested once on the held-out side.\n\n"
-                + (f"- **False flags.** {100 - spec:.0f}% of tumour patients with another rare disease reach a "
-                   "referral level.\n" if spec is not None else "")
-                + (f"- **Missed syndromes.** {100 - sens:.0f}% of syndrome patients stay *Low*.\n" if sens is not None else "")
-                + "- Family history criteria and tumour results raise the level too; they were not part of this test.\n"
-                "- The level is a prompt to look closer, not a screening test.")
+    st.markdown("<div class='sect'>Referral and genes to test</div>", unsafe_allow_html=True)
+    st.markdown(kpis(ev.get("held flag") or []), unsafe_allow_html=True)
+    st.markdown(f"<div class='small' style='margin-top:6px'>Referral threshold: {ev.get('threshold', 0):.1%} of the "
+                "probability on syndromes, set for 90% sensitivity on the tuning side and tested once here. Family "
+                "history criteria and tumour results raise the level too; they were not part of this test. The level "
+                "is a prompt to look closer, not a screening test.</div>", unsafe_allow_html=True)
+
+    md = (ROOT / "results/evaluation.md").read_text() if (ROOT / "results/evaluation.md").exists() else ""
+
+    def size(k):
+        n = re.search(rf"## {re.escape(k.replace('held ', 'held, ').replace('dev ', 'dev, '))} \((\d+) patients, (\d+) diseases\)", md)
+        return (int(n.group(1)), int(n.group(2))) if n else None
+
+    groups = [("cps", "Syndrome, no tumour yet", "Patients with a cancer predisposition syndrome who have no tumour yet."),
+              ("cps + tumour", "Syndrome with a tumour", "Patients with a cancer predisposition syndrome and a tumour."),
+              ("other + tumour", "Other rare disease with a tumour",
+               "Patients with a tumour whose rare disease is not a cancer predisposition syndrome.")]
+
+    def ranking_tabs(side):
+        tabs = st.tabs([t + (f" ({size(f'{side} {k}')[0]})" if size(f"{side} {k}") else "") for k, t, _ in groups])
+        for tab, (k, _, d) in zip(tabs, groups):
+            with tab:
+                n = size(f"{side} {k}")
+                st.markdown(f"<div class='small' style='margin:0 0 8px 0'>{d}"
+                            + (f" {n[0]} patients, {n[1]} diseases." if n else "") + "</div>"
+                            + ranking_table(ev.get(f"{side} {k}") or []), unsafe_allow_html=True)
+
+    st.markdown("<div class='sect'>Finding the right disease</div>", unsafe_allow_html=True)
+    ranking_tabs("held")
+    st.markdown("<div class='small' style='margin-top:6px'>Full ranking: findings, disease profiles and similar "
+                "published patients. Bars show the 95% interval, the dot the value. MRR: mean reciprocal rank × 100."
+                "</div>", unsafe_allow_html=True)
 
     st.markdown("<div class='sect'>Where it is weak</div>", unsafe_allow_html=True)
     tum = {r[0]: r for r in ev.get("held cps + tumour") or []}
-    weak = ""
+    weak = []
     if "ranker" in tum and "combined" in tum and number(tum["combined"][1]) < number(tum["ranker"][1]):
-        weak = (f"- **Patients who already have a tumour**: the combined ranking puts the right syndrome first less "
-                f"often than the findings alone (Top-1 {top(tum['combined'][1])}% against {top(tum['ranker'][1])}%), "
-                "because similar published patients pull towards other syndromes with the same tumour.\n")
-    st.markdown(weak +
-                "- **One tumour alone rarely settles the syndrome.** Several syndromes share each tumour type; a gene "
-                "result, the family history or more findings are what tell them apart.\n"
-                "- **Family history criteria are approximations**: without a pedigree, generations and sides of the "
-                "family are not checked, and their false-flag rate has not been measured.\n"
-                "- **Syndromes known from a single paper** cannot be found once that paper is removed.\n"
-                "- **Published cases are richer and more typical than everyday notes**, and the held-out side has few "
-                "syndromes, so the intervals are wide. Results on clinic patients are not yet available.")
-
-    with st.expander("Dev side (used for tuning)"):
-        for k, title in [("dev cps", "Syndrome patients without a tumour yet"), ("dev cps + tumour", "Syndrome patients with a tumour"),
-                         ("dev other + tumour", "Tumour patients with another rare disease")]:
-            st.markdown(f"<div class='sub'>{title}</div>", unsafe_allow_html=True)
-            st.markdown(md_table(["", "Top-1 %", "Top-10 %", "MRR"], ev.get(k) or []))
-        st.markdown(md_table(["Measure", "Dev"], ev.get("dev flag") or []))
+        weak.append(("Patients who already have a tumour",
+                     f"The full ranking puts the right syndrome first less often than the findings alone (Top-1 "
+                     f"{number(top(tum['combined'][1])):.0f}% against {number(top(tum['ranker'][1])):.0f}%): similar published patients pull "
+                     "towards other syndromes with the same tumour."))
+    weak += [("One tumour rarely settles it", "Several syndromes share each tumour type. A gene result, the family "
+              "history or more findings tell them apart."),
+             ("Family history is approximate", "Without a pedigree, generations and sides of the family are not "
+              "checked, and the false-flag rate of these criteria has not been measured."),
+             ("Syndromes from a single paper", "They cannot be found once that paper is removed."),
+             ("Published cases are not clinic notes", "They are richer and more typical than everyday notes, and the "
+              "held-out side has few syndromes, so the intervals are wide. No results on clinic patients yet.")]
+    st.markdown("<div class='weak'>" + "".join(f"<div><b>{html.escape(t)}</b>{html.escape(d)}</div>" for t, d in weak)
+                + "</div>", unsafe_allow_html=True)
 
     st.markdown("<div class='sect'>Reviewed cases</div>", unsafe_allow_html=True)
     notes = {x["case"]: x for x in load_json(ROOT / "configs/demo_cases.json", {}).get("cases", [])}
     demo = load_json(ROOT / "results/demo.json", [])
     if not demo:
         st.info("The reviewed cases are not available on this server.")
-    rows = []
-    for c in demo:
-        pmid = c["papers"][0].split(":")[-1] if c.get("papers") else ""
-        rk = c.get("ranks") or {}
-        x = notes.get(c["case"], {})
-        rows.append((f"[PMID {pmid}](https://pubmed.ncbi.nlm.nih.gov/{pmid}/)" if pmid else c["case"],
-                     ", ".join(t["name"] for t in c["truth"]), ", ".join(c.get("genes") or []),
-                     *(str(rk.get(k) or "–") for k in ("ranker", "combined", "combined + gene", "among syndrome families")),
-                     x.get("verdict", c.get("verdict", ""))))
-    if rows:
-        st.markdown(md_table(["Case", "Syndrome", "Gene", "Ranker", "Combined", "Combined + gene", "Among families", "Verdict"], rows))
-        st.caption("Rank of the right syndrome among the rare diseases, from the curated findings of each published "
-                   "patient with its own papers removed.")
-        for c in demo:
-            x = notes.get(c["case"])
-            if x:
-                st.markdown(f"<div class='notes'><b>{html.escape(', '.join(t['name'] for t in c['truth']))}</b> "
-                            f"({html.escape(x['verdict'].lower())}): {html.escape(x['note'])}</div>", unsafe_allow_html=True)
-    disclaimer()
+    else:
+        st.markdown("<div class='small' style='margin:-2px 0 10px 0'>Six held-out published patients. Rank of the "
+                    "right syndrome among the rare diseases, from the curated findings with the patient's own papers "
+                    "removed.</div>", unsafe_allow_html=True)
+    for r in range(0, len(demo), 3):
+        cols = st.columns(3)
+        for col, c in zip(cols, demo[r:r + 3]):
+            pmid = c["papers"][0].split(":")[-1] if c.get("papers") else ""
+            rk = c.get("ranks") or {}
+            x = notes.get(c["case"], {})
+            verdict = x.get("verdict", c.get("verdict", ""))
+            tone = next((t for w, t in VERDICT_TONE if verdict.lower().startswith(w)), "mid")
+            name = ", ".join(t["name"] for t in c["truth"])
+            ranks = "".join(f"<div><span>{l}</span><b>{'#' + str(rk[k]) if rk.get(k) else '–'}</b></div>"
+                            for k, l in [("ranker", "Findings"), ("combined", "Full"), ("combined + gene", "Full + gene"),
+                                         ("among syndrome families", "Family")])
+            with col, card(f"case-{c['case']}"):
+                st.markdown(f"<div class='case'><span class='vd {tone}'>{html.escape(verdict)}</span>"
+                            f"<b title='{html.escape(name)}'>{html.escape(name.replace('/', ' / '))}</b>"
+                            f"<div class='small'>{html.escape(', '.join(c.get('genes') or []))}"
+                            + (f" · <a href='https://pubmed.ncbi.nlm.nih.gov/{pmid}/' target='_blank'>PMID {pmid}</a>" if pmid else "")
+                            + f"</div><div class='ranks'>{ranks}</div></div>", unsafe_allow_html=True)
+                if x.get("note"):
+                    with st.popover("Read the review", width="stretch"):
+                        st.markdown(f"**{name}** · {verdict}\n\n{x['note']}")
+
+    with st.expander("Tuning side (used to set the system up)"):
+        ranking_tabs("dev")
+        st.markdown(kpis(ev.get("dev flag") or []), unsafe_allow_html=True)
 
 
+warm_up()
 {"patient": page_patient, "clinical": page_clinical, "results": page_results,
  "evidence": page_evidence, "validation": page_validation}.get(ss.page, page_patient)()
