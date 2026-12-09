@@ -310,7 +310,14 @@ def check_sentence(s, pack, r, case, disease_names=(), section=None, ex=frozense
         return {"ok": False, "reason": "V3: claims a broader HPO term no cited item gives"}
     for it in items:
         names = names_of(r, it.hpo_id)
-        if names and not any(n in body for n in names):
+        # a name inside a longer finding name the sentence also cites ('rhabdoid tumor' inside 'atypical
+        # teratoid/rhabdoid tumor') or inside the disease's name does not name this item's finding
+        longer = {n for o in items if o.hpo_id != it.hpo_id for n in names_of(r, o.hpo_id)
+                  if any(m in n and m != n for m in names)}
+        named = body
+        for n in sorted(longer | {x.lower() for x in disease_names}, key=len, reverse=True):
+            named = named.replace(n, " ")
+        if names and not any(n in named for n in names):
             return {"ok": False, "reason": f"V3: does not name the finding of {it.id}"}
         if it.via and "%" in body:
             # the broader term must be named apart from the finding's own name ('growth retardation' inside
