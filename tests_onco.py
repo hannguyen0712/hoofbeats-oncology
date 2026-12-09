@@ -365,6 +365,19 @@ class TestNotesReport(unittest.TestCase):
         self.assertFalse(m.parse("no json here")["parsed"])
 
 
+class TestByDisease(unittest.TestCase):
+    def test_ranker_against_combined(self):
+        from types import SimpleNamespace as NS
+        import pandas as pd
+        from onco.evaluate import by_disease
+        e = NS(r=NS(db=NS(names={"A": "Disease A", "B": "Disease B", "X": "Lookalike"})), cps=NS(diseases={"A", "B"}))
+        x = pd.DataFrame({"truth": ["A"] * 3 + ["B"], "ranker": [1, 1, 1, 2], "combined": [2, 2, 2, 1],
+                          "combined first": ["X"] * 3 + ["B"], "findings": ["t1|t2"] * 3 + ["t3"]})
+        rows, summary = by_disease(x, e)
+        self.assertEqual(rows[0], ["Disease A", 3, 1, "100", "0", "Lookalike (not a CPS)"])
+        self.assertEqual(summary, {"each disease once": [50.0, 50.0], "without Disease A (3 patients)": [0.0, 100.0]})
+
+
 class TestNumbers(unittest.TestCase):
     def test_numbers_from_results(self):
         import json

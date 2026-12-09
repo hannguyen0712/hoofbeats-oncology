@@ -22,6 +22,7 @@ BETA, LAMBDA, GENE_LR = 48.0, 48.0, 1e10
 WEIGHTS = {"tumour_age": 4.0, "pedigree": 8.0}             # tuned on the dev case-report notes (onco notes --tune)
 CALIB, DIFFERENTIAL = (5.18, 0.667), 20
 USE_MARKERS = False
+PROFILE_SHRINK = 0.0     # k > 0 scales the profile score by n / (n + k), n = the disease's annotations; off (see scripts/profile_shrink.py)
 TIER2_SHARE = 0.85      # no criterion met: share on syndromes for "consider review"; best sensitivity at >= 85% dev specificity
 
 
@@ -70,14 +71,18 @@ class Engine:
         for x in (self.r, self.rc):
             x.use_family, x.use_markers = True, USE_MARKERS
         self.weights = dict(WEIGHTS)
+        self.profile_shrink = PROFILE_SHRINK
+        self.profile_size = np.array([len(dbc.annos.get(d, [])) for d in self.rc.diseases], float)
         self.risk_genes = pr.syndrome_genes(self.rc)
         log(f"[kb] HPO {self.ont.version}, annotations {db.version}: {len(db.names)} diseases, "
             f"{len(self.cps.diseases)} cancer predisposition syndromes, {len(self.cases)} published patients")
 
     def combined(self, c: Case, exclude=frozenset(), genes=True, evidence=True) -> np.ndarray:
         bare = replace(c, genes=[])
-        s = (self.rc.score(bare, exclude).log_scores + BETA * self.profiles.scores(bare, exclude)
-             + LAMBDA * self.library.disease_scores(bare))
+        prof = self.profiles.scores(bare, exclude)
+        if self.profile_shrink:
+            prof = prof * self.profile_size / (self.profile_size + self.profile_shrink)
+        s = self.rc.score(bare, exclude).log_scores + BETA * prof + LAMBDA * self.library.disease_scores(bare)
         if evidence:
             s = s + sum(self.weights[k] * v for k, v in self.evidence(c).items() if self.weights.get(k))
         return s + math.log(GENE_LR) * self.rc.gene_vector(c.genes) if genes else s

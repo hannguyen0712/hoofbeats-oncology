@@ -68,6 +68,7 @@ def run(e: Engine, out="results", split_file="configs/split.json"):
         order = R.pop("order")
         f = e.referral(c, c.leak)
         rows.append({"split": split, "group": kind, "case": c.case_id, "truth": c.truth[0], "tier": f["tier"], "refer": f["refer"],
+                     "combined first": order[0], "findings": "|".join(sorted(e.r.terms(c))),
                      "evaluable": any(e.r.db.annotations(c.truth[0], c.leak)), **R,
                      **{f"panel {n}": bool(set(e.cps.panel(order, families=f)) & set(c.genes))
                         for n, f in (("top", False), ("families", True))},
@@ -90,8 +91,29 @@ def flag_threshold(dev):
     return float(pos[int(math.floor(0.1 * len(pos)))])
 
 
+def by_disease(x, e: Engine) -> tuple[list[list], dict]:
+    # where the ranker and the combined ranking disagree at Top-1, one row per disease, and the group's Top-1 with each
+    # disease counted once and without its largest disease
+    top1 = lambda v: float(np.mean([1.0 if r == r and r is not None and r <= 1 else 0.0 for r in v]))
+    rows = []
+    for d, g in x.groupby("truth"):
+        r, c = top1(g.ranker), top1(g.combined)
+        if r != c:
+            first = g["combined first"].mode().iloc[0]
+            rows.append([e.r.db.names.get(d, d), len(g), g.findings.nunique(), f"{100 * r:.0f}", f"{100 * c:.0f}",
+                         f"{e.r.db.names.get(first, first)}" + (" (CPS)" if first in e.cps.diseases else " (not a CPS)")])
+    big = x.truth.value_counts().index[0]
+    rest = x[x.truth != big]
+    per = x.groupby("truth")
+    summary = {"each disease once": [100 * per.ranker.apply(top1).mean(), 100 * per.combined.apply(top1).mean()],
+               f"without {e.r.db.names.get(big, big)} ({(x.truth == big).sum()} patients)": [100 * top1(rest.ranker),
+                                                                                         100 * top1(rest.combined)]}
+    return sorted(rows, key=lambda r: -r[1]), summary
+
+
 def report(df, e: Engine, out):
     t = flag_threshold(df[df.split == "dev"])
+    fams = len(e.cps.grouped(sorted(e.cps.diseases)))
     hit = lambda x, k: np.array([1.0 if v == v and v is not None and v <= k else 0.0 for v in x])
     rr = lambda x: np.array([1.0 / v if v == v and v else 0.0 for v in x])
     parts = [f"# Oncology evaluation ({time.strftime('%Y-%m-%d')})",
@@ -101,8 +123,11 @@ def report(df, e: Engine, out):
              "tumour result, tumour testing guideline, whole-patient); tier 2, no criterion but 85% or more of the "
              "probability on syndromes. Patients come with findings only (no notes, relatives or tumour results). "
              f"The earlier share flag (threshold for 90% dev sensitivity: {t:.3f}; shipped: {FLAG}) is superseded by the "
-             "tiers and kept only for comparison. Intervals: 95% bootstrap over diseases."]
-    js = {"threshold": t}
+             "tiers and kept only for comparison. Intervals: 95% bootstrap over diseases. "
+             f"Ranks among syndromes count only the {len(e.cps.diseases)} CPS, and ranks among syndrome families only "
+             f"their {fams} families, not all {len(e.r.diseases)} diseases: a random order of the families would put the "
+             f"right one in the top 10 for {100 * 10 / fams:.1f}% of patients."]
+    js = {"threshold": t, "ranking": {"syndromes": len(e.cps.diseases), "families": fams, "random family Top-10": 100 * 10 / fams}}
     for split in ("dev", "held"):
         s = df[df.split == split]
         for grp in sorted(s.group.unique()):
@@ -118,6 +143,13 @@ def report(df, e: Engine, out):
             js[f"{split} {grp}"] = rows
             parts.append(f"## {split}, {grp} ({len(x)} patients, {x.truth.nunique()} diseases)\n\n"
                          + table(["method", "Top-1", "Top-10", "MRR"], rows))
+            if grp.startswith("cps") and "combined first" in x:
+                diff, summary = by_disease(x, e)
+                js[f"{split} {grp} by disease"] = {"diseases": diff, "summary": summary}
+                parts.append(f"Ranker against combined at Top-1, diseases where they differ:\n\n"
+                             + table(["disease", "patients", "distinct finding sets", "ranker Top-1 %", "combined Top-1 %",
+                                      "combined ranks first (most often)"], diff) + "\n\n"
+                             + table(["Top-1 %", "ranker", "combined"], [[k, f"{a:.1f}", f"{b:.1f}"] for k, (a, b) in summary.items()]))
         cp, ot = s[s.group.str.startswith("cps")], s[s.group == "other + tumour"]
         auc = float(((cp.share.values[:, None] > ot.share.values[None]).mean()
                      + 0.5 * (cp.share.values[:, None] == ot.share.values[None]).mean()))

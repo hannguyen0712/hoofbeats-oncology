@@ -307,8 +307,32 @@ CPS and who have no tumour (they have no ages either, so the childhood checklist
 
 Three findings shape how to read this:
 
-- **The combined ranking loses to the plain ranker at Top-1 for CPS patients who present with a tumour.** This
-  reverses the all-disease result, so the report shows both lists.
+- **The combined ranking loses to the plain ranker at Top-1 for held-out CPS patients who present with a tumour,
+  and one disease explains it.** The ten metachondromatosis patients carry the same two findings (multiple
+  enchondromatosis, multiple exostoses). The ranker puts metachondromatosis first; the combined ranking puts
+  "Exostoses, multiple, type III" first, a disease annotated with the single term "multiple exostoses", whose
+  profile similarity is high whenever that term matches. It is not a CPS, so ranking among syndromes or syndrome
+  families skips it, which is why those rows do not show the drop. Without that disease the two are close, and on
+  dev the combined ranking is ahead:
+
+<!-- numbers:ranking-drop -->
+| held-out CPS, tumour reported: Top-1 % | ranker | combined |
+|---|---|---|
+| all patients | 52.4 | 26.2 |
+| each disease counted once | 50.9 | 38.9 |
+| without Metachondromatosis (10 patients) | 37.5 | 34.4 |
+| dev, all patients | 14.6 | 39.6 |
+<!-- /numbers -->
+
+  `results/evaluation.md` lists, for each group, the diseases where the two rankings differ and what the combined
+  ranking puts first. Scaling a disease's profile score by n / (n + k) for n annotations fixes this case, but on
+  dev it changes little (`python scripts/profile_shrink.py`, `results/profile_shrink.md`: k = 1 moves dev note
+  family Top-3 from 70.5 to 72.1 and the Phenopacket dev groups by one patient). It was chosen after the held-out
+  result was seen, so it is not switched on (`PROFILE_SHRINK = 0` in `onco/engine.py`); a fresh set would have to
+  test it. The report shows both lists.
+- **Ranks among syndromes count only the 304 CPS, and syndrome-family ranks only their 218 families** (190 of them a
+  single entry), not all 8,465 diseases. A random order of the families would put the right one in the top 10 for
+  4.6% of patients; the full-ranking rows are the comparison with other tools.
 - **Ranking by syndrome family counts any entry of the family as a hit.** Families here come from the disease
   name, so they are broad: all Fanconi anemia groups are one family, which explains most of the jump for CPS
   patients without a tumour. Three TP53 entries (pediatric adrenocortical carcinoma, choroid plexus papilloma,

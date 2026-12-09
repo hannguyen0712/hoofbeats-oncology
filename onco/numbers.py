@@ -80,6 +80,21 @@ def phenopacket(N: Numbers, res: Path):
                      "combined, rank among syndrome families": "AmongFamilies"}[r[0]]
                 N.add(f"pp{S}{g}{m}TopOne", r[1].split(" (")[0], f"Phenopacket Store {split}, {grp}: {r[0]}, Top-1 %", src)
                 N.add(f"pp{S}{g}{m}TopTen", r[2].split(" (")[0], f"Phenopacket Store {split}, {grp}: {r[0]}, Top-10 %", src)
+    rk = js.get("ranking")
+    if rk:
+        N.add("ppSyndromes", str(rk["syndromes"]), "cancer predisposition syndromes (CPS)", src)
+        N.add("ppFamilies", str(rk["families"]), "syndrome families", src)
+        N.add("ppRandomFamilyTopTen", _f(rk["random family Top-10"]), "family Top-10 % of a random order of the families", src)
+    for split in ("dev", "held"):
+        b = js.get(f"{split} cps + tumour by disease")
+        if b:
+            S = split.capitalize()
+            (once_r, once_c), (wo_r, wo_c) = list(b["summary"].values())
+            N.add(f"pp{S}CpsTumourOnceRanker", _f(once_r), f"Phenopacket {split}, CPS + tumour: ranker Top-1 %, each disease once", src)
+            N.add(f"pp{S}CpsTumourOnceCombined", _f(once_c), f"the same, combined", src)
+            N.add(f"pp{S}CpsTumourLargestName", list(b["summary"])[1], f"Phenopacket {split}, CPS + tumour: largest disease", src)
+            N.add(f"pp{S}CpsTumourWithoutLargestRanker", _f(wo_r), f"ranker Top-1 % without the largest disease", src)
+            N.add(f"pp{S}CpsTumourWithoutLargestCombined", _f(wo_c), f"combined Top-1 % without the largest disease", src)
     c = js.get("control")
     if c:
         N.add("ppControlN", str(c["patients"]), "published patients without cancer (control)", src)
@@ -225,6 +240,12 @@ def tables(N: Numbers) -> dict[str, str]:
         ["published patients without cancer referred (control)", f"{g('ppControlPct')}% ({g('ppControlReferred')} of {g('ppControlN')})"],
         ["causal gene among suggested genes, top 10 only", f"{g('ppHeldPanelTop')}%"],
         ["causal gene among suggested genes, with syndrome families", f"{g('ppHeldPanelFamilies')}% (dev {g('ppDevPanelFamilies')}%)"]])
+    if "ppHeldCpsTumourOnceRanker" in N.rows:
+        out["ranking-drop"] = table(["held-out CPS, tumour reported: Top-1 %", "ranker", "combined"], [
+            ["all patients", g("ppHeldCpsTumourRankerTopOne"), g("ppHeldCpsTumourCombinedTopOne")],
+            ["each disease counted once", g("ppHeldCpsTumourOnceRanker"), g("ppHeldCpsTumourOnceCombined")],
+            [g("ppHeldCpsTumourLargestName"), g("ppHeldCpsTumourWithoutLargestRanker"), g("ppHeldCpsTumourWithoutLargestCombined")],
+            ["dev, all patients", g("ppDevCpsTumourRankerTopOne"), g("ppDevCpsTumourCombinedTopOne")]])
     tp = [(n, re.sub(r"[^A-Za-z]", "", n.title())) for n, _ in SUBSETS]
     out["tp53"] = table(["carriers", "n", "Top-1 %", "Top-3 %", "Top-10 %", "referred %", "Chompret met %"], [
         [n, g(f"tp{k}N")] + [f"{g(f'tp{k}WithoutTop{t}')} → {g(f'tp{k}WithTop{t}')}" for t in ("One", "Three", "Ten")]
