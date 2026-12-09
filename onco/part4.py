@@ -202,6 +202,17 @@ def negated(body, name):
     return re.search(NEGATION.pattern + r"(?:\W+\w+){0,3}?\W+" + re.escape(name), body, re.I) is not None
 
 
+HEDGE = re.compile(r"\b(may|might|could|possibly|probably|likely)\s+(have|has|had|be|show|shows)\b", re.I)
+
+
+def asserts_absent(body, name):
+    # a plain statement that the patient does not have the finding ('X is absent', 'the patient does not have X');
+    # 'the record does not mention X' is not one
+    n = re.escape(name)
+    return bool(re.search(n + r"\W+(?:is|was|are|were)\s+(?:absent|not present|negative)", body, re.I)
+                or re.search(r"\bpatient\s+(?:does not have|did not have|lacks|has no)\W+(?:\w+\W+){0,2}?" + n, body, re.I))
+
+
 def says_absent(body, name):
     n = re.escape(name)
     return bool(re.search(NEGATION.pattern + r"(?:\W+\w+){0,4}?\W+" + n, body, re.I)
@@ -304,13 +315,22 @@ def check_sentence(s, pack, r, case, disease_names=(), section=None, ex=frozense
                 return {"ok": False, "reason": f"V2: {it.id} is present but the sentence says it is not"}
         elif it.role == "missing" and not NOT_RECORDED.search(body):
             return {"ok": False, "reason": f"V2: {it.id} is not recorded, but the sentence does not say so"}
+        elif it.role == "missing" and any(asserts_absent(body, n) for n in names):
+            return {"ok": False, "reason": f"V2: {it.id} is only not recorded, but the sentence says it is absent"}
     # V3: names the finding of each cited item, and the broader term a cited frequency belongs to; no broader term
     # that no cited item gives ('Dyspnea, a broader HPO term that 'Dyspnea' falls under')
     if BROADER.search(body) and not any(i.via for i in items):
         return {"ok": False, "reason": "V3: claims a broader HPO term no cited item gives"}
     for it in items:
         names = names_of(r, it.hpo_id)
-        if names and not any(n in body for n in names):
+        # a name inside a longer finding name the sentence also cites ('rhabdoid tumor' inside 'atypical
+        # teratoid/rhabdoid tumor') or inside the disease's name does not name this item's finding
+        longer = {n for o in items if o.hpo_id != it.hpo_id for n in names_of(r, o.hpo_id)
+                  if any(m in n and m != n for m in names)}
+        named = body
+        for n in sorted(longer | {x.lower() for x in disease_names}, key=len, reverse=True):
+            named = named.replace(n, " ")
+        if names and not any(n in named for n in names):
             return {"ok": False, "reason": f"V3: does not name the finding of {it.id}"}
         if it.via and "%" in body:
             # the broader term must be named apart from the finding's own name ('growth retardation' inside
@@ -334,10 +354,13 @@ def check_sentence(s, pack, r, case, disease_names=(), section=None, ex=frozense
     for num in NUMBER.findall(rest):
         if num not in allowed:
             return {"ok": False, "reason": f"V4: {num} is not in the cited evidence"}
-    # V6: no certainty, causal or risk wording; no other disease
-    m = CERTAINTY.search(body)
+    # V6: no certainty, causal or risk wording, no guess about the patient; no other disease; a link between a finding
+    # and the disease needs a knowledge item ('X, which is a feature of D [P3]' cites only the patient)
+    m = CERTAINTY.search(body) or HEDGE.search(body)
     if m:
         return {"ok": False, "reason": f"V6: claims more than the evidence ('{m.group(0)}')"}
+    if not any(i.kind == "knowledge" for i in items) and any(n.lower() in body for n in disease_names):
+        return {"ok": False, "reason": "V6: links a finding to the disease without citing knowledge evidence"}
     others = other_diseases(body, r, disease_names)
     if others:
         return {"ok": False, "reason": f"V6: names another disease ({sorted(others)[0]})"}

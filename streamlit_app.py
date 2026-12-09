@@ -365,9 +365,8 @@ def fill_form(c, example=""):
     ss.form.update(form_from_case(c, example))
 
 
-@st.cache_data(show_spinner="Reading the findings and ranking the diseases...", max_entries=64)
-def analyse(spec_json: str) -> dict:
-    spec, e = json.loads(spec_json), engine()
+def build_case(spec: dict):
+    e = engine()
     present, absent, family, quotes, read = list(spec["present"]), list(spec["absent"]), list(spec["family_terms"]), {}, False
     if spec["note"].strip() and note_reader():
         from onco.reader import case_from_text
@@ -393,6 +392,64 @@ def analyse(spec_json: str) -> dict:
     if fam:
         c.meta["relatives"] = c.meta["relatives"] + [{"relative": "", "degree": None, "sibling": False, "terms": fam, "age": None}]
         c.meta["family_findings"] = [e.ont.name(t) for t in fam]
+    return c, quotes, read, named, fam, drop
+
+
+@st.cache_resource(max_entries=16, show_spinner=False)
+def case_for(spec_json: str):
+    return build_case(json.loads(spec_json))[0]
+
+
+def check_one(spec_json: str, d: str, section: str, sentence: str, other: str | None = None) -> dict:
+    """Run the evidence checks on one sentence for disease d of this patient (the 'try to break it' panel)."""
+    from dataclasses import replace
+    from onco import part4
+    from onco.try_checker import mistakes
+    e, c = engine(), case_for(spec_json)
+    r, bare = e.r, replace(c, genes=[])
+    pack = part4.build_pack(r, bare, d, c.leak)
+    name = r.db.names[d]
+    kept, removed = part4.check_trace({section: [sentence]}, pack, r, bare, [name], c.leak,
+                                      sorted(r.db.disease_genes.get(d, ())))
+    k = [v for vs in kept.values() for v in vs]
+    return {"ok": bool(k), "reason": removed[0]["reason"] if removed else "", "grade": k[0]["grade"] if k else "",
+            "shown": k[0]["text"] if k else "", "repaired": k[0].get("repaired", []) if k else [],
+            "mistakes": mistakes(sentence, pack, name, other)}
+
+
+@st.cache_data(show_spinner=False)
+def model_traces() -> dict:
+    """Model-written explanations of the examples' top diseases (scripts/llm_examples_onco.py), by (example, disease)."""
+    out = {}
+    for f in sorted((ROOT / "results/llm_onco").glob("examples_*.jsonl")):
+        if f.name == "examples_prompts.jsonl":
+            continue
+        for line in f.read_text().splitlines():
+            if line.strip():
+                x = json.loads(line)
+                if any(x["trace"].values()):
+                    out.setdefault((x["example"], x["disease"]), []).append(x)
+    return out
+
+
+@st.cache_data(show_spinner="Checking the model's sentences...", max_entries=64)
+def model_checked(spec_json: str, d: str, trace_json: str, pack_json: str) -> dict:
+    """The current Part 4 checks on a model's explanation, against this patient's evidence as it is now."""
+    from dataclasses import replace
+    from onco import part4
+    e, c = engine(), case_for(spec_json)
+    r, bare = e.r, replace(c, genes=[])
+    pack = part4.build_pack(r, bare, d, c.leak)
+    kept, removed = part4.check_trace(json.loads(trace_json), pack, r, bare, [r.db.names[d]], c.leak,
+                                      sorted(r.db.disease_genes.get(d, ())))
+    return {"kept": kept, "removed": removed,
+            "same_evidence": {k: v.text for k, v in pack.items()} == json.loads(pack_json)}
+
+
+@st.cache_data(show_spinner="Reading the findings and ranking the diseases...", max_entries=64)
+def analyse(spec_json: str) -> dict:
+    spec, e = json.loads(spec_json), engine()
+    c, quotes, read, named, fam, drop = build_case(spec)
     a = e.assess(c)
     a["tests_entered"] = spec.get("tests", [])
     a["read"] = {"note_read": read, "reader": note_reader(), "quotes": quotes, "dropped": sorted(drop), "named": named,
@@ -1137,6 +1194,69 @@ def page_results():
                             unsafe_allow_html=True)
                 for x in d["removed"]:
                     st.caption(f"{x['text']}  ({x['reason']})")
+        model_view(d)
+        if first:
+            try_checker(d, g)
+
+    def model_view(d):
+        from onco.try_checker import readable
+        rows = model_traces().get((ss.form.get("example"), d["id"])) if ss.get("spec") else None
+        if not rows:
+            return
+        with st.expander("Written by a language model, then checked"):
+            names = [x["model"] for x in rows]
+            m = (st.radio("Model", names, horizontal=True, key=f"mv-m-{d['id']}",
+                          format_func=lambda n: n.split("/")[-1]) if len(rows) > 1 else names[0])
+            x = rows[names.index(m)]
+            res = model_checked(json.dumps(ss.spec, sort_keys=True), d["id"], json.dumps(x["trace"], sort_keys=True),
+                                json.dumps(x["pack"], sort_keys=True))
+            n_k = sum(len(v) for v in res["kept"].values())
+            n_r = len(res["removed"])
+            st.caption(f"{m.split('/')[-1]} wrote these sentences from the same numbered evidence. The checks kept "
+                       f"{n_k} and removed {n_r}; only the kept ones would be shown to a clinician."
+                       + ("" if res["same_evidence"] else " The findings have changed since it wrote them, so they "
+                          "were checked against the current evidence."))
+            for sec, (title, tone) in SECTIONS.items():
+                if not res["kept"].get(sec):
+                    continue
+                st.markdown(f"<div class='sub'>{tag(title, tone)}</div>", unsafe_allow_html=True)
+                for y in res["kept"][sec]:
+                    fix = (f"<br><span class='muted'>Repaired: {html.escape('; '.join(y['repaired']))}</span>"
+                           if y.get("repaired") else "")
+                    st.markdown(f"✓ {html.escape(y['text'])}{fix}", unsafe_allow_html=True)
+            if res["removed"]:
+                st.markdown("<div class='sub'>Removed by the checks</div>", unsafe_allow_html=True)
+                for y in res["removed"]:
+                    st.markdown(f"<span style='color:#9B1C1C'>✗ <s>{html.escape(y['text'])}</s></span><br>"
+                                f"<span class='muted'>{html.escape(readable(y['reason']))}</span>",
+                                unsafe_allow_html=True)
+
+    def try_checker(d, g):
+        from onco.try_checker import readable
+        sents = [(sec, x["text"]) for sec in SECTIONS for x in g.get(sec, [])]
+        if not sents or not ss.get("spec"):
+            return
+        spec_json = json.dumps(ss.spec, sort_keys=True)
+        other = next((x["name"] for x in a["combined"] if x["id"] != d["id"] and x.get("cps")), None)
+        with st.expander("Try to break the explanation"):
+            st.caption("Every sentence above passed the evidence checks. Pick one, plant a mistake (or edit it yourself) "
+                       "and see whether the checks catch it. Numbers in brackets are the evidence items it cites.")
+            i = st.selectbox("Sentence", range(len(sents)), format_func=lambda j: sents[j][1],
+                             key=f"tc-s-{d['id']}")
+            sec, base = sents[i]
+            plan = check_one(spec_json, d["id"], sec, base, other)["mistakes"]
+            kind = st.radio("Plant a mistake", ["No change", *plan], horizontal=True, key=f"tc-k-{d['id']}-{i}")
+            text = st.text_area("Sentence to check", value=plan.get(kind, base), height=90,
+                                key=f"tc-t-{d['id']}-{i}-{kind}")
+            if st.button("Check this sentence", key=f"tc-b-{d['id']}", type="primary"):
+                res = check_one(spec_json, d["id"], sec, text, other)
+                if res["ok"]:
+                    msg = f"Kept ({res['grade']})."
+                    if res["repaired"]:
+                        msg += " Shown after a harmless repair: " + "; ".join(res["repaired"]) + "."
+                    st.success(msg)
+                else:
+                    st.error(f"Removed. {readable(res['reason'])}.")
 
     def compare(top, second):
         with st.expander(f"Compare with #2, {short(second['name'], 40)}"):

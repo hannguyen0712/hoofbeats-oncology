@@ -15,4 +15,4 @@ export PATH="/home/abhure1/.conda/envs/onco/bin:$PATH"
 python -c 'import numpy, vllm; print("env ok")'
 export HF_HOME=/scratch/$USER/hf_cache
 nvidia-smi --query-gpu=name,memory.total --format=csv
-bash scripts/sol_llm_onco.sh --set fresh --top 2
+bash scripts/sol_llm_onco.sh ${ARGS:---set fresh --top 2}
