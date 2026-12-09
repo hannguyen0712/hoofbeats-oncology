@@ -1,4 +1,504 @@
 {
+ "ppDevTierOneSens": {
+  "value": "16.2",
+  "what": "Phenopacket Store dev: referral, tier 1 (a criterion), sensitivity, CPS patients",
+  "source": "results/evaluation.json"
+ },
+ "ppDevTierOneSensCI": {
+  "value": "0.0 to 38.3",
+  "what": "95% interval of the above",
+  "source": "results/evaluation.json"
+ },
+ "ppDevTierOneSpec": {
+  "value": "100.0",
+  "what": "Phenopacket Store dev: referral, tier 1 (a criterion), specificity, other tumour patients",
+  "source": "results/evaluation.json"
+ },
+ "ppDevTierOneSpecCI": {
+  "value": "100.0 to 100.0",
+  "what": "95% interval of the above",
+  "source": "results/evaluation.json"
+ },
+ "ppDevTierBothSens": {
+  "value": "27.9",
+  "what": "Phenopacket Store dev: referral, tiers 1 and 2, sensitivity, CPS patients",
+  "source": "results/evaluation.json"
+ },
+ "ppDevTierBothSensCI": {
+  "value": "12.1 to 50.0",
+  "what": "95% interval of the above",
+  "source": "results/evaluation.json"
+ },
+ "ppDevTierBothSpec": {
+  "value": "100.0",
+  "what": "Phenopacket Store dev: referral, tiers 1 and 2, specificity, other tumour patients",
+  "source": "results/evaluation.json"
+ },
+ "ppDevTierBothSpecCI": {
+  "value": "100.0 to 100.0",
+  "what": "95% interval of the above",
+  "source": "results/evaluation.json"
+ },
+ "ppDevPanelTop": {
+  "value": "68.5",
+  "what": "Phenopacket Store dev: causal gene in the suggested genes (top)",
+  "source": "results/evaluation.json"
+ },
+ "ppDevPanelFamilies": {
+  "value": "93.7",
+  "what": "Phenopacket Store dev: causal gene in the suggested genes (families)",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsRankerTopOne": {
+  "value": "11.1",
+  "what": "Phenopacket Store dev, cps: ranker, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsRankerTopTen": {
+  "value": "38.1",
+  "what": "Phenopacket Store dev, cps: ranker, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsCombinedTopOne": {
+  "value": "39.7",
+  "what": "Phenopacket Store dev, cps: combined, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsCombinedTopTen": {
+  "value": "66.7",
+  "what": "Phenopacket Store dev, cps: combined, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsRankerGeneTopOne": {
+  "value": "44.4",
+  "what": "Phenopacket Store dev, cps: ranker + gene, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsRankerGeneTopTen": {
+  "value": "63.5",
+  "what": "Phenopacket Store dev, cps: ranker + gene, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsCombinedGeneTopOne": {
+  "value": "66.7",
+  "what": "Phenopacket Store dev, cps: combined + gene, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsCombinedGeneTopTen": {
+  "value": "84.1",
+  "what": "Phenopacket Store dev, cps: combined + gene, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsAmongSyndromesTopOne": {
+  "value": "47.6",
+  "what": "Phenopacket Store dev, cps: combined, rank among syndromes only, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsAmongSyndromesTopTen": {
+  "value": "82.5",
+  "what": "Phenopacket Store dev, cps: combined, rank among syndromes only, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsAmongFamiliesTopOne": {
+  "value": "82.5",
+  "what": "Phenopacket Store dev, cps: combined, rank among syndrome families, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsAmongFamiliesTopTen": {
+  "value": "100.0",
+  "what": "Phenopacket Store dev, cps: combined, rank among syndrome families, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsTumourRankerTopOne": {
+  "value": "14.6",
+  "what": "Phenopacket Store dev, cps + tumour: ranker, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsTumourRankerTopTen": {
+  "value": "31.2",
+  "what": "Phenopacket Store dev, cps + tumour: ranker, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsTumourCombinedTopOne": {
+  "value": "39.6",
+  "what": "Phenopacket Store dev, cps + tumour: combined, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsTumourCombinedTopTen": {
+  "value": "70.8",
+  "what": "Phenopacket Store dev, cps + tumour: combined, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsTumourRankerGeneTopOne": {
+  "value": "25.0",
+  "what": "Phenopacket Store dev, cps + tumour: ranker + gene, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsTumourRankerGeneTopTen": {
+  "value": "72.9",
+  "what": "Phenopacket Store dev, cps + tumour: ranker + gene, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsTumourCombinedGeneTopOne": {
+  "value": "77.1",
+  "what": "Phenopacket Store dev, cps + tumour: combined + gene, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsTumourCombinedGeneTopTen": {
+  "value": "89.6",
+  "what": "Phenopacket Store dev, cps + tumour: combined + gene, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsTumourAmongSyndromesTopOne": {
+  "value": "45.8",
+  "what": "Phenopacket Store dev, cps + tumour: combined, rank among syndromes only, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsTumourAmongSyndromesTopTen": {
+  "value": "75.0",
+  "what": "Phenopacket Store dev, cps + tumour: combined, rank among syndromes only, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsTumourAmongFamiliesTopOne": {
+  "value": "81.2",
+  "what": "Phenopacket Store dev, cps + tumour: combined, rank among syndrome families, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsTumourAmongFamiliesTopTen": {
+  "value": "97.9",
+  "what": "Phenopacket Store dev, cps + tumour: combined, rank among syndrome families, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevOtherRankerTopOne": {
+  "value": "0.0",
+  "what": "Phenopacket Store dev, other + tumour: ranker, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevOtherRankerTopTen": {
+  "value": "17.6",
+  "what": "Phenopacket Store dev, other + tumour: ranker, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevOtherCombinedTopOne": {
+  "value": "11.8",
+  "what": "Phenopacket Store dev, other + tumour: combined, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevOtherCombinedTopTen": {
+  "value": "11.8",
+  "what": "Phenopacket Store dev, other + tumour: combined, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevOtherRankerGeneTopOne": {
+  "value": "11.8",
+  "what": "Phenopacket Store dev, other + tumour: ranker + gene, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevOtherRankerGeneTopTen": {
+  "value": "29.4",
+  "what": "Phenopacket Store dev, other + tumour: ranker + gene, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevOtherCombinedGeneTopOne": {
+  "value": "35.3",
+  "what": "Phenopacket Store dev, other + tumour: combined + gene, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevOtherCombinedGeneTopTen": {
+  "value": "41.2",
+  "what": "Phenopacket Store dev, other + tumour: combined + gene, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldTierOneSens": {
+  "value": "38.5",
+  "what": "Phenopacket Store held: referral, tier 1 (a criterion), sensitivity, CPS patients",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldTierOneSensCI": {
+  "value": "8.3 to 65.8",
+  "what": "95% interval of the above",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldTierOneSpec": {
+  "value": "96.0",
+  "what": "Phenopacket Store held: referral, tier 1 (a criterion), specificity, other tumour patients",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldTierOneSpecCI": {
+  "value": "86.8 to 100.0",
+  "what": "95% interval of the above",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldTierBothSens": {
+  "value": "58.5",
+  "what": "Phenopacket Store held: referral, tiers 1 and 2, sensitivity, CPS patients",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldTierBothSensCI": {
+  "value": "33.3 to 82.5",
+  "what": "95% interval of the above",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldTierBothSpec": {
+  "value": "95.2",
+  "what": "Phenopacket Store held: referral, tiers 1 and 2, specificity, other tumour patients",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldTierBothSpecCI": {
+  "value": "85.7 to 100.0",
+  "what": "95% interval of the above",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldPanelTop": {
+  "value": "69.2",
+  "what": "Phenopacket Store held: causal gene in the suggested genes (top)",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldPanelFamilies": {
+  "value": "76.9",
+  "what": "Phenopacket Store held: causal gene in the suggested genes (families)",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsRankerTopOne": {
+  "value": "26.1",
+  "what": "Phenopacket Store held, cps: ranker, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsRankerTopTen": {
+  "value": "52.2",
+  "what": "Phenopacket Store held, cps: ranker, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsCombinedTopOne": {
+  "value": "34.8",
+  "what": "Phenopacket Store held, cps: combined, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsCombinedTopTen": {
+  "value": "47.8",
+  "what": "Phenopacket Store held, cps: combined, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsRankerGeneTopOne": {
+  "value": "39.1",
+  "what": "Phenopacket Store held, cps: ranker + gene, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsRankerGeneTopTen": {
+  "value": "78.3",
+  "what": "Phenopacket Store held, cps: ranker + gene, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsCombinedGeneTopOne": {
+  "value": "56.5",
+  "what": "Phenopacket Store held, cps: combined + gene, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsCombinedGeneTopTen": {
+  "value": "91.3",
+  "what": "Phenopacket Store held, cps: combined + gene, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsAmongSyndromesTopOne": {
+  "value": "34.8",
+  "what": "Phenopacket Store held, cps: combined, rank among syndromes only, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsAmongSyndromesTopTen": {
+  "value": "78.3",
+  "what": "Phenopacket Store held, cps: combined, rank among syndromes only, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsAmongFamiliesTopOne": {
+  "value": "87.0",
+  "what": "Phenopacket Store held, cps: combined, rank among syndrome families, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsAmongFamiliesTopTen": {
+  "value": "95.7",
+  "what": "Phenopacket Store held, cps: combined, rank among syndrome families, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsTumourRankerTopOne": {
+  "value": "52.4",
+  "what": "Phenopacket Store held, cps + tumour: ranker, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsTumourRankerTopTen": {
+  "value": "66.7",
+  "what": "Phenopacket Store held, cps + tumour: ranker, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsTumourCombinedTopOne": {
+  "value": "26.2",
+  "what": "Phenopacket Store held, cps + tumour: combined, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsTumourCombinedTopTen": {
+  "value": "66.7",
+  "what": "Phenopacket Store held, cps + tumour: combined, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsTumourRankerGeneTopOne": {
+  "value": "59.5",
+  "what": "Phenopacket Store held, cps + tumour: ranker + gene, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsTumourRankerGeneTopTen": {
+  "value": "69.0",
+  "what": "Phenopacket Store held, cps + tumour: ranker + gene, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsTumourCombinedGeneTopOne": {
+  "value": "57.1",
+  "what": "Phenopacket Store held, cps + tumour: combined + gene, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsTumourCombinedGeneTopTen": {
+  "value": "76.2",
+  "what": "Phenopacket Store held, cps + tumour: combined + gene, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsTumourAmongSyndromesTopOne": {
+  "value": "52.4",
+  "what": "Phenopacket Store held, cps + tumour: combined, rank among syndromes only, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsTumourAmongSyndromesTopTen": {
+  "value": "69.0",
+  "what": "Phenopacket Store held, cps + tumour: combined, rank among syndromes only, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsTumourAmongFamiliesTopOne": {
+  "value": "61.9",
+  "what": "Phenopacket Store held, cps + tumour: combined, rank among syndrome families, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsTumourAmongFamiliesTopTen": {
+  "value": "71.4",
+  "what": "Phenopacket Store held, cps + tumour: combined, rank among syndrome families, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldOtherRankerTopOne": {
+  "value": "18.3",
+  "what": "Phenopacket Store held, other + tumour: ranker, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldOtherRankerTopTen": {
+  "value": "23.8",
+  "what": "Phenopacket Store held, other + tumour: ranker, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldOtherCombinedTopOne": {
+  "value": "21.4",
+  "what": "Phenopacket Store held, other + tumour: combined, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldOtherCombinedTopTen": {
+  "value": "28.6",
+  "what": "Phenopacket Store held, other + tumour: combined, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldOtherRankerGeneTopOne": {
+  "value": "23.0",
+  "what": "Phenopacket Store held, other + tumour: ranker + gene, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldOtherRankerGeneTopTen": {
+  "value": "32.5",
+  "what": "Phenopacket Store held, other + tumour: ranker + gene, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldOtherCombinedGeneTopOne": {
+  "value": "33.3",
+  "what": "Phenopacket Store held, other + tumour: combined + gene, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldOtherCombinedGeneTopTen": {
+  "value": "75.4",
+  "what": "Phenopacket Store held, other + tumour: combined + gene, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppSyndromes": {
+  "value": "304",
+  "what": "cancer predisposition syndromes (CPS)",
+  "source": "results/evaluation.json"
+ },
+ "ppFamilies": {
+  "value": "218",
+  "what": "syndrome families",
+  "source": "results/evaluation.json"
+ },
+ "ppRandomFamilyTopTen": {
+  "value": "4.6",
+  "what": "family Top-10 % of a random order of the families",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsTumourOnceRanker": {
+  "value": "16.7",
+  "what": "Phenopacket dev, CPS + tumour: ranker Top-1 %, each disease once",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsTumourOnceCombined": {
+  "value": "40.7",
+  "what": "the same, combined",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsTumourLargestName": {
+  "value": "without Ataxia-Pancytopenia syndrome (10 patients)",
+  "what": "Phenopacket dev, CPS + tumour: largest disease",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsTumourWithoutLargestRanker": {
+  "value": "15.8",
+  "what": "ranker Top-1 % without the largest disease",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsTumourWithoutLargestCombined": {
+  "value": "36.8",
+  "what": "combined Top-1 % without the largest disease",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsTumourOnceRanker": {
+  "value": "50.9",
+  "what": "Phenopacket held, CPS + tumour: ranker Top-1 %, each disease once",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsTumourOnceCombined": {
+  "value": "38.9",
+  "what": "the same, combined",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsTumourLargestName": {
+  "value": "without Metachondromatosis (10 patients)",
+  "what": "Phenopacket held, CPS + tumour: largest disease",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsTumourWithoutLargestRanker": {
+  "value": "37.5",
+  "what": "ranker Top-1 % without the largest disease",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsTumourWithoutLargestCombined": {
+  "value": "34.4",
+  "what": "combined Top-1 % without the largest disease",
+  "source": "results/evaluation.json"
+ },
+ "ppControlN": {
+  "value": "500",
+  "what": "published patients without cancer (control)",
+  "source": "results/evaluation.json"
+ },
+ "ppControlReferred": {
+  "value": "1",
+  "what": "of those, referred (tiers 1 and 2)",
+  "source": "results/evaluation.json"
+ },
+ "ppControlPct": {
+  "value": "0.2",
+  "what": "control referred %",
+  "source": "results/evaluation.json"
+ },
  "notesDevSyndrome": {
   "value": "775",
   "what": "case-report notes, dev: syndrome notes",
@@ -312,6 +812,41 @@
  "notesFreshTargetN": {
   "value": "29",
   "what": "case-report notes, fresh: Li-Fraumeni, Lynch and HBOC notes",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshCuePct": {
+  "value": "44.4",
+  "what": "case-report notes, fresh: syndrome notes with a cue %",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshNoCueN": {
+  "value": "218",
+  "what": "case-report notes, fresh: syndrome notes, NoCue",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshNoCueTierOneSens": {
+  "value": "41.3",
+  "what": "case-report notes, fresh: tier 1 sensitivity %, NoCue",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshNoCueTierOneSensCI": {
+  "value": "33.1 to 56.0",
+  "what": "case-report notes, fresh: tier 1 sensitivity, 95% interval, NoCue",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshCueN": {
+  "value": "174",
+  "what": "case-report notes, fresh: syndrome notes, Cue",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshCueTierOneSens": {
+  "value": "62.1",
+  "what": "case-report notes, fresh: tier 1 sensitivity %, Cue",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshCueTierOneSensCI": {
+  "value": "43.2 to 74.7",
+  "what": "case-report notes, fresh: tier 1 sensitivity, 95% interval, Cue",
   "source": "results/notes_fresh_cases.csv"
  },
  "notesFreshPublishedSens": {

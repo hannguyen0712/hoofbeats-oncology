@@ -1,5 +1,10 @@
 {
  "threshold": 0.014451921012796099,
+ "ranking": {
+  "syndromes": 304,
+  "families": 218,
+  "random family Top-10": 4.587155963302752
+ },
  "dev cps": [
   [
    "ranker",
@@ -38,6 +43,60 @@
    "90.9 (82.1 to 98.0)"
   ]
  ],
+ "dev cps by disease": {
+  "diseases": [
+   [
+    "Neurofibromatosis, type 1",
+    10,
+    6,
+    "50",
+    "100",
+    "Neurofibromatosis, type 1 (CPS)"
+   ],
+   [
+    "Noonan syndrome 1",
+    10,
+    10,
+    "0",
+    "30",
+    "Cardiofaciocutaneous syndrome 1 (CPS)"
+   ],
+   [
+    "Noonan syndrome 2",
+    10,
+    10,
+    "10",
+    "40",
+    "Noonan syndrome 2 (CPS)"
+   ],
+   [
+    "Immunodeficiency, common variable, 13",
+    10,
+    10,
+    "0",
+    "20",
+    "Immunodeficiency 120 (CPS)"
+   ],
+   [
+    "Ataxia-Pancytopenia syndrome",
+    9,
+    9,
+    "11",
+    "67",
+    "Ataxia-Pancytopenia syndrome (CPS)"
+   ]
+  ],
+  "summary": {
+   "each disease once": [
+    10.158730158730158,
+    36.66666666666667
+   ],
+   "without Neurofibromatosis, type 1 (10 patients)": [
+    3.7735849056603774,
+    28.30188679245283
+   ]
+  }
+ },
  "dev cps + tumour": [
   [
    "ranker",
@@ -76,6 +135,60 @@
    "89.4 (79.8 to 97.8)"
   ]
  ],
+ "dev cps + tumour by disease": {
+  "diseases": [
+   [
+    "Ataxia-Pancytopenia syndrome",
+    10,
+    10,
+    "10",
+    "50",
+    "Ataxia-Pancytopenia syndrome (CPS)"
+   ],
+   [
+    "Neurofibromatosis, type 1",
+    10,
+    10,
+    "40",
+    "90",
+    "Neurofibromatosis, type 1 (CPS)"
+   ],
+   [
+    "Rhabdoid tumor predisposition syndrome 1",
+    10,
+    4,
+    "0",
+    "10",
+    "Rhabdoid tumor predisposition syndrome 2 (CPS)"
+   ],
+   [
+    "Immunodeficiency, common variable, 13",
+    6,
+    6,
+    "0",
+    "17",
+    "Leukemia, acute lymphocytic, susceptibility to, 1 (CPS)"
+   ],
+   [
+    "Multiple endocrine neoplasia 1",
+    1,
+    1,
+    "0",
+    "100",
+    "Multiple endocrine neoplasia 1 (CPS)"
+   ]
+  ],
+  "summary": {
+   "each disease once": [
+    16.666666666666664,
+    40.74074074074074
+   ],
+   "without Ataxia-Pancytopenia syndrome (10 patients)": [
+    15.789473684210526,
+    36.84210526315789
+   ]
+  }
+ },
  "dev other + tumour": [
   [
    "ranker",
@@ -102,52 +215,19 @@
    "36.6 (13.9 to 60.5)"
   ]
  ],
- "dev flag": [
-  [
-   "share flag: sensitivity, CPS patients",
-   "90.1 (76.0 to 100.0)"
-  ],
-  [
-   "share flag: specificity, other tumour patients",
-   "76.5 (50.0 to 100.0)"
-  ],
-  [
-   "share flag: AUC",
-   "0.93"
-  ],
-  [
-   "tier 1 (a criterion): sensitivity, CPS patients",
-   "16.2 (0.0 to 38.3)"
-  ],
-  [
-   "tier 1 (a criterion): specificity, other tumour patients",
-   "100.0 (100.0 to 100.0)"
-  ],
-  [
-   "tiers 1 and 2: sensitivity, CPS patients",
-   "27.9 (12.1 to 50.0)"
-  ],
-  [
-   "tiers 1 and 2: specificity, other tumour patients",
-   "100.0 (100.0 to 100.0)"
-  ],
-  [
-   "causal gene in panel (top)",
-   "68.5 (42.4 to 86.9)"
-  ],
-  [
-   "median panel size (top)",
-   "4 genes"
-  ],
-  [
-   "causal gene in panel (families)",
-   "93.7 (82.9 to 100.0)"
-  ],
-  [
-   "median panel size (families)",
-   "5 genes"
-  ]
- ],
+ "dev referral": {
+  "referral, tier 1 (a criterion): sensitivity, CPS patients": "16.2 (0.0 to 38.3)",
+  "referral, tier 1 (a criterion): specificity, other tumour patients": "100.0 (100.0 to 100.0)",
+  "referral, tiers 1 and 2: sensitivity, CPS patients": "27.9 (12.1 to 50.0)",
+  "referral, tiers 1 and 2: specificity, other tumour patients": "100.0 (100.0 to 100.0)",
+  "earlier share flag (superseded): sensitivity, CPS patients": "90.1 (76.0 to 100.0)",
+  "earlier share flag (superseded): specificity, other tumour patients": "76.5 (50.0 to 100.0)",
+  "earlier share flag (superseded): AUC": "0.93",
+  "causal gene in panel (top)": "68.5 (42.4 to 86.9)",
+  "median panel size (top)": "4 genes",
+  "causal gene in panel (families)": "93.7 (82.9 to 100.0)",
+  "median panel size (families)": "5 genes"
+ },
  "held cps": [
   [
    "ranker",
@@ -186,6 +266,36 @@
    "91.3 (75.1 to 100.0)"
   ]
  ],
+ "held cps by disease": {
+  "diseases": [
+   [
+    "Fanconi anemia, complementation group C",
+    4,
+    4,
+    "25",
+    "50",
+    "Fanconi anemia, complementation group C (CPS)"
+   ],
+   [
+    "Immunodeficiency 120",
+    3,
+    3,
+    "67",
+    "100",
+    "Immunodeficiency 120 (CPS)"
+   ]
+  ],
+  "summary": {
+   "each disease once": [
+    41.666666666666664,
+    50.0
+   ],
+   "without Noonan syndrome 3 (7 patients)": [
+    37.5,
+    50.0
+   ]
+  }
+ },
  "held cps + tumour": [
   [
    "ranker",
@@ -224,6 +334,36 @@
    "66.2 (28.5 to 95.6)"
   ]
  ],
+ "held cps + tumour by disease": {
+  "diseases": [
+   [
+    "Metachondromatosis",
+    10,
+    1,
+    "100",
+    "0",
+    "Exostoses, multiple, type III (not a CPS)"
+   ],
+   [
+    "Tuberous sclerosis-1",
+    5,
+    5,
+    "20",
+    "0",
+    "Tuberous sclerosis-2 (CPS)"
+   ]
+  ],
+  "summary": {
+   "each disease once": [
+    50.888888888888886,
+    38.88888888888889
+   ],
+   "without Metachondromatosis (10 patients)": [
+    37.5,
+    34.375
+   ]
+  }
+ },
  "held other + tumour": [
   [
    "ranker",
@@ -250,50 +390,24 @@
    "44.7 (30.9 to 58.5)"
   ]
  ],
- "held flag": [
-  [
-   "share flag: sensitivity, CPS patients",
-   "89.2 (78.6 to 100.0)"
-  ],
-  [
-   "share flag: specificity, other tumour patients",
-   "60.3 (42.6 to 80.9)"
-  ],
-  [
-   "share flag: AUC",
-   "0.86"
-  ],
-  [
-   "tier 1 (a criterion): sensitivity, CPS patients",
-   "38.5 (8.3 to 65.8)"
-  ],
-  [
-   "tier 1 (a criterion): specificity, other tumour patients",
-   "96.0 (86.8 to 100.0)"
-  ],
-  [
-   "tiers 1 and 2: sensitivity, CPS patients",
-   "58.5 (33.3 to 82.5)"
-  ],
-  [
-   "tiers 1 and 2: specificity, other tumour patients",
-   "95.2 (85.7 to 100.0)"
-  ],
-  [
-   "causal gene in panel (top)",
-   "69.2 (42.8 to 92.0)"
-  ],
-  [
-   "median panel size (top)",
-   "4 genes"
-  ],
-  [
-   "causal gene in panel (families)",
-   "76.9 (50.0 to 97.4)"
-  ],
-  [
-   "median panel size (families)",
-   "4 genes"
-  ]
- ]
+ "held referral": {
+  "referral, tier 1 (a criterion): sensitivity, CPS patients": "38.5 (8.3 to 65.8)",
+  "referral, tier 1 (a criterion): specificity, other tumour patients": "96.0 (86.8 to 100.0)",
+  "referral, tiers 1 and 2: sensitivity, CPS patients": "58.5 (33.3 to 82.5)",
+  "referral, tiers 1 and 2: specificity, other tumour patients": "95.2 (85.7 to 100.0)",
+  "earlier share flag (superseded): sensitivity, CPS patients": "89.2 (78.6 to 100.0)",
+  "earlier share flag (superseded): specificity, other tumour patients": "60.3 (42.6 to 80.9)",
+  "earlier share flag (superseded): AUC": "0.86",
+  "causal gene in panel (top)": "69.2 (42.8 to 92.0)",
+  "median panel size (top)": "4 genes",
+  "causal gene in panel (families)": "76.9 (50.0 to 97.4)",
+  "median panel size (families)": "4 genes"
+ },
+ "control": {
+  "patients": 500,
+  "diseases": 259,
+  "referred": 1,
+  "referral, tier 1 (a criterion)": "0.0 (0.0 to 0.0)",
+  "referral, tiers 1 and 2": "0.2 (0.0 to 0.6)"
+ }
 }

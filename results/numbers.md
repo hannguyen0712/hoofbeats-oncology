@@ -4,6 +4,106 @@ Every number quoted in the README and the paper, with the results file it comes 
 
 | key | value | what | source |
 |---|---|---|---|
+| ppDevTierOneSens | 16.2 | Phenopacket Store dev: referral, tier 1 (a criterion), sensitivity, CPS patients | results/evaluation.json |
+| ppDevTierOneSensCI | 0.0 to 38.3 | 95% interval of the above | results/evaluation.json |
+| ppDevTierOneSpec | 100.0 | Phenopacket Store dev: referral, tier 1 (a criterion), specificity, other tumour patients | results/evaluation.json |
+| ppDevTierOneSpecCI | 100.0 to 100.0 | 95% interval of the above | results/evaluation.json |
+| ppDevTierBothSens | 27.9 | Phenopacket Store dev: referral, tiers 1 and 2, sensitivity, CPS patients | results/evaluation.json |
+| ppDevTierBothSensCI | 12.1 to 50.0 | 95% interval of the above | results/evaluation.json |
+| ppDevTierBothSpec | 100.0 | Phenopacket Store dev: referral, tiers 1 and 2, specificity, other tumour patients | results/evaluation.json |
+| ppDevTierBothSpecCI | 100.0 to 100.0 | 95% interval of the above | results/evaluation.json |
+| ppDevPanelTop | 68.5 | Phenopacket Store dev: causal gene in the suggested genes (top) | results/evaluation.json |
+| ppDevPanelFamilies | 93.7 | Phenopacket Store dev: causal gene in the suggested genes (families) | results/evaluation.json |
+| ppDevCpsRankerTopOne | 11.1 | Phenopacket Store dev, cps: ranker, Top-1 % | results/evaluation.json |
+| ppDevCpsRankerTopTen | 38.1 | Phenopacket Store dev, cps: ranker, Top-10 % | results/evaluation.json |
+| ppDevCpsCombinedTopOne | 39.7 | Phenopacket Store dev, cps: combined, Top-1 % | results/evaluation.json |
+| ppDevCpsCombinedTopTen | 66.7 | Phenopacket Store dev, cps: combined, Top-10 % | results/evaluation.json |
+| ppDevCpsRankerGeneTopOne | 44.4 | Phenopacket Store dev, cps: ranker + gene, Top-1 % | results/evaluation.json |
+| ppDevCpsRankerGeneTopTen | 63.5 | Phenopacket Store dev, cps: ranker + gene, Top-10 % | results/evaluation.json |
+| ppDevCpsCombinedGeneTopOne | 66.7 | Phenopacket Store dev, cps: combined + gene, Top-1 % | results/evaluation.json |
+| ppDevCpsCombinedGeneTopTen | 84.1 | Phenopacket Store dev, cps: combined + gene, Top-10 % | results/evaluation.json |
+| ppDevCpsAmongSyndromesTopOne | 47.6 | Phenopacket Store dev, cps: combined, rank among syndromes only, Top-1 % | results/evaluation.json |
+| ppDevCpsAmongSyndromesTopTen | 82.5 | Phenopacket Store dev, cps: combined, rank among syndromes only, Top-10 % | results/evaluation.json |
+| ppDevCpsAmongFamiliesTopOne | 82.5 | Phenopacket Store dev, cps: combined, rank among syndrome families, Top-1 % | results/evaluation.json |
+| ppDevCpsAmongFamiliesTopTen | 100.0 | Phenopacket Store dev, cps: combined, rank among syndrome families, Top-10 % | results/evaluation.json |
+| ppDevCpsTumourRankerTopOne | 14.6 | Phenopacket Store dev, cps + tumour: ranker, Top-1 % | results/evaluation.json |
+| ppDevCpsTumourRankerTopTen | 31.2 | Phenopacket Store dev, cps + tumour: ranker, Top-10 % | results/evaluation.json |
+| ppDevCpsTumourCombinedTopOne | 39.6 | Phenopacket Store dev, cps + tumour: combined, Top-1 % | results/evaluation.json |
+| ppDevCpsTumourCombinedTopTen | 70.8 | Phenopacket Store dev, cps + tumour: combined, Top-10 % | results/evaluation.json |
+| ppDevCpsTumourRankerGeneTopOne | 25.0 | Phenopacket Store dev, cps + tumour: ranker + gene, Top-1 % | results/evaluation.json |
+| ppDevCpsTumourRankerGeneTopTen | 72.9 | Phenopacket Store dev, cps + tumour: ranker + gene, Top-10 % | results/evaluation.json |
+| ppDevCpsTumourCombinedGeneTopOne | 77.1 | Phenopacket Store dev, cps + tumour: combined + gene, Top-1 % | results/evaluation.json |
+| ppDevCpsTumourCombinedGeneTopTen | 89.6 | Phenopacket Store dev, cps + tumour: combined + gene, Top-10 % | results/evaluation.json |
+| ppDevCpsTumourAmongSyndromesTopOne | 45.8 | Phenopacket Store dev, cps + tumour: combined, rank among syndromes only, Top-1 % | results/evaluation.json |
+| ppDevCpsTumourAmongSyndromesTopTen | 75.0 | Phenopacket Store dev, cps + tumour: combined, rank among syndromes only, Top-10 % | results/evaluation.json |
+| ppDevCpsTumourAmongFamiliesTopOne | 81.2 | Phenopacket Store dev, cps + tumour: combined, rank among syndrome families, Top-1 % | results/evaluation.json |
+| ppDevCpsTumourAmongFamiliesTopTen | 97.9 | Phenopacket Store dev, cps + tumour: combined, rank among syndrome families, Top-10 % | results/evaluation.json |
+| ppDevOtherRankerTopOne | 0.0 | Phenopacket Store dev, other + tumour: ranker, Top-1 % | results/evaluation.json |
+| ppDevOtherRankerTopTen | 17.6 | Phenopacket Store dev, other + tumour: ranker, Top-10 % | results/evaluation.json |
+| ppDevOtherCombinedTopOne | 11.8 | Phenopacket Store dev, other + tumour: combined, Top-1 % | results/evaluation.json |
+| ppDevOtherCombinedTopTen | 11.8 | Phenopacket Store dev, other + tumour: combined, Top-10 % | results/evaluation.json |
+| ppDevOtherRankerGeneTopOne | 11.8 | Phenopacket Store dev, other + tumour: ranker + gene, Top-1 % | results/evaluation.json |
+| ppDevOtherRankerGeneTopTen | 29.4 | Phenopacket Store dev, other + tumour: ranker + gene, Top-10 % | results/evaluation.json |
+| ppDevOtherCombinedGeneTopOne | 35.3 | Phenopacket Store dev, other + tumour: combined + gene, Top-1 % | results/evaluation.json |
+| ppDevOtherCombinedGeneTopTen | 41.2 | Phenopacket Store dev, other + tumour: combined + gene, Top-10 % | results/evaluation.json |
+| ppHeldTierOneSens | 38.5 | Phenopacket Store held: referral, tier 1 (a criterion), sensitivity, CPS patients | results/evaluation.json |
+| ppHeldTierOneSensCI | 8.3 to 65.8 | 95% interval of the above | results/evaluation.json |
+| ppHeldTierOneSpec | 96.0 | Phenopacket Store held: referral, tier 1 (a criterion), specificity, other tumour patients | results/evaluation.json |
+| ppHeldTierOneSpecCI | 86.8 to 100.0 | 95% interval of the above | results/evaluation.json |
+| ppHeldTierBothSens | 58.5 | Phenopacket Store held: referral, tiers 1 and 2, sensitivity, CPS patients | results/evaluation.json |
+| ppHeldTierBothSensCI | 33.3 to 82.5 | 95% interval of the above | results/evaluation.json |
+| ppHeldTierBothSpec | 95.2 | Phenopacket Store held: referral, tiers 1 and 2, specificity, other tumour patients | results/evaluation.json |
+| ppHeldTierBothSpecCI | 85.7 to 100.0 | 95% interval of the above | results/evaluation.json |
+| ppHeldPanelTop | 69.2 | Phenopacket Store held: causal gene in the suggested genes (top) | results/evaluation.json |
+| ppHeldPanelFamilies | 76.9 | Phenopacket Store held: causal gene in the suggested genes (families) | results/evaluation.json |
+| ppHeldCpsRankerTopOne | 26.1 | Phenopacket Store held, cps: ranker, Top-1 % | results/evaluation.json |
+| ppHeldCpsRankerTopTen | 52.2 | Phenopacket Store held, cps: ranker, Top-10 % | results/evaluation.json |
+| ppHeldCpsCombinedTopOne | 34.8 | Phenopacket Store held, cps: combined, Top-1 % | results/evaluation.json |
+| ppHeldCpsCombinedTopTen | 47.8 | Phenopacket Store held, cps: combined, Top-10 % | results/evaluation.json |
+| ppHeldCpsRankerGeneTopOne | 39.1 | Phenopacket Store held, cps: ranker + gene, Top-1 % | results/evaluation.json |
+| ppHeldCpsRankerGeneTopTen | 78.3 | Phenopacket Store held, cps: ranker + gene, Top-10 % | results/evaluation.json |
+| ppHeldCpsCombinedGeneTopOne | 56.5 | Phenopacket Store held, cps: combined + gene, Top-1 % | results/evaluation.json |
+| ppHeldCpsCombinedGeneTopTen | 91.3 | Phenopacket Store held, cps: combined + gene, Top-10 % | results/evaluation.json |
+| ppHeldCpsAmongSyndromesTopOne | 34.8 | Phenopacket Store held, cps: combined, rank among syndromes only, Top-1 % | results/evaluation.json |
+| ppHeldCpsAmongSyndromesTopTen | 78.3 | Phenopacket Store held, cps: combined, rank among syndromes only, Top-10 % | results/evaluation.json |
+| ppHeldCpsAmongFamiliesTopOne | 87.0 | Phenopacket Store held, cps: combined, rank among syndrome families, Top-1 % | results/evaluation.json |
+| ppHeldCpsAmongFamiliesTopTen | 95.7 | Phenopacket Store held, cps: combined, rank among syndrome families, Top-10 % | results/evaluation.json |
+| ppHeldCpsTumourRankerTopOne | 52.4 | Phenopacket Store held, cps + tumour: ranker, Top-1 % | results/evaluation.json |
+| ppHeldCpsTumourRankerTopTen | 66.7 | Phenopacket Store held, cps + tumour: ranker, Top-10 % | results/evaluation.json |
+| ppHeldCpsTumourCombinedTopOne | 26.2 | Phenopacket Store held, cps + tumour: combined, Top-1 % | results/evaluation.json |
+| ppHeldCpsTumourCombinedTopTen | 66.7 | Phenopacket Store held, cps + tumour: combined, Top-10 % | results/evaluation.json |
+| ppHeldCpsTumourRankerGeneTopOne | 59.5 | Phenopacket Store held, cps + tumour: ranker + gene, Top-1 % | results/evaluation.json |
+| ppHeldCpsTumourRankerGeneTopTen | 69.0 | Phenopacket Store held, cps + tumour: ranker + gene, Top-10 % | results/evaluation.json |
+| ppHeldCpsTumourCombinedGeneTopOne | 57.1 | Phenopacket Store held, cps + tumour: combined + gene, Top-1 % | results/evaluation.json |
+| ppHeldCpsTumourCombinedGeneTopTen | 76.2 | Phenopacket Store held, cps + tumour: combined + gene, Top-10 % | results/evaluation.json |
+| ppHeldCpsTumourAmongSyndromesTopOne | 52.4 | Phenopacket Store held, cps + tumour: combined, rank among syndromes only, Top-1 % | results/evaluation.json |
+| ppHeldCpsTumourAmongSyndromesTopTen | 69.0 | Phenopacket Store held, cps + tumour: combined, rank among syndromes only, Top-10 % | results/evaluation.json |
+| ppHeldCpsTumourAmongFamiliesTopOne | 61.9 | Phenopacket Store held, cps + tumour: combined, rank among syndrome families, Top-1 % | results/evaluation.json |
+| ppHeldCpsTumourAmongFamiliesTopTen | 71.4 | Phenopacket Store held, cps + tumour: combined, rank among syndrome families, Top-10 % | results/evaluation.json |
+| ppHeldOtherRankerTopOne | 18.3 | Phenopacket Store held, other + tumour: ranker, Top-1 % | results/evaluation.json |
+| ppHeldOtherRankerTopTen | 23.8 | Phenopacket Store held, other + tumour: ranker, Top-10 % | results/evaluation.json |
+| ppHeldOtherCombinedTopOne | 21.4 | Phenopacket Store held, other + tumour: combined, Top-1 % | results/evaluation.json |
+| ppHeldOtherCombinedTopTen | 28.6 | Phenopacket Store held, other + tumour: combined, Top-10 % | results/evaluation.json |
+| ppHeldOtherRankerGeneTopOne | 23.0 | Phenopacket Store held, other + tumour: ranker + gene, Top-1 % | results/evaluation.json |
+| ppHeldOtherRankerGeneTopTen | 32.5 | Phenopacket Store held, other + tumour: ranker + gene, Top-10 % | results/evaluation.json |
+| ppHeldOtherCombinedGeneTopOne | 33.3 | Phenopacket Store held, other + tumour: combined + gene, Top-1 % | results/evaluation.json |
+| ppHeldOtherCombinedGeneTopTen | 75.4 | Phenopacket Store held, other + tumour: combined + gene, Top-10 % | results/evaluation.json |
+| ppSyndromes | 304 | cancer predisposition syndromes (CPS) | results/evaluation.json |
+| ppFamilies | 218 | syndrome families | results/evaluation.json |
+| ppRandomFamilyTopTen | 4.6 | family Top-10 % of a random order of the families | results/evaluation.json |
+| ppDevCpsTumourOnceRanker | 16.7 | Phenopacket dev, CPS + tumour: ranker Top-1 %, each disease once | results/evaluation.json |
+| ppDevCpsTumourOnceCombined | 40.7 | the same, combined | results/evaluation.json |
+| ppDevCpsTumourLargestName | without Ataxia-Pancytopenia syndrome (10 patients) | Phenopacket dev, CPS + tumour: largest disease | results/evaluation.json |
+| ppDevCpsTumourWithoutLargestRanker | 15.8 | ranker Top-1 % without the largest disease | results/evaluation.json |
+| ppDevCpsTumourWithoutLargestCombined | 36.8 | combined Top-1 % without the largest disease | results/evaluation.json |
+| ppHeldCpsTumourOnceRanker | 50.9 | Phenopacket held, CPS + tumour: ranker Top-1 %, each disease once | results/evaluation.json |
+| ppHeldCpsTumourOnceCombined | 38.9 | the same, combined | results/evaluation.json |
+| ppHeldCpsTumourLargestName | without Metachondromatosis (10 patients) | Phenopacket held, CPS + tumour: largest disease | results/evaluation.json |
+| ppHeldCpsTumourWithoutLargestRanker | 37.5 | ranker Top-1 % without the largest disease | results/evaluation.json |
+| ppHeldCpsTumourWithoutLargestCombined | 34.4 | combined Top-1 % without the largest disease | results/evaluation.json |
+| ppControlN | 500 | published patients without cancer (control) | results/evaluation.json |
+| ppControlReferred | 1 | of those, referred (tiers 1 and 2) | results/evaluation.json |
+| ppControlPct | 0.2 | control referred % | results/evaluation.json |
 | notesDevSyndrome | 775 | case-report notes, dev: syndrome notes | results/notes_dev_cases.csv |
 | notesDevOther | 577 | case-report notes, dev: other tumour notes | results/notes_dev_cases.csv |
 | notesDevPapers | 1256 | case-report notes, dev: papers | results/notes_dev_cases.csv |
@@ -67,6 +167,13 @@ Every number quoted in the README and the paper, with the results file it comes 
 | notesFreshFamWithTopTen | 87.2 | case-report notes, fresh: family Top-10 %, with the tumour-age and pedigree evidence | results/notes_fresh_cases.csv |
 | notesFreshTargetWithTopOne | 58.6 | case-report notes, fresh: Li-Fraumeni, Lynch and HBOC notes (29): family Top-1 %, with the evidence | results/notes_fresh_cases.csv |
 | notesFreshTargetN | 29 | case-report notes, fresh: Li-Fraumeni, Lynch and HBOC notes | results/notes_fresh_cases.csv |
+| notesFreshCuePct | 44.4 | case-report notes, fresh: syndrome notes with a cue % | results/notes_fresh_cases.csv |
+| notesFreshNoCueN | 218 | case-report notes, fresh: syndrome notes, NoCue | results/notes_fresh_cases.csv |
+| notesFreshNoCueTierOneSens | 41.3 | case-report notes, fresh: tier 1 sensitivity %, NoCue | results/notes_fresh_cases.csv |
+| notesFreshNoCueTierOneSensCI | 33.1 to 56.0 | case-report notes, fresh: tier 1 sensitivity, 95% interval, NoCue | results/notes_fresh_cases.csv |
+| notesFreshCueN | 174 | case-report notes, fresh: syndrome notes, Cue | results/notes_fresh_cases.csv |
+| notesFreshCueTierOneSens | 62.1 | case-report notes, fresh: tier 1 sensitivity %, Cue | results/notes_fresh_cases.csv |
+| notesFreshCueTierOneSensCI | 43.2 to 74.7 | case-report notes, fresh: tier 1 sensitivity, 95% interval, Cue | results/notes_fresh_cases.csv |
 | notesFreshPublishedSens | 22.4 | case-report notes, fresh: published guideline rules alone: sensitivity % | results/notes_fresh_cases.csv |
 | notesFreshPublishedSpec | 95.1 | case-report notes, fresh: published guideline rules alone: specificity % | results/notes_fresh_cases.csv |
 | tpAllCarriersN | 890 | TP53 test families, all carriers: carriers | results/tp53_test_cases.csv |
@@ -131,7 +238,7 @@ Every number quoted in the README and the paper, with the results file it comes 
 | syndrome / other tumour notes | 775 / 577 | 392 / 1195 |
 | tier 1 (refer): sensitivity / specificity % | 55.7 / 89.8 | 50.5 / 90.5 |
 | tiers 1 and 2: sensitivity / specificity % | 63.0 / 85.3 | 57.7 / 87.1 |
-| tier 1 sensitivity, notes without / with a cue % | 51.7 / 59.1 | – / – |
+| tier 1 sensitivity, notes without / with a cue % | 51.7 / 59.1 | 41.3 / 62.1 |
 | earlier share flag (superseded): sensitivity / specificity % | 73.2 / 33.6 | 76.5 / 35.5 |
 | AUC: probability share / expected yield / PREMM5 | 0.62 / 0.67 / 0.83 | 0.65 / 0.68 / 0.90 |
 | family Top-1 / Top-3 %, without → with the tumour-age and pedigree evidence | 47.4 → 48.6 / 68.4 → 70.5 | 61.0 → 64.5 / 74.5 → 77.3 |
@@ -141,24 +248,33 @@ Every number quoted in the README and the paper, with the results file it comes 
 
 | method | CPS, tumour reported | CPS, no tumour yet | other tumour patients |
 |---|---|---|---|
-| ranker | – / – | – / – | – / – |
-| combined | – / – | – / – | – / – |
-| combined, rank among CPS only | – / – | – / – | – |
-| combined, rank among syndrome families | – / – | – / – | – |
-| ranker + gene | – / – | – / – | – / – |
-| combined + gene | – / – | – / – | – / – |
+| ranker | 52.4 / 66.7 | 26.1 / 52.2 | 18.3 / 23.8 |
+| combined | 26.2 / 66.7 | 34.8 / 47.8 | 21.4 / 28.6 |
+| combined, rank among CPS only | 52.4 / 69.0 | 34.8 / 78.3 | – |
+| combined, rank among syndrome families | 61.9 / 71.4 | 87.0 / 95.7 | – |
+| ranker + gene | 59.5 / 69.0 | 39.1 / 78.3 | 23.0 / 32.5 |
+| combined + gene | 57.1 / 76.2 | 56.5 / 91.3 | 33.3 / 75.4 |
 
 ## heldout-referral
 
 | held-out measure | value |
 |---|---|
-| referral, tier 1 (a criterion): sensitivity, CPS patients | –% (–) |
-| referral, tier 1: specificity, other tumour patients | –% (–) |
-| referral, tiers 1 and 2: sensitivity, CPS patients | –% (–) |
-| referral, tiers 1 and 2: specificity, other tumour patients | –% (–) |
-| published patients without cancer referred (control) | –% (– of –) |
-| causal gene among suggested genes, top 10 only | –% |
-| causal gene among suggested genes, with syndrome families | –% (dev –%) |
+| referral, tier 1 (a criterion): sensitivity, CPS patients | 38.5% (8.3 to 65.8) |
+| referral, tier 1: specificity, other tumour patients | 96.0% (86.8 to 100.0) |
+| referral, tiers 1 and 2: sensitivity, CPS patients | 58.5% (33.3 to 82.5) |
+| referral, tiers 1 and 2: specificity, other tumour patients | 95.2% (85.7 to 100.0) |
+| published patients without cancer referred (control) | 0.2% (1 of 500) |
+| causal gene among suggested genes, top 10 only | 69.2% |
+| causal gene among suggested genes, with syndrome families | 76.9% (dev 93.7%) |
+
+## ranking-drop
+
+| held-out CPS, tumour reported: Top-1 % | ranker | combined |
+|---|---|---|
+| all patients | 52.4 | 26.2 |
+| each disease counted once | 50.9 | 38.9 |
+| without Metachondromatosis (10 patients) | 37.5 | 34.4 |
+| dev, all patients | 14.6 | 39.6 |
 
 ## tp53
 
