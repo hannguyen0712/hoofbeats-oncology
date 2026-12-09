@@ -29,8 +29,10 @@ For each patient it reports:
   features; counts and ages the findings cannot hold ("numerous cafe-au-lait spots", "freckling in the axilla",
   "a jaw cyst removed at the age of 8") are read from the note.
   Each is a tier 1 criterion, with its source.
-- **Expected testing yield.** The chance that a germline panel finds a pathogenic variant, from published yields
-  in unselected patients with cancer, updated by the tumour, age and family evidence below.
+- **Expected testing yield.** How much more likely a germline panel is to find a pathogenic variant than in
+  unselected patients with cancer, from published yields updated by the tumour, age and family evidence below. It
+  is shown as a ratio ("x2.2 that of unselected patients with cancer"), with the model's rate beside it, because the
+  rate is only checked against published yields by cancer type, not calibrated on clinic patients.
 
 Not for clinical use. This is a research tool built on open data.
 
@@ -107,6 +109,40 @@ against the age distribution of all US cancers (SEER, `onco/population_cancers.t
   50) and 8.5% of children (Zhang et al., N Engl J Med 2015). The share of carriers by gene (Yap et al., JAMA Netw Open
   2022; Zhang 2015 for children) turns the gene likelihood ratios into an updated yield; PREMM5, a tumour result's
   germline fraction or TP53 in pediatric adrenocortical tumours (27 of 39) is used instead when it is higher.
+
+  `python scripts/yield_calibration.py` checks it against published yields by cancer type (INTERCEPT; Tempus, Yap
+  et al. 2022; children, Zhang et al. 2015) for a patient with one tumour and no family history, averaged over each
+  cohort's ages (`results/yield_calibration.md`). Because the overall rates are inputs, it compares relative yields:
+  a type's rate over its cohort's overall rate, against the model's yield over its starting rate.
+
+<!-- numbers:yield-calibration -->
+| cancer type | cohort | published % | published relative | model relative |
+|---|---|---|---|---|
+| ovarian | INTERCEPT | 20.6 | 1.55 | 2.23 |
+| pancreatic | INTERCEPT | 15.9 | 1.20 | 1.00 |
+| colorectal | INTERCEPT | 15.3 | 1.15 | 1.16 |
+| lung | INTERCEPT | 14.7 | 1.11 | 0.99 |
+| cholangiocarcinoma | INTERCEPT | 14.5 | 1.09 | 1.00 |
+| bladder | INTERCEPT | 14.2 | 1.07 | 1.00 |
+| prostate | INTERCEPT | 13.7 | 1.03 | 0.99 |
+| endometrial | INTERCEPT | 13.3 | 1.00 | 1.19 |
+| melanoma | INTERCEPT | 7.3 | 0.55 | 1.00 |
+| ovarian | Tempus | 13.8 | 1.88 | 2.23 |
+| breast | Tempus | 10.8 | 1.47 | 1.65 |
+| bladder | Tempus | 6.6 | 0.91 | 1.00 |
+| lung | Tempus | 5.8 | 0.80 | 0.99 |
+| solid tumours outside the CNS | Zhang | 16.7 | 1.96 | 1.52 |
+| CNS tumours | Zhang | 8.6 | 1.01 | 1.13 |
+| leukaemia | Zhang | 4.4 | 0.52 | 0.72 |
+
+Spearman correlation of the relative yields 0.69 over 16 groups; median fold error 1.15.
+<!-- /numbers -->
+
+  The order is mostly right, but cancers without carrier tables (melanoma, bladder, lung) stay at the starting
+  rate, so the model cannot say that a melanoma patient is less likely than average to carry a variant. Ovarian
+  cancer is overstated (BRCA1/2 likelihood ratios from high-risk cohorts), and children's solid tumours are
+  understated (only TP53 has a table). So the yield is shown as a ratio, and thresholds on the rate (the referral
+  table's "expected yield >= 20%") inherit these errors.
 
 The two ranking weights (tumour and age 4, pedigree 8, in log-likelihood units; `WEIGHTS` in `onco/engine.py`) were
 chosen on the dev half of the parent repo's case-report notes, by syndrome-family mean reciprocal rank
@@ -351,8 +387,8 @@ Three findings shape how to read this:
   count as one relative of unknown degree. A relative's unknown age is taken as 50 in the pedigree evidence.
 - **Carrier risk tables cover Li-Fraumeni, Lynch and BRCA1/2 only**, from cohorts with few carriers at some ages
   (MSH6, PMS2); where a cohort saw no excess the ratio is 1. Male breast cancer and BRCA-related pancreatic and
-  prostate cancer are not in them yet. The expected yield is built from published cohorts and has not been calibrated
-  on clinic patients.
+  prostate cancer are not in them yet. The expected yield is checked only against published yields by cancer type
+  (above), not calibrated on clinic patients or by family history.
 - **Some syndromes are known only from one paper.** For those, leakage control leaves the system blind (demo case
   6, SMAD4 juvenile polyposis-HHT).
 - **Small numbers.** Only 17 CPS diseases have held-out patients, so the intervals are wide.

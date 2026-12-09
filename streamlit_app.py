@@ -898,7 +898,8 @@ def decision_row(a):
     label, tone, _note = tier_of(fl)
     fg = TONE[tone][0]
     y = fl.get("yield")
-    yld = (f"<div class='big'>{y['yield']:.0%}</div><div class='why'>chance a gene panel finds a variant</div>") if y else \
+    yld = (f"<div class='big'>x{y['yield'] / y['prior']:.1f}</div><div class='why'>the yield of unselected patients with "
+           f"cancer ({y['prior']:.0%}); model rate {y['yield']:.0%}, not calibrated</div>") if y else \
         "<div class='big'>–</div><div class='why'>Not estimated without a tumour.</div>"
     key = lead_genes(a) + [g for g in a["genes"] if g not in a["panel"]]
     rest = [g for g in a["panel"] if g not in key]
@@ -985,12 +986,14 @@ def criteria_tab(a):
     y = fl.get("yield")
     if y:
         top = sorted(y["by_gene"].items(), key=lambda kv: -kv[1])[:3]
-        block(f"Expected germline testing yield: {y['yield']:.0%}",
-              f"<div class='small'>The chance a germline panel finds a pathogenic variant, starting from {y['prior']:.0%} "
-              f"in unselected patients with cancer; driven by {html.escape(y['driver'])}"
+        block(f"Expected germline testing yield: x{y['yield'] / y['prior']:.1f} that of unselected patients with cancer",
+              f"<div class='small'>Relative to the {y['prior']:.0%} of unselected patients with cancer in whom a germline "
+              f"panel finds a pathogenic variant (model rate {y['yield']:.0%}); driven by {html.escape(y['driver'])}"
               + (" (largest contributions: " + ", ".join(f"{g} {v:.1%}" for g, v in top if v >= 0.005) + ")"
                  if any(v >= 0.005 for _, v in top) else "")
-              + ". Estimated from published cohorts, not calibrated on clinic patients.</div>")
+              + ". Built from published cohorts. Against published yields by cancer type it is right to about 1.15-fold "
+                "on the relative scale, but overstates ovarian cancer and cannot go below the starting rate for cancers "
+                "without carrier tables (results/yield_calibration.md), so read it as a relative score.</div>")
     ev = [x for x in fl.get("age_evidence") or [] if x["lr"] >= 1.5 or x["lr"] <= 0.67]
     if ev:
         block("Tumour type and age against published carrier risks", "<div class='small'>" + "; ".join(

@@ -249,8 +249,9 @@ def text(a: dict) -> str:
                                                                        " (no Lynch-spectrum cancer, so not used)"))
     if f.get("yield"):
         y = f["yield"]
-        L.append(f"  Expected germline testing yield: {y['yield']:.1%} from {y['driver']} (unselected patients with cancer: "
-                 f"{y['prior']:.1%})")
+        L.append(f"  Expected germline testing yield: x{y['yield'] / y['prior']:.1f} that of unselected patients with cancer "
+                 f"({y['prior']:.1%}), from {y['driver']}; as a rate {y['yield']:.1%}, a relative score that is not "
+                 "calibrated on clinic patients (results/yield_calibration.md)")
     if f.get("age_evidence"):
         L.append("  Tumour type and age against published carrier risks: " + "; ".join(
             f"{x['gene']} {x['tumour'].lower()} x{x['lr']:.1f}" for x in f["age_evidence"][:6]))

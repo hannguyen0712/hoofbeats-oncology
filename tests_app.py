@@ -167,6 +167,7 @@ class LiFraumeni(unittest.TestCase):
         self.assertIn("Diagnosis reported in the paper", t)
         self.assertIn("TP53", t)
         self.assertIn(f"{a['flag']['yield']['yield']:.0%}", t)
+        self.assertIn(f"x{a['flag']['yield']['yield'] / a['flag']['yield']['prior']:.1f}", t)
         self.assertIn("daughter", t)
         self.assertIn("PMID", t)
 
