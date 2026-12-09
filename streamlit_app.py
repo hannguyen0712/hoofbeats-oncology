@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gc
 import html
 import json
 import os
@@ -293,7 +294,12 @@ for _k, _v in FORM.items():
 @st.cache_resource(show_spinner="Loading HPO and Phenopacket Store (the first start downloads about 70 MB)...")
 def engine() -> Engine:
     download(DATA, missing_only=True, log=lambda *a: None)
-    return Engine(DATA / "kb", DATA / "phenopacket-store", log=lambda *a: None)
+    e = Engine(DATA / "kb", DATA / "phenopacket-store", log=lambda *a: None)
+    # The knowledge base is millions of long-lived objects. Move them out of the garbage collector's reach, so a
+    # collection does not scan them all and freeze the server for half a second (see runner.postScriptGC).
+    gc.collect()
+    gc.freeze()
+    return e
 
 
 @st.cache_resource(show_spinner=False)
@@ -328,6 +334,8 @@ def pct(p):
 
 
 def go(page):
+    if page == "clinical":
+        ss.pop("findings-list", None)
     ss.page = page
     st.rerun()
 
@@ -336,6 +344,8 @@ def nav(page, **state):
     """Button callback: runs before the script, so the next page is drawn in one pass instead of two."""
     for k, v in state.items():
         ss[k] = v
+    if page == "clinical":
+        ss.pop("findings-list", None)   # the findings list starts at its default, closed unless it is the only input
     ss.page = page
 
 
@@ -446,7 +456,7 @@ def model_checked(spec_json: str, d: str, trace_json: str, pack_json: str) -> di
             "same_evidence": {k: v.text for k, v in pack.items()} == json.loads(pack_json)}
 
 
-@st.cache_data(show_spinner="Reading the findings and ranking the diseases...", max_entries=64)
+@st.cache_data(show_spinner=False, max_entries=64)
 def analyse(spec_json: str) -> dict:
     spec, e = json.loads(spec_json), engine()
     c, quotes, read, named, fam, drop = build_case(spec)
@@ -469,9 +479,14 @@ def spec_from_form(dropped=(), genes=None, f=None):
             "truth": ex.get("truth", []), "papers": ex.get("source_pmids", []), "dropped": sorted(dropped)}
 
 
-def run(spec):
+def run(spec, wait="Updating the diagnosis…", at_least=0.0):
+    """Analyse spec and store the result, with a spinner while it runs. at_least keeps the spinner up for that many
+    seconds, so a result that comes straight from the cache still shows that something happened."""
     try:
-        ss.assessment = analyse(json.dumps(spec, sort_keys=True))
+        t0 = time.perf_counter()
+        with st.spinner(wait):
+            ss.assessment = analyse(json.dumps(spec, sort_keys=True))
+            time.sleep(max(0.0, at_least - (time.perf_counter() - t0)))
         ss.spec = spec
         ss.stale = False
         return True
@@ -484,7 +499,6 @@ def run(spec):
         if os.environ.get("HOOFBEATS_DEBUG") == "1":
             raise
     return False
-
 
 
 @st.cache_resource(show_spinner=False)
@@ -596,7 +610,7 @@ FIRST_EXAMPLE = next(iter(ONCOLOGY_EXAMPLES))
 def open_example(ex):
     """Button callback: fill the form from a published example and open the findings page."""
     fill_form(load_json(ROOT / ex, {}), example=ex)
-    ss.page = "clinical"
+    nav("clinical")
 
 
 def page_patient():
@@ -696,11 +710,17 @@ def page_clinical():
             st.caption("On this server the note is read for tumour results only; pick the findings below.")
 
         n_terms = len(f["present"]) + len(f["absent"])
-        with st.expander("Pick findings from a list" + (f" · {n_terms} chosen" if n_terms else " · optional"),
-                         expanded=bool(n_terms) and not f["note"]):
-            c1, c2 = st.columns(2)
-            present = c1.multiselect("Present", list(names), default=f["present"], placeholder="Type to search")
-            absent = c2.multiselect("Checked and absent", list(names), default=f["absent"], placeholder="Type to search")
+        # The two lists hold all ~19,000 HPO findings (about 1.3 MB). They are sent to the browser only once the
+        # expander is opened; while it is closed the findings already chosen are kept as they are.
+        present, absent = f["present"], f["absent"]
+        pick_list = st.expander("Pick findings from a list" + (f" · {n_terms} chosen" if n_terms else " · optional"),
+                                expanded=bool(n_terms) and not f["note"], key="findings-list", on_change="rerun")
+        with pick_list:
+            if pick_list.open:
+                c1, c2 = st.columns(2)
+                present = c1.multiselect("Present", list(names), default=f["present"], placeholder="Type to search")
+                absent = c2.multiselect("Checked and absent", list(names), default=f["absent"],
+                                        placeholder="Type to search")
             if f["other_terms"]:
                 st.caption(f"Also kept from the example: {len(f['other_terms'])} finding(s) marked as family history "
                            "or uncertain.")
@@ -740,7 +760,7 @@ def page_clinical():
         f.update(note=note, present=present, absent=absent, genes=genes, family=rows,
                  case_id=f["case_id"] or time.strftime("patient-%H%M%S"))
         ss.gene_demo = None
-        if run(spec_from_form()):
+        if run(spec_from_form(), "Reading the findings and ranking the rare diseases…", at_least=1.5):
             if not ss.assessment["present"]:
                 st.error("No findings were recognised. Pick them from the list.")
                 return
@@ -1058,8 +1078,11 @@ def page_results():
     key = a["case"]
     actions = ss.actions.setdefault(key, {"picked": None, "rejected": []})
     quotes = a["read"]["quotes"]
-    sex = a["meta"].get("sex")
-    who = ", ".join(x for x in (f"{a['meta']['age']}-year-old" if a["meta"].get("age") else "", sex or "") if x)
+    # For display only: a published example without sex or age in its file shows what its source paper reports
+    _t, card_sex, card_age = EXAMPLE_CARDS.get(ss.form.get("example") or "", ("", None, None))
+    sex, age = a["meta"].get("sex") or card_sex, a["meta"].get("age") or card_age
+    who = ", ".join(x for x in (f"{age}-year-old" if age else "",
+                                {"female": "woman", "male": "man"}.get((sex or "").lower(), sex or "")) if x)
     who = who.replace("-year-old, ", "-year-old ")
     present, absent = a["present"], a["absent"]
     by_id = {t["id"]: t for t in present}
@@ -1383,6 +1406,7 @@ def page_results():
         nc2 = st.container()
         with top_box:
             gene_demo(a)
+            test_slot = st.container()   # "Enter a test result" goes here, above the (long) list of suggested tests
             nt = a.get("next_tests") or {"separate": [], "diseases": {}}
 
             def test_line(x):
@@ -1430,11 +1454,11 @@ def page_results():
                        if x["terms"]}
             done = {x["test"] for x in spec.get("tests", [])}
             offered = {k: v for k, v in offered.items() if k not in done}
-            results_box = nc2.expander("Enter a test or gene result")
             if offered:
-                with results_box:
+                with test_slot, card("test-entry"):
                     with st.form("test_result", clear_on_submit=True, border=False):
-                        st.markdown("<div class='sub' style='margin-top:0'>Test result</div>", unsafe_allow_html=True)
+                        st.markdown("<div class='sub' style='margin-top:0'>Enter a test result</div>",
+                                    unsafe_allow_html=True)
                         name = st.selectbox("Test", list(offered), index=None, placeholder="Choose a suggested test")
                         res = st.radio("Result", ["positive", "negative"], horizontal=True, index=None)
                         if st.form_submit_button("Update the diagnosis", type="primary", width="stretch"):
@@ -1447,9 +1471,9 @@ def page_results():
                                        ", ".join(t["name"] for t in x["terms"])}
                                 if run(dict(spec, tests=spec.get("tests", []) + [row])):
                                     st.rerun()
-            with results_box:
+            with nc2, card("gene-entry"):
                 with st.form("result", clear_on_submit=True, border=False):
-                    st.markdown("<div class='sub' style='margin-top:0'>Gene result</div>", unsafe_allow_html=True)
+                    st.markdown("<div class='sub' style='margin-top:0'>Enter a gene result</div>", unsafe_allow_html=True)
                     gene = st.selectbox("Gene with a pathogenic or likely pathogenic variant", gene_names(HPO_RELEASE),
                                         index=None, placeholder="Choose a gene")
                     if st.form_submit_button("Update the diagnosis", type="primary", width="stretch"):

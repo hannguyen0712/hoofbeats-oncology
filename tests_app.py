@@ -105,6 +105,11 @@ class ManualEntry(unittest.TestCase):
         button(at, "Find likely diagnoses").click().run()
         self.assertIn("Please enter a note or some findings.", [e.value for e in at.error])
 
+        # the finding lists are sent to the browser only once their expander is opened
+        self.assertEqual(len(at.multiselect), 0)
+        at.session_state["findings-list"] = True
+        at.run()
+        self.assertEqual(len(at.multiselect), 2)
         # the findings page is one form: values are sent together with its button
         at.multiselect[0].select("Pheochromocytoma").select("Medullary thyroid carcinoma").select("Hyperparathyroidism")
         at.multiselect[1].select("Pheochromocytoma")

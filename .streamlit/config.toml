@@ -18,3 +18,8 @@ gatherUsageStats = false
 [server]
 enableXsrfProtection = true
 maxUploadSize = 20
+
+[runner]
+# Streamlit runs a full garbage collection after every script run by default. With the knowledge base in memory
+# that takes about half a second and blocks the server, so every click showed the old page and then jumped.
+postScriptGC = false
