@@ -352,6 +352,18 @@ class TestNotesReport(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 run(None, d, "fresh2", out=d)          # a fresh set runs once
 
+    def test_llm_referral_parsing(self):
+        import importlib.util
+        from pathlib import Path
+        spec = importlib.util.spec_from_file_location("llm_ref", Path(__file__).parent / "scripts" / "llm_referral_onco.py")
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        self.assertEqual(m.without_masked("A boy with [masked] syndrome. He had a fever. His [masked] test was positive."),
+                         ("He had a fever.", 2))
+        x = m.parse('Sure: {"refer": "yes", "probability": 1.7, "reason": "young age"}')
+        self.assertEqual((x["llm_refer"], x["llm_probability"], x["parsed"]), (True, 1.0, True))
+        self.assertFalse(m.parse("no json here")["parsed"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -144,6 +144,7 @@ Each run answers one question. All of them remove a patient's own papers from th
 | `python -m onco demo` | the six reviewed cases, read by a person | Phenopacket Store | no |
 | `python eval_tumour_rules.py notes` | how often the parent repo's tumour testing rules fire | `data/cancer_sets`, dev half | no |
 | `python scripts/adversarial_onco.py`, `scripts/nli_onco.py` | whether explanations survive misleading findings | Phenopacket Store | no |
+| `python scripts/llm_referral_onco.py --half dev` | baseline: does a language model alone, given the same masked note, refer as well? | `data/cancer_sets`, any set | no (the model is not tuned) |
 
 A fresh notes set is built once from the raw datasets, leaving out every paper already in `*_selected.jsonl`:
 
@@ -176,6 +177,13 @@ results and family history rules first, then this repo's whole-patient criteria,
 tier 2, with 95% intervals over syndromes (sensitivity) and papers (specificity) and the mean over syndromes.
 `python -m onco ablation results/notes_fresh_cases.csv` builds the same table from saved results (fresh set: the
 published rules alone refer 22.4% at 95.1% specificity; tier 1 refers 50.5% (37.7 to 64.7) at 90.5%).
+
+The language-model baseline (`scripts/llm_referral_onco.py`; on Sol, `sbatch scripts/sol_llm_referral_onco.sbatch`
+or `ARGS="--half fresh" sbatch ...`) asks the model whether to refer and for the chance of a germline finding, and
+compares it with tiers 1 and 2 on the same notes, overall and for syndrome notes without a cue. Sentences holding a
+masked name are dropped by default (`--masked keep` keeps them): "[masked] syndrome" would tell the model what the
+rules reader ignores, and other tumour notes almost never have one. The model may have read these published reports
+in training, which favours it.
 
 ### One-time results (2026-12-08)
 
