@@ -98,7 +98,7 @@ a:hover{text-decoration:underline}
 [class*="st-key-nav-"] .stButton, [class*="st-key-nav-"] .stButton > div,
 [class*="st-key-nav-"] .stButton button{width:100% !important;height:100% !important;opacity:0;cursor:pointer}
 .nv.link{transition:background .15s}
-[class*="st-key-nav-"] > div:not(:has(.stButton)), [class*="st-key-pick-"] > div:not(:has(.stButton)){pointer-events:none}
+[class*="st-key-nav-"] > div:not(:has(.stButton)), [class*="st-key-democard-"] > div:not(:has(.stButton)){pointer-events:none}
 [class*="st-key-nav-"]:hover .nv.link{background:#FFFFFF}
 [class*="st-key-nav-"]:hover .nv.link b{color:var(--accent-ink)}
 .nv{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:11px;margin:0}
@@ -135,13 +135,13 @@ a:hover{text-decoration:underline}
 .st3 span{display:block;color:var(--muted);font-size:0.8rem;line-height:1.35;margin-top:1px}
 .h2{font-family:'Fraunces', Georgia, serif;font-size:1.25rem;font-weight:600;color:var(--ink);margin:12px 0 2px 0}
 /* published-patient cards: the whole card is the button (an invisible st.button laid over it) */
-[class*="st-key-pick-"]{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;
+[class*="st-key-democard-"]{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;
       padding:10px 14px;box-shadow:0 1px 3px rgba(90,35,30,0.05);transition:border-color .15s, box-shadow .15s, transform .15s}
-[class*="st-key-pick-"]:hover{border-color:var(--accent);box-shadow:0 4px 14px rgba(90,35,30,0.10);transform:translateY(-1px)}
-[class*="st-key-pick-"]:has(button:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
-[class*="st-key-pick-"] > div:has(.stButton){position:absolute;inset:0;z-index:2;margin:0;width:100% !important;height:100% !important}
-[class*="st-key-pick-"] .stButton, [class*="st-key-pick-"] .stButton > div,
-[class*="st-key-pick-"] .stButton button{width:100% !important;height:100% !important;opacity:0;cursor:pointer}
+[class*="st-key-democard-"]:hover{border-color:var(--accent);box-shadow:0 4px 14px rgba(90,35,30,0.10);transform:translateY(-1px)}
+[class*="st-key-democard-"]:has(button:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+[class*="st-key-democard-"] > div:has(.stButton){position:absolute;inset:0;z-index:2;margin:0;width:100% !important;height:100% !important}
+[class*="st-key-democard-"] .stButton, [class*="st-key-democard-"] .stButton > div,
+[class*="st-key-democard-"] .stButton button{width:100% !important;height:100% !important;opacity:0;cursor:pointer}
 .pick{display:flex;align-items:center;gap:12px}
 .pick > div:nth-child(2){min-width:0}
 .pick b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-weight:700;font-size:0.92rem;line-height:1.3}
@@ -150,7 +150,7 @@ a:hover{text-decoration:underline}
 [data-testid="stMarkdownContainer"]:has(> div){margin-bottom:0 !important}
 .pick .go{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;background:var(--mint);color:var(--accent);
           display:flex;align-items:center;justify-content:center;transition:background .15s, color .15s, transform .15s}
-[class*="st-key-pick-"]:hover .go{background:var(--btn);color:#FFFFFF;transform:translateX(3px)}
+[class*="st-key-democard-"]:hover .go{background:var(--btn);color:#FFFFFF;transform:translateX(3px)}
 .avatar.sm{width:40px;height:40px;border-width:2px;box-shadow:none}
 /* validation page */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:4px 0 0 0}
@@ -628,7 +628,7 @@ def page_patient():
             title, sex, age = EXAMPLE_CARDS.get(ex, (label, None, None))
             who = {"female": "Woman", "male": "Man"}.get(sex, "Patient") + (f", {age}" if age else "")
             face = {"female": "patient-female.svg", "male": "patient-male.svg"}.get(sex, "patient.svg")
-            with col, st.container(key=f"pick-{i}"):
+            with col, st.container(key=f"democard-{i}"):
                 st.markdown(f"<div class='pick'><div class='avatar sm'>{asset_svg(face, 27)}</div>"
                             f"<div><b>{html.escape(title)}</b><span>{who}</span></div>"
                             f"<div class='go'>{icon('arrow', 15, 2.6)}</div></div>", unsafe_allow_html=True)
@@ -1246,7 +1246,7 @@ def page_results():
             sec, base = sents[i]
             plan = check_one(spec_json, d["id"], sec, base, other)["mistakes"]
             kind = st.radio("Plant a mistake", ["No change", *plan], horizontal=True, key=f"tc-k-{d['id']}-{i}")
-            text = st.text_area("Sentence to check", value=plan.get(kind, base), height=90,
+            text = st.text_area("Sentence to check", value=plan.get(kind, base), height=130,
                                 key=f"tc-t-{d['id']}-{i}-{kind}")
             if st.button("Check this sentence", key=f"tc-b-{d['id']}", type="primary"):
                 res = check_one(spec_json, d["id"], sec, text, other)

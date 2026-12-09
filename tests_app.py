@@ -2,7 +2,7 @@
 
 They drive the app the way a user does, through Streamlit's AppTest, and check that every page and action
 still works: the examples, manual entry and its validation, the results page, removing and restoring findings,
-picking and ruling out diseases, entering test and gene results, the evidence page and the validation page.
+picking and ruling out diseases, entering test and gene results, the evidence page, the try-to-break panel and the validation page.
 
 Needs the data in data/ (python -m onco download).  Run:  python tests_app.py
 """
@@ -267,6 +267,15 @@ class Actions(unittest.TestCase):
         self.assertEqual(at.session_state["form"]["example"], "")
         self.assertIsNone(at.session_state["assessment"])
         self.assertTrue(has_button(at, prefix="How well does"))
+
+    def test_try_to_break_catches_a_planted_mistake(self):
+        at = results("li_fraumeni")
+        self.assertTrue(any(e.label.startswith("Try to break") for e in at.expander))
+        plant = next(r for r in at.radio if r.label == "Plant a mistake")
+        plant.set_value("Change the number").run()
+        button(at, key=next(b.key for b in at.button if (b.key or "").startswith("tc-b-"))).click().run()
+        ok(self, at)
+        self.assertTrue(at.error and at.error[0].value.startswith("Removed."))
 
     def test_validation_from_results_and_back(self):
         at = results("li_fraumeni")
