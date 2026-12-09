@@ -136,7 +136,7 @@ Each run answers one question. All of them remove a patient's own papers from th
 
 | run | question | data | tuned on it? |
 |---|---|---|---|
-| `python -m onco evaluate` | ranking, referral flag and gene panel on published patients | Phenopacket Store, held-out diseases | flag threshold on the dev diseases |
+| `python -m onco evaluate` | ranking, referral (tiers, and the earlier share flag for comparison) and gene panel on published patients | Phenopacket Store, held-out diseases | flag threshold on the dev diseases |
 | `python -m onco notes` | ranking and referral from free-text case reports, with and without the tumour-age and pedigree evidence | `data/cancer_sets`, dev half | the evidence weights |
 | `python -m onco notes --half fresh` | the same on papers never used before, once | `data/cancer_sets/*_fresh.jsonl` | no: one-time test |
 | `python -m onco tp53 <csv>` | Li-Fraumeni from tumours, ages and relatives; Chompret; expected yield | NCI TP53 database, test families | the ranker's family weight (dev families) |
