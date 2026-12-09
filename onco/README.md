@@ -161,6 +161,12 @@ undiagnosed patient. For a run made before this, `python scripts/cue_subset.py r
 data/cancer_sets/pmc_fresh.jsonl data/cancer_sets/multicare_fresh.jsonl` splits the saved results without scoring
 again (fresh set: tier-1 sensitivity 41.3% without a cue, 62.1% with one, 50.5% overall).
 
+The notes report also adds the referral signals one at a time: the published tumour testing guidelines, tumour
+results and family history rules first, then this repo's whole-patient criteria, diagnostic criteria and PREMM5, then
+tier 2, with 95% intervals over syndromes (sensitivity) and papers (specificity) and the mean over syndromes.
+`python -m onco ablation results/notes_fresh_cases.csv` builds the same table from saved results (fresh set: the
+published rules alone refer 22.4% at 95.1% specificity; tier 1 refers 50.5% (37.7 to 64.7) at 90.5%).
+
 ### One-time results (2026-12-08)
 
 **Fresh notes**: 392 syndrome notes and 1,195 other tumour notes from 1,587 papers (PMC-Patients and MultiCaRe)

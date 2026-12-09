@@ -321,5 +321,23 @@ class TestPredisposition(unittest.TestCase):
         self.assertAlmostEqual(expected_yield(CANCERS, ["HP:0006744"], 3, "", [])["yield"], 27 / 39)
 
 
+class TestNotesReport(unittest.TestCase):
+    def test_ablation(self):
+        import pandas as pd
+        from onco.notes import ablation, paper_of
+        self.assertEqual([paper_of("pmcp:8021328-1"), paper_of("mc:PMC123_01")], ["pmcp:8021328", "mc:PMC123"])
+        row = lambda case, group, label, tier, refer, rules="", t=False: {
+            "case": case, "group": group, "label": label, "tier": tier, "refer": refer, "share_flag": True,
+            "tumour_rules": t, "markers": False, "family_rules": False, "patient_rules": bool(rules), "rule_names": rules}
+        df = pd.DataFrame([row("a-1", "syndrome", "NF1", "criteria", True, "NF1: two or more NIH features"),
+                           row("b-1", "syndrome", "Lynch", "criteria", True, "PREMM5 2.5% or more (Lynch)"),
+                           row("c-1", "syndrome", "VHL", "criteria", True, t=True),
+                           row("d-1", "syndrome", "VHL", "pattern", True),
+                           row("e-1", "other tumour", "", "low", False), row("f-1", "other tumour", "", "criteria", True, t=True)])
+        sens = [r[1].split(" ")[0] for r in ablation(df)]
+        self.assertEqual(sens, ["25.0", "25.0", "25.0", "25.0", "50.0", "75.0", "100.0", "100.0"])
+        self.assertEqual([r[3].split(" ")[0] for r in ablation(df)][-2:], ["50.0", "0.0"])
+
+
 if __name__ == "__main__":
     unittest.main()

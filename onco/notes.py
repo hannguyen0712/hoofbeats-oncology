@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 from dataclasses import replace
 from pathlib import Path
 
@@ -66,7 +67,8 @@ def score(e, c) -> dict:
             "tier": f.get("tier", ""), "refer": f["refer"],
             "share_flag": f["share"] >= f["threshold"], "patient_rules": bool(f["patient_rules"]),
             "premm5": f["premm5"]["probability"] if f["premm5"] else math.nan, "relatives": len(f["relatives"]),
-            "yield": f["yield"]["yield"] if f["yield"] else math.nan, "share": f["share"]}
+            "yield": f["yield"]["yield"] if f["yield"] else math.nan, "share": f["share"],
+            "rule_names": "; ".join(w["rule"] for w in f["patient_rules"])}
 
 
 def cases(e, folder, half, obo, limit=None, log=print):
@@ -164,6 +166,67 @@ def auc(pos, neg) -> float:
     return float((ranks[:len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
 
 
+def paper_of(case: str) -> str:
+    # "pmcp:8021328-1" and "mc:PMC123_01" -> the paper, for intervals over papers
+    return re.sub(r"[-_]\d+$", "", str(case))
+
+
+def _boot(values, groups, n=2000, seed=0):
+    # 95% interval of a mean, resampling whole groups (syndromes or papers)
+    g = pd.Series(np.asarray(values, float)).groupby(np.asarray(groups))
+    sums, counts = g.sum().values, g.count().values
+    idx = np.random.default_rng(seed).integers(0, len(sums), (n, len(sums)))
+    return np.percentile(sums[idx].sum(1) / counts[idx].sum(1), [2.5, 97.5])
+
+
+DIAGNOSTIC_RULES = ("NF1:", "Tuberous sclerosis:", "NF2-related", "Birt-Hogg-Dube:", "HLRCC:", "Gorlin:")
+
+
+def ablation(df) -> list[list[str]]:
+    # referral signals added one at a time: published tumour and family rules first, then this repo's criteria, then tier 2
+    d = df.assign(paper=df.case.map(paper_of), **{c: df[c].astype(str).str.lower().eq("true")
+                                                  for c in ("tumour_rules", "markers", "family_rules", "patient_rules", "refer")})
+    names = d.get("rule_names", pd.Series("", index=d.index)).fillna("").astype(str)
+    has = lambda pick: names.map(lambda v: any(pick(x) for x in v.split("; ") if x))
+    premm5 = has(lambda x: x.startswith("PREMM5"))
+    diag = has(lambda x: x.startswith(DIAGNOSTIC_RULES))
+    other = d.patient_rules & ~(names.map(lambda v: all(x.startswith(("PREMM5",) + DIAGNOSTIC_RULES) for x in v.split("; ") if x)))
+    steps, m = [], d.tumour_rules
+    steps.append(("tumour testing guidelines (tumour type and age alone; Revised Bethesda)", m.copy()))
+    m = m | d.markers
+    steps.append(("+ tumour results (MMR deficiency, SDHB, SMARCB1/SMARCA4 loss, DICER1)", m.copy()))
+    m = m | d.family_rules
+    steps.append(("+ family history criteria = published guideline rules", m.copy()))
+    if "rule_names" in d:
+        m = m | other
+        steps.append(("+ several primaries, tumour pairs, polyp counts, childhood checklist", m.copy()))
+        m = m | diag
+        steps.append(("+ syndrome diagnostic criteria (NF1, TSC, NF2, BHD, HLRCC, Gorlin)", m.copy()))
+        m = m | premm5
+        steps.append(("+ PREMM5 = tier 1", m.copy()))
+    else:
+        m = d.tier.eq("criteria")
+        steps.append(("+ whole-patient criteria and PREMM5 = tier 1", m.copy()))
+    steps.append(("+ tier 2: 85% or more of the probability on syndromes", d.refer))
+    steps.append(("reference: probability share on syndromes >= 1.4%", d.share_flag.astype(str).str.lower().eq("true")))
+    syn, oth = d.group == "syndrome", d.group != "syndrome"
+    rows = []
+    for name, m in steps:
+        s, o = d[syn].assign(m=m[syn]), d[oth].assign(m=m[oth])
+        a, b = _boot(s.m, s.label), _boot(~o.m, o.paper)
+        rows.append([name, f"{100 * s.m.mean():.1f} ({100 * a[0]:.1f} to {100 * a[1]:.1f})",
+                     f"{100 * s.groupby('label').m.mean().mean():.1f}",
+                     f"{100 * (1 - o.m.mean()):.1f} ({100 * b[0]:.1f} to {100 * b[1]:.1f})"])
+    return rows
+
+
+def ablation_section(df) -> list[str]:
+    return ["## Referral, one signal at a time",
+            "Cumulative. Sensitivity on syndrome notes (95% bootstrap over syndromes), its mean over syndromes (each "
+            "syndrome counted once), and specificity on other tumour notes (95% bootstrap over papers).",
+            table(["signals", "sensitivity % (95% CI)", "mean over syndromes %", "specificity % (95% CI)"], ablation(df))]
+
+
 def cue_section(syn, oth) -> list[str]:
     # syndrome notes that say no more than the masked note shows: no leftover abbreviation, inheritance wording or test result
     if "cues" not in syn:
@@ -230,6 +293,7 @@ def report(df, half) -> str:
         table(["signal", "sensitivity %", "specificity %"], referral),
         "Other tumour notes name no syndrome or predisposition gene, but some of those patients may carry one, so "
         "specificity is a lower bound.",
+        *ablation_section(df),
         *cue_section(syn, oth),
         "## Separating syndrome notes from other tumour notes (AUC)",
         table(["score", "AUC"], [[n, f"{v:.2f}"] for n, v in ranked]),

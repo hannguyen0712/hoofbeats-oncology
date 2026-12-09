@@ -60,6 +60,8 @@ def main(argv=None):
     t.add_argument("--out", default="results")
     t.add_argument("--limit", type=int)
     t.add_argument("--tune", nargs="+", metavar="EVIDENCE", help="tune these evidence weights on dev (e.g. tumour_age)")
+    b = sub.add_parser("ablation", help="referral signals one at a time, from a saved notes_<half>_cases.csv (no rescoring)")
+    b.add_argument("csv")
     m = sub.add_parser("demo", help="assess the reviewed published cases and build the review page")
     m.add_argument("--cases", default="configs/demo_cases.json")
     m.add_argument("--out", default="results")
@@ -67,6 +69,12 @@ def main(argv=None):
     if a.cmd == "download":
         from .cases import download
         return download(a.dest, a.latest)
+    if a.cmd == "ablation":
+        import pandas as pd
+        from .notes import ablation_section
+        md = "\n\n".join([f"# Referral ablation ({Path(a.csv).name})"] + ablation_section(pd.read_csv(a.csv)))
+        Path(a.csv).with_name(Path(a.csv).stem.replace("_cases", "") + "_ablation.md").write_text(md + "\n")
+        return print(md)
     from .engine import Engine, text
     e = Engine(a.kb, a.library)
     if a.cmd == "note":
