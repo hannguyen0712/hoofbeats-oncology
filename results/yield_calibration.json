@@ -147,10 +147,10 @@
  ],
  "summary": {
   "groups": 16,
-  "spearman_relative": 0.6,
-  "median_fold_error": 1.1516127743964102,
-  "median_fold_error_with_tables": 1.1826072996473789,
-  "median_fold_error_without_tables": 1.1000008038826068,
+  "spearman_relative": 0.6876863887580096,
+  "median_fold_error": 1.1516142534760032,
+  "median_fold_error_with_tables": 1.1824933687002652,
+  "median_fold_error_without_tables": 1.1001100110011002,
   "max_over": {
    "type": "melanoma",
    "cohort": "INTERCEPT",

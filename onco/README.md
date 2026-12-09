@@ -135,7 +135,7 @@ against the age distribution of all US cancers (SEER, `onco/population_cancers.t
 | CNS tumours | Zhang | 8.6 | 1.01 | 1.13 |
 | leukaemia | Zhang | 4.4 | 0.52 | 0.72 |
 
-Spearman correlation of the relative yields 0.60 over 16 groups; median fold error 1.15.
+Spearman correlation of the relative yields 0.69 over 16 groups; median fold error 1.15.
 <!-- /numbers -->
 
   The order is mostly right, but cancers without carrier tables (melanoma, bladder, lung) stay at the starting

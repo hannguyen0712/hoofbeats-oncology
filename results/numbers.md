@@ -231,7 +231,7 @@ Every number quoted in the README and the paper, with the results file it comes 
 | tpWithRelativesCancersReferred | 73.9 | TP53, with relatives' cancers: referred % | results/tp53_test_cases.csv |
 | tpWithRelativesCancersChompret | 52.3 | TP53, with relatives' cancers: Chompret met % | results/tp53_test_cases.csv |
 | yieldGroups | 16 | published cancer-type groups the expected yield is checked against | results/yield_calibration.json |
-| yieldSpearman | 0.60 | Spearman correlation, model against published relative yield | results/yield_calibration.json |
+| yieldSpearman | 0.69 | Spearman correlation, model against published relative yield | results/yield_calibration.json |
 | yieldFoldError | 1.15 | median fold error of the relative yield | results/yield_calibration.json |
 
 ## onetime
@@ -300,7 +300,7 @@ Every number quoted in the README and the paper, with the results file it comes 
 | CNS tumours | Zhang | 8.6 | 1.01 | 1.13 |
 | leukaemia | Zhang | 4.4 | 0.52 | 0.72 |
 
-Spearman correlation of the relative yields 0.60 over 16 groups; median fold error 1.15.
+Spearman correlation of the relative yields 0.69 over 16 groups; median fold error 1.15.
 
 ## tp53
 

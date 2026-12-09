@@ -1135,7 +1135,7 @@
   "source": "results/yield_calibration.json"
  },
  "yieldSpearman": {
-  "value": "0.60",
+  "value": "0.69",
   "what": "Spearman correlation, model against published relative yield",
   "source": "results/yield_calibration.json"
  },
