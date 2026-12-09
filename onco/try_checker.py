@@ -15,9 +15,13 @@ KINDS = {
 }
 
 
-def readable(reason: str) -> tuple[str, str]:
+def readable(reason: str) -> str:
+    """'V4: 77% is not a cited frequency' -> 'A number that is not in the cited evidence: 77% is not a cited frequency'"""
     code, _, detail = reason.partition(":")
-    return KINDS.get(code.strip(), "Removed"), detail.strip()
+    kind, detail = KINDS.get(code.strip(), "Removed"), detail.strip()
+    if detail.lower().startswith(kind.lower()):
+        return f"{kind} {detail[len(kind):].strip()}".strip()
+    return f"{kind}: {detail}" if detail else kind
 
 
 def mistakes(s: str, pack: dict, disease: str, other: str | None) -> dict:

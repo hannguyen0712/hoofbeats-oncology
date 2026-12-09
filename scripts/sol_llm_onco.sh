@@ -3,7 +3,7 @@
 # Run from this repo's root inside a GPU allocation, with the conda env that has vLLM active, e.g.
 #   salloc -p public -q class -A class_cse57669240fall2026 -G a100:1 -c 8 --mem=64G -t 0-2
 #   bash scripts/sol_llm_onco.sh --set fresh --top 2
-# Settings (environment): MODEL, MAX_LEN, HF_HOME, HOOFBEATS_PATH (the main hoofbeats repo; default ../hoofbeats).
+# Settings (environment): MODEL, MAX_LEN, SCRIPT (default scripts/llm_part4_onco.py), HF_HOME, HOOFBEATS_PATH (the main hoofbeats repo; default ../hoofbeats).
 set -euo pipefail
 MODEL=${MODEL:-Qwen/Qwen2.5-7B-Instruct}
 MAX_LEN=${MAX_LEN:-16384}
@@ -26,4 +26,4 @@ for _ in $(seq 1 180); do
 done
 ready || { echo "[sol] vLLM not ready after 15 minutes; see $LOG"; exit 1; }
 echo "[sol] vLLM ready: $MODEL on $URL"
-LLM_MODEL="$MODEL" LLM_ENDPOINT="$URL/v1/chat/completions" python scripts/llm_part4_onco.py "$@"
+LLM_MODEL="$MODEL" LLM_ENDPOINT="$URL/v1/chat/completions" python "${SCRIPT:-scripts/llm_part4_onco.py}" "$@"
