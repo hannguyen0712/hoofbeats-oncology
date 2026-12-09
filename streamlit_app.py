@@ -20,12 +20,13 @@ PUBLIC_DEMO = os.environ.get("PUBLIC_DEMO") == "1"
 RELATIVES = ["mother", "father", "sister", "brother", "daughter", "son", "maternal grandmother", "maternal grandfather",
              "paternal grandmother", "paternal grandfather", "maternal aunt", "maternal uncle", "paternal aunt",
              "paternal uncle", "half-sister", "half-brother", "niece", "nephew", "cousin"]
-ONCOLOGY_EXAMPLES = {"examples/published/carney_complex.json": "Cardiac myxoma, Cushing syndrome, lip pigmentation",
+ONCOLOGY_EXAMPLES = {"examples/published/li_fraumeni.json": "Breast cancer and sarcomas from 28; daughter with rhabdomyosarcoma",
+                     "examples/published/carney_complex.json": "Cardiac myxoma, Cushing syndrome, lip pigmentation",
                      "examples/published/men2a.json": "Thyroid nodule, high calcitonin, pheochromocytoma",
                      "examples/published/men1.json": "Pituitary macroadenoma, gastrinoma, thymoma",
                      "examples/published/peutz_jeghers.json": "Lip and mouth freckles, hamartomatous polyps",
                      "examples/published/rhabdoid_predisposition.json": "Atypical teratoid/rhabdoid tumour, schwannoma"}
-GENE_DEMO = {"examples/published/men2a.json": "RET", "examples/published/rhabdoid_predisposition.json": "SMARCB1"}
+GENE_DEMO = {"examples/published/li_fraumeni.json": "TP53", "examples/published/men2a.json": "RET", "examples/published/rhabdoid_predisposition.json": "SMARCB1"}
 SOURCE_STYLE = {"patient record": ("Patient record", "#B45309", "#FEF3C7"),
                 "paper": ("HPO annotation, from a paper", "#1D4ED8", "#DBEAFE"),
                 "database entry": ("HPO annotation, from OMIM or Orphanet", "#1D4ED8", "#DBEAFE")}
@@ -271,7 +272,8 @@ def page_patient():
         if col.button(label, key=f"ex-{ex}", width="stretch"):
             fill_form(load_json(ROOT / ex, {}), example=ex)
             go("clinical")
-    st.caption("De-identified patients from published case reports, with the findings curated by Phenopacket Store. "
+    st.caption("De-identified patients from published case reports: the first two are read from the case text, "
+               "the others are findings curated by Phenopacket Store. Syndrome names and gene symbols are masked. "
                "Each patient's own paper is removed from the knowledge base before scoring, so the system cannot "
                "recognise the paper instead of the patient.")
     if st.button("How well does the cancer predisposition check work?"):
