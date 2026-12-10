@@ -212,7 +212,8 @@ class Engine:
         groups = cps.grouped(order)
         out = {
             "case": c.case_id, "papers": c.papers,
-            "meta": {k: v for k, v in c.meta.items() if k not in ("quotes", "relatives", "markers", "text", "reliability",
+            "meta": {k: v for k, v in c.meta.items() if k not in ("quotes", "words", "relatives", "markers", "text",
+                                                                   "reliability",
                                                                    "genes_negative", "images") and v not in ([], "", None)},
             "genes": c.genes, "relatives": [dict(x, terms=[self.ont.name(t) for t in x["terms"]]) for x in rel],
             "truth": [{"id": t, "name": r.db.names.get(t, t), "rank": pos.get(t),

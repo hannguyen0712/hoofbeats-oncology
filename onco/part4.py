@@ -174,9 +174,12 @@ BROADER = re.compile(r"\bbroader (?:hpo )?term\b", re.I)
 
 
 def repair(s, pack, r):
-    """Fix two slips that do not change what a sentence claims; returns (sentence, notes) or (s, []).
+    """Fix slips that do not change what a sentence claims; returns (sentence, notes) or (s, []).
     1. a quoted finding name with a spelling slip ('Gingival fibmatosis') becomes the cited item's name;
-    2. a cited item whose finding the sentence does not name is dropped, if another citation remains."""
+    2. a cited patient item about another finding is replaced by the patient item for the finding the sentence names,
+       when a cited knowledge item is about that finding;
+    3. any other cited item whose finding the sentence does not name is dropped, if another citation remains.
+    The repaired sentence is kept only if it then passes every check (check_trace)."""
     notes, ids = [], [i for i in cites(s) if i in pack]
     for q in re.findall(r"'([^']{8,})'", s):
         if any(q.lower() in names_of(r, t) for i in ids for t in (pack[i].hpo_id, pack[i].via)):
@@ -189,6 +192,23 @@ def repair(s, pack, r):
     body = strip_cites(s).lower()
     unnamed = [i for i in ids if names_of(r, pack[i].hpo_id)
                and not any(nm in body for nm in names_of(r, pack[i].hpo_id) + names_of(r, pack[i].via))]
+    # a patient item about another finding ('webbed neck [P2, K2]' with P2 'Short neck', K2 'Webbed neck') is
+    # pointed at the patient item for the finding the sentence and its knowledge item are about, if there is one
+    swap = {}
+    for i in unnamed:
+        if pack[i].kind != "patient":
+            continue
+        want = {pack[k].hpo_id for k in ids if pack[k].kind == "knowledge" and k not in unnamed}
+        right = [x.id for x in pack.values() if x.kind == "patient" and x.hpo_id in want and x.id not in ids
+                 and x.id not in swap.values() and any(nm in body for nm in names_of(r, x.hpo_id))]
+        if right:
+            swap[i] = right[0]
+    if swap:
+        s = re.sub(r"\[([^\]]*\b[PK]\d+\b[^\]]*)\]",
+                   lambda m: "[" + ", ".join(swap.get(x.strip(), x.strip()) for x in m.group(1).split(",")) + "]", s)
+        notes += [f"citation {a} -> {b} ({a} is '{r.ont.name(pack[a].hpo_id)}', the sentence is about "
+                  f"'{r.ont.name(pack[b].hpo_id)}')" for a, b in swap.items()]
+        unnamed = [i for i in unnamed if i not in swap]
     if unnamed and len(unnamed) < len(ids):
         def keep(m):
             left = [x.strip() for x in m.group(1).split(",") if x.strip() not in unnamed]
@@ -245,6 +265,57 @@ def uncited_findings(s, items, r):
     idx = _hpo_index(r)
     return [q for q in re.findall(r"'([^']{3,})'", strip_cites(s))
             if q.lower() in idx and not idx[q.lower()] & covered]
+
+
+# phrases that use a finding's name as an ordinary word ('the broader term it falls under' is not 'Falls')
+PLAIN_WORDS = re.compile(r"\bfall(?:s|ing)? under\b|\bbroader (?:hpo )?term\b", re.I)
+_PHENO = {}
+
+
+def _pheno_names(r):
+    # names and synonyms (5+ letters) of phenotypic-abnormality terms -> term ids
+    if id(r) not in _PHENO:
+        idx = {}
+        for t in r.ont.descendants("HP:0000118"):
+            for n in names_of(r, t):
+                if len(n) >= 5:
+                    idx.setdefault(n, set()).add(t)
+        _PHENO[id(r)] = idx
+    return _PHENO[id(r)]
+
+
+def unquoted_findings(s, items, r, disease_names=()):
+    """Findings named without quotes that no cited item is about ('Webbed neck is present [P2]' when P2 is 'Short
+    neck'; 'autism and seizures [P1]' when P1 is only 'Autism'). A name inside a longer covered name ('neck' inside
+    'short neck') is part of it."""
+    covered = set()
+    for i in items:
+        for t in (i.hpo_id, i.via):
+            if t:
+                covered |= {t} | set(r.ont.ancestors(t))
+    body = PLAIN_WORDS.sub(" ", re.sub(r"'[^']*'", " ", strip_cites(s))).lower()
+    for n in sorted(disease_names, key=len, reverse=True):
+        body = body.replace(n.lower(), " ")
+    idx, toks, hits = _pheno_names(r), [m.span() for m in re.finditer(r"[\w+/-]+", body)], []
+    for i in range(len(toks)):
+        for j in range(i, min(i + 10, len(toks))):
+            n = body[toks[i][0]:toks[j][1]]
+            if n in idx:
+                hits.append((toks[i][0], toks[j][1], n, bool(idx[n] & covered)))
+    ok = [(a, b) for a, b, _, c in hits if c]
+    out = {n for a, b, n, c in hits if not c and not any(x <= a and b <= y and (x, y) != (a, b) for x, y in ok)}
+    # a shorter name inside a longer uncovered name is reported as the longer one
+    return sorted({n for n in out if not any(n != m and n in m for m in out)}, key=len, reverse=True)
+
+
+def paired_patient(s, pack):
+    """Patient items about the same finding as a cited knowledge item, for a sentence that cites no patient item:
+    shown next to it so the reader sees the record and the fact together (they are not added to the sentence)."""
+    ids = cites(s)
+    if any(pack[i].kind == "patient" for i in ids if i in pack):
+        return []
+    terms = {pack[i].hpo_id for i in ids if i in pack and pack[i].kind == "knowledge" and pack[i].role != "missing"}
+    return [x for x in pack.values() if x.kind == "patient" and x.hpo_id in terms]
 
 
 def _disease_index(r):
@@ -369,6 +440,9 @@ def check_sentence(s, pack, r, case, disease_names=(), section=None, ex=frozense
     extra = uncited_findings(s, items, r) if onco else []
     if extra:
         return {"ok": False, "reason": f"V3: names '{extra[0]}', which no cited item is about"}
+    extra = unquoted_findings(s, items, r, disease_names) if onco else []
+    if extra:
+        return {"ok": False, "reason": f"V3: names '{extra[0]}', which no cited item is about"}
     # V4: numbers match by kind (percentages are cited frequencies, LRs are cited LRs)
     pct = {f"{i.freq:.0%}"[:-1] for i in items if i.freq is not None}
     lrs = {f"{i.lr:.2f}" for i in items if i.lr is not None}
@@ -429,7 +503,9 @@ def check_trace(trace, pack, r, case, disease_names=(), ex=frozenset(), genes=No
                 kept[sec].append({"text": s, "grade": res["grade"], "sources": res["sources"],
                                   "repaired": res.get("repaired", []),
                                   "evidence": [{"id": i, "text": pack[i].text, "refs": list(pack[i].refs)}
-                                               for i in cites(s) if i in pack]})
+                                               for i in cites(s) if i in pack],
+                                  "paired": [{"id": x.id, "text": x.text, "refs": list(x.refs)}
+                                             for x in paired_patient(s, pack)]})
             else:
                 removed.append({"section": sec, "text": s, "reason": res["reason"]})
     return kept, removed
