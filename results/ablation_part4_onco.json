@@ -1,0 +1,434 @@
+{
+ "planted, development": {
+  "n": 798,
+  "wrong": 609,
+  "checks": {
+   "all checks": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Citation exists (V1)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Own paper excluded (V7)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Section matches (V5)": {
+    "wrong shown": 9,
+    "correct removed": 0,
+    "caught first": 9,
+    "caught only by it": 9
+   },
+   "Present / absent as recorded (V2)": {
+    "wrong shown": 39,
+    "correct removed": 0,
+    "caught first": 60,
+    "caught only by it": 39
+   },
+   "Not recorded is not absent (V2)": {
+    "wrong shown": 60,
+    "correct removed": 0,
+    "caught first": 60,
+    "caught only by it": 60
+   },
+   "Cited finding named (V3)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Broader term kept (V3)": {
+    "wrong shown": 60,
+    "correct removed": 0,
+    "caught first": 170,
+    "caught only by it": 60
+   },
+   "No finding nothing cited is about (V3)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 49,
+    "caught only by it": 0
+   },
+   "Numbers match (V4)": {
+    "wrong shown": 43,
+    "correct removed": 0,
+    "caught first": 92,
+    "caught only by it": 43
+   },
+   "No overclaim or guess (V6)": {
+    "wrong shown": 60,
+    "correct removed": 0,
+    "caught first": 60,
+    "caught only by it": 60
+   },
+   "Disease link cites knowledge (V6)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "No other disease (V6)": {
+    "wrong shown": 12,
+    "correct removed": 0,
+    "caught first": 12,
+    "caught only by it": 12
+   },
+   "No risk wording (V6)": {
+    "wrong shown": 85,
+    "correct removed": 0,
+    "caught first": 85,
+    "caught only by it": 85
+   },
+   "No uncited tumour (V6)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Gene belongs to disease (V8)": {
+    "wrong shown": 12,
+    "correct removed": 0,
+    "caught first": 12,
+    "caught only by it": 12
+   },
+   "repair": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   }
+  }
+ },
+ "planted, fresh": {
+  "n": 782,
+  "wrong": 601,
+  "checks": {
+   "all checks": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Citation exists (V1)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Own paper excluded (V7)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Section matches (V5)": {
+    "wrong shown": 1,
+    "correct removed": 0,
+    "caught first": 1,
+    "caught only by it": 1
+   },
+   "Present / absent as recorded (V2)": {
+    "wrong shown": 34,
+    "correct removed": 0,
+    "caught first": 60,
+    "caught only by it": 34
+   },
+   "Not recorded is not absent (V2)": {
+    "wrong shown": 60,
+    "correct removed": 0,
+    "caught first": 60,
+    "caught only by it": 60
+   },
+   "Cited finding named (V3)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Broader term kept (V3)": {
+    "wrong shown": 60,
+    "correct removed": 0,
+    "caught first": 183,
+    "caught only by it": 60
+   },
+   "No finding nothing cited is about (V3)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 47,
+    "caught only by it": 0
+   },
+   "Numbers match (V4)": {
+    "wrong shown": 38,
+    "correct removed": 0,
+    "caught first": 76,
+    "caught only by it": 38
+   },
+   "No overclaim or guess (V6)": {
+    "wrong shown": 60,
+    "correct removed": 0,
+    "caught first": 60,
+    "caught only by it": 60
+   },
+   "Disease link cites knowledge (V6)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "No other disease (V6)": {
+    "wrong shown": 14,
+    "correct removed": 0,
+    "caught first": 14,
+    "caught only by it": 14
+   },
+   "No risk wording (V6)": {
+    "wrong shown": 83,
+    "correct removed": 0,
+    "caught first": 83,
+    "caught only by it": 83
+   },
+   "No uncited tumour (V6)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Gene belongs to disease (V8)": {
+    "wrong shown": 17,
+    "correct removed": 0,
+    "caught first": 17,
+    "caught only by it": 17
+   },
+   "repair": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   }
+  }
+ },
+ "Qwen2.5-7B, fresh (labelled)": {
+  "n": 243,
+  "wrong": 18,
+  "checks": {
+   "all checks": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Citation exists (V1)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Own paper excluded (V7)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Section matches (V5)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Present / absent as recorded (V2)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Not recorded is not absent (V2)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Cited finding named (V3)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 7,
+    "caught only by it": 0
+   },
+   "Broader term kept (V3)": {
+    "wrong shown": 11,
+    "correct removed": 0,
+    "caught first": 11,
+    "caught only by it": 11
+   },
+   "No finding nothing cited is about (V3)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Numbers match (V4)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "No overclaim or guess (V6)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Disease link cites knowledge (V6)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "No other disease (V6)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "No risk wording (V6)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "No uncited tumour (V6)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Gene belongs to disease (V8)": {
+    "wrong shown": 0,
+    "correct removed": 0,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "repair": {
+    "wrong shown": 0,
+    "correct removed": 6,
+    "caught first": 0,
+    "caught only by it": 0
+   }
+  }
+ },
+ "Phi-3.5-mini, fresh (labelled)": {
+  "n": 212,
+  "wrong": 53,
+  "checks": {
+   "all checks": {
+    "wrong shown": 2,
+    "correct removed": 3,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Citation exists (V1)": {
+    "wrong shown": 2,
+    "correct removed": 3,
+    "caught first": 8,
+    "caught only by it": 0
+   },
+   "Own paper excluded (V7)": {
+    "wrong shown": 2,
+    "correct removed": 3,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Section matches (V5)": {
+    "wrong shown": 2,
+    "correct removed": 3,
+    "caught first": 7,
+    "caught only by it": 0
+   },
+   "Present / absent as recorded (V2)": {
+    "wrong shown": 2,
+    "correct removed": 3,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Not recorded is not absent (V2)": {
+    "wrong shown": 15,
+    "correct removed": 3,
+    "caught first": 13,
+    "caught only by it": 13
+   },
+   "Cited finding named (V3)": {
+    "wrong shown": 2,
+    "correct removed": 2,
+    "caught first": 6,
+    "caught only by it": 0
+   },
+   "Broader term kept (V3)": {
+    "wrong shown": 7,
+    "correct removed": 3,
+    "caught first": 4,
+    "caught only by it": 5
+   },
+   "No finding nothing cited is about (V3)": {
+    "wrong shown": 2,
+    "correct removed": 3,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Numbers match (V4)": {
+    "wrong shown": 2,
+    "correct removed": 3,
+    "caught first": 6,
+    "caught only by it": 0
+   },
+   "No overclaim or guess (V6)": {
+    "wrong shown": 5,
+    "correct removed": 3,
+    "caught first": 3,
+    "caught only by it": 3
+   },
+   "Disease link cites knowledge (V6)": {
+    "wrong shown": 6,
+    "correct removed": 3,
+    "caught first": 4,
+    "caught only by it": 4
+   },
+   "No other disease (V6)": {
+    "wrong shown": 2,
+    "correct removed": 3,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "No risk wording (V6)": {
+    "wrong shown": 2,
+    "correct removed": 3,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "No uncited tumour (V6)": {
+    "wrong shown": 2,
+    "correct removed": 3,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "Gene belongs to disease (V8)": {
+    "wrong shown": 2,
+    "correct removed": 3,
+    "caught first": 0,
+    "caught only by it": 0
+   },
+   "repair": {
+    "wrong shown": 1,
+    "correct removed": 17,
+    "caught first": 0,
+    "caught only by it": 0
+   }
+  }
+ }
+}
