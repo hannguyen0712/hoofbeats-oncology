@@ -367,6 +367,16 @@ Evidence:
 
 Return only the JSON object."""
 
+# v4 (Dec 10): v3 plus one rule. In the label review, one model left the disease's name out of every "supports"
+# sentence for immunodeficiency diseases ("Immunodeficiency 124"), while naming it for other diseases.
+PROMPT_V4 = PROMPT_V2.replace(
+    "- One finding per sentence. Copy numbers exactly as they appear in the evidence.\n",
+    "- One finding per sentence. Copy numbers exactly as they appear in the evidence.\n"
+    "- In \"supports\", \"against\" and \"vs_runner_up\", name the disease ({name}) in every sentence, exactly as "
+    "written here,\n  even when the name is a number or a code; never write \"this disease\" or leave it out.\n")
+assert PROMPT_V4 != PROMPT_V2
+
+
 ROLE_LABEL = {"for": "supports", "against": "against", "missing": "expected but not recorded", "compare": "vs runner-up"}
 
 
@@ -378,7 +388,7 @@ def make_prompt_v2(r, d, p, pack, runner):
     runner_text = f"{r.db.names[runner]} ({runner})" if runner else "none"
     return PROMPT_V2.format(name=r.db.names[d], did=d, prob=f"{p:.1%}", runner=runner_text, evidence="\n".join(lines))
 
-def make_prompt_v3(r, d, p, pack, runner):
+def make_prompt_v3(r, d, p, pack, runner, template=None):
     p_for = {i.hpo_id: i.id for i in pack.values() if i.kind == "patient"}
     lines = []
     for i in pack.values():
@@ -389,7 +399,13 @@ def make_prompt_v3(r, d, p, pack, runner):
             tag = ""
         lines.append(f"[{i.id}]{tag} {i.text}")
     runner_text = f"{r.db.names[runner]} ({runner})" if runner else "none"
-    return PROMPT_V2.format(name=r.db.names[d], did=d, prob=f"{p:.1%}", runner=runner_text, evidence="\n".join(lines))
+    return (template or PROMPT_V2).format(name=r.db.names[d], did=d, prob=f"{p:.1%}", runner=runner_text,
+                                          evidence="\n".join(lines))
+
+
+def make_prompt_v4(r, d, p, pack, runner):
+    """v3's evidence layout with PROMPT_V4 (names the disease in every supports, against and vs_runner_up sentence)."""
+    return make_prompt_v3(r, d, p, pack, runner, template=PROMPT_V4)
 
 
 # ---------------- checks, version 2 (Nov 11)
