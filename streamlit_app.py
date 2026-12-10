@@ -1065,6 +1065,12 @@ def evidence_links(x, key, quotes, words=None):
             st.markdown(tag("HPO annotation", "hpo") + f"<span class='small'>{html.escape(plain(ev['text']))}</span>"
                         + "<div class='small'>Disease features curated from the papers listed.</div>",
                         unsafe_allow_html=True)
+            gone = re.search(r"shows '([^']+)'.*the patient record does not mention this finding", ev["text"])
+            if gone:
+                # the patient side of a 'not recorded' statement: nothing about it in the note or the findings entered
+                st.markdown(tag("Patient record", "record") + f"<span class='small'>Nothing recorded about "
+                            f"{html.escape(gone.group(1).lower())}: not in the note or the findings entered.</span>",
+                            unsafe_allow_html=True)
             for ref in ev.get("refs", [])[:4]:
                 link = ref_link(ref, finding)
                 if link:
@@ -1464,8 +1470,8 @@ def page_results():
                     continue
                 st.markdown(f"<div class='sub'>{tag(title, tone)}</div>", unsafe_allow_html=True)
                 if sec == "expected_but_missing":
-                    st.caption("These cite only the knowledge base: the patient's record has nothing about these "
-                               "findings, which is the point. Worth asking about or examining for.")
+                    st.caption("The patient's side of each is that nothing is recorded about it, so each cites the "
+                               "knowledge base. Worth asking about or examining for.")
                 for j, x in enumerate(sents):
                     srcs = (["patient record"] if any(ev["id"].startswith("P") for ev in x.get("evidence", [])) else []) \
                         + list(x.get("sources") or [])
