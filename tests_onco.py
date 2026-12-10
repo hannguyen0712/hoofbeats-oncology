@@ -629,5 +629,52 @@ class TestImagesAndFollowup(unittest.TestCase):
         self.assertIn("relatives", fu.next_steps(pos, {"note": "", "gene_results": [{}]})[0]["test"])
 
 
+@unittest.skipUnless((Path(__file__).parent / "data/kb/hp.obo").exists(), "needs data/kb")
+class TestGroundingMixups(unittest.TestCase):
+    """Mentor review, Dec 10: findings mixed up ('webbed neck' cited to 'Short neck', 'seizures' cited to 'Autism') and
+    knowledge-only statements. Real HPO, hand-made evidence."""
+    @classmethod
+    def setUpClass(cls):
+        from onco.engine import Engine
+        from onco.part4 import Item
+        cls.r = Engine(log=lambda *a: None).r
+        cls.pack = {
+            "P1": Item("P1", "patient", "Patient: 'Webbed neck' is present", "HP:0000465", "present"),
+            "P2": Item("P2", "patient", "Patient: 'Short neck' is present", "HP:0000470", "present"),
+            "P3": Item("P3", "patient", "Patient: 'Autism' is present", "HP:0000717", "present"),
+            "K2": Item("K2", "knowledge", "Has 'Webbed neck'; Noonan syndrome 1 shows this in ~40% of cases. LR 5.00",
+                       "HP:0000465", role="for", freq=.4, lr=5.0)}
+
+    def test_unquoted_finding_no_item_is_about(self):
+        from onco.part4 import unquoted_findings
+        p = self.pack
+        self.assertEqual(unquoted_findings("The patient has autism and seizures [P3].", [p["P3"]], self.r), ["seizures"])
+        self.assertEqual(unquoted_findings("Webbed neck is present [P1].", [p["P1"]], self.r), [])
+        # 'falls under' is how a broader term is named, not the finding 'Falls'
+        self.assertEqual(unquoted_findings("Webbed neck is present, the broader term it falls under [P1].",
+                                           [p["P1"]], self.r), [])
+
+    def test_wrong_patient_item_is_pointed_at_the_right_one(self):
+        from onco.part4 import check_trace
+        s = "The patient has a webbed neck, which Noonan syndrome 1 shows in ~40% of cases [P2, K2]."
+        case = type("C", (), {})()
+        r = self.r
+        orig = r.terms
+        r.terms = lambda c, absent=False: [] if absent else ["HP:0000465", "HP:0000470", "HP:0000717"]
+        try:
+            kept, removed = check_trace({"supports": [s]}, self.pack, r, case, ["Noonan syndrome 1"])
+        finally:
+            r.terms = orig
+        self.assertFalse(removed, removed)
+        self.assertIn("[P1, K2]", kept["supports"][0]["text"])
+        self.assertIn("citation P2 -> P1", kept["supports"][0]["repaired"][0])
+
+    def test_knowledge_only_statement_gets_the_patient_finding(self):
+        from onco.part4 import paired_patient
+        s = "Has 'Webbed neck'; Noonan syndrome 1 shows this in ~40% of cases [K2]."
+        self.assertEqual([x.id for x in paired_patient(s, self.pack)], ["P1"])
+        self.assertEqual(paired_patient("Webbed neck is present [P1, K2].", self.pack), [])
+
+
 if __name__ == "__main__":
     unittest.main()
