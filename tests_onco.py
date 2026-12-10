@@ -631,7 +631,7 @@ class TestImagesAndFollowup(unittest.TestCase):
 
 @unittest.skipUnless((Path(__file__).parent / "data/kb/hp.obo").exists(), "needs data/kb")
 class TestGroundingMixups(unittest.TestCase):
-    """Mentor review, Dec 10: findings mixed up ('webbed neck' cited to 'Short neck', 'seizures' cited to 'Autism') and
+    """Label review, Dec 10: findings mixed up ('webbed neck' cited to 'Short neck', 'seizures' cited to 'Autism') and
     knowledge-only statements. Real HPO, hand-made evidence."""
     @classmethod
     def setUpClass(cls):
