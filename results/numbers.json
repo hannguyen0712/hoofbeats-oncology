@@ -1129,6 +1129,96 @@
   "what": "TP53, with relatives' cancers: Chompret met %",
   "source": "results/tp53_test_cases.csv"
  },
+ "llmDevSens": {
+  "value": "59.6",
+  "what": "language model alone, dev notes: sensitivity %",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevSensCI": {
+  "value": "55.2 to 63.6",
+  "what": "95% interval over syndromes",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevSpec": {
+  "value": "84.2",
+  "what": "language model alone, dev notes: specificity %",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevSpecCI": {
+  "value": "81.2 to 87.2",
+  "what": "95% interval over papers",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevNoCueSens": {
+  "value": "53.1",
+  "what": "language model alone, dev notes without a cue: sensitivity %",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevNoCueSensCI": {
+  "value": "46.3 to 58.8",
+  "what": "95% interval over syndromes",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevNoCueSpec": {
+  "value": "84.2",
+  "what": "language model alone, dev notes: specificity %",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevNoCueSpecCI": {
+  "value": "81.2 to 87.2",
+  "what": "95% interval over papers",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevNotes": {
+  "value": "1352",
+  "what": "language model, dev: notes with a parsed reply",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshSens": {
+  "value": "53.1",
+  "what": "language model alone, fresh notes: sensitivity %",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshSensCI": {
+  "value": "47.1 to 60.9",
+  "what": "95% interval over syndromes",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshSpec": {
+  "value": "83.3",
+  "what": "language model alone, fresh notes: specificity %",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshSpecCI": {
+  "value": "81.2 to 85.4",
+  "what": "95% interval over papers",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshNoCueSens": {
+  "value": "50.0",
+  "what": "language model alone, fresh notes without a cue: sensitivity %",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshNoCueSensCI": {
+  "value": "44.0 to 60.6",
+  "what": "95% interval over syndromes",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshNoCueSpec": {
+  "value": "83.3",
+  "what": "language model alone, fresh notes: specificity %",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshNoCueSpecCI": {
+  "value": "81.2 to 85.4",
+  "what": "95% interval over papers",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshNotes": {
+  "value": "1587",
+  "what": "language model, fresh: notes with a parsed reply",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
  "yieldGroups": {
   "value": "16",
   "what": "published cancer-type groups the expected yield is checked against",

@@ -230,6 +230,24 @@ Every number quoted in the README and the paper, with the results file it comes 
 | tpWithRelativesCancersWithTopTen | 94.1 | TP53, with relatives' cancers: Li-Fraumeni family Top-10 %, with the evidence | results/tp53_test_cases.csv |
 | tpWithRelativesCancersReferred | 73.9 | TP53, with relatives' cancers: referred % | results/tp53_test_cases.csv |
 | tpWithRelativesCancersChompret | 52.3 | TP53, with relatives' cancers: Chompret met % | results/tp53_test_cases.csv |
+| llmDevSens | 59.6 | language model alone, dev notes: sensitivity % | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevSensCI | 55.2 to 63.6 | 95% interval over syndromes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevSpec | 84.2 | language model alone, dev notes: specificity % | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevSpecCI | 81.2 to 87.2 | 95% interval over papers | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevNoCueSens | 53.1 | language model alone, dev notes without a cue: sensitivity % | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevNoCueSensCI | 46.3 to 58.8 | 95% interval over syndromes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevNoCueSpec | 84.2 | language model alone, dev notes: specificity % | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevNoCueSpecCI | 81.2 to 87.2 | 95% interval over papers | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevNotes | 1352 | language model, dev: notes with a parsed reply | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshSens | 53.1 | language model alone, fresh notes: sensitivity % | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshSensCI | 47.1 to 60.9 | 95% interval over syndromes | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshSpec | 83.3 | language model alone, fresh notes: specificity % | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshSpecCI | 81.2 to 85.4 | 95% interval over papers | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshNoCueSens | 50.0 | language model alone, fresh notes without a cue: sensitivity % | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshNoCueSensCI | 44.0 to 60.6 | 95% interval over syndromes | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshNoCueSpec | 83.3 | language model alone, fresh notes: specificity % | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshNoCueSpecCI | 81.2 to 85.4 | 95% interval over papers | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshNotes | 1587 | language model, fresh: notes with a parsed reply | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
 | yieldGroups | 16 | published cancer-type groups the expected yield is checked against | results/yield_calibration.json |
 | yieldSpearman | 0.69 | Spearman correlation, model against published relative yield | results/yield_calibration.json |
 | yieldFoldError | 1.15 | median fold error of the relative yield | results/yield_calibration.json |
@@ -246,6 +264,7 @@ Every number quoted in the README and the paper, with the results file it comes 
 | AUC: probability share / expected yield / PREMM5 | 0.62 / 0.67 / 0.83 | 0.65 / 0.68 / 0.90 |
 | family Top-1 / Top-3 %, without → with the tumour-age and pedigree evidence | 47.4 → 48.6 / 68.4 → 70.5 | 61.0 → 64.5 / 74.5 → 77.3 |
 | Li-Fraumeni, Lynch and HBOC notes: family Top-1 % | 14.5 → 29.1 (n = 117) | 13.8 → 58.6 (n = 29) |
+| language model alone: sensitivity / specificity % | 59.6 / 84.2 | 53.1 / 83.3 |
 
 ## heldout
 
