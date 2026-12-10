@@ -39,15 +39,21 @@ layout are in [onco/README.md](onco/README.md).
 
 - **Ranking and referral** (held-out published patients): [onco/README.md](onco/README.md#results-hpo-2026-09-01-phenopacket-store-0127)
   and `results/evaluation.md`.
-- **Checked explanations, model-written** (Qwen2.5-7B-Instruct, prompt v3, held-out patients, 243 sentences,
-  human-labelled; a second labeller agreed on all 50 sentences they labelled, κ = 1.00):
+- **Checked explanations, model-written** (prompt v3, labelled S/U by team members blind to the checks' decisions).
+  **fresh2** is held out from the design of the checks; **fresh** was used to design some of them.
 
-  | | as run | after fixes designed on this set |
-  |---|---|---|
-  | unsupported sentences the model wrote | 18 / 243 (7.4%) | 18 / 243 |
-  | removed by the checks | 17 / 18 | 18 / 18 |
-  | unsupported among sentences shown | 1 / 220 (0.5%, 95% upper bound 2.1%) | 0 / 225 (upper bound 1.3%) |
-  | supported sentences removed | 6 | 0 |
+  | | Qwen2.5-7B, fresh2 | Phi-3.5-mini, fresh2 | Qwen2.5-7B, fresh | Phi-3.5-mini, fresh |
+  |---|---|---|---|---|
+  | sentences | 294 | 242 | 243 | 212 |
+  | unsupported as written | 9 (3.1%) | 59 (24.4%) | 18 (7.4%) | 53 (25.0%) |
+  | unsupported caught by the checks | 9 / 9 | 58 / 59 | 18 / 18 | 51 / 53 |
+  | unsupported among sentences shown (95% upper bound) | 0 / 279 (≤ 1.1%) | 1 / 176 (≤ 2.7%) | 0 / 225 (≤ 1.3%) | 2 / 158 (≤ 3.9%) |
+  | supported sentences removed | 6 | 8 | 0 | 3 |
+
+  Agreement between labellers (fresh): Qwen κ = 1.00 on 50 sentences; Phi κ = 0.53 on all 212, the disagreements
+  coming mostly from two labelling rules (`results/llm_onco/labels/phi_agreement.md`). fresh2 has one labeller per
+  model. Details: `results/llm_onco/fresh2_results.md`. Which check catches what: `results/ablation_part4_onco.md`.
+  Speed: about 8 s per patient end to end, checks about 0.2 ms per sentence (`results/speed_onco.md`).
 
 - **Planted errors** (templated wrong sentences on held-out patients): 601 / 601 removed, 181 / 181 correct
   sentences kept; an NLI model alone (`cross-encoder/nli-deberta-v3-base`) removes 361 / 601. Details:
