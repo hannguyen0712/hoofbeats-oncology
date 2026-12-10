@@ -409,13 +409,14 @@ def fill_form(c, example=""):
 def build_case(spec: dict):
     e = engine()
     present, absent, family, quotes, read = list(spec["present"]), list(spec["absent"]), list(spec["family_terms"]), {}, False
+    words = {}
     if spec["note"].strip() and note_reader():
         from onco.reader import case_from_text
         got = case_from_text(spec["note"], obo=str(DATA / "kb" / "hp.obo"))
         present += got.present
         absent += got.absent
         family += [t for x in got.meta["relatives"] if not x["relative"] for t in x["terms"]]
-        quotes, read = got.meta["quotes"], True
+        quotes, words, read = got.meta["quotes"], got.meta.get("words", {}), True
     named = [] if spec["family"] else relatives_from_text(spec["note"])
     for x in spec.get("tests", []):
         if x["result"] == "positive":
@@ -455,6 +456,7 @@ def build_case(spec: dict):
     c = from_profile({k: v for k, v in prof.items() if v not in ("", None)}, e.ont, spec["case_id"])
     c.meta["reliability"] = {t: p for t, p in img_rel.items() if t not in told_p | told_a}
     c.meta["genes_negative"] = [g for g in negative if g not in genes]
+    c.meta["words"] = words
     c.meta["relatives"] = c.meta["relatives"] + named
     fam = [] if named else keep(family)
     if fam:
@@ -528,7 +530,8 @@ def analyse(spec_json: str) -> dict:
     except (Exception, SystemExit):
         got = None
     onco_fu.annotate(a, spec, got[1] if got else None)
-    a["read"] = {"note_read": read, "reader": note_reader(), "quotes": quotes, "dropped": sorted(drop), "named": named,
+    a["read"] = {"note_read": read, "reader": note_reader(), "quotes": quotes, "words": c.meta.get("words") or {},
+                 "dropped": sorted(drop), "named": named,
                  "family_terms": [{"id": t, "term": e.ont.name(t)} for t in fam]}
     a["summary"] = summary(a)
     return a
@@ -833,6 +836,13 @@ def answer_line(a):
         genes = lead_genes(a)[:2]
         rest = (f" The best fit is <b>{html.escape(syn[0].get('label') or syn[0]['name'])}</b>"
                 + (f", so test <b>{html.escape(', '.join(genes))}</b> first." if genes else "."))
+    top = (a.get("combined") or [None])[0]
+    if top and not top.get("cps"):
+        # the leading diagnosis is not a cancer predisposition syndrome: say so instead of naming only syndromes
+        rest = (f" The most likely diagnosis overall is <b>{html.escape(top['name'])}</b>, which is not a cancer "
+                "predisposition syndrome; its evidence is below."
+                + (f" Among cancer syndromes, the best fit is <b>{html.escape(syn[0].get('label') or syn[0]['name'])}"
+                   "</b>." if syn else ""))
     st.markdown(f"<div class='answer'>{first}{rest}</div>", unsafe_allow_html=True)
 
 
@@ -968,6 +978,17 @@ def page_clinical():
             go("results")
 
 
+def around(sentence, words, width=70):
+    """The part of a note sentence around the words a finding was read from, those words in bold (HTML). A sentence can
+    hold several findings ('autism and seizures'), so the words show which part is this finding's."""
+    i = sentence.lower().find(words.lower()) if words else -1
+    if i < 0:
+        return html.escape(sentence[:width * 2] + ("…" if len(sentence) > width * 2 else ""))
+    a, b = max(0, i - width), min(len(sentence), i + len(words) + width)
+    return (("…" if a else "") + html.escape(sentence[a:i]) + "<b>" + html.escape(sentence[i:i + len(words)]) + "</b>"
+            + html.escape(sentence[i + len(words):b]) + ("…" if b < len(sentence) else ""))
+
+
 def plain(sentence):
     s = re.sub(r"\s*\[[^\]]*\b[PK]\d+\b[^\]]*\]?\s*$", "", sentence).strip()
     s = re.sub(r"\.?\s*LR [\d.]+\.?$", ".", s)
@@ -1012,27 +1033,44 @@ def fit(x):
             "freq": int(freq.group(1)) if freq else None, "strength": strength, "item": x}
 
 
-def evidence_links(x, key, quotes):
+def note_words(ev_text, quotes, words):
+    """(sentence, words) the patient item's finding was read from in the note, or (None, None)."""
+    hit = re.search(r"'([^']+)'", ev_text)
+    key = next((kk for kk in quotes if hit and kk.endswith(("|present", "|absent"))
+                and engine().ont.name(kk.split("|")[0]) == hit.group(1)), None)
+    return (quotes[key], (words or {}).get(key)) if key else (None, None)
+
+
+def patient_line(ev, key, quotes, words, added=False):
+    hit = re.search(r"'([^']+)'", ev["text"])
+    label = tag("Patient record", "record") + (tag("matched by the system", "hpo",
+                                                   title="The statement cites only knowledge-base evidence; this is the "
+                                                         "patient's own finding it is about.") if added else "")
+    st.markdown(label + f"<span class='small'>{html.escape(plain(ev['text']))}</span>", unsafe_allow_html=True)
+    q, w = note_words(ev["text"], quotes, words)
+    if q:
+        st.markdown(f"<div class='small'>In the note: “{around(q, w, 45)}”</div>", unsafe_allow_html=True)
+        st.button("Show in the note", key=key, width="stretch", on_click=nav, args=("evidence",),
+                  kwargs={"evidence": {"quote": q, "words": w, "title": hit.group(1) if hit else ""}})
+    else:
+        st.caption("Entered directly as a finding.")
+
+
+def evidence_links(x, key, quotes, words=None):
     finding = fit(x)["finding"]
     for k, ev in enumerate(x.get("evidence", [])):
         if ev["id"].startswith("P"):
-            st.markdown(tag("Patient record", "record") + html.escape(plain(ev["text"])), unsafe_allow_html=True)
-            hit = re.search(r"'([^']+)'", ev["text"])
-            q = next((v for kk, v in quotes.items() if hit and kk.endswith(("|present", "|absent"))
-                      and engine().ont.name(kk.split("|")[0]) == hit.group(1)), None)
-            if q:
-                st.button(f"Show in the note: “{q[:60]}”", key=f"{key}-q{k}", width="stretch", on_click=nav,
-                          args=("evidence",), kwargs={"evidence": {"quote": q, "title": hit.group(1)}})
-            else:
-                st.caption("Entered directly as a finding.")
+            patient_line(ev, f"{key}-q{k}", quotes, words)
         else:
-            st.markdown(tag("HPO annotation", "hpo") + html.escape(plain(ev["text"]))
+            st.markdown(tag("HPO annotation", "hpo") + f"<span class='small'>{html.escape(plain(ev['text']))}</span>"
                         + "<div class='small'>Disease features curated from the papers listed.</div>",
                         unsafe_allow_html=True)
             for ref in ev.get("refs", [])[:4]:
                 link = ref_link(ref, finding)
                 if link:
                     st.link_button(link[0], link[1], width="stretch")
+    for k, ev in enumerate(x.get("paired") or []):
+        patient_line(ev, f"{key}-pq{k}", quotes, words, added=True)
 
 
 # One set of words for the referral level, everywhere: Refer, Consider review, Low.
@@ -1283,7 +1321,7 @@ def page_results():
         return
     key = a["case"]
     actions = ss.actions.setdefault(key, {"picked": None, "rejected": []})
-    quotes = a["read"]["quotes"]
+    quotes, words = a["read"]["quotes"], a["read"].get("words") or {}
     # For display only: a published example without sex or age in its file shows what its source paper reports
     _t, card_sex, card_age = EXAMPLE_CARDS.get(ss.form.get("example") or "", ("", None, None))
     sex, age = a["meta"].get("sex") or card_sex, a["meta"].get("age") or card_age
@@ -1374,7 +1412,7 @@ def page_results():
                         + (f"<span class='fq'>{html.escape(freq)}</span>" if freq else "") + "</div>", unsafe_allow_html=True)
             with c2.popover("Evidence", width="stretch"):
                 st.caption(f"{x['strength'].capitalize()} evidence for {d['name']}")
-                evidence_links(x["item"], f"{d['id']}-fit{k}", quotes)
+                evidence_links(x["item"], f"{d['id']}-fit{k}", quotes, words)
         if not fits:
             st.caption("No finding points to this disease on its own; it is ranked on the profile and similar patients.")
         notes = []
@@ -1418,19 +1456,25 @@ def page_results():
         k_rm = len(d["removed"])
         with st.expander(f"All {n_kept} checked statements" + (f" · {k_rm} hidden" if k_rm else "")):
             st.caption("Every statement was written from the evidence and checked against it; statements that failed "
-                       "are hidden. The tags say where the evidence comes from.")
+                       "are hidden. Each statement is shown beside the evidence it cites. When a statement cites only "
+                       "the knowledge base, the patient's own matching finding is shown with it.")
             for sec, (title, tone) in SECTIONS.items():
                 sents = g.get(sec, [])
                 if not sents:
                     continue
                 st.markdown(f"<div class='sub'>{tag(title, tone)}</div>", unsafe_allow_html=True)
+                if sec == "expected_but_missing":
+                    st.caption("These cite only the knowledge base: the patient's record has nothing about these "
+                               "findings, which is the point. Worth asking about or examining for.")
                 for j, x in enumerate(sents):
                     srcs = (["patient record"] if any(ev["id"].startswith("P") for ev in x.get("evidence", [])) else []) \
                         + list(x.get("sources") or [])
-                    c1, c2 = st.columns([5, 1])
+                    c1, c2 = st.columns([1, 1.15], gap="medium")
                     c1.markdown(f"{html.escape(plain(x['text']))}<br>{source_chips(srcs)}", unsafe_allow_html=True)
-                    with c2.popover("Evidence"):
-                        evidence_links(x, f"{d['id']}-{sec}{j}", quotes)
+                    with c2:
+                        evidence_links(x, f"{d['id']}-{sec}{j}", quotes, words)
+                    if j < len(sents) - 1:
+                        st.markdown("<hr style='margin:6px 0;opacity:.25'>", unsafe_allow_html=True)
             if d["removed"]:
                 st.markdown(f"<div class='sub'>{tag(f'Hidden by the checks ({k_rm})', 'missing')}</div>",
                             unsafe_allow_html=True)
@@ -1465,6 +1509,8 @@ def page_results():
                 for y in res["kept"][sec]:
                     fix = (f"<br><span class='muted'>Repaired: {html.escape('; '.join(y['repaired']))}</span>"
                            if y.get("repaired") else "")
+                    fix += "".join(f"<br><span class='muted'>Patient record (matched by the system): "
+                                   f"{html.escape(plain(ev['text']))}</span>" for ev in y.get("paired") or [])
                     st.markdown(f"✓ {html.escape(y['text'])}{fix}", unsafe_allow_html=True)
             if res["removed"]:
                 st.markdown("<div class='sub'>Removed by the checks</div>", unsafe_allow_html=True)
@@ -1561,12 +1607,13 @@ def page_results():
         for i, t in enumerate(present + absent):
             c1, c2 = st.columns([7, 1], vertical_alignment="center")
             status_ = "present" if t["id"] in by_id else "absent"
-            q = quotes.get(f"{t['id']}|{status_}")
-            words = f"<span class='small'>“{html.escape(q[:90])}”</span>" if q else ""
+            wkey = t["id"] + "|" + status_
+            q = quotes.get(wkey)
+            said = f"<span class='small'>“{around(q, words.get(wkey), 40)}”</span>" if q else ""
             c1.markdown((tag("Present", "supports") if status_ == "present" else tag("Absent", "against"))
                         + (tag("Tumour", "refer") if t.get("tumour") else "")
                         + (tag(f"Image, counted at {t['reliability']:.0%}", "hpo") if t.get("reliability", 1) < 1 else "")
-                        + f"<b>{html.escape(t['term'])}</b> {words}", unsafe_allow_html=True)
+                        + f"<b>{html.escape(t['term'])}</b> {said}", unsafe_allow_html=True)
             if c2.button("Remove", key=f"drop-{i}-{t['id']}", width="stretch"):
                 if run(dict(spec, dropped=sorted(set(dropped) | {t["id"]}))):
                     st.rerun()
@@ -1829,12 +1876,15 @@ def page_evidence():
         return
     text = spec.get("note", "")
     st.title("Clinical note")
-    st.markdown(f"Finding: **{html.escape(ev['title'])}**. The highlighted words are where it was read from.")
-    i = text.find(ev["quote"])
-    body = (html.escape(text[:i]) + f"<mark>{html.escape(ev['quote'])}</mark>" + html.escape(text[i + len(ev['quote']):])
-            if i >= 0 else html.escape(text))
+    st.markdown(f"Finding: **{html.escape(ev['title'])}**. The marked words are where it was read from.")
+    i, q, w = text.find(ev["quote"]), ev["quote"], ev.get("words") or ""
+    j = q.lower().find(w.lower()) if w else -1
+    inner = (html.escape(q[:j]) + f"<mark>{html.escape(q[j:j + len(w)])}</mark>" + html.escape(q[j + len(w):])
+             if j >= 0 else f"<mark>{html.escape(q)}</mark>")
+    body = (html.escape(text[:i]) + f"<u>{inner}</u>" + html.escape(text[i + len(q):]) if i >= 0 else html.escape(text))
     st.markdown(f"<div class='doc'>{body}</div>", unsafe_allow_html=True)
-    st.caption("Highlighted: the sentence the system read this finding from.")
+    st.caption("Marked: the words this finding was read from; underlined: the rest of that sentence."
+               if j >= 0 else "Marked: the sentence the system read this finding from.")
 
 
 def top(cell):

@@ -37,17 +37,22 @@ def extractor(obo="data/kb/hp.obo"):
 
 
 def case_from_text(text: str, case_id="note", meta=None, obo="data/kb/hp.obo") -> Case:
-    """Read a note; return a Case whose meta keeps each finding's quote, status and source sentence."""
-    found = extractor(obo).findings(text, source="note")
+    """Read a note; return a Case whose meta keeps each finding's source sentence (quotes), the exact words it was
+    read from (words) and its status."""
+    ext = extractor(obo)
+    found = ext.findings(text, source="note")
     by = {"present": [], "absent": [], "family": [], "uncertain": []}
-    quotes = {}
+    quotes, words = {}, {}
     for f in found:
         st = f.status.value
         by.setdefault(st, []).append(f.hpo_id)
         quotes[f"{f.hpo_id}|{st}"] = f.evidence
+    # the exact words each finding was read from (a sentence can hold several findings: 'autism and seizures')
+    for m in ext.mentions(text):
+        words.setdefault(f"{m.hpo_id}|{m.status.value}", m.quote)
     name = extractor(obo).ont.name
     fam = list(dict.fromkeys(by["family"]))
-    meta = {**(meta or {}), "source": "note", "quotes": quotes,
+    meta = {**(meta or {}), "source": "note", "quotes": quotes, "words": words,
             "family_findings": [name(t) for t in fam], "uncertain_findings": [name(t) for t in by["uncertain"]],
             "relatives": relatives_from_text(text) or (
                 [{"relative": "", "degree": None, "sibling": False, "terms": fam, "age": None}] if fam else []),
