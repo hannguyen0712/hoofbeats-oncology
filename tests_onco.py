@@ -540,6 +540,40 @@ class TestImagesAndFollowup(unittest.TestCase):
         self.assertIn("Pheochromocytoma", [x["name"] for x in im.checklist(r, "pathology", ["OMIM:8"])])
         self.assertEqual(im.checklist(r, "skin", ["OMIM:9"], known=["HP:0000957"])[0]["name"], "Freckling")
 
+    def test_checklist_asks_what_each_image_can_show(self):
+        # scans ask for the place a tumour type makes a mass in, skin photographs leave out brain tumours HPO files
+        # under skin, and a pathology slide of one tissue is not asked about tumours elsewhere
+        from onco import images as im
+        d = Path(tempfile.mkdtemp())
+        obo = OBO + "".join(f"\n[Term]\nid: {i}\nname: {n}\n" + "".join(f"is_a: {p}\n" for p in ps) for i, n, ps in [
+            ("HP:0011793", "Neoplasm by anatomical site", ["HP:0002664"]),
+            ("HP:0011792", "Neoplasm by histology", ["HP:0002664"]),
+            ("HP:0009726", "Renal neoplasm", ["HP:0011793"]),
+            ("HP:0005584", "Renal cell carcinoma", ["HP:0009726"]),
+            ("HP:0002669", "Osteosarcoma", ["HP:0011792"]),
+            ("HP:0001574", "Abnormality of the integument", ["HP:0000118"]),
+            ("HP:0008069", "Neoplasm of the skin", ["HP:0001574", "HP:0011793"]),
+            ("HP:0200022", "Choroid plexus papilloma", ["HP:0008069"]),
+            ("HP:0000957", "Cafe-au-lait spot", ["HP:0001574"]),
+            ("HP:0011748", "Adrenocorticotropic hormone deficiency", ["HP:0000118"])])
+        (d / "hp.obo").write_text(obo)
+        rows = [("OMIM:7", "Syndrome", t, "HP:0040281") for t in
+                ("HP:0005584", "HP:0002669", "HP:0200022", "HP:0000957", "HP:0011748")]
+        (d / "a.hpoa").write_text(HEAD + "".join(f"{a}\t{b}\t\t{c}\tPMID:9\tPCS\t\t{f}\t\t\tP\tx\n" for a, b, c, f in rows))
+        (d / "g.txt").write_text(GENES)
+        ont = Ontology(d / "hp.obo")
+        r = LRRanker(ont, AnnotationDB(d / "a.hpoa", ont, d / "g.txt"))
+        names = lambda sec, **kw: [x["name"] for x in im.checklist(r, sec, ["OMIM:7"], **kw)]
+        self.assertEqual(names("skin"), ["Cafe-au-lait spot"])
+        self.assertIn("Renal neoplasm", names("scan"))
+        self.assertNotIn("Renal cell carcinoma", names("scan"))
+        self.assertNotIn("Adrenocorticotropic hormone deficiency", names("scan"))
+        self.assertEqual(set(names("pathology")) & {"Renal cell carcinoma", "Osteosarcoma"},
+                         {"Renal cell carcinoma", "Osteosarcoma"})
+        self.assertIn("Renal cell carcinoma", names("pathology", region="Kidney biopsy"))
+        self.assertNotIn("Osteosarcoma", names("pathology", region="Kidney biopsy"))
+        self.assertIn("Osteosarcoma", names("pathology", region="not a known tissue"))   # unknown: ask everything
+
     def test_tumour_results_are_read(self):
         # every abnormal tumour result is written as a sentence the tumour result reader finds; normal ones are not
         from onco import followup as fu

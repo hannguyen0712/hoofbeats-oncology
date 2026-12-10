@@ -81,8 +81,15 @@ endoscopy; eye examination. Upload what you have and skip the rest. Each section
 - a checklist from the leading syndromes: after a first analysis of the note, the features of the leading syndrome
   families that this kind of image can show (HPO annotations, most frequent first, taking turns between the
   syndromes) are asked one by one as present, absent or cannot assess. A scan is asked about places and
-  appearances ("Neoplasm of the adrenal gland", "Renal cyst"), never a histological type. Features of several
-  syndromes are asked together and the model is told most patients have none;
+  appearances, never a histological type: a tumour type is asked as its most specific place-named HPO ancestor
+  ("Renal cell carcinoma" as "Renal neoplasm", pheochromocytoma as "Neoplasm of the adrenal gland"), or by its own
+  name only when that name gives the place ("Glomus jugular tumor"). Hormone levels and deficiencies are never asked
+  of an image. Skin photographs are not asked about teeth or about tumours of the brain and spine that HPO also files
+  under skin; eye images are not asked about the position of the eyes (a face photograph shows that). Features of
+  several syndromes are asked together and the model is told most patients have none;
+- tissue or body part (scans and pathology, optional): when given, tumours of other organs are left out of the
+  checklist, so a kidney biopsy is not asked about osteosarcoma (`onco.images.REGIONS` maps the words; an
+  unrecognised entry asks everything);
 - prior scans: a scan section takes a prior study and its date, and each lesion is called new, larger, stable,
   smaller or resolved, with growth only at RECIST 1.1's threshold (20% and 5 mm).
 
@@ -93,7 +100,9 @@ value was measured; the other sections use it until they are measured on images 
 never meet a referral criterion and do not drive the profile or published-patient similarity (`onco.engine.trusted`).
 The image model is `VISION_MODEL` at `VISION_ENDPOINT` (a model on this computer; real patients' images never leave
 it), or Gemini's free tier when `PUBLIC_DEMO=1` and `GEMINI_API_KEY` are set (published or synthetic images only).
-Without either, images are kept and the page says they were not described.
+Without either, images are kept and the page says they were not described. Saved images are shown as thumbnails on
+the findings page and in the Images tab, and a new or larger lesion on a scan compared with its prior is repeated at
+the top of the results.
 
 **Next steps** (`onco/followup.py`), in the order a clinic takes them: tumour tests for a tumour in the note or the
 findings (mismatch repair immunohistochemistry or MSI, SDHB, INI1, BRG1, DICER1; MLH1 methylation or BRAF after
@@ -112,6 +121,9 @@ the tumour test if both are due); then what a germline result means. The tests t
 | abnormal tumour result | written into the note as a sentence the tumour result reader finds: a tier 1 referral criterion with its germline share and genes (MLH1 methylation or BRAF V600E: a sporadic explanation) |
 | normal tumour result | recorded; less likely, not ruled out |
 | other suggested test | positive marks its finding present, negative marks its findings absent |
+
+Each entered result has its own remove button (✕) under "Results entered and what they did"; "Clear the results"
+removes them all. The reason for a disease's status is written under its tag, not only in the hover text.
 
 ## Use
 

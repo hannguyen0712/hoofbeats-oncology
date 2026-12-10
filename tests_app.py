@@ -285,6 +285,32 @@ class Actions(unittest.TestCase):
         self.assertEqual(a["flag"]["tier"], "criteria")
         self.assertIn("SDHB lost", text(at))
 
+    def test_remove_one_result(self):
+        # each entered result has its own remove button; removing one keeps the others
+        at = results("men1")
+        self.gene(at, ["MEN1"], "variant found", "pathogenic", "heterozygous")
+        sb = next(s for s in at.selectbox if s.label == "Tumour test and result")
+        sb.select("SDHB immunohistochemistry (tumour): SDHB lost")
+        form_button(at, "tumour_result").click().run()
+        ok(self, at)
+        self.assertEqual(len(at.session_state["spec"]["tumour_results"]), 1)
+        button(at, key="rm-tumour_results-0").click().run()
+        ok(self, at)
+        self.assertEqual(at.session_state["spec"]["tumour_results"], [])
+        self.assertEqual(len(at.session_state["spec"]["gene_results"]), 1)
+        self.assertEqual(at.session_state["assessment"]["genes"], ["MEN1"])
+        button(at, key="rm-gene_results-0").click().run()
+        ok(self, at)
+        self.assertEqual(at.session_state["assessment"]["genes"], [])
+
+    def test_status_reason_is_shown(self):
+        # the reason for "Molecular evidence reported" is on the page, not only in a hover
+        at = results("men1")
+        a = self.gene(at, ["MEN1"], "variant found", "pathogenic", "heterozygous")
+        why = next(x["why"] for x in a["followup_status"] if x["status"] == "confirmed")
+        import html
+        self.assertIn(html.escape(why)[:40], text(at))
+
     def test_images_without_a_model_are_kept(self):
         # no image model on this server: the images are kept, the page says why they were not described
         # (AppTest cannot upload a file, so the saved image is put in the form the way an upload leaves it)

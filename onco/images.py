@@ -118,7 +118,7 @@ SECTIONS = {
                   "Curr Genet Med Rep 2022, PMID 36213090).",
                   "Describe what the photograph shows, not the person's identity."],
         "roots": ["HP:0001574", "HP:0000271", "HP:0001155"],
-        "not": ["HP:0000478"],
+        "not": ["HP:0000478", "HP:0000164", "HP:0002011"],
         "prior": False,
     },
     "endoscopy": {
@@ -148,7 +148,7 @@ SECTIONS = {
                   "and iris nodules are signs of inherited cancer syndromes.",
                   "Say which eye it is if the image shows it."],
         "roots": ["HP:0000478"],
-        "not": [],
+        "not": ["HP:0100886"],
         "prior": False,
     },
 }
@@ -241,18 +241,71 @@ def section_terms(ont, section: str) -> set[str]:
 # a scan shows where a tumour is, not its histological type: the scan checklist keeps tumour terms that name a place
 # or an appearance ("Neoplasm of the adrenal gland", "Renal cyst"); "Paraganglioma" or "Insulinoma" are for pathology
 SCAN_OK = re.compile(r"^(neoplasm|abnormal|abnormality)\b|tumou?r|mass|cyst|nodul|hyperplas|enlarg|calcif|lesion|"
-                     r"hypertroph|dilat|atrophy|ectasia|malformation|polyp", re.I)
+                     r"hypertroph|dilat|atrophy|ectasia|malformation|polyp|\bneoplasm\b", re.I)
+# a histological type named by where it is ("Glomus jugular tumor", "Paraganglioma of head and neck") when HPO has no
+# place-named ancestor for it
+SCAN_PLACE = re.compile(r"\bof (the )?(head|neck)\b|\b(adrenal|extraadrenal|jugular|carotid|retroperitoneal|"
+                        r"mediastinal)\b", re.I)
+BY_SITE, BY_HISTOLOGY = "HP:0011793", "HP:0011792"     # Neoplasm by anatomical site, Neoplasm by histology
+PLACE_NAME = re.compile(r"\bof the\b|^(renal|prostate|palate|spinal cord|bladder|ovarian|testicular) "
+                        r"(neoplasm|tumou?r)$", re.I)
+GENERIC = re.compile(r"by anatomical site|by histology|system|tract|^neoplasm$|tissue|of the abdomen|head and neck", re.I)
+# histological tumour types a scan cannot name, asked as the mass they make instead
+SCAN_AS = {"HP:0002666": "HP:0100631"}      # pheochromocytoma -> neoplasm of the adrenal gland
 LAB_WORDS = re.compile(r"\b(level|concentration|circulating|serum|plasma|urine|urinary|activity|ratio|count|"
-                       r"increased|decreased|elevated|reduced)\b", re.I)
+                       r"increased|decreased|elevated|reduced|deficiency|insufficiency|hormone|secretion)\b", re.I)
+# skin photographs show the skin, face and mouth, not tumours of the spine or brain that HPO files under skin too
+SKIN_NOT = re.compile(r"spinal|intracranial|choroid|cerebr|brain|meningi", re.I)
+
+# where a pathology slide or scan comes from (the "Tissue or body part" field): words that name the same place in
+# HPO terms or their ancestors, so the checklist asks only about tumours that tissue can show
+REGIONS = {
+    "adrenal": "adrenal|pheochromocytoma", "kidney": "renal|kidney", "renal": "renal|kidney",
+    "colon": "colon|colorectal|intestin|bowel|rectal|rectum", "rectum": "colon|colorectal|intestin|bowel|rect",
+    "bowel": "colon|colorectal|intestin|bowel|duoden", "intestine": "intestin|bowel|colon|duoden",
+    "duodenum": "duoden|intestin|bowel", "stomach": "gastr|stomach", "gastric": "gastr|stomach",
+    "breast": "breast|mammary", "ovary": "ovar", "uterus": "uter|endometri", "endometrium": "uter|endometri",
+    "thyroid": "thyroid", "parathyroid": "parathyroid", "pituitary": "pituitar",
+    "pancreas": "pancrea|insulin|gastrin", "liver": "hepat|liver", "lung": "lung|pulmon|bronch",
+    "brain": "brain|cerebr|cerebell|glio|nervous system|medulloblast|menin", "spine": "spin|vertebr",
+    "bone": "bone|osteo|skeletal", "skin": "skin|cutaneous|derm|nevus|melanom|basal cell", "heart": "cardi|heart",
+    "prostate": "prostat", "testis": "testi", "bladder": "bladder|urothel", "soft tissue": "sarcoma|soft tissue",
+    "marrow": "leuk|lymphom|myelo|marrow", "blood": "leuk|lymphom|myelo|marrow",
+    "head and neck": "head|neck|jugular|carotid|paragangli", "neck": "neck|carotid|jugular|paragangli|thyroid",
+}
+
+
+def region_words(region: str | None):
+    """A regex for the HPO words that name this tissue or body part, or None when it is empty or unknown."""
+    text = " ".join(str(region or "").lower().split())
+    parts = [v for k, v in REGIONS.items() if re.search(rf"\b{k}\b", text)]
+    return re.compile(r"\b(?:" + "|".join(parts) + ")", re.I) if parts else None
 BLOOD_OK = re.compile(r"anemia|anaemia|cytopenia|penia|macrocyt|dysplas|blast|leuk|myelo|marrow|hypocellular", re.I)
 
 
-def checklist(r, section: str, diseases: list[str], known=(), exclude=frozenset(), n=CHECKLIST_SIZE) -> list[dict]:
+def scan_term(ont, t, ok, neo):
+    """A histological tumour type as a scan can show it: the most specific place-named ancestor ("Renal cell
+    carcinoma" -> "Renal neoplasm"), else the term when its name gives the place, else None."""
+    if t in SCAN_AS:
+        return SCAN_AS[t] if SCAN_AS[t] in ok else None
+    site = ont.descendants(BY_SITE) - ont.descendants(BY_HISTOLOGY) if BY_SITE in ont.terms else set()
+    up = [u for u in ont.ancestors(t) if u != t and u in site and u in ok and PLACE_NAME.search(ont.name(u))
+          and not GENERIC.search(ont.name(u))]
+    if up:
+        return min(up, key=lambda u: (len(ont.descendants(u)), u))
+    return t if SCAN_PLACE.search(ont.name(t)) else None
+
+
+def checklist(r, section: str, diseases: list[str], known=(), exclude=frozenset(), n=CHECKLIST_SIZE,
+              region=None) -> list[dict]:
     """Features of the given (leading) diseases that this kind of image can show, most frequent first, taking turns
-    between the diseases so each gets its best features asked. known: HPO ids already recorded (not asked again)."""
+    between the diseases so each gets its best features asked. known: HPO ids already recorded (not asked again).
+    region: the tissue or body part the images show; for pathology and scans, tumours elsewhere are not asked."""
     ok, ont = section_terms(r.ont, section), r.ont
     neo = ont.descendants("HP:0002664") if "HP:0002664" in ont.terms else set()
     known = set(known)
+    place = region_words(region) if section in ("pathology", "scan") else None
+    at = lambda t: place.search(ont.name(t)) or any(place.search(ont.name(u)) for u in ont.ancestors(t))
     lists = []
     for d in diseases:
         feats = []
@@ -265,6 +318,12 @@ def checklist(r, section: str, diseases: list[str], known=(), exclude=frozenset(
             if LAB_WORDS.search(name) and not (section == "blood" and BLOOD_OK.search(name)):
                 continue
             if section == "scan" and t in neo and not SCAN_OK.search(name):
+                t = scan_term(ont, t, ok, neo)
+                if not t or t in known:
+                    continue
+            if section == "skin" and SKIN_NOT.search(name):
+                continue
+            if place and t in neo and not at(t):
                 continue
             feats.append(t)
         lists.append(list(dict.fromkeys(feats)))
