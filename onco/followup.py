@@ -212,6 +212,12 @@ def annotate(a: dict, spec: dict, wk=None) -> dict:
     causal, negative, rows = gene_effects(spec.get("gene_results") or [])
     a["gene_rows"] = rows
     a["followup_status"] = statuses(a, rows, wk)
+    conf = {x["id"] for x in a["followup_status"] if x["status"] == "confirmed"}
+    was = [d["id"] for d in a["combined"]]
+    a["combined"] = [d for d in a["combined"] if d["id"] in conf] + [d for d in a["combined"] if d["id"] not in conf]
+    for i, d in enumerate(a["combined"]):     # app rule: the confirmed disease goes first; "lifted" = its old place
+        if d["id"] in conf and was.index(d["id"]) > i:
+            d["lifted"] = was.index(d["id"]) + 1
     age = re.search(r"\d+(?:\.\d+)?", str(a["meta"].get("age") or spec.get("age") or ""))
     for x in a["followup_status"]:
         if x["status"] == "confirmed":

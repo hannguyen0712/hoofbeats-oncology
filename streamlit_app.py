@@ -1626,12 +1626,17 @@ def page_results():
         nxt = lst[1]["probability"] if len(lst) > 1 else None
         with card("hero"):
             st.markdown(f"<div class='hero {'rejected' if top['id'] in actions['rejected'] else ''}'><div class='row'>"
-                        f"<div><div class='eyebrow' style='margin:0'>Most likely</div>"
+                        f"<div><div class='eyebrow' style='margin:0'>"
+                        f"{'Fits the reported gene' if top.get('lifted') else 'Most likely'}</div>"
                         f"<div class='hname'>{html.escape(top['name'])}</div>{status(top)}</div>"
                         f"<div class='num'><b>{pct(top['probability'])}</b><span>model estimate among<br>"
                         f"{a['n_diseases']:,} rare diseases</span></div></div>"
                         f"<div class='bar'><div style='width:{max(2, top['probability'] * 100):.0f}%'></div></div></div>",
                         unsafe_allow_html=True)
+            if top.get("lifted"):
+                st.caption(f"Moved to the top because a disease-causing variant in its gene was reported. The "
+                           f"percentage is the estimate from the findings alone, where it was "
+                           + ("outside the top 8." if top.get("gene_added") else f"#{top['lifted']}."))
             details(top, nxt, first=True)
             if len(lst) > 1 and top["id"] not in actions["rejected"]:
                 compare(top, lst[1])
