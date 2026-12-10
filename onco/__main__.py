@@ -11,7 +11,7 @@ def page(cases: list[dict], path, title=None, results="results"):
     data = {"title": title, "cases": cases}
     ev = Path(results, "evaluation.json")
     if ev.exists():
-        js = json.loads(ev.read_text())
+        js = json.loads(ev.read_text(encoding="utf-8"))
         flag = js["held referral"]
         top = lambda rows, m: next(r for r in rows if r[0] == m)
         cut = lambda s: s.split(" (")[0]
@@ -28,7 +28,7 @@ def page(cases: list[dict], path, title=None, results="results"):
             [m] + [f"{cut(top(js[g], m)[1])} / {cut(top(js[g], m)[2])}" for g in groups]
             for m in ("ranker", "combined", "ranker + gene", "combined + gene")]}
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    Path(path).write_text(TEMPLATE.read_text().replace("__DATA__", json.dumps(data).replace("</", "<\\/")))
+    Path(path).write_text(TEMPLATE.read_text(encoding="utf-8").replace("__DATA__", json.dumps(data).replace("</", "<\\/")))
     print("wrote", path)
 
 
@@ -129,7 +129,7 @@ def main(argv=None):
         from .evaluate import run
         run(e, a.out)
     else:
-        spec, byid = json.loads(Path(a.cases).read_text()), {c.case_id: c for c in e.cases}
+        spec, byid = json.loads(Path(a.cases).read_text(encoding="utf-8")), {c.case_id: c for c in e.cases}
         res = []
         for x in spec["cases"]:
             res.append({**e.assess(byid[x["case"]]), **{k: x[k] for k in ("verdict", "note", "bad") if k in x}})

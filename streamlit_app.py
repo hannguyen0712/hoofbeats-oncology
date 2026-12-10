@@ -363,7 +363,7 @@ def nav(page, **state):
 
 def load_json(p, default):
     try:
-        return json.loads(Path(p).read_text())
+        return json.loads(Path(p).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return default
 
@@ -492,7 +492,7 @@ def model_traces() -> dict:
     for f in sorted((ROOT / "results/llm_onco").glob("examples_*.jsonl")):
         if f.name == "examples_prompts.jsonl":
             continue
-        for line in f.read_text().splitlines():
+        for line in f.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 x = json.loads(line)
                 if any(x["trace"].values()):
@@ -525,7 +525,7 @@ def analyse(spec_json: str) -> dict:
     try:
         from onco.tests_next import _workup
         got = _workup()
-    except Exception:
+    except (Exception, SystemExit):
         got = None
     onco_fu.annotate(a, spec, got[1] if got else None)
     a["read"] = {"note_read": read, "reader": note_reader(), "quotes": quotes, "dropped": sorted(drop), "named": named,
@@ -687,11 +687,11 @@ def stepper(active):
                     "Nothing you enter is stored.</div>", unsafe_allow_html=True)
 
 
-RIBBON_SVG = re.sub(r"<!--.*?-->\s*", "", (ROOT / "assets/ribbon.svg").read_text(), flags=re.S)
+RIBBON_SVG = re.sub(r"<!--.*?-->\s*", "", (ROOT / "assets/ribbon.svg").read_text(encoding="utf-8"), flags=re.S)
 
 
 def asset_svg(name, size):
-    svg = re.sub(r"<!--.*?-->\s*", "", (ROOT / "assets" / name).read_text(), flags=re.S)
+    svg = re.sub(r"<!--.*?-->\s*", "", (ROOT / "assets" / name).read_text(encoding="utf-8"), flags=re.S)
     return svg.replace("<svg ", f'<svg width="{size}" height="{size}" ', 1)
 
 
@@ -1883,7 +1883,7 @@ def page_validation():
                 "so family history criteria and tumour results cannot fire here; the case-report notes test them. The "
                 "level is a prompt to look closer, not a screening test.</div>", unsafe_allow_html=True)
 
-    md = (ROOT / "results/evaluation.md").read_text() if (ROOT / "results/evaluation.md").exists() else ""
+    md = (ROOT / "results/evaluation.md").read_text(encoding="utf-8") if (ROOT / "results/evaluation.md").exists() else ""
 
     def size(k):
         n = re.search(rf"## {re.escape(k.replace('held ', 'held, ').replace('dev ', 'dev, '))} \((\d+) patients, (\d+) diseases\)", md)

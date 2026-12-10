@@ -39,7 +39,7 @@ def table(header, rows):
 
 
 def pool(e: Engine, split_file="configs/split.json"):
-    dev = set(json.loads(Path(split_file).read_text())["dev_diseases"])
+    dev = set(json.loads(Path(split_file).read_text(encoding="utf-8"))["dev_diseases"])
     groups = defaultdict(list)
     for c in e.cases:
         d, tum = c.truth[0], bool(e.cps.tumours(c))

@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def load_app() -> dict:
-    src = (ROOT / "streamlit_app.py").read_text()
+    src = (ROOT / "streamlit_app.py").read_text(encoding="utf-8")
     tree = ast.parse(src)
 
     def draws(node):
@@ -24,7 +24,7 @@ def load_app() -> dict:
 def example_spec(path: str) -> dict:
     """The spec the app builds when an example is loaded and analysed unchanged."""
     import json
-    c = json.loads((ROOT / path).read_text())
+    c = json.loads((ROOT / path).read_text(encoding="utf-8"))
     lit = lambda v: ast.literal_eval(v) if isinstance(v, str) and v[:1] in "[{" else v
     terms = lit(c.get("hpo_terms", []))
     return {"case_id": c.get("case_id", ""), "age": c.get("age"), "sex": c.get("sex") if c.get("sex") in ("female", "male") else "",

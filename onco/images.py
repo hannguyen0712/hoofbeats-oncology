@@ -431,7 +431,7 @@ def describe(llm, section: str, images: list[dict], age=None, sex=None, question
     system, user = prompt(section, images, age, sex, question, items)
     try:
         raw = llm.chat(user, system, images=tuple(img["path"] for img in images))
-    except Exception as e:          # the page says the images were not described, and ranks without them
+    except (Exception, SystemExit) as e:   # the page says the images were not described, and ranks without them
         return SectionResult(section, [img["path"] for img in images], "", parsed=False,
                              model=getattr(llm, "model", ""), error=type(e).__name__)
     res = parse(section, raw, items)

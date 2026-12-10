@@ -6,6 +6,7 @@ picking and ruling out diseases, entering test and gene results, the evidence pa
 
 Needs the data in data/ (python -m onco download).  Run:  python tests_app.py
 """
+import os
 import re
 import unittest
 from pathlib import Path
@@ -14,6 +15,8 @@ from streamlit.testing.v1 import AppTest
 
 ROOT = Path(__file__).resolve().parent
 APP = str(ROOT / "streamlit_app.py")
+for _k in ("VISION_MODEL", "VISION_ENDPOINT", "GEMINI_API_KEY"):     # no image model: the tests do not depend on one
+    os.environ.pop(_k, None)
 EXAMPLES = ["li_fraumeni", "carney_complex", "men2a", "men1", "peutz_jeghers", "rhabdoid_predisposition"]
 KINDS = ("markdown", "caption", "text", "info", "warning", "success", "error", "title", "header", "subheader",
          "expander", "tabs", "popover", "metric")
@@ -284,15 +287,15 @@ class Actions(unittest.TestCase):
 
     def test_images_without_a_model_are_kept(self):
         # no image model on this server: the images are kept, the page says why they were not described
-        import io, os
-        os.environ.pop("VISION_MODEL", None)
+        # (AppTest cannot upload a file, so the saved image is put in the form the way an upload leaves it)
+        import os, tempfile
+        for k in ("VISION_MODEL", "GEMINI_API_KEY"):
+            os.environ.pop(k, None)
+        png = Path(tempfile.mkdtemp()) / "scan.png"
+        png.write_bytes(b"\x89PNG\r\n\x1a\n")
         at = open_example("men2a")
-        png = (b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde"
-               b"\x00\x00\x00\x0cIDATx\x9cc\xf8\x0f\x00\x00\x01\x01\x00\x05\x18\xd8N\x00\x00\x00\x00IEND\xaeB`\x82")
-        if not hasattr(at, "file_uploader"):
-            self.skipTest("this Streamlit's AppTest cannot upload files")
-        up = next(u for u in at.file_uploader if u.key == "img-up-scan")
-        up.upload(io.BytesIO(png), "scan.png")
+        at.session_state["form"]["images"] = {"scan": [{"path": str(png), "name": "scan.png", "when": "current",
+                                                       "date": "", "modality": "CT"}]}
         button(at, "Find likely diagnoses").click().run()
         ok(self, at)
         self.assertEqual(len(at.session_state["form"]["images"]["scan"]), 1)

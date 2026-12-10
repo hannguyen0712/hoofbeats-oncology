@@ -34,7 +34,7 @@ def records(folder, half: str):
         path = Path(folder, f)
         if not path.exists():
             continue
-        for line in path.read_text().splitlines():
+        for line in path.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
             x = json.loads(line)
@@ -139,7 +139,7 @@ def run(e, folder, half="dev", out="results", obo="data/kb/hp.obo", limit=None, 
             raise SystemExit(f"the {half} set was already run ({guard}); it is a one-time test. --again reruns it and "
                              "records the rerun")
         Path(out).mkdir(parents=True, exist_ok=True)
-        runs = json.loads(guard.read_text())["runs"] if guard.exists() else []
+        runs = json.loads(guard.read_text(encoding="utf-8"))["runs"] if guard.exists() else []
         guard.write_text(json.dumps({"runs": runs + [{"time": pd.Timestamp.now().isoformat(timespec="minutes"),
                                                       "weights": e.weights}]}, indent=1))
     rows = []

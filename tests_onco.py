@@ -461,9 +461,10 @@ class TestNumbers(unittest.TestCase):
             readme.write_text("a\n<!-- numbers:onetime -->\n<!-- /numbers -->\nb\n<!-- numbers:none -->\nold\n<!-- /numbers -->\nc\n")
             self.assertEqual(fill(readme, tables(N)), 1)
             self.assertEqual(fill(readme, tables(N)), 1)
-            text = readme.read_text()
+            text = readme.read_text(encoding="utf-8")
             self.assertIn("| tier 1 (refer): sensitivity / specificity % | 50.0 / 100.0 |", text)
             self.assertTrue(text.endswith("b\n<!-- numbers:none -->\nold\n<!-- /numbers -->\nc\n"))
+
 
 class TestImagesAndFollowup(unittest.TestCase):
     def test_section_prompts(self):
