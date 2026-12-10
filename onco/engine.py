@@ -203,6 +203,9 @@ class Engine:
             return {"id": top, "name": r.db.names[top], "family": g["family"], "label": cps.label(g["members"]),
                     "rank": pos[top], "members": [{"id": d, "name": r.db.names[d], "rank": pos[d]} for d in g["members"][:6]],
                     "n_members": len(g["members"]), "genes": sorted(set().union(*(cps.genes(d) for d in g["members"]))),
+                    # the same genes, the leading member's first (MEN1 before CDKN1B when MEN1 leads the family)
+                    "genes_by_member": list(dict.fromkeys(x for d in g["members"] for x in sorted(cps.genes(d)))),
+                    "top_genes": sorted(cps.genes(top)),
                     "spectrum": cps.spectrum(top, c, exclude), "similar": similar(top)}
 
         def checked(d):

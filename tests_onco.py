@@ -675,6 +675,28 @@ class TestGroundingMixups(unittest.TestCase):
         self.assertEqual([x.id for x in paired_patient(s, self.pack)], ["P1"])
         self.assertEqual(paired_patient("Webbed neck is present [P1, K2].", self.pack), [])
 
+    def test_prompt_v4_names_the_disease_and_its_sentences_pass(self):
+        # one model left 'Immunodeficiency 124' out of its supports sentences; prompt v4 asks for the name every time
+        import grounding as g
+        from onco.part4 import Item, check_trace
+        d = "OMIM:611291"
+        name = self.r.db.names[d]
+        pack = {"P1": Item("P1", "patient", "Patient: 'Webbed neck' is present", "HP:0000465", "present"),
+                "K1": Item("K1", "knowledge", f"Has 'Webbed neck'; {name} shows this in ~50% of cases. LR 5.00",
+                           "HP:0000465", role="for", freq=.5, lr=5.0)}
+        v3, v4 = (f(self.r, d, .3, pack, None) for f in (g.make_prompt_v3, g.make_prompt_v4))
+        self.assertIn(f"name the disease ({name}) in every sentence", v4)
+        self.assertNotIn("in every sentence, exactly as", v3)
+        self.assertEqual(v3.replace(v4, ""), v3)          # v3 itself is unchanged by v4
+        s = f"The patient has a webbed neck, which {name} shows in ~50% of cases [P1, K1]."
+        case, orig = type("C", (), {})(), self.r.terms
+        self.r.terms = lambda c, absent=False: [] if absent else ["HP:0000465"]
+        try:
+            kept, removed = check_trace({"supports": [s]}, pack, self.r, case, [name])
+        finally:
+            self.r.terms = orig
+        self.assertFalse(removed, removed)
+
 
 if __name__ == "__main__":
     unittest.main()

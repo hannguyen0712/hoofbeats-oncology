@@ -133,22 +133,26 @@ def surveillance(genes, sex=None, age=None) -> list[dict]:
     return hb_surveillance(genes, sex, age)
 
 
-def tumour_steps(text: str, done: set[str]) -> list[dict]:
+def tumour_steps(text: str, done: set[str], note: str | None = None) -> list[dict]:
     """Tumour tests to ask pathology for: the parent repo's (a tumour of their kind in the note, test not named),
-    plus MLH1 methylation or BRAF after MLH1 loss."""
+    plus MLH1 methylation or BRAF after MLH1 loss. note: the clinician's note alone, so that a tumour read from the
+    findings list is not said to be named in a note (None: all of text is the note)."""
     try:
         from hoofbeats.markers import TISSUE_TESTS, mmr_next, tissue_tests
     except ImportError:
         return []
     out = []
+    in_note = {y["marker"] for y in tissue_tests(note)} if note else set()
     for x in tissue_tests(text):
         if x["marker"] in done:
             continue
         spec = next(t for t in TISSUE_TESTS if t["key"] == x["marker"])
+        said = ("the note names" if note is None or x["marker"] in in_note else "the findings include") + \
+            f" a {x['tumour']} tumour"
         out.append({"kind": "tumour", "key": x["marker"], "test": x["test"], "who": "pathology, on the stored tumour block",
-                    "why": (f"the note names a {x['tumour']} tumour. If abnormal, about {x['p_inherited_if_abnormal']:.0%} "
+                    "why": (f"{said}. If abnormal, about {x['p_inherited_if_abnormal']:.0%} "
                             f"have an inherited cause ({', '.join(x['families'])}; {x['source']})"
-                            if x.get("p_inherited_if_abnormal") else f"the note names a {x['tumour']} tumour"),
+                            if x.get("p_inherited_if_abnormal") else said),
                     "next": spec["next"], "effort": 1})
     mlh1 = re.search(r"loss of MLH1|MLH1 and PMS2|MLH1/PMS2", text or "", re.I)
     if mlh1 and not done & {"mlh1_methylation", "braf"} and not re.search(r"methylat|BRAF", text or "", re.I):
@@ -166,12 +170,12 @@ def next_steps(a: dict, spec: dict) -> list[dict]:
     text = "\n".join([spec.get("note") or ""] + ([f"Tumours recorded: {', '.join(kinds)}."] if kinds else [])
                      + [x.get("sentence", "") for x in spec.get("tumour_results") or []])
     done = {x["test"] for x in spec.get("tumour_results") or []}
-    steps = tumour_steps(text, done)
+    steps = tumour_steps(text, done, note=spec.get("note") or "")
     fl, genes_res = a["flag"], spec.get("gene_results") or []
     causal = [g for x in a.get("gene_rows") or [] if x["classification"] in CAUSAL for g in x["genes"]]
     vus = [g for x in a.get("gene_rows") or [] if x["classification"].startswith("uncertain") for g in x["genes"]]
     negative = a.get("genes_negative") or []
-    lead = [g for s in (a.get("syndromes") or [])[:1] for g in s["genes"] if g in a["panel"]]
+    lead = [g for s in (a.get("syndromes") or [])[:1] for g in s.get("genes_by_member") or s["genes"] if g in a["panel"]]
     if causal:
         confirmed = [x for x in a.get("followup_status") or [] if x["status"] == "confirmed"]
         steps.append({"kind": "germline", "test": "Genetic counselling and testing of relatives for the same variant",

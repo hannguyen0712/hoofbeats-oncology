@@ -22,16 +22,22 @@ def download(dest="data", latest=False, missing_only=False, log=print):
            + ("latest/download/" if latest else f"download/{HPO_RELEASE}/"))
     store = ("https://github.com/monarch-initiative/phenopacket-store/releases/"
              + ("latest/download/" if latest else f"download/{STORE_RELEASE}/") + "all_phenopackets.zip")
+    # each file is written under a temporary name and renamed when complete, so an interrupted start (a host restart
+    # mid-download) leaves nothing that a later missing_only start would take for a finished file
     for f in HPO_FILES:
         if not (missing_only and (kb / f).exists()):
             log("downloading", f)
-            urllib.request.urlretrieve(hpo + f, kb / f)
-    if missing_only and any(pps.rglob("*.json")):
+            urllib.request.urlretrieve(hpo + f, kb / (f + ".part"))
+            (kb / (f + ".part")).replace(kb / f)
+    done = pps / ".complete"
+    if missing_only and (done.exists() or any(pps.rglob("*.json")) and not (pps / "all.zip.part").exists()):
         return
     log("downloading Phenopacket Store")
-    urllib.request.urlretrieve(store, pps / "all.zip")
-    with zipfile.ZipFile(pps / "all.zip") as z:
+    urllib.request.urlretrieve(store, pps / "all.zip.part")
+    with zipfile.ZipFile(pps / "all.zip.part") as z:
         z.extractall(pps)
+    (pps / "all.zip.part").replace(pps / "all.zip")
+    done.touch()
 
 
 def from_phenopacket(obj: dict, path="") -> Case | None:

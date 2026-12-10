@@ -305,7 +305,13 @@ for _k, _v in FORM.items():
 
 @st.cache_resource(show_spinner="Loading HPO and Phenopacket Store (the first start downloads about 70 MB)...")
 def engine() -> Engine:
-    download(DATA, missing_only=True, log=lambda *a: None)
+    try:
+        download(DATA, missing_only=True, log=lambda *a: None)
+    except OSError as err:
+        # the first start fetches HPO and Phenopacket Store from GitHub; say so instead of showing a stack trace
+        st.error("Could not download the knowledge base (HPO and Phenopacket Store) from GitHub, so the app cannot "
+                 f"start. Reload the page in a minute. Details: {err}")
+        st.stop()
     e = Engine(DATA / "kb", DATA / "phenopacket-store", log=lambda *a: None)
     # The knowledge base is millions of long-lived objects. Move them out of the garbage collector's reach, so a
     # collection does not scan them all and freeze the server for half a second (see runner.postScriptGC).
@@ -803,11 +809,13 @@ def page_patient():
 
 
 def lead_genes(a):
-    """The leading syndrome family's genes on the panel, largest contribution to the expected yield first."""
+    """The leading syndrome family's genes on the panel: the leading syndrome's own genes first (MEN1 before CDKN1B
+    when MEN1 leads), each group by contribution to the expected yield."""
     syn = a.get("syndromes") or []
     by = ((a["flag"].get("yield") or {}).get("by_gene") or {})
+    own = set(syn[0].get("top_genes") or []) if syn else set()
     genes = [g for g in (syn[0]["genes"] if syn else []) if g in a["panel"]]
-    return sorted(genes, key=lambda g: -by.get(g, 0))
+    return sorted(genes, key=lambda g: (g not in own, -by.get(g, 0)))
 
 
 def prior_changes(a):
@@ -836,6 +844,13 @@ def answer_line(a):
         genes = lead_genes(a)[:2]
         rest = (f" The best fit is <b>{html.escape(syn[0].get('label') or syn[0]['name'])}</b>"
                 + (f", so test <b>{html.escape(', '.join(genes))}</b> first." if genes else "."))
+        prob = {x["id"]: x.get("probability") or 0 for x in a.get("combined") or []}
+        p0, p1 = (prob.get(syn[0]["id"]), prob.get(syn[1]["id"])) if len(syn) > 1 else (None, None)
+        if p0 and p1 and p0 < 1.25 * p1:
+            # a near tie: naming one family's genes 'first' would claim more than the ranking shows
+            rest = (f" No one syndrome stands out: <b>{html.escape(syn[0].get('label') or syn[0]['name'])}</b> and "
+                    f"<b>{html.escape(syn[1].get('label') or syn[1]['name'])}</b> are about as likely, so the panel "
+                    "covers both.")
     top = (a.get("combined") or [None])[0]
     if top and not top.get("cps"):
         # the leading diagnosis is not a cancer predisposition syndrome: say so instead of naming only syndromes
@@ -1189,21 +1204,24 @@ def criteria_tab(a):
     rules = fl.get("rules") or []
     if rules:
         block("Family history criteria", "<ul>" + "".join(
-            f"<li><b>{html.escape(x['rule'])}</b>: {html.escape(x['reason'])} "
+            (f"<li>{html.escape(x['reason'])} " if x["reason"].lower().startswith(x["rule"].lower()) else
+             f"<li><b>{html.escape(x['rule'])}</b>: {html.escape(x['reason'])} ") +
             f"<span class='muted'>({html.escape(', '.join(x['genes']))})</span></li>" for x in rules)
             + "</ul><div class='small'>Approximations without a pedigree (generations and sides of the family are not "
               "checked). Meeting one raises the level to Refer.</div>", met=True)
     whole = fl.get("patient_rules") or []
     if whole:
         block("Whole-patient criteria", "<ul>" + "".join(
-            f"<li><b>{html.escape(x['rule'])}</b>: {html.escape(x['reason'])} "
+            (f"<li>{html.escape(x['reason'])} " if x["reason"].lower().startswith(x["rule"].lower()) else
+             f"<li><b>{html.escape(x['rule'])}</b>: {html.escape(x['reason'])} ")
             + (f"<span class='muted'>({html.escape(', '.join(x['genes']))})</span>" if x["genes"] else "")
             + f"<br><span class='small'><i>{html.escape(x['source'])}</i></span></li>" for x in whole)
             + "</ul><div class='small'>Each criterion raises the level to Refer.</div>", met=True)
     alone = fl.get("tumour_rules") or []
     if alone:
         block("The patient's tumours meet a testing guideline", "<ul>" + "".join(
-            f"<li><b>{html.escape(x['rule'])}</b>: {html.escape(x['reason'])} "
+            (f"<li>{html.escape(x['reason'])} " if x["reason"].lower().startswith(x["rule"].lower()) else
+             f"<li><b>{html.escape(x['rule'])}</b>: {html.escape(x['reason'])} ") +
             f"<span class='muted'>({html.escape(', '.join(x['genes']))})</span><br>"
             f"<span class='small'><i>{html.escape(x['source'])}</i></span></li>" for x in alone)
             + "</ul><div class='small'>Guidelines recommend germline testing for every patient with these tumours, "

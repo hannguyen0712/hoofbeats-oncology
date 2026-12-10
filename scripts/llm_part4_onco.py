@@ -95,7 +95,8 @@ def main():
         for rank, (d, prob) in enumerate(top, 1):
             pack = g4.build_pack(r, bare, d, ex)
             make_prompt = {"v1": hb_grounding.make_prompt, "v2": hb_grounding.make_prompt_v2,
-                           "v3": hb_grounding.make_prompt_v3}[VERSION]
+                           "v3": hb_grounding.make_prompt_v3,
+                           "v4": hb_grounding.make_prompt_v4}[VERSION]
             raw = llm.chat(make_prompt(r, d, prob, pack, None))
             trace = hb_grounding.parse_trace(raw)
             trace.pop("vs_runner_up", None)          # the oncology pack has no runner-up comparison items

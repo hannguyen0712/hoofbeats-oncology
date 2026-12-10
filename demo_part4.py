@@ -85,7 +85,7 @@ CALIB = CR.CALIB if CR is not None else (CALIB_T, CALIB_IN)
 CALIB_COMMON = (CALIB_T, CALIB_IN)
 
 VERSION = os.environ.get("PROMPT_VERSION", "v3")
-make_prompt = {"v1": g.make_prompt, "v2": g.make_prompt_v2, "v3": g.make_prompt_v3}[VERSION]
+make_prompt = {"v1": g.make_prompt, "v2": g.make_prompt_v2, "v3": g.make_prompt_v3, "v4": g.make_prompt_v4}[VERSION]
 llm = MedGemma(os.environ.get("LLM_MODEL", "Qwen/Qwen2.5-7B-Instruct"),
                os.environ.get("LLM_ENDPOINT", "http://127.0.0.1:8000/v1/chat/completions"),
                max_new_tokens=MAX_TOKENS, timeout=120, cache_dir="results/llm_cache",
