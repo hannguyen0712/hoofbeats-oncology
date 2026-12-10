@@ -192,6 +192,30 @@ class Tests(unittest.TestCase):
             from_profile({"present": ["not a term"]}, self.ont)
 
 
+    def test_image_findings_count_at_their_reliability(self):
+        # an image finding (reliability 0.2) moves the ranking less than the same finding from the note; p = 0 is
+        # no information at all; the explanation says it came from an image
+        note, img = Case("n", ["HP:0001250"]), Case("i", ["HP:0001250"], meta={"reliability": {"HP:0001250": 0.2}})
+        none = Case("z", ["HP:0001250"], meta={"reliability": {"HP:0001250": 0.0}})
+        d = self.r.d_index["OMIM:4"]
+        full, part, zero = (self.r.score(x).log_scores[d] for x in (note, img, none))
+        self.assertGreater(full, part)
+        self.assertGreater(part, zero)
+        self.assertAlmostEqual(zero, 0.0)
+        self.assertIn("image finding, counted at 20%", " ".join(self.r.evidence(img, "OMIM:4")))
+        from onco.engine import trusted
+        self.assertEqual(trusted(img).present, [])
+        self.assertEqual(trusted(note).present, ["HP:0001250"])
+
+    def test_negative_gene_lowers_not_rules_out(self):
+        c = Case("c", ["HP:0100006"])
+        neg = Case("n", ["HP:0100006"], meta={"genes_negative": ["TP53"]})
+        both = Case("b", ["HP:0100006"], genes=["TP53"], meta={"genes_negative": ["TP53"]})
+        d = self.r.d_index["OMIM:1"]
+        self.assertAlmostEqual(self.r.score(c).log_scores[d] - self.r.score(neg).log_scores[d], math.log(10))
+        self.assertAlmostEqual(self.r.score(both).log_scores[d], self.r.score(c).log_scores[d])   # causal variant wins
+
+
 class StubOnt:
     # a small ontology for rule tests: term -> parents
     def __init__(self, parents, names=None):
@@ -440,6 +464,134 @@ class TestNumbers(unittest.TestCase):
             text = readme.read_text()
             self.assertIn("| tier 1 (refer): sensitivity / specificity % | 50.0 / 100.0 |", text)
             self.assertTrue(text.endswith("b\n<!-- numbers:none -->\nold\n<!-- /numbers -->\nc\n"))
+
+class TestImagesAndFollowup(unittest.TestCase):
+    def test_section_prompts(self):
+        from onco import images as im
+        items = [{"id": "HP:0002666", "name": "Pheochromocytoma"}, {"id": "HP:0000107", "name": "Renal cyst"}]
+        imgs = [{"path": "a.png", "modality": "CT", "when": "current", "date": "2026-11-01"},
+                {"path": "b.png", "modality": "CT", "when": "prior", "date": "2025-10-01"}]
+        system, user = im.prompt("scan", imgs, 30, "female", "Pheochromocytoma at 30.", items)
+        self.assertIn("radiologist", system)
+        self.assertIn("never name a disease", system)
+        self.assertIn("RECIST 1.1", user)
+        self.assertIn("2025-10-01", user)
+        self.assertIn('"checklist": {"1": "present|absent|cannot assess", "2"', user)
+        self.assertIn("bilateral", user)
+        _, one = im.prompt("scan", imgs[:1], 30, "female", "", [])
+        self.assertNotIn("RECIST", one)          # no prior: no comparison
+        self.assertNotIn("checklist", one)
+        for k in im.SECTIONS:
+            system, user = im.prompt(k, imgs[:1], None, None, "", items)
+            self.assertIn(im.SECTIONS[k]["role"], system)
+            self.assertIn("Rules:", user)
+        _, path = im.prompt("pathology", imgs[:1], None, None, "", [])
+        self.assertIn("internal control", path)
+
+    def test_parse_reply(self):
+        from onco import images as im
+        items = [{"id": "HP:0002666", "name": "Pheochromocytoma"}, {"id": "HP:0000107", "name": "Renal cyst"},
+                 {"id": "HP:0001250", "name": "Seizure"}]
+        raw = ('Thinking... {"draft": 1} ' + json.dumps({
+            "findings": [{"finding": "Mass in the left adrenal gland", "location": "left adrenal", "size": "3 cm",
+                          "confidence": "probable", "change": "new"},
+                         {"finding": "Hepatic lesion", "confidence": "possible", "change": "resolved"}],
+            "pertinent_negatives": ["No renal cyst", "Liver normal"],
+            "checklist": {"1": "present", "2": "absent", "3": "cannot assess", "9": "present"},
+            "changes": [{"lesion": "left adrenal mass", "change": "new", "details": "not on the prior"}]}))
+        res = im.parse("scan", raw, items)
+        self.assertTrue(res.parsed)
+        self.assertIn("Mass in the left adrenal gland (left adrenal), 3 cm [new]", res.text)
+        self.assertNotIn("Hepatic lesion", res.text)               # resolved: not in the current study
+        self.assertIn("No renal cyst.", res.text)
+        self.assertNotIn("Liver normal", res.text)                 # names no finding to mark absent
+        self.assertEqual(res.checklist, {"HP:0002666": "present", "HP:0000107": "absent", "HP:0001250": "cannot assess"})
+        self.assertEqual(res.changes[0]["change"], "new")
+        self.assertFalse(im.parse("scan", "no json here").parsed)
+
+        class F:
+            def __init__(self, t, st, ev): self.hpo_id, self.status, self.evidence = t, st, ev
+        present, absent, quotes = im.findings(res, lambda text: [F("HP:0100006", "present", "Mass in the left adrenal")])
+        self.assertEqual(present, ["HP:0100006", "HP:0002666"])
+        self.assertEqual(absent, ["HP:0000107"])
+        self.assertIn("checklist", quotes["HP:0002666|present"])
+
+    def test_checklist_from_leading_diseases(self):
+        from onco import images as im
+        d = Path(tempfile.mkdtemp())
+        obo = OBO + "".join(f"\n[Term]\nid: {i}\nname: {n}\nis_a: {p}\n" for i, n, p in [
+            ("HP:0001574", "Abnormality of the integument", "HP:0000118"),
+            ("HP:0000957", "Cafe-au-lait spot", "HP:0001574"),
+            ("HP:0001480", "Freckling", "HP:0001574"),
+            ("HP:0002666", "Pheochromocytoma", "HP:0002664"),
+            ("HP:0034880", "Adrenal mass", "HP:0002664")])
+        (d / "hp.obo").write_text(obo)
+        rows = [("OMIM:9", "Neurofibromatosis", "HP:0000957", "HP:0040281"), ("OMIM:9", "Neurofibromatosis", "HP:0001480", "1/2"),
+                ("OMIM:8", "Paraganglioma", "HP:0002666", "HP:0040281"), ("OMIM:8", "Paraganglioma", "HP:0034880", "1/2")]
+        (d / "a.hpoa").write_text(HEAD + "".join(f"{a}\t{b}\t\t{c}\tPMID:9\tPCS\t\t{f}\t\t\tP\tx\n" for a, b, c, f in rows))
+        (d / "g.txt").write_text(GENES)
+        ont = Ontology(d / "hp.obo")
+        r = LRRanker(ont, AnnotationDB(d / "a.hpoa", ont, d / "g.txt"))
+        skin = [x["name"] for x in im.checklist(r, "skin", ["OMIM:9", "OMIM:8"])]
+        self.assertEqual(skin, ["Cafe-au-lait spot", "Freckling"])
+        scan = [x["name"] for x in im.checklist(r, "scan", ["OMIM:8", "OMIM:9"])]
+        self.assertEqual(scan, ["Adrenal mass"])                     # a scan shows a place, not a histological type
+        self.assertIn("Pheochromocytoma", [x["name"] for x in im.checklist(r, "pathology", ["OMIM:8"])])
+        self.assertEqual(im.checklist(r, "skin", ["OMIM:9"], known=["HP:0000957"])[0]["name"], "Freckling")
+
+    def test_tumour_results_are_read(self):
+        # every abnormal tumour result is written as a sentence the tumour result reader finds; normal ones are not
+        from onco import followup as fu
+        from onco.markers import read
+        context = "Colon adenocarcinoma. Paraganglioma. Atypical teratoid/rhabdoid tumour. Small cell " \
+                  "carcinoma of the ovary, hypercalcaemic type. Sertoli-Leydig cell tumour. "
+        expect = {"mmr": "mismatch repair deficiency in the tumour", "sdhb": "SDHB loss in the tumour",
+                  "smarcb1": "SMARCB1 (INI1) loss in the tumour", "smarca4": "SMARCA4 (BRG1) loss in the tumour",
+                  "dicer1": "DICER1 hotspot variant in the tumour"}
+        for test, (name, opts) in fu.TUMOUR_TESTS.items():
+            for label, kind, sentence in opts:
+                got = [m["marker"] for m in read(context + sentence)]
+                if test in expect and kind == "abnormal":
+                    self.assertIn(expect[test], got, sentence)
+                elif test in expect:
+                    self.assertEqual(got, [], sentence)
+        mlh1 = fu.tumour_sentence("mmr", "Loss of MLH1 and PMS2")[1]
+        sporadic = read(context + mlh1 + " " + fu.tumour_sentence("mlh1_methylation", "Methylated")[1])
+        self.assertEqual(sporadic, [])                                 # methylated: sporadic, not a criterion
+        unmeth = read(context + mlh1 + " " + fu.tumour_sentence("mlh1_methylation", "Not methylated")[1])
+        self.assertEqual(unmeth[0]["context"], "methylation_excluded")
+
+    def test_gene_results(self):
+        from onco import followup as fu
+        causal, negative, rows = fu.gene_effects([
+            {"genes": ["msh2"], "result": "variant found", "classification": "pathogenic", "zygosity": "heterozygous"},
+            {"genes": ["BRCA1"], "result": "variant found", "classification": "uncertain significance (VUS)"},
+            {"genes": ["MLH1", "MSH2", "PMS2"], "result": "no variant found"}])
+        self.assertEqual(causal, ["MSH2"])
+        self.assertEqual(negative, ["MLH1", "PMS2"])                  # a causal variant beats a negative test
+        self.assertIn("not used", rows[1]["effect"])
+        self.assertIn("uninformative", rows[2]["effect"])
+
+    def test_next_steps(self):
+        from onco import followup as fu
+        a = {"flag": {"tier": "criteria"}, "syndromes": [{"genes": ["MLH1", "MSH2"]}], "panel": ["MLH1", "MSH2", "APC"],
+             "gene_rows": [], "genes_negative": [], "followup_status": []}
+        spec = {"note": "Adenocarcinoma of the sigmoid colon at 41."}
+        steps = fu.next_steps(a, spec)
+        self.assertEqual([x["kind"] for x in steps], ["tumour", "germline"])
+        self.assertTrue(steps[1]["test"].startswith("Germline multigene panel (MLH1, MSH2, APC"))
+        self.assertIn("same time", steps[1]["why"])
+        done = dict(spec, tumour_results=[{"test": "mmr", "label": "Loss of MLH1 and PMS2", "kind": "abnormal",
+                                           "sentence": fu.tumour_sentence("mmr", "Loss of MLH1 and PMS2")[1]}])
+        steps = fu.next_steps(a, done)
+        self.assertEqual(steps[0]["key"], "mlh1_methylation")      # MLH1 loss: methylation first
+        low = dict(a, flag={"tier": "low"})
+        self.assertEqual(fu.next_steps(low, {"note": ""}), [])
+        vus = dict(a, gene_rows=[{"genes": ["MSH2"], "classification": "uncertain significance (vus)"}])
+        steps = fu.next_steps(vus, {"note": "", "gene_results": [{}]})
+        self.assertEqual([x["test"] for x in steps], ["Do not act on the variant of uncertain significance"])
+        pos = dict(a, gene_rows=[{"genes": ["MSH2"], "classification": "pathogenic"}])
+        self.assertIn("relatives", fu.next_steps(pos, {"note": "", "gene_results": [{}]})[0]["test"])
 
 
 if __name__ == "__main__":

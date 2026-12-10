@@ -11,6 +11,13 @@ from . import markers as mk
 from .family import FAMILY_LATE, FAMILY_WEIGHT, kinship
 from .kb import ROOT, AnnotationDB, Ontology
 
+GENE_NEG_LR = 0.1      # a negative germline test of a disease's gene (the parent repo's LRRanker.GENE_NEG_LR)
+
+
+def mix(lr, p):
+    # likelihood ratio of a finding that is real with chance p
+    return p * lr + (1.0 - p)
+
 
 @dataclass
 class Case:
@@ -101,6 +108,24 @@ class LRRanker:
     def terms(self, c: Case, absent=False) -> list[str]:
         return list(dict.fromkeys(r for r in map(self.ont.resolve, c.absent if absent else c.present) if r))
 
+    def reliability(self, c: Case) -> dict[str, float]:
+        # resolved term -> chance the finding is real, for findings from a less reliable source (image descriptions,
+        # c.meta["reliability"]); unlisted findings count fully. A finding real with chance p has likelihood ratio
+        # p * LR + (1 - p): p = 1 counts fully, p = 0 is no information (as in the parent repo's source reliability)
+        out = {}
+        for t, p in (c.meta.get("reliability") or {}).items():
+            u = self.ont.resolve(t)
+            if u:
+                out[u] = max(0.0, min(1.0, float(p)))
+        return out
+
+    def gene_negative(self, c: Case) -> np.ndarray:
+        # a germline test that found no causal variant in these genes: their diseases 10x less likely (lowers, does not
+        # rule out: a negative result is uninformative unless a relative's known variant was tested). A gene also
+        # reported with a causal variant is not counted as negative
+        genes = [g for g in c.meta.get("genes_negative") or [] if g not in set(c.genes)]
+        return self.gene_vector(genes) * math.log(GENE_NEG_LR) if genes else np.zeros(len(self.diseases))
+
     def gene_vector(self, genes) -> np.ndarray:
         v = np.zeros(len(self.diseases), bool)
         for g in genes:
@@ -111,8 +136,9 @@ class LRRanker:
     def score(self, c: Case, exclude: frozenset[str] = frozenset()) -> Ranking:
         n = len(self.diseases)
         s = np.zeros(n)
+        rel = self.reliability(c)
         for t in self.terms(c):
-            s += np.log(self.term_lr(t))
+            s += np.log(mix(self.term_lr(t), rel.get(t, 1.0)))
         for t in self.terms(c, absent=True):
             i = self.t_index.get(t)
             if i is None:
@@ -122,8 +148,8 @@ class LRRanker:
             row = self.M[i]
             ok = row.data >= self.absent_min_freq
             lr[row.indices[ok]] = (1 - row.data[ok]) / (1 - bg)
-            s += self.absent_weight * np.log(np.maximum(lr, self.lr_floor))
-        gene = self.gene_vector(c.genes) * (math.log(self.gene_lr) if self.gene_lr else 0.0)
+            s += self.absent_weight * np.log(mix(np.maximum(lr, self.lr_floor), rel.get(t, 1.0)))
+        gene = self.gene_vector(c.genes) * (math.log(self.gene_lr) if self.gene_lr else 0.0) + self.gene_negative(c)
         mv = self.marker_vec(c)
         s += gene + mv
         if self.use_family:
@@ -209,20 +235,23 @@ class LRRanker:
     def contributions(self, c: Case, d: str, exclude: frozenset[str] = frozenset()) -> list[dict]:
         freq, refs, neg = self.implied(d, exclude)
         lacks = set().union(*(self.ont.descendants(t) for t in neg)) if neg else set()
-        out = []
+        out, rel = [], self.reliability(c)
         for t in self.terms(c):
             best, u_best = self.term_lr_one(t, freq, lacks)
-            out.append({"term": t, "present": True, "log_lr": math.log(best), "kb_term": u_best,
-                        "freq": freq.get(u_best), "refs": sorted(refs.get(u_best, ()))})
+            p = rel.get(t, 1.0)
+            out.append({"term": t, "present": True, "log_lr": math.log(mix(best, p)), "kb_term": u_best,
+                        "freq": freq.get(u_best), "refs": sorted(refs.get(u_best, ())), "reliability": p})
         for t in self.terms(c, absent=True):
             if t not in self.t_index:
                 continue
             bg = min(self.bg_of(t), 0.99)
             counts = t in freq and freq[t] >= self.absent_min_freq
             lr = (1 - freq[t]) / (1 - bg) if counts else (1 / (1 - bg) if t in lacks and t not in freq else 1.0)
-            out.append({"term": t, "present": False, "log_lr": self.absent_weight * math.log(max(lr, self.lr_floor)),
+            p = rel.get(t, 1.0)
+            out.append({"term": t, "present": False,
+                        "log_lr": self.absent_weight * math.log(mix(max(lr, self.lr_floor), p)),
                         "kb_term": t if counts else None, "freq": freq.get(t) if counts else None,
-                        "refs": sorted(refs.get(t, ())) if counts else []})
+                        "refs": sorted(refs.get(t, ())) if counts else [], "reliability": p})
         return out
 
     def evidence(self, c: Case, d: str, exclude=frozenset(), k=6) -> list[str]:
@@ -240,6 +269,8 @@ class LRRanker:
                 txt = f"Lacks '{pt}', which {name} shows in ~{x['freq']:.0%} of cases. LR {lr:.2f}"
             else:
                 txt = f"Lacks '{pt}', consistent with {name}. LR {lr:.2f}"
+            if x.get("reliability", 1.0) < 1.0:
+                txt += f" (image finding, counted at {x['reliability']:.0%})"
             out.append(txt + (f" [{', '.join(x['refs'])}]" if x["refs"] else ""))
         return out
 

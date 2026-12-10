@@ -36,3 +36,4 @@ results/case_notes_review.md
 *.pyc
 .pytest_cache/
 /data/phenopacket-store/
+.uploads/

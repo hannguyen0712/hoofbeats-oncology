@@ -45,6 +45,20 @@ def own_paper_only(r, c, d, exclude) -> list[str]:
     return [r.ont.name(t) for t in sorted(hits(r.db.annos.get(d, [])) - hits(r.db.annotations(d, exclude)))]
 
 
+TRUSTED = 0.5          # findings with a lower reliability (image descriptions) are left out of the referral criteria and
+                       # of the similarity to disease profiles and published patients; the ranker mixes them in
+
+
+def trusted(c: Case) -> Case:
+    """The case without its less reliable findings (onco.images): image findings never meet a referral criterion or
+    drive the profile similarity on their own; the likelihood-ratio ranker still counts them at their reliability."""
+    rel = c.meta.get("reliability") or {}
+    if not rel:
+        return c
+    ok = lambda t: float(rel.get(t, 1.0)) >= TRUSTED
+    return replace(c, present=[t for t in c.present if ok(t)], absent=[t for t in c.absent if ok(t)])
+
+
 def tumour_guidelines(r, c) -> list[dict]:
     """Tumours that warrant germline testing on their own, and the Revised Bethesda criteria (hoofbeats.oncology,
     resources/germline_tumours.tsv). Empty if the hoofbeats package is not available."""
@@ -79,10 +93,11 @@ class Engine:
 
     def combined(self, c: Case, exclude=frozenset(), genes=True, evidence=True) -> np.ndarray:
         bare = replace(c, genes=[])
-        prof = self.profiles.scores(bare, exclude)
+        sure = trusted(bare)
+        prof = self.profiles.scores(sure, exclude)
         if self.profile_shrink:
             prof = prof * self.profile_size / (self.profile_size + self.profile_shrink)
-        s = self.rc.score(bare, exclude).log_scores + BETA * prof + LAMBDA * self.library.disease_scores(bare)
+        s = self.rc.score(bare, exclude).log_scores + BETA * prof + LAMBDA * self.library.disease_scores(sure)
         if evidence:
             s = s + sum(self.weights[k] * v for k, v in self.evidence(c).items() if self.weights.get(k))
         return s + math.log(GENE_LR) * self.rc.gene_vector(c.genes) if genes else s
@@ -120,8 +135,9 @@ class Engine:
                 "share": self.cps.share(p.probs), "order": order}
 
     def referral(self, c: Case, exclude=frozenset()) -> dict:
-        # the referral flag and everything that can raise it, without the ranking's explanations
-        r, cps = self.r, self.cps
+        # the referral flag and everything that can raise it, without the ranking's explanations. Image findings
+        # (less reliable) are left out: a vision model's description never meets a criterion on its own
+        r, cps, c = self.r, self.cps, trusted(c)
         with r.settings(use_family=False):
             share = cps.share(r.score(replace(c, genes=[]), exclude).probs)
         rel, marks = pr.with_side(r.relatives(c)), c.meta.get("markers") or []
@@ -166,12 +182,13 @@ class Engine:
         ranking = r.score(bare, exclude)
         s0 = self.combined(c, exclude, genes=False)
         order, cal = self.ids(s0), calibrated(s0)
-        near = self.library.nearest(bare)
+        near = self.library.nearest(trusted(bare))
         pos = {d: i for i, d in enumerate(order, 1)}
         tum = set(cps.tumours(c))
+        sure = r.reliability(c)
         flag = self.referral(c, exclude)
         rel, rules, whole, marks = flag.pop("relatives"), flag["rules"], flag["patient_rules"], flag["markers"]
-        alone = tumour_guidelines(r, c)          # tumours that warrant germline testing on their own (hoofbeats)
+        alone = tumour_guidelines(r, trusted(c))  # tumours that warrant germline testing on their own (hoofbeats)
         flag["tumour_rules"] = alone
         flag["refer"] = flag["refer"] or bool(alone)
         extra = ({g for x in rules + whole for g in x["genes"]} | {g for m in marks for f in m["families"]
@@ -195,12 +212,15 @@ class Engine:
         groups = cps.grouped(order)
         out = {
             "case": c.case_id, "papers": c.papers,
-            "meta": {k: v for k, v in c.meta.items() if k not in ("quotes", "relatives", "markers", "text") and v not in ([], "", None)},
+            "meta": {k: v for k, v in c.meta.items() if k not in ("quotes", "relatives", "markers", "text", "reliability",
+                                                                   "genes_negative", "images") and v not in ([], "", None)},
             "genes": c.genes, "relatives": [dict(x, terms=[self.ont.name(t) for t in x["terms"]]) for x in rel],
             "truth": [{"id": t, "name": r.db.names.get(t, t), "rank": pos.get(t),
                        "own_paper_only": own_paper_only(r, c, t, exclude)} for t in c.truth],
-            "present": [{"id": t, "term": self.ont.name(t), "tumour": t in tum} for t in r.terms(c)],
-            "absent": [{"id": t, "term": self.ont.name(t)} for t in r.terms(c, absent=True)],
+            "present": [{"id": t, "term": self.ont.name(t), "tumour": t in tum, "reliability": sure.get(t, 1.0)}
+                        for t in r.terms(c)],
+            "absent": [{"id": t, "term": self.ont.name(t), "reliability": sure.get(t, 1.0)} for t in r.terms(c, absent=True)],
+            "genes_negative": [g for g in c.meta.get("genes_negative") or [] if g not in c.genes],
             "flag": flag,
             "syndromes": [family(g) for g in groups[:5]],
             "syndromes_only": [family(g) for g in groups[:10]],
@@ -229,7 +249,9 @@ def text(a: dict) -> str:
     for k, label in (("family_findings", "Family history from the note (scored as one relative of unknown degree)"), ("uncertain_findings", "Uncertain (not scored)")):
         if a["meta"].get(k):
             L.append(f"  {label}: " + "; ".join(a["meta"][k]))
-    L.append("Findings: " + "; ".join(t["term"] + (" [tumour]" if t["tumour"] else "") for t in a["present"]))
+    L.append("Findings: " + "; ".join(t["term"] + (" [tumour]" if t["tumour"] else "")
+                                      + (f" [image, counted at {t['reliability']:.0%}]" if t.get("reliability", 1) < 1 else "")
+                                      for t in a["present"]))
     if a["absent"]:
         L.append("Absent: " + "; ".join(t["term"] for t in a["absent"]))
     if a.get("relatives"):
@@ -290,6 +312,13 @@ def text(a: dict) -> str:
         L.append("\nTest results entered: " + "; ".join(f"{x['test']}: {x['result']}" for x in a["tests_entered"]))
     if a["next_findings"]:
         L.append("\nMost informative findings to check: " + "; ".join(f"{x['term']} ({x['bits']:.2f} bits)" for x in a["next_findings"]))
+    if a.get("genes_negative"):
+        L.append("\nGermline testing found no causal variant in: " + ", ".join(a["genes_negative"])
+                 + " (their diseases counted 10x less likely; a negative result is uninformative unless a relative's "
+                   "known variant was tested)")
+    for x in a.get("followup_status") or []:
+        if x["status"] != "not yet confirmed":
+            L.append(f"\n{x['name']}: {x['status']} ({x['why']})")
     if "after_gene" in a:
         L.append(f"\nWith the reported gene ({', '.join(a['genes'])}): " + "; ".join(d["name"] for d in a["after_gene"][:3]))
     if "ranks" in a:

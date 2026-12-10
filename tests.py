@@ -1749,6 +1749,22 @@ class TestFollowup(unittest.TestCase):
         self.assertEqual(got("heterozygous"), {"OMIM:R": "same gene, fits less", "OMIM:D": "confirmed"})
         self.assertEqual(got("biallelic"), {"OMIM:R": "confirmed", "OMIM:D": "same gene, fits less"})
         self.assertEqual(got(None), {"OMIM:R": "confirmed", "OMIM:D": "same gene, fits less"})   # unknown: best-ranked
+        # the gene's only disease is recessive and one heterozygous variant is reported: nothing confirmed
+        wk1 = NS(r=NS(db=NS(inherit={"OMIM:R": inherit["OMIM:R"]})), gene_list=lambda d: (["MSH2"] if d == "OMIM:R" else [], ""))
+        one = statuses(wk1, {}, {"top": [{"id": "OMIM:R", "name": "recessive"}], "tests": {}}, row("heterozygous"), {})
+        self.assertEqual(one[0]["status"], "same gene, fits less")
+        self.assertIn("second variant", one[0]["why"])
+        # a numbered type is a disease of its own: SDHB confirms "Paragangliomas 4", not the syndrome ranked below it
+        names2 = {"OMIM:P": "Paragangliomas 4", "OMIM:C": "Carney-Stratakis syndrome"}
+        wk2 = NS(r=NS(db=NS(inherit={d: [("HP:0000006", frozenset())] for d in names2}, names=names2,
+                             disease_genes={d: {"SDHB"} for d in names2})),
+                 gene_list=lambda d: (["SDHB"] if d in names2 else [], ""))
+        sdhb = [{"test": "SDHB", "kind": "positive", "matched": "GENE:SDHB", "genes": ["SDHB"],
+                 "classification": "pathogenic", "zygosity": "heterozygous"}]
+        st2 = {x["id"]: x for x in statuses(wk2, {}, {"top": [{"id": d, "name": n} for d, n in names2.items()],
+                                                       "tests": {}}, sdhb, {})}
+        self.assertEqual((st2["OMIM:P"]["status"], st2["OMIM:C"]["status"]), ("confirmed", "same gene, fits less"))
+        self.assertIn("allelic", st2["OMIM:C"]["why"])
         # TP53: a tumour OMIM files as its own entry is ranked first; the syndrome is the one confirmed
         names = {"OMIM:A": "Adrenocortical carcinoma, pediatric", "OMIM:L": "Li-Fraumeni syndrome"}
         dom = [("HP:0000006", frozenset())]

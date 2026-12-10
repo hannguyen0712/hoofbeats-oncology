@@ -68,6 +68,51 @@ are read from the note too when the main hoofbeats repo is next to this one or i
 To deploy on Streamlit Community Cloud: New app → this repository, branch `main`, main file `streamlit_app.py`,
 Python 3.11 or later. It needs about 400 MB of memory and takes about 10 seconds to load once the data are downloaded.
 
+## Images, next steps and follow-up
+
+**Images** (`onco/images.py`). The findings page has one upload section per kind of image: CT, MRI, PET or
+ultrasound; pathology slides (H&E and immunohistochemistry); blood smear or bone marrow; skin and body photographs;
+endoscopy; eye examination. Upload what you have and skip the rest. Each section is described by its own prompt:
+
+- a specialist role and what to go through, with oncology rules: count and size every tumour and say whether
+  tumours are bilateral or multifocal (scans); call an immunohistochemistry protein lost only against a staining
+  internal control (pathology); count blasts and name dysplasia (blood); count skin lesions of one kind (skin);
+  estimate the polyp count (endoscopy, ACG: 10 or more adenomas raise a polyposis syndrome);
+- a checklist from the leading syndromes: after a first analysis of the note, the features of the leading syndrome
+  families that this kind of image can show (HPO annotations, most frequent first, taking turns between the
+  syndromes) are asked one by one as present, absent or cannot assess. A scan is asked about places and
+  appearances ("Neoplasm of the adrenal gland", "Renal cyst"), never a histological type. Features of several
+  syndromes are asked together and the model is told most patients have none;
+- prior scans: a scan section takes a prior study and its date, and each lesion is called new, larger, stable,
+  smaller or resolved, with growth only at RECIST 1.1's threshold (20% and 5 mm).
+
+Free-text findings are read by the note reader; checklist answers become their HPO findings directly. Every image
+finding counts at its section's reliability (likelihood ratio mixed toward 1, `onco.ranker.mix`): 20%, the share
+of a small vision model's scan findings that matched the radiologist on MedPix in the parent repo. **Only the scan
+value was measured; the other sections use it until they are measured on images of their own kind.** Image findings
+never meet a referral criterion and do not drive the profile or published-patient similarity (`onco.engine.trusted`).
+The image model is `VISION_MODEL` at `VISION_ENDPOINT` (a model on this computer; real patients' images never leave
+it), or Gemini's free tier when `PUBLIC_DEMO=1` and `GEMINI_API_KEY` are set (published or synthetic images only).
+Without either, images are kept and the page says they were not described.
+
+**Next steps** (`onco/followup.py`), in the order a clinic takes them: tumour tests for a tumour in the note or the
+findings (mismatch repair immunohistochemistry or MSI, SDHB, INI1, BRG1, DICER1; MLH1 methylation or BRAF after
+MLH1 loss), each with the share of abnormal results that are inherited; then the germline decision (a multigene
+panel, leading family's genes first, when a criterion is met or most of the probability is on syndromes, sent with
+the tumour test if both are due); then what a germline result means. The tests that tell the leading diseases apart
+(MAxO, LOINC2HPO and `hoofbeats/resources/oncology_tests.tsv`) follow.
+
+**Results** (Enter a result: Germline, Tumour, Other test):
+
+| result | what it does |
+|---|---|
+| pathogenic / likely pathogenic | the gene ranks its diseases first; zygosity picks the one that fits (heterozygous: dominant; homozygous or compound heterozygous: recessive). That disease is marked "molecular evidence reported: needs clinical review", the others of the gene "same gene, fits less", with surveillance from `hoofbeats/resources/surveillance.tsv` and cascade testing of relatives as the next step |
+| uncertain significance (VUS), likely benign, benign | recorded, never used (Richards et al., Genet Med 2015); the next step says not to act on a VUS |
+| no variant found (a gene or a whole panel) | the genes' diseases 10x less likely: an uninformative negative lowers, it does not rule out |
+| abnormal tumour result | written into the note as a sentence the tumour result reader finds: a tier 1 referral criterion with its germline share and genes (MLH1 methylation or BRAF V600E: a sporadic explanation) |
+| normal tumour result | recorded; less likely, not ruled out |
+| other suggested test | positive marks its finding present, negative marks its findings absent |
+
 ## Use
 
 ```
@@ -298,6 +343,8 @@ median expected yield is 20% (44% for carriers whose first tumour was before 18)
 | `onco/tp53.py` | NCI TP53 database carriers with and without the tumour-age and pedigree evidence |
 | `onco/tumour_markers.tsv` | germline fraction by tumour result and tumour type, with sources |
 | `onco/engine.py` | the two rankers, the combined score and the assessment report |
+| `onco/images.py` | image sections, their prompts and checklists, prior-scan comparison, reliability |
+| `onco/followup.py` | germline and tumour results, disease statuses, next steps |
 | `streamlit_app.py`, `onco/ui.py` | the web app and its input helpers |
 | `onco/evaluate.py` | held-out oncology evaluation with disease-level bootstrap intervals |
 | `configs/split.json` | dev diseases from the parent repo's frozen split; every other disease is held out |
@@ -402,6 +449,10 @@ Three findings shape how to read this:
 - **Some syndromes are known only from one paper.** For those, leakage control leaves the system blind (demo case
   6, SMAD4 juvenile polyposis-HHT).
 - **Small numbers.** Only 17 CPS diseases have held-out patients, so the intervals are wide.
+- **The image prompts are not evaluated on oncology images yet.** The sectioned prompts, the syndrome checklists
+  and the prior-scan comparison are new; only the scan reliability comes from a measurement (general radiology,
+  MedPix). Measuring each section on images of its kind (for example MultiCaRe's oncology figures, with their
+  captions as the reference) is the next step before the reliabilities can differ by section.
 - **Not a variant tool.** LIRICAL and Exomiser rank from phenotype plus a VCF. Here a gene result is just a reported
   gene symbol.
 

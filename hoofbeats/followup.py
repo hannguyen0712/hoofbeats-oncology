@@ -98,6 +98,7 @@ def surveillance(genes, sex: str | None = None, age=None) -> list[dict]:
 
 
 SYNDROME = re.compile(r"syndrome|disease|neoplasia|polyposis|complex", re.I)
+TYPE_NUMBER = re.compile(r"(?:\b\d+[A-Z]?|\b[IVX]+)\s*$")
 
 
 def family_of(wk, d: str) -> str:
@@ -388,18 +389,24 @@ def statuses(wk, before: dict, after: dict, rows: list[dict], probs: dict) -> li
     causal = {g for x in rows for g in (x.get("genes") or []) if x["kind"] == "positive"
               and (x.get("classification") or "") in CAUSAL}
     zyg = {g: x.get("zygosity") for x in rows for g in (x.get("genes") or []) if g in causal}
-    # for each gene, the disease it confirms: the best-ranked one whose inheritance fits the zygosity (else the
-    # best-ranked one), named by its syndrome rather than one of its tumours; the others of that gene "fit less"
+    # for each gene, the disease it confirms: the best-ranked one whose inheritance fits the zygosity, named by its
+    # syndrome rather than one of its tumours; the others of that gene "fit less". None fits (one heterozygous variant,
+    # every disease of the gene recessive): none is confirmed
     pick = {}
     for g in causal:
         with_g = [x["id"] for x in after.get("top", []) if wk and g in set(wk.gene_list(x["id"])[0])]
-        fit = [d for d in with_g if fits_zygosity(wk, d, zyg.get(g))] or with_g
+        fit = [d for d in with_g if fits_zygosity(wk, d, zyg.get(g))]
         if fit:
             # OMIM files some syndromes' tumours as entries of their own (TP53: "Adrenocortical carcinoma, pediatric"
-            # beside "Li-Fraumeni syndrome"): within the best one's syndrome family, name the syndrome itself
+            # beside "Li-Fraumeni syndrome"): within the best one's syndrome family, name the syndrome itself. A numbered
+            # type ("Paragangliomas 4", "Lynch syndrome I") is a disease entry of its own and stays; a numbered
+            # susceptibility entry ("Glioma susceptibility 1") is a tumour of a syndrome like the others
+            names = getattr(wk.r.db, "names", {})
             fam = family_of(wk, fit[0])
             same = [d for d in fit if family_of(wk, d) == fam]
-            pick[g] = next((d for d in same if SYNDROME.search(getattr(wk.r.db, "names", {}).get(d, ""))), fit[0])
+            own = TYPE_NUMBER.search(names.get(fit[0], "")) and "susceptib" not in names.get(fit[0], "").lower()
+            pick[g] = fit[0] if own else \
+                next((d for d in same if SYNDROME.search(names.get(d, ""))), fit[0])
     # a positive gene result supports a disease only when classified pathogenic / likely pathogenic
     is_gene = lambda x: "genes" in x or str(x.get("matched") or "").startswith("GENE:")
     pos = {x["matched"] for x in rows if x["kind"] == "positive" and x["matched"]
@@ -421,9 +428,13 @@ def statuses(wk, before: dict, after: dict, rows: list[dict], probs: dict) -> li
         elif causal & dgenes:
             g = sorted(causal & dgenes)
             bad = [x for x in g if not fits_zygosity(wk, d, zyg.get(x))]
-            kin = [pick[x] for x in g if pick.get(x) and family_of(wk, pick[x]) == family_of(wk, d)]
+            # a tumour entry of the confirmed syndrome ("part of ..."); another syndrome of the gene is an allelic one
+            kin = [pick[x] for x in g if pick.get(x) and family_of(wk, pick[x]) == family_of(wk, d)
+                   and not SYNDROME.search(getattr(wk.r.db, "names", {}).get(d, ""))]
             level, why = "same gene, fits less", (
-                f"variant in {', '.join(g)} is {zyg[bad[0]]}, which does not fit this disease's inheritance" if bad else
+                f"variant in {', '.join(g)} is {zyg[bad[0]]}, which does not fit this disease's inheritance"
+                + ("; a recessive disease needs both copies changed: check the report for a second variant or a deletion"
+                   if zyg[bad[0]] == "heterozygous" else "") if bad else
                 f"part of {getattr(wk.r.db, 'names', {}).get(kin[0], kin[0])} (OMIM lists this tumour as an entry of its own)" if kin else
                 f"variant in {', '.join(g)}, which also causes a disease ranked higher (allelic disease): the findings "
                 "fit that one better")

@@ -103,7 +103,7 @@ class ManualEntry(unittest.TestCase):
         self.assertEqual(at.session_state["form"]["case_id"], "clinic-0042")   # cleaned for use as an ID
 
         button(at, "Find likely diagnoses").click().run()
-        self.assertIn("Please enter a note or some findings.", [e.value for e in at.error])
+        self.assertIn("Please enter a note, some findings or an image.", [e.value for e in at.error])
 
         # the finding lists are sent to the browser only once their expander is opened
         self.assertEqual(len(at.multiselect), 0)
@@ -180,7 +180,8 @@ class Actions(unittest.TestCase):
         self.assertEqual(at.session_state["assessment"]["genes"], ["TP53"])
         self.assertIn("Before and after", text(at))
         self.assertIn("Li-Fraumeni", at.session_state["assessment"]["after_gene"][0]["name"])
-        button(at, "Clear gene results").click().run()
+        self.assertIn("Molecular evidence reported for", text(at))
+        button(at, "Clear the results").click().run()
         ok(self, at)
         self.assertEqual(at.session_state["assessment"]["genes"], [])
         self.assertTrue(has_button(at, "Add TP53: pathogenic"))
@@ -225,8 +226,8 @@ class Actions(unittest.TestCase):
         form_button(at, "test_result").click().run()
         ok(self, at)
         self.assertEqual([x["test"] for x in at.session_state["spec"]["tests"]], [test])
-        self.assertIn("Test results entered", text(at))
-        button(at, "Clear test results").click().run()
+        self.assertIn("Results entered and what they did", text(at))
+        button(at, "Clear the results").click().run()
         ok(self, at)
         self.assertEqual(at.session_state["spec"]["tests"], [])
 
@@ -235,19 +236,67 @@ class Actions(unittest.TestCase):
         form_button(at, "test_result").click().run()
         self.assertTrue(any("Choose a test and a result first" in e.value for e in at.error))
 
+    def gene(self, at, genes, outcome, cls=None, zyg=None):
+        ms = next(m for m in at.multiselect if m.label == "Gene or genes tested")
+        for g in genes:
+            ms.select(g)
+        next(r for r in at.radio if r.label == "Outcome").set_value(outcome)
+        if cls:
+            next(s for s in at.selectbox if s.label == "Classification").select(cls)
+        if zyg:
+            next(s for s in at.selectbox if s.label == "Zygosity").select(zyg)
+        form_button(at, "gene_result").click().run()
+        ok(self, at)
+        return at.session_state["assessment"]
+
     def test_enter_gene_result(self):
         at = results("men1")
-        sb = next(s for s in at.selectbox if s.label.startswith("Gene with a pathogenic"))
-        sb.select("MEN1")
-        form_button(at, "result").click().run()
-        ok(self, at)
-        self.assertEqual(at.session_state["assessment"]["genes"], ["MEN1"])
-        self.assertIn("MEN1: pathogenic", text(at))
+        a = self.gene(at, ["MEN1"], "variant found", "pathogenic", "heterozygous")
+        self.assertEqual(a["genes"], ["MEN1"])
+        self.assertEqual([x["status"] for x in a["followup_status"] if x["status"] == "confirmed"], ["confirmed"])
+        self.assertIn("Molecular evidence reported for", text(at))
+        self.assertIn("added to the ranking", text(at))
+
+    def test_vus_and_negative_panel(self):
+        at = results("men1")
+        a = self.gene(at, ["MEN1"], "variant found", "uncertain significance (VUS)")
+        self.assertEqual(a["genes"], [])                          # a VUS is never used
+        self.assertIn("Do not act on the variant of uncertain significance", text(at))
+        a = self.gene(at, ["MEN1", "CDKN1B"], "no variant found")
+        self.assertEqual(a["genes_negative"], ["MEN1", "CDKN1B"])
+        self.assertIn("uninformative", text(at))
 
     def test_gene_result_needs_a_choice(self):
         at = results("men1")
-        form_button(at, "result").click().run()
-        self.assertTrue(any("Choose a gene first" in e.value for e in at.error))
+        form_button(at, "gene_result").click().run()
+        self.assertTrue(any("Choose the genes and the result first" in e.value for e in at.error))
+
+    def test_tumour_result(self):
+        at = results("men2a")
+        sb = next(s for s in at.selectbox if s.label == "Tumour test and result")
+        sb.select("SDHB immunohistochemistry (tumour): SDHB lost")
+        form_button(at, "tumour_result").click().run()
+        ok(self, at)
+        a = at.session_state["assessment"]
+        self.assertIn("SDHB loss in the tumour", [m["marker"] for m in a["flag"]["markers"]])
+        self.assertEqual(a["flag"]["tier"], "criteria")
+        self.assertIn("SDHB lost", text(at))
+
+    def test_images_without_a_model_are_kept(self):
+        # no image model on this server: the images are kept, the page says why they were not described
+        import io, os
+        os.environ.pop("VISION_MODEL", None)
+        at = open_example("men2a")
+        png = (b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde"
+               b"\x00\x00\x00\x0cIDATx\x9cc\xf8\x0f\x00\x00\x01\x01\x00\x05\x18\xd8N\x00\x00\x00\x00IEND\xaeB`\x82")
+        if not hasattr(at, "file_uploader"):
+            self.skipTest("this Streamlit's AppTest cannot upload files")
+        up = next(u for u in at.file_uploader if u.key == "img-up-scan")
+        up.upload(io.BytesIO(png), "scan.png")
+        button(at, "Find likely diagnoses").click().run()
+        ok(self, at)
+        self.assertEqual(len(at.session_state["form"]["images"]["scan"]), 1)
+        self.assertIn("No image model is set up", text(at))
 
     def test_evidence_page_highlights_the_note(self):
         at = results("li_fraumeni")

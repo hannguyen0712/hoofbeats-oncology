@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import gc
+import hashlib
 import html
 import json
 import os
@@ -15,6 +16,8 @@ import streamlit as st
 from onco.cases import HPO_RELEASE, STORE_RELEASE, download, from_profile
 from onco.engine import Engine, text as summary
 from onco.predisposition import relatives_from_text
+from onco import followup as onco_fu
+from onco import images as onco_images
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("ONCO_DATA", ROOT / "data"))
@@ -49,7 +52,8 @@ def strength_tag(level):
     label, fg, bg = STRENGTH[level]
     return f"<span class='str' style='color:{fg};background:{bg}'>{label}</span>"
 FORM = {"case_id": "", "age": None, "sex": "unknown", "setting": "", "example": "", "note": "", "present": [],
-        "absent": [], "other_terms": [], "genes": "", "family": []}
+        "absent": [], "other_terms": [], "genes": "", "family": [], "images": {}}
+UPLOADS = Path(os.environ.get("ONCO_UPLOADS", ROOT / ".uploads"))     # images uploaded in this session (not in git)
 
 st.set_page_config(page_title="Hoofbeats Oncology · cancer predisposition", page_icon="🦓", layout="wide",
                    initial_sidebar_state="expanded")
@@ -225,6 +229,11 @@ table.vt{width:100%;border-collapse:separate;border-spacing:0;background:var(--c
 .chip.no{color:var(--faint);text-decoration:line-through}
 .chip.more{background:transparent;border-style:dashed;color:var(--muted)}
 .chip.key{border-color:var(--mint-2);background:var(--mint);color:var(--accent-ink);font-weight:700}
+.chip.img{border-style:dashed}
+.chip.img::after{content:" · image";color:var(--faint);font-size:0.72rem}
+.stepn{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--mint);color:var(--accent-ink);
+       font-size:0.72rem;font-weight:700;align-items:center;justify-content:center;margin-right:6px;flex:none}
+.ns .who{color:var(--text);font-size:0.78rem}
 .pt{display:flex;align-items:center;gap:16px}
 .avatar{width:64px;height:64px;border-radius:50%;flex:none;background:var(--mint);border:3px solid #FFFFFF;
         box-shadow:0 2px 6px rgba(90,35,30,0.12);display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -371,7 +380,26 @@ def form_from_case(c, example=""):
     return dict(FORM, example=example, case_id=c.get("case_id", ""), age=c.get("age"), sex=c.get("sex") or "unknown",
              note=c.get("note_text", ""), genes=", ".join(c.get("genes", [])), present=pick("present"), absent=pick("absent"),
              other_terms=[t for t in terms if t.get("status", "present") not in ("present", "absent") or t["id"] not in by_id],
-             family=[dict(x) for x in c.get("family_history", [])])
+             family=[dict(x) for x in c.get("family_history", [])], images=example_images(c, example))
+
+
+SECTION_OF = [("scan", r"\b(ct|mri?|pet|ultraso\w*|x-?ray|radiograph\w*|mammo\w*|scan)\b"),
+              ("pathology", r"histo\w*|patholog\w*|h&e|immunohisto\w*|biops\w*|cytolog\w*"),
+              ("blood", r"smear|marrow|blood film"), ("endoscopy", r"\w*scop\w*"), ("eye", r"fundus|retina|slit|oct\b")]
+
+
+def example_images(c, example) -> dict:
+    """A published example's figures, in the section their modality names (else skin and body photographs)."""
+    out = {}
+    for x in c.get("images") or []:
+        sec = x.get("section") or next((k for k, rx in SECTION_OF if re.search(rx, str(x.get("modality") or ""), re.I)),
+                                       "skin")
+        path = (ROOT / Path(example).parent / x["path"]) if example else Path(x["path"])
+        if path.exists():
+            out.setdefault(sec, []).append({"path": str(path), "name": path.name, "when": "current", "date": "",
+                                            "modality": x.get("modality") if x.get("modality") not in (None, "Other")
+                                            else onco_images.SECTIONS[sec]["modalities"][0]})
+    return out
 
 
 def fill_form(c, example=""):
@@ -394,12 +422,39 @@ def build_case(spec: dict):
             present += x["terms"][:1]
         else:
             absent += [t for t in x["terms"] if t not in present]
+    # image findings (onco.images): added unless the note or the lists say the opposite, and weighted by their
+    # section's reliability when nothing else reports them
+    told_p, told_a, img_rel = set(present), set(absent), {}
+    for sec in spec.get("images") or []:
+        for t in sec["present"]:
+            if t not in told_a:
+                present.append(t)
+                img_rel[t] = max(img_rel.get(t, 0.0), sec["reliability"])
+        for t in sec["absent"]:
+            if t not in told_p:
+                absent.append(t)
+                img_rel[t] = max(img_rel.get(t, 0.0), sec["reliability"])
+        quotes = {**sec["quotes"], **quotes}
+    # germline and tumour results (onco.followup)
+    causal, negative, _rows = onco_fu.gene_effects(spec.get("gene_results") or [])
+    genes = list(dict.fromkeys(list(spec["genes"]) + causal))
+    tumour_lines = [x["sentence"] for x in spec.get("tumour_results") or []
+                    if x["kind"] == "abnormal" or x["test"] in ("mlh1_methylation", "braf")]
+    if tumour_lines:
+        # the tumour result reader weighs a result by the tumour type it finds in the text: name the recorded tumours
+        neo = e.ont.descendants("HP:0002664")
+        kinds = [e.ont.name(t) for t in dict.fromkeys(present) if t in neo and t not in set(spec["dropped"])]
+        if kinds:
+            tumour_lines.insert(0, "Tumours recorded: " + ", ".join(kinds) + ".")
+    notes = "\n".join([spec["note"]] + tumour_lines)
     drop = set(spec["dropped"])
     keep = lambda xs: [t for t in dict.fromkeys(xs) if t not in drop]
     prof = {"id": spec["case_id"], "age": str(spec["age"] or ""), "sex": spec["sex"], "present": keep(present),
-            "absent": [t for t in keep(absent) if t not in present], "genes": spec["genes"], "truth": spec["truth"],
-            "papers": spec["papers"], "family_history": spec["family"], "notes": spec["note"]}
+            "absent": [t for t in keep(absent) if t not in present], "genes": genes, "truth": spec["truth"],
+            "papers": spec["papers"], "family_history": spec["family"], "notes": notes}
     c = from_profile({k: v for k, v in prof.items() if v not in ("", None)}, e.ont, spec["case_id"])
+    c.meta["reliability"] = {t: p for t, p in img_rel.items() if t not in told_p | told_a}
+    c.meta["genes_negative"] = [g for g in negative if g not in genes]
     c.meta["relatives"] = c.meta["relatives"] + named
     fam = [] if named else keep(family)
     if fam:
@@ -465,6 +520,14 @@ def analyse(spec_json: str) -> dict:
     c, quotes, read, named, fam, drop = build_case(spec)
     a = e.assess(c)
     a["tests_entered"] = spec.get("tests", [])
+    a["images"] = spec.get("images") or []
+    a["images_note"] = spec.get("images_note", "")
+    try:
+        from onco.tests_next import _workup
+        got = _workup()
+    except Exception:
+        got = None
+    onco_fu.annotate(a, spec, got[1] if got else None)
     a["read"] = {"note_read": read, "reader": note_reader(), "quotes": quotes, "dropped": sorted(drop), "named": named,
                  "family_terms": [{"id": t, "term": e.ont.name(t)} for t in fam]}
     a["summary"] = summary(a)
@@ -479,7 +542,59 @@ def spec_from_form(dropped=(), genes=None, f=None):
             "family_terms": [t["id"] for t in f["other_terms"] if t.get("status") == "family"],
             "genes": genes if genes is not None else [g.strip().upper() for g in f["genes"].split(",") if g.strip()],
             "family": [{"relative": r.get("relative") or "", "cancer": r["cancer"], "age": r.get("age")} for r in f["family"]],
-            "truth": ex.get("truth", []), "papers": ex.get("source_pmids", []), "dropped": sorted(dropped)}
+            "truth": ex.get("truth", []), "papers": ex.get("source_pmids", []), "dropped": sorted(dropped),
+            "images": [], "gene_results": [], "tumour_results": [], "tests": []}
+
+
+@st.cache_resource(show_spinner=False)
+def vision():
+    """The image model (onco.images.vision_model), or None when none is set up here."""
+    return onco_images.vision_model()
+
+
+def save_upload(up, section, when, date=None) -> dict:
+    """Write an uploaded image to this session's folder; the file name is its content hash, so a second upload of the
+    same image is the same file."""
+    data = up.getvalue()
+    folder = UPLOADS / ss.setdefault("sid", hashlib.sha1(str(time.time()).encode()).hexdigest()[:12])
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / f"{section}-{hashlib.sha1(data).hexdigest()[:16]}{Path(up.name).suffix.lower() or '.png'}"
+    if not path.exists():
+        path.write_bytes(data)
+    return {"path": str(path), "name": up.name, "when": when, "date": str(date) if date else ""}
+
+
+def describe_images(f, first) -> tuple[list[dict], str]:
+    """Describe each image section with its own prompt and the checklist of the leading syndromes of the first
+    analysis (onco.images). Returns the sections' findings for the spec, and a note when the images were not
+    described."""
+    secs = [k for k in onco_images.SECTIONS if f["images"].get(k)]
+    if not secs:
+        return [], ""
+    llm = vision()
+    if llm is None:
+        return [], ("No image model is set up on this server (VISION_MODEL for a model on this computer, or "
+                    "GEMINI_API_KEY in the public demo), so the images were kept but not described.")
+    from onco.reader import extractor
+    ext = extractor(str(DATA / "kb" / "hp.obo"))
+    leading = [m["id"] for s_ in (first.get("syndromes") or [])[:4] for m in s_["members"][:3]]
+    known = [t["id"] for t in first["present"] + first["absent"]]
+    out, failed = [], []
+    for sec in secs:
+        items = onco_images.checklist(engine().r, sec, leading, known)
+        imgs = [dict(x, modality=x.get("modality") or "") for x in f["images"][sec]]
+        res = onco_images.describe(llm, sec, imgs, f["age"], f["sex"] if f["sex"] in ("female", "male") else "",
+                                   f["note"], items)
+        if res.error:
+            failed.append(onco_images.SECTIONS[sec]["title"].lower())
+        pres, absn, quotes = onco_images.findings(res, lambda t: ext.findings(t, source="image"))
+        out.append({"section": sec, "title": onco_images.SECTIONS[sec]["title"], "present": pres, "absent": absn,
+                    "quotes": quotes, "text": res.text, "changes": res.changes, "model": res.model, "error": res.error,
+                    "n_images": len(imgs), "n_prior": sum(x.get("when") == "prior" for x in imgs),
+                    "checklist": [{"id": x["id"], "name": x["name"], "answer": res.checklist.get(x["id"], "not answered")}
+                                  for x in res.asked],
+                    "reliability": onco_images.RELIABILITY[sec], "measured": sec in onco_images.MEASURED})
+    return out, (f"The image model gave no usable answer for: {', '.join(failed)}." if failed else "")
 
 
 def run(spec, wait="Updating the diagnosis…", at_least=0.0):
@@ -519,13 +634,14 @@ def warm_up():
     return True
 
 
-def tag(label, tone, cls="tag"):
-    """A neutral label with a coloured dot; the referral tiers alone get a tinted fill."""
+def tag(label, tone, cls="tag", title=""):
+    """A neutral label with a coloured dot; the referral tiers alone get a tinted fill. title: shown on hover."""
     c = TONE[tone]
+    tip = f" title='{html.escape(title, quote=True)}'" if title else ""
     if cls == "tier":
         fg, bg, border = c
-        return f"<span class='tier' style='color:{fg};background:{bg};border-color:{border}'><i style='background:{fg}'></i>{html.escape(label)}</span>"
-    return f"<span class='{cls}'><i style='background:{c[0]}'></i>{html.escape(label)}</span>"
+        return f"<span class='tier'{tip} style='color:{fg};background:{bg};border-color:{border}'><i style='background:{fg}'></i>{html.escape(label)}</span>"
+    return f"<span class='{cls}'{tip}><i style='background:{c[0]}'></i>{html.escape(label)}</span>"
 
 
 def card(key):
@@ -744,6 +860,39 @@ def page_clinical():
             st.caption("Leave rows empty if not needed. Relatives named in the note are read automatically.")
         with st.expander("Known gene result" + (" · entered" if f["genes"] else " · optional"), expanded=bool(f["genes"])):
             genes = st.text_input("Genes with a pathogenic variant", value=f["genes"], placeholder="e.g. TP53")
+        n_img = sum(len(v) for v in f["images"].values())
+        with st.expander("Images" + (f" · {n_img} saved" if n_img else " · optional"), expanded=bool(n_img)):
+            st.caption("Upload what you have and skip the rest. Each kind of image is described by its own specialist "
+                       "prompt, which also checks the features of the syndromes the note points to. Image findings "
+                       "count less than the note and never meet a referral criterion on their own.")
+            uploads, removed = {}, set()
+            tabs = st.tabs([spec_["title"] + (f" ({len(f['images'].get(k, []))})" if f["images"].get(k) else "")
+                            for k, spec_ in onco_images.SECTIONS.items()])
+            for tab, (k, spec_) in zip(tabs, onco_images.SECTIONS.items()):
+                with tab:
+                    st.caption(spec_["help"])
+                    saved = f["images"].get(k, [])
+                    if saved:
+                        st.markdown("<span class='small'>Saved: " + html.escape(", ".join(
+                            x["name"] + (" (prior" + (f", {x['date']}" if x.get("date") else "") + ")"
+                                         if x.get("when") == "prior" else "") for x in saved)) + "</span>",
+                            unsafe_allow_html=True)
+                        if st.checkbox("Remove the saved images of this section", key=f"img-rm-{k}"):
+                            removed.add(k)
+                    c1, c2 = st.columns([2, 1])
+                    mod = c2.selectbox("Kind", spec_["modalities"], key=f"img-mod-{k}")
+                    cur = c1.file_uploader("Images" if not spec_["prior"] else "Current study", accept_multiple_files=True,
+                                           type=["png", "jpg", "jpeg", "webp"], key=f"img-up-{k}")
+                    prior, pdate, cdate = [], None, None
+                    if spec_["prior"]:
+                        c3, c4 = st.columns([2, 1])
+                        prior = c3.file_uploader("Prior study of the same region (optional, to compare)",
+                                                 accept_multiple_files=True, type=["png", "jpg", "jpeg", "webp"],
+                                                 key=f"img-prior-{k}")
+                        pdate = c4.date_input("Date of the prior study", value=None, key=f"img-pdate-{k}")
+                        cdate = c4.date_input("Date of the current study", value=None, key=f"img-cdate-{k}")
+                    uploads[k] = ([(x, "current", cdate, mod) for x in cur or []]
+                                  + [(x, "prior", pdate, mod) for x in prior or []])
 
         b2, b1, _gap = st.columns([1.3, 0.6, 5])
         submit = b2.form_submit_button("Find likely diagnoses", type="primary", width="stretch")
@@ -751,19 +900,39 @@ def page_clinical():
     rows = [{k: x for k, x in r.items() if x not in (None, "")} for r in family if r.get("cancer")]
     if back:
         f.update(note=note, present=present, absent=absent, genes=genes, family=rows)
+        for k, ups in uploads.items():
+            for up, when, date, mod in ups:
+                x = dict(save_upload(up, k, when, date), modality=mod)
+                if x["path"] not in {y["path"] for y in f["images"].get(k, [])}:
+                    f["images"].setdefault(k, []).append(x)
         go("patient")
     if submit:
-        if not (note.strip() or present or absent):
-            st.error("Please enter a note or some findings.")
+        if not (note.strip() or present or absent or any(uploads.values()) or f["images"]):
+            st.error("Please enter a note, some findings or an image.")
             return
         both = sorted(set(present) & set(absent))
         if both:
             st.error("Marked both present and absent: " + ", ".join(both) + ". Keep each finding in one list.")
             return
+        images = {k: [x for x in v if k not in removed] for k, v in f["images"].items()}
+        for k, ups in uploads.items():
+            for up, when, date, mod in ups:
+                x = dict(save_upload(up, k, when, date), modality=mod)
+                if x["path"] not in {y["path"] for y in images.get(k, [])}:
+                    images.setdefault(k, []).append(x)
         f.update(note=note, present=present, absent=absent, genes=genes, family=rows,
-                 case_id=f["case_id"] or time.strftime("patient-%H%M%S"))
+                 images={k: v for k, v in images.items() if v}, case_id=f["case_id"] or time.strftime("patient-%H%M%S"))
         ss.gene_demo = None
-        if run(spec_from_form(), "Reading the findings and ranking the rare diseases…", at_least=1.5):
+        spec = spec_from_form()
+        old = ss.get("spec") or {}
+        if old.get("case_id") == spec["case_id"]:      # results entered for this patient stay
+            spec.update({k: old.get(k) or [] for k in ("gene_results", "tumour_results", "tests")})
+        if run(spec, "Reading the findings and ranking the rare diseases…", at_least=1.5 if not f["images"] else 0):
+            if f["images"]:
+                with st.spinner("Describing the images (one specialist prompt per kind of image)…"):
+                    spec["images"], spec["images_note"] = describe_images(f, ss.assessment)
+                if spec["images"] or spec["images_note"]:
+                    run(spec, "Ranking again with the image findings…")
             if not ss.assessment["present"]:
                 st.error("No findings were recognised. Pick them from the list.")
                 return
@@ -1056,7 +1225,7 @@ def gene_demo(a):
                               if shown["ranks"].get(x["id"]) not in (None, i)
                               else " <span class='muted'>· new</span>" if x["id"] not in shown["ranks"] else "")
                            + "</li>" for i, x in enumerate(a["after_gene"], 1)) + "</ol>", unsafe_allow_html=True)
-            st.caption("A variant supports a diagnosis but does not confirm it. Clear it under Next steps.")
+            st.caption("A variant supports a diagnosis but does not confirm it. Clear it under 'Results entered'.")
         return
     if not gene or a["genes"]:
         return
@@ -1071,7 +1240,8 @@ def gene_demo(a):
             for s in a["syndromes"] + a["syndromes_only"]:
                 for m in s["members"]:
                     ss.gene_demo["ranks"].setdefault(m["id"], m["rank"])
-            if run(dict(ss.spec, genes=[gene])):
+            row = {"genes": [gene], "result": "variant found", "classification": "pathogenic", "zygosity": "not stated"}
+            if run(dict(ss.spec, gene_results=(ss.spec.get("gene_results") or []) + [row])):
                 st.rerun()
 
 
@@ -1109,7 +1279,9 @@ def page_results():
               kwargs={"form": {k: (list(v) if isinstance(v, list) else dict(v) if isinstance(v, dict) else v)
                                for k, v in FORM.items()}, "assessment": None, "spec": None, "gene_demo": None})
     shown_chips = present[:10]
-    chips = "".join(f"<span class='chip'>{html.escape(t['term'])}</span>" for t in shown_chips) + \
+    chips = "".join(f"<span class='chip{' img' if t.get('reliability', 1) < 1 else ''}'"
+                    + (" title='From an image, counted at " + f"{t['reliability']:.0%}'" if t.get("reliability", 1) < 1 else "")
+                    + f">{html.escape(t['term'])}</span>" for t in shown_chips) + \
         "".join(f"<span class='chip no'>no {html.escape(t['term'].lower())}</span>" for t in absent[:4])
     more = len(present) - len(shown_chips) + max(0, len(absent) - 4)
     if more:
@@ -1117,6 +1289,8 @@ def page_results():
     st.markdown(f"<div class='chips' style='margin-bottom:6px'>{chips}</div>", unsafe_allow_html=True)
     if ss.get("stale"):
         st.warning("The last update failed, so these results are from before it. Fix the problem and run it again.")
+    if a.get("images_note"):
+        st.warning(a["images_note"])
     if spec and spec["note"].strip() and not a["read"]["note_read"]:
         st.caption("The note was read for tumour results only; findings come from the lists on the findings page.")
     if len(present) < 3:
@@ -1128,7 +1302,14 @@ def page_results():
     def short(name, n=48):
         return name if len(name) <= n else name[:n - 1].rstrip(" ,") + "…"
 
+    fstatus = {x["id"]: x for x in a.get("followup_status") or []}
+
     def status(d):
+        x = fstatus.get(d["id"])
+        if x and x["status"] == "confirmed":
+            return tag("Molecular evidence reported: needs clinical review", "supports", title=x["why"])
+        if x and x["status"] == "same gene, fits less":
+            return tag("Same gene, fits less well", "missing", title=x["why"])
         if actions["picked"] == d["id"]:
             return tag("Your pick", "brand")
         if d["id"] in actions["rejected"]:
@@ -1353,6 +1534,7 @@ def page_results():
             words = f"<span class='small'>“{html.escape(q[:90])}”</span>" if q else ""
             c1.markdown((tag("Present", "supports") if status_ == "present" else tag("Absent", "against"))
                         + (tag("Tumour", "refer") if t.get("tumour") else "")
+                        + (tag(f"Image, counted at {t['reliability']:.0%}", "hpo") if t.get("reliability", 1) < 1 else "")
                         + f"<b>{html.escape(t['term'])}</b> {words}", unsafe_allow_html=True)
             if c2.button("Remove", key=f"drop-{i}-{t['id']}", width="stretch"):
                 if run(dict(spec, dropped=sorted(set(dropped) | {t["id"]}))):
@@ -1360,6 +1542,36 @@ def page_results():
         if dropped and st.button("Restore all findings"):
             if run(dict(spec, dropped=[])):
                 st.rerun()
+
+    def images_tab():
+        for sec in a["images"]:
+            st.markdown(f"<div class='sub'>{html.escape(sec['title'])} <span class='muted'>· {sec['n_images']} image"
+                        f"{'' if sec['n_images'] == 1 else 's'}" + (f", {sec['n_prior']} prior" if sec["n_prior"] else "")
+                        + (f" · described by {html.escape(sec['model'])}" if sec["model"] else "") + "</span></div>",
+                        unsafe_allow_html=True)
+            if sec["error"]:
+                st.warning(f"Not described: {sec['error']}.")
+                continue
+            if sec["text"]:
+                st.markdown("<div class='doc'>" + html.escape(sec["text"]) + "</div>", unsafe_allow_html=True)
+            if sec["changes"]:
+                st.markdown("<div class='small' style='margin-top:6px'><b>Compared with the prior study</b> "
+                            "(growth called at RECIST 1.1's 20% and 5 mm):</div><ul class='small'>" + "".join(
+                                f"<li><b>{html.escape(x['change'] or 'not compared')}</b>: {html.escape(x['lesion'])}"
+                                + (f" ({html.escape(x['details'])})" if x["details"] else "") + "</li>"
+                                for x in sec["changes"]) + "</ul>", unsafe_allow_html=True)
+            if sec["checklist"]:
+                shown_ = [x for x in sec["checklist"] if x["answer"] != "not answered"]
+                st.markdown("<div class='small' style='margin-top:6px'><b>Checked for the leading syndromes</b>: "
+                            + "; ".join(f"{html.escape(x['name'])}: {html.escape(x['answer'])}" for x in shown_)
+                            + "</div>" if shown_ else "<div class='small'>The checklist was not answered.</div>",
+                            unsafe_allow_html=True)
+            n = len(sec["present"]) + len(sec["absent"])
+            st.caption(f"{n} finding{'' if n == 1 else 's'} read from this section, each counted at "
+                       f"{sec['reliability']:.0%} "
+                       + ("(measured: share of a vision model's findings that matched the radiologist, parent repo)."
+                          if sec["measured"] else "(not measured for this kind of image yet; the scan value is used).")
+                       + " Image findings never meet a referral criterion on their own.")
 
     def how_tab():
         tiers = "".join(f"<div class='lv'>{tag(l, t)}<span>{d}</span></div>" for l, t, d in [
@@ -1377,6 +1589,12 @@ def page_results():
                   "points to the disease: a likelihood ratio of at least 100, 10 or 3."),
                  ("Checked statements", "Every sentence of the explanation was checked against the evidence it cites. "
                   "Sentences that failed are hidden and listed with the reason."),
+                 ("Images", "Each kind of image (scan, pathology, blood, skin, endoscopy, eye) is described by its "
+                  "own specialist prompt, which also checks the features of the leading syndromes and compares a scan "
+                  "with a prior one. Image findings count at 20% and never meet a referral criterion on their own."),
+                 ("Germline and tumour results", "Pathogenic or likely pathogenic variants rank their diseases first; "
+                  "zygosity decides which disease of the gene fits. A VUS is never used. A negative panel lowers its "
+                  "genes' diseases 10x. An abnormal tumour test can meet a referral criterion."),
                  ("Your judgement", "Pick as most likely and Rule out record your decision. Entering a test or gene "
                   "result updates the list.")]
         st.markdown("<div class='weak how2'>" + "".join(f"<div><b>{t}</b>{d}</div>" for t, d in tiles) + "</div>",
@@ -1384,6 +1602,8 @@ def page_results():
         st.markdown("<div class='small' style='margin-top:12px'>How this was produced: "
                     + ("findings read from the note by the hoofbeats rules reader and entered by hand; "
                        if a["read"]["note_read"] else "findings entered by hand; ")
+                    + (f"images described by {', '.join(sorted({x['model'] for x in a['images'] if x['model']}))} "
+                       "(one prompt per kind of image); " if any(x.get("model") for x in a.get("images") or []) else "")
                     + "tumour results read from the note; diseases ordered by the combined ranker (findings, disease "
                       "profiles and similar published patients); explanations written from the evidence and checked "
                       f"sentence by sentence; HPO {HPO_RELEASE}, Phenopacket Store {STORE_RELEASE}"
@@ -1397,15 +1617,20 @@ def page_results():
         st.markdown("<div class='sect'>Other possibilities</div>", unsafe_allow_html=True)
         other_list()
         st.markdown("<div class='sect'>Details</div>", unsafe_allow_html=True)
-        tabs = st.tabs(["Why refer?", f"What was read ({len(present) + len(absent)})", "All cancer syndromes",
-                        "How it works"])
-        with tabs[0]:
+        names_ = ["Why refer?", f"What was read ({len(present) + len(absent)})", "All cancer syndromes", "How it works"]
+        if a.get("images"):
+            names_.insert(2, f"Images ({sum(x['n_images'] for x in a['images'])})")
+        tabs = dict(zip(names_, st.tabs(names_)))
+        with tabs[names_[0]]:
             criteria_tab(a)
-        with tabs[1]:
+        with tabs[names_[1]]:
             findings_tab()
-        with tabs[2]:
+        if a.get("images"):
+            with tabs[names_[2]]:
+                images_tab()
+        with tabs["All cancer syndromes"]:
             syndromes_tab(a)
-        with tabs[3]:
+        with tabs["How it works"]:
             how_tab()
     with right:
         st.markdown("<div class='eyebrow' style='margin-top:4px'>Actions</div>", unsafe_allow_html=True)
@@ -1422,18 +1647,31 @@ def page_results():
                         + f". If positive: {x['post_test_if_positive']:.0%}. "
                         f"If negative: {x['post_test_if_negative']:.1%}. Effort {x['burden']} of 5.</span></div>")
             picked = next((d for d in a["combined"] if d["id"] == actions["picked"]), None)
-            title = ("About the gene result" if a["genes"] else f"How to confirm {short(picked['name'], 28)}" if picked
-                     else "Suggested next tests")
+            confirmed = [x for x in a.get("followup_status") or [] if x["status"] == "confirmed"]
+            steps = a.get("next_steps") or []
             with card("next"):
-                st.markdown(f"<div class='sub' style='margin-top:0'>{html.escape(title)}</div>", unsafe_allow_html=True)
-                if a["genes"]:
-                    st.markdown(f"A pathogenic variant was reported in **{', '.join(a['genes'])}**. It supports the "
-                                "diseases of that gene, but the ranking cannot confirm a diagnosis.")
-                    st.caption("Check the report (variant, zygosity, inheritance) against the findings, then record your "
-                               "decision with Pick as most likely.")
-                elif picked:
+                st.markdown("<div class='sub' style='margin-top:0'>Next steps</div>", unsafe_allow_html=True)
+                for x in confirmed:
+                    st.markdown(f"Molecular evidence reported for **{x['name']}**. It needs clinical review (the "
+                                "report and the findings) before the diagnosis is confirmed.")
+                    st.caption(x["why"][:1].upper() + x["why"][1:] + ".")
+                    if x.get("surveillance"):
+                        st.markdown("<div class='small'><b>Surveillance in published guidance</b> (a summary; the "
+                                    "care team decides):</div><ul class='small'>" + "".join(
+                                        f"<li>{html.escape(v['test'])}: {html.escape(v['interval'])} from age "
+                                        f"{v['start_age']}" + (" (due now)" if v.get("now") else "")
+                                        + f"<br><i>{html.escape(v['source'])}</i></li>" for v in x["surveillance"])
+                                    + "</ul>", unsafe_allow_html=True)
+                for i, x in enumerate(steps, 1):
+                    st.markdown(f"<div class='ns'><b><span class='stepn'>{i}</span>{html.escape(x['test'])}</b>"
+                                f"<span class='who'>Who: {html.escape(x['who'])} · effort {x['effort']} of 5</span>"
+                                f"<span>{html.escape(x['why'][:1].upper() + x['why'][1:])}."
+                                + (f" Then: {html.escape(x['next'])}." if x.get("next") else "") + "</span></div>",
+                                unsafe_allow_html=True)
+                if picked and not a["genes"]:
                     genes = sorted(engine().r.db.disease_genes.get(picked["id"], ()))
-                    st.markdown(f"To confirm or rule out **{picked['name']}**")
+                    st.markdown(f"<div class='sub'>To confirm or rule out {html.escape(short(picked['name'], 40))}</div>",
+                                unsafe_allow_html=True)
                     st.markdown(f"**Germline testing of {', '.join(genes)}**" if genes else "No gene is known for this disease.")
                     for x in nt["diseases"].get(picked["id"], [])[:3]:
                         st.markdown(test_line(x), unsafe_allow_html=True)
@@ -1441,8 +1679,8 @@ def page_results():
                     if miss:
                         st.markdown("<span class='small'>Also check for: " + html.escape(", ".join(miss).lower()) + "</span>",
                                     unsafe_allow_html=True)
-                elif nt["separate"]:
-                    st.markdown("<div class='small'>These best tell the top diseases apart.</div>", unsafe_allow_html=True)
+                elif nt["separate"] and not confirmed:
+                    st.markdown("<div class='sub'>Tests that tell the leading diseases apart</div>", unsafe_allow_html=True)
                     names = {d["id"]: d["name"] for d in a["combined"]}
                     for x in nt["separate"]:
                         parts = ", ".join(f"{short(names[d].split(',')[0], 28)} {pct(p)}" for d, p in x["p_pos"].items() if d in names)
@@ -1451,62 +1689,92 @@ def page_results():
                                     + f". Positive in: {html.escape(parts)}. Effort {x['burden']} of 5.</span></div>",
                                     unsafe_allow_html=True)
                     st.caption("Pick a disease to see the tests that confirm or rule it out.")
-                else:
+                elif not steps and not confirmed:
                     st.markdown("<div class='small'>Check for these findings; they best tell the top diseases apart.</div>",
                                 unsafe_allow_html=True)
                     for x in a["next_findings"][:4]:
                         st.markdown(f"<div class='ns'><b>{html.escape(x['term'])}</b></div>", unsafe_allow_html=True)
-                    st.caption("Pick a disease to see how to confirm it.")
             offered = {x["test"]: x for x in (nt["diseases"].get(picked["id"], []) if picked else []) + nt["separate"]
                        if x["terms"]}
             done = {x["test"] for x in spec.get("tests", [])}
             offered = {k: v for k, v in offered.items() if k not in done}
-            if offered:
-                with test_slot, card("test-entry"):
-                    with st.form("test_result", clear_on_submit=True, border=False):
-                        st.markdown("<div class='sub' style='margin-top:0'>Enter a test result</div>",
-                                    unsafe_allow_html=True)
-                        name = st.selectbox("Test", list(offered), index=None, placeholder="Choose a suggested test")
-                        res = st.radio("Result", ["positive", "negative"], horizontal=True, index=None)
-                        if st.form_submit_button("Update the diagnosis", type="primary", width="stretch"):
-                            if not name or not res:
-                                st.error("Choose a test and a result first; nothing was changed.")
-                            else:
-                                x = offered[name]
-                                row = {"test": name, "result": res, "terms": [t["id"] for t in x["terms"]],
-                                       "finding": x["terms"][0]["name"] if res == "positive" else
-                                       ", ".join(t["name"] for t in x["terms"])}
-                                if run(dict(spec, tests=spec.get("tests", []) + [row])):
-                                    st.rerun()
-            with nc2, card("gene-entry"):
-                with st.form("result", clear_on_submit=True, border=False):
-                    st.markdown("<div class='sub' style='margin-top:0'>Enter a gene result</div>", unsafe_allow_html=True)
-                    gene = st.selectbox("Gene with a pathogenic or likely pathogenic variant", gene_names(HPO_RELEASE),
-                                        index=None, placeholder="Choose a gene")
+            with test_slot, card("test-entry"):
+                st.markdown("<div class='sub' style='margin-top:0'>Enter a result</div>", unsafe_allow_html=True)
+                t_gene, t_tumour, t_other = st.tabs(["Germline", "Tumour", "Other test"])
+                with t_gene, st.form("gene_result", clear_on_submit=True, border=False):
+                    gsel = st.multiselect("Gene or genes tested", gene_names(HPO_RELEASE), placeholder="Choose genes")
+                    found = st.radio("Outcome", ["variant found", "no variant found"], horizontal=True, index=None)
+                    c1, c2 = st.columns(2)
+                    cls = c1.selectbox("Classification", onco_fu.CLASSES, index=None, placeholder="If a variant was found")
+                    zyg = c2.selectbox("Zygosity", onco_fu.ZYGOSITY, index=0)
+                    st.caption("A panel with no variant: choose all its genes and 'no variant found'. Only pathogenic "
+                               "or likely pathogenic variants change the ranking.")
                     if st.form_submit_button("Update the diagnosis", type="primary", width="stretch"):
-                        if not gene:
-                            st.error("Choose a gene first; nothing was changed.")
-                        elif run(dict(spec, genes=sorted(set(spec["genes"]) | {gene}))):
-                            st.rerun()
-            if spec.get("tests") or a["genes"]:
+                        if not gsel or not found:
+                            st.error("Choose the genes and the result first; nothing was changed.")
+                        elif found == "variant found" and (len(gsel) != 1 or not cls):
+                            st.error("A variant is entered for one gene, with its classification.")
+                        else:
+                            row = {"genes": gsel, "result": found, "classification": cls if found == "variant found" else "",
+                                   "zygosity": zyg if found == "variant found" else ""}
+                            if run(dict(spec, gene_results=(spec.get("gene_results") or []) + [row])):
+                                st.rerun()
+                with t_tumour, st.form("tumour_result", clear_on_submit=True, border=False):
+                    combos = {f"{name}: {lab}": (k, lab) for k, (name, opts) in onco_fu.TUMOUR_TESTS.items()
+                              for lab, _kind, _s in opts}
+                    pick_ = st.selectbox("Tumour test and result", list(combos), index=None, placeholder="Choose a result")
+                    st.caption("Results of tests on the tumour tissue. An abnormal result can meet a referral criterion; "
+                               "it does not change the ranking.")
+                    if st.form_submit_button("Update the diagnosis", type="primary", width="stretch"):
+                        if not pick_:
+                            st.error("Choose a result first; nothing was changed.")
+                        else:
+                            k, lab = combos[pick_]
+                            kind, sent = onco_fu.tumour_sentence(k, lab)
+                            row = {"test": k, "label": lab, "kind": kind, "sentence": sent}
+                            if run(dict(spec, tumour_results=[x for x in spec.get("tumour_results") or []
+                                                              if x["test"] != k] + [row])):
+                                st.rerun()
+                with t_other:
+                    if offered:
+                        with st.form("test_result", clear_on_submit=True, border=False):
+                            name = st.selectbox("Test", list(offered), index=None, placeholder="Choose a suggested test")
+                            res = st.radio("Result", ["positive", "negative"], horizontal=True, index=None)
+                            if st.form_submit_button("Update the diagnosis", type="primary", width="stretch"):
+                                if not name or not res:
+                                    st.error("Choose a test and a result first; nothing was changed.")
+                                else:
+                                    x = offered[name]
+                                    row = {"test": name, "result": res, "terms": [t["id"] for t in x["terms"]],
+                                           "finding": x["terms"][0]["name"] if res == "positive" else
+                                           ", ".join(t["name"] for t in x["terms"])}
+                                    if run(dict(spec, tests=spec.get("tests", []) + [row])):
+                                        st.rerun()
+                    else:
+                        st.caption("No other suggested test for these diseases.")
+            entered = spec.get("tests") or spec.get("gene_results") or spec.get("tumour_results") or a["genes"]
+            if entered:
                 with nc2, card("entered"):
-                    if spec.get("tests"):
-                        st.markdown("<div class='sub' style='margin-top:0'>Test results entered</div>", unsafe_allow_html=True)
-                        for x in spec["tests"]:
-                            st.markdown(f"- {x['test']}: {x['result']} <span class='small'>(recorded as "
-                                        + ("present: " if x["result"] == "positive" else "absent: ")
-                                        + html.escape(x["finding"].lower()) + ")</span>", unsafe_allow_html=True)
-                        if st.button("Clear test results", width="stretch"):
-                            if run(dict(spec, tests=[])):
-                                st.rerun()
-                    if a["genes"]:
-                        st.markdown("<div class='sub' style='margin-top:0'>Results entered</div>", unsafe_allow_html=True)
-                        for g in a["genes"]:
-                            st.markdown(f"- {g}: pathogenic")
-                        if st.button("Clear gene results", width="stretch"):
-                            ss.gene_demo = None
-                            if run(dict(spec, genes=[])):
-                                st.rerun()
+                    st.markdown("<div class='sub' style='margin-top:0'>Results entered and what they did</div>",
+                                unsafe_allow_html=True)
+                    for x in a.get("gene_rows") or []:
+                        what = (f"{x['classification']} variant" if x["classification"] else x["result"])
+                        st.markdown(f"- **{', '.join(x['genes'])}**: {html.escape(what)}"
+                                    + (f", {x['zygosity']}" if x.get("zygosity") else "")
+                                    + f"<br><span class='small'>{html.escape(x['effect'])}.</span>", unsafe_allow_html=True)
+                    for g in [g for g in a["genes"] if g not in {g for x in a.get("gene_rows") or [] for g in x["genes"]}]:
+                        st.markdown(f"- **{g}**: pathogenic (entered with the findings)")
+                    for x in a.get("tumour_rows") or []:
+                        st.markdown(f"- {html.escape(x['test'])}: {html.escape(x['result'])}"
+                                    f"<br><span class='small'>{html.escape(x['effect'])}.</span>", unsafe_allow_html=True)
+                    for x in spec.get("tests") or []:
+                        st.markdown(f"- {x['test']}: {x['result']} <span class='small'>(recorded as "
+                                    + ("present: " if x["result"] == "positive" else "absent: ")
+                                    + html.escape(x["finding"].lower()) + ")</span>", unsafe_allow_html=True)
+                    if st.button("Clear the results", width="stretch"):
+                        ss.gene_demo = None
+                        if run(dict(spec, tests=[], gene_results=[], tumour_results=[], genes=[])):
+                            st.rerun()
             nc2.download_button("Download a summary for the chart", a["summary"] + "\n\nDecision support only, not a diagnosis. "
                                + time.strftime("Created %Y-%m-%d %H:%M") + "\n", width="stretch",
                                file_name=f"hoofbeats_oncology_{key}.txt", mime="text/plain")
