@@ -1,0 +1,68 @@
+case,image_findings,label,rank_text,rank_text_images
+multicare:PMC5521080_01,12,MEN1,1,1
+multicare:PMC2667581_01,6,NF1,1,1
+multicare:PMC10062105_01,11,NF1,1,1
+multicare:PMC12977260_01,3,Tuberous sclerosis,1,1
+multicare:PMC4362620_01,0,FAP,1,1
+multicare:PMC11324264_01,9,Dyskeratosis congenita,34,2
+multicare:PMC10597626_01,2,Tuberous sclerosis,1,1
+multicare:PMC5554634_01,4,Gorlin,1,1
+multicare:PMC11199679_01,1,HLRCC,2,2
+multicare:PMC4153222_01,0,Peutz-Jeghers,324,324
+multicare:PMC1201178_01,1,HBOC,7,7
+multicare:PMC5367777_04,13,Li-Fraumeni,1,1
+multicare:PMC3959306_01,0,Peutz-Jeghers,2,2
+multicare:PMC12925254_01,8,Li-Fraumeni,4,4
+multicare:PMC7212385_01,12,NF1,1,1
+multicare:PMC11788273_01,8,Tuberous sclerosis,1,1
+multicare:PMC6839014_01,14,Lynch,5803,5803
+multicare:PMC10601739_01,0,VHL,10,10
+multicare:PMC10196141_01,0,DICER1,4,4
+multicare:PMC5967207_01,15,Fanconi anemia,2,1
+multicare:PMC5803940_01,0,Tuberous sclerosis,2,2
+multicare:PMC12945401_01,12,HBOC,2726,2710
+multicare:PMC12979526_01,0,Ataxia-telangiectasia,28,28
+multicare:PMC6540739_01,2,Fanconi anemia,31,31
+multicare:PMC12830000_01,1,Peutz-Jeghers,1,1
+multicare:PMC11225424_04,0,VHL,748,748
+multicare:PMC11650254_01,4,Peutz-Jeghers,1,1
+multicare:PMC10445650_01,0,Tuberous sclerosis,2,2
+multicare:PMC12963780_02,1,Cowden,1,1
+multicare:PMC5588357_01,13,VHL,1,1
+multicare:PMC11825153_01,1,NF1,1,1
+multicare:PMC10034383_01,0,HBOC,3866,3866
+multicare:PMC10894456_01,5,VHL,4,4
+multicare:PMC6438155_01,0,Fanconi anemia,16,16
+multicare:PMC3885782_01,12,Ataxia-telangiectasia,4,4
+multicare:PMC13171380_01,2,Lynch,69,69
+multicare:PMC10373902_01,1,Birt-Hogg-Dube,1,1
+multicare:PMC10543094_01,13,NF1,1,1
+multicare:PMC3180149_01,0,FAP,18,18
+multicare:PMC11345190_01,0,Lynch,1,1
+multicare:PMC11757237_01,0,Birt-Hogg-Dube,27,27
+multicare:PMC10213385_01,2,NF1,1,1
+multicare:PMC4886423_01,0,NF1,136,136
+multicare:PMC12583209_01,1,Peutz-Jeghers,1,1
+multicare:PMC11790585_01,0,Rhabdoid predisposition,7042,7042
+multicare:PMC6543889_01,12,Xeroderma pigmentosum,32,32
+multicare:PMC5812145_02,12,NF2,1,1
+multicare:PMC10083540_01,11,NF1,1,1
+multicare:PMC10471184_01,0,CMMRD,2,2
+multicare:PMC4838925_02,12,NF2,4,4
+multicare:PMC6319674_01,13,HBOC,1275,1275
+multicare:PMC4720105_01,8,VHL,1,1
+multicare:PMC8064920_01,6,Muir-Torre,7,7
+multicare:PMC1201178_02,0,HBOC,2,2
+multicare:PMC6736565_01,11,NF1,13,12
+multicare:PMC5398028_01,0,Tuberous sclerosis,1,1
+multicare:PMC6884546_03,6,HBOC,557,557
+multicare:PMC5345590_01,6,Birt-Hogg-Dube,10,10
+multicare:PMC10134052_01,0,Lynch,407,407
+multicare:PMC6346677_01,0,Fanconi anemia,127,127
+multicare:PMC11322118_01,3,Tuberous sclerosis,1,1
+multicare:PMC5243871_01,8,Birt-Hogg-Dube,51,55
+multicare:PMC12713438_01,2,Lynch,2,2
+multicare:PMC10162764_01,1,Tuberous sclerosis,1,1
+multicare:PMC13070620_01,7,Lynch,1,1
+multicare:PMC11809173_01,0,Werner,12,12
+multicare:PMC10404985_01,3,VHL,1,1

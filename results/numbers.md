@@ -251,6 +251,60 @@ Every number quoted in the README and the paper, with the results file it comes 
 | yieldGroups | 16 | published cancer-type groups the expected yield is checked against | results/yield_calibration.json |
 | yieldSpearman | 0.69 | Spearman correlation, model against published relative yield | results/yield_calibration.json |
 | yieldFoldError | 1.15 | median fold error of the relative yield | results/yield_calibration.json |
+| imgDevCases | 67 | images, dev: cases | results/images_multicare/report.md |
+| imgDevGroups | 107 | images, dev: image groups | results/images_multicare/report.md |
+| imgDevTextTopOne | 41.8 | images, dev: true syndrome in the top 1 %, case text alone | results/images_multicare/report.md |
+| imgDevTextTopThree | 53.7 | images, dev: true syndrome in the top 3 %, case text alone | results/images_multicare/report.md |
+| imgDevTextTopTen | 67.2 | images, dev: true syndrome in the top 10 %, case text alone | results/images_multicare/report.md |
+| imgDevWithImagesTopOne | 43.3 | images, dev: true syndrome in the top 1 %, case text + image findings | results/images_multicare/report.md |
+| imgDevWithImagesTopThree | 55.2 | images, dev: true syndrome in the top 3 %, case text + image findings | results/images_multicare/report.md |
+| imgDevWithImagesTopTen | 68.7 | images, dev: true syndrome in the top 10 %, case text + image findings | results/images_multicare/report.md |
+| imgDevMovedUp | 4 | images, dev: cases where images moved the syndrome up | results/images_multicare/report.md |
+| imgDevMovedDown | 1 | images, dev: cases where images moved the syndrome down | results/images_multicare/report.md |
+| imgDevKindAccepted | 85.0 | images, dev: groups accepted by the kind check % | results/images_multicare/report.md |
+| imgDevAllSinglePrecision | 30.6 | images, dev, all: single precision against the captions % | results/images_multicare/report.md |
+| imgDevAllSinglePrecisionN | 98 | images, dev, all: single findings | results/images_multicare/report.md |
+| imgDevAllConsensusPrecision | 23.4 | images, dev, all: consensus precision against the captions % | results/images_multicare/report.md |
+| imgDevAllConsensusPrecisionN | 47 | images, dev, all: consensus findings | results/images_multicare/report.md |
+| imgDevScanSinglePrecision | 11.5 | images, dev, scan: single precision against the captions % | results/images_multicare/report.md |
+| imgDevScanSinglePrecisionN | 26 | images, dev, scan: single findings | results/images_multicare/report.md |
+| imgDevScanConsensusPrecision | 18.8 | images, dev, scan: consensus precision against the captions % | results/images_multicare/report.md |
+| imgDevScanConsensusPrecisionN | 16 | images, dev, scan: consensus findings | results/images_multicare/report.md |
+| imgDevPathologySinglePrecision | 85.7 | images, dev, pathology: single precision against the captions % | results/images_multicare/report.md |
+| imgDevPathologySinglePrecisionN | 21 | images, dev, pathology: single findings | results/images_multicare/report.md |
+| imgDevPathologyConsensusPrecision | 66.7 | images, dev, pathology: consensus precision against the captions % | results/images_multicare/report.md |
+| imgDevPathologyConsensusPrecisionN | 6 | images, dev, pathology: consensus findings | results/images_multicare/report.md |
+| imgDevSkinSinglePrecision | 20.9 | images, dev, skin: single precision against the captions % | results/images_multicare/report.md |
+| imgDevSkinSinglePrecisionN | 43 | images, dev, skin: single findings | results/images_multicare/report.md |
+| imgDevSkinConsensusPrecision | 21.1 | images, dev, skin: consensus precision against the captions % | results/images_multicare/report.md |
+| imgDevSkinConsensusPrecisionN | 19 | images, dev, skin: consensus findings | results/images_multicare/report.md |
+| imgTestCases | 79 | images, test: cases | results/images_multicare_test/report.md |
+| imgTestGroups | 126 | images, test: image groups | results/images_multicare_test/report.md |
+| imgTestTextTopOne | 43.0 | images, test: true syndrome in the top 1 %, case text alone | results/images_multicare_test/report.md |
+| imgTestTextTopThree | 59.5 | images, test: true syndrome in the top 3 %, case text alone | results/images_multicare_test/report.md |
+| imgTestTextTopTen | 70.9 | images, test: true syndrome in the top 10 %, case text alone | results/images_multicare_test/report.md |
+| imgTestWithImagesTopOne | 44.3 | images, test: true syndrome in the top 1 %, case text + image findings | results/images_multicare_test/report.md |
+| imgTestWithImagesTopThree | 58.2 | images, test: true syndrome in the top 3 %, case text + image findings | results/images_multicare_test/report.md |
+| imgTestWithImagesTopTen | 72.2 | images, test: true syndrome in the top 10 %, case text + image findings | results/images_multicare_test/report.md |
+| imgTestMovedUp | 7 | images, test: cases where images moved the syndrome up | results/images_multicare_test/report.md |
+| imgTestMovedDown | 4 | images, test: cases where images moved the syndrome down | results/images_multicare_test/report.md |
+| imgTestKindAccepted | 83.3 | images, test: groups accepted by the kind check % | results/images_multicare_test/report.md |
+| imgTestAllSinglePrecision | 15.8 | images, test, all: single precision against the captions % | results/images_multicare_test/report.md |
+| imgTestAllSinglePrecisionN | 101 | images, test, all: single findings | results/images_multicare_test/report.md |
+| imgTestAllConsensusPrecision | 19.0 | images, test, all: consensus precision against the captions % | results/images_multicare_test/report.md |
+| imgTestAllConsensusPrecisionN | 58 | images, test, all: consensus findings | results/images_multicare_test/report.md |
+| imgTestScanSinglePrecision | 4.2 | images, test, scan: single precision against the captions % | results/images_multicare_test/report.md |
+| imgTestScanSinglePrecisionN | 48 | images, test, scan: single findings | results/images_multicare_test/report.md |
+| imgTestScanConsensusPrecision | 4.0 | images, test, scan: consensus precision against the captions % | results/images_multicare_test/report.md |
+| imgTestScanConsensusPrecisionN | 25 | images, test, scan: consensus findings | results/images_multicare_test/report.md |
+| imgTestPathologySinglePrecision | 71.4 | images, test, pathology: single precision against the captions % | results/images_multicare_test/report.md |
+| imgTestPathologySinglePrecisionN | 7 | images, test, pathology: single findings | results/images_multicare_test/report.md |
+| imgTestPathologyConsensusPrecision | 50.0 | images, test, pathology: consensus precision against the captions % | results/images_multicare_test/report.md |
+| imgTestPathologyConsensusPrecisionN | 4 | images, test, pathology: consensus findings | results/images_multicare_test/report.md |
+| imgTestSkinSinglePrecision | 47.4 | images, test, skin: single precision against the captions % | results/images_multicare_test/report.md |
+| imgTestSkinSinglePrecisionN | 19 | images, test, skin: single findings | results/images_multicare_test/report.md |
+| imgTestSkinConsensusPrecision | 61.5 | images, test, skin: consensus precision against the captions % | results/images_multicare_test/report.md |
+| imgTestSkinConsensusPrecisionN | 13 | images, test, skin: consensus findings | results/images_multicare_test/report.md |
 
 ## onetime
 
