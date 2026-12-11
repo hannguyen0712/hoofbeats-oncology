@@ -9,6 +9,7 @@ import difflib
 import math
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 
 NEOPLASM = "HP:0002664"
 SECTIONS = ("supports", "against", "expected_but_missing")
@@ -361,6 +362,11 @@ def _tumour_names(r):
     return _TUMOURS[id(r)]
 
 
+@lru_cache(maxsize=None)
+def _tumour_pattern(n):
+    return re.compile(r"(?<!\w)" + re.escape(n) + r"(?!\w)")
+
+
 def unsupported_tumours(body, items, r, disease_names):
     # tumour types the sentence names that no cited item covers (its term, broader term, or their sub/supertypes)
     for n in sorted(disease_names, key=len, reverse=True):
@@ -370,8 +376,10 @@ def unsupported_tumours(body, items, r, disease_names):
         for t in (i.hpo_id, i.via):
             if t:
                 covered |= {t} | set(r.ont.ancestors(t)) | set(r.ont.descendants(t))
-    hits = [(m.start(), m.end(), n, t) for n, t in _tumour_names(r).items()
-            for m in re.finditer(r"(?<!\w)" + re.escape(n) + r"(?!\w)", body)]
+    # a name that is not in the sentence at all cannot match, so skip it before the regex; each name's pattern is
+    # compiled once (thousands of names overflow re's own cache, which made this the slowest check)
+    hits = [(m.start(), m.end(), n, t) for n, t in _tumour_names(r).items() if n in body
+            for m in _tumour_pattern(n).finditer(body)]
     ok = [(a, b) for a, b, _, t in hits if t in covered]
     # a name inside a covered name ('carcinoma' in 'adrenocortical carcinoma') is part of it, not a new tumour
     out = {n for a, b, n, t in hits if t not in covered and not any(x <= a and b <= y for x, y in ok)}
