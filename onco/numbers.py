@@ -209,11 +209,13 @@ def yields(N: Numbers, res: Path):
 def images(N: Numbers, res: Path, half: str):
     """Image context on MultiCaRe case reports (scripts/eval_images_multicare.py): the syndrome's rank with and without
     image findings, the kind check and the findings against the captions, per half."""
-    d = res / ("images_multicare" if half == "dev" else f"images_multicare_{half}")
-    if not (d / "cases.csv").exists():
+    folder = lambda x: res / ("images_multicare" if x == "dev" else f"images_multicare_{x}")
+    parts = ("dev", "test") if half == "all" else (half,)   # all: both halves pooled (dev also chose the settings)
+    if not all((folder(x) / "cases.csv").exists() for x in parts):
         return
-    c, g, h = pd.read_csv(d / "cases.csv"), pd.read_csv(d / "groups.csv"), "img" + cap(half)
-    src = d / "report.md"
+    c = pd.concat([pd.read_csv(folder(x) / "cases.csv") for x in parts], ignore_index=True)
+    g = pd.concat([pd.read_csv(folder(x) / "groups.csv") for x in parts], ignore_index=True)
+    h, src = "img" + cap(half), " + ".join(str(folder(x) / "report.md") for x in parts)
     N.add(h + "Cases", str(len(c)), f"images, {half}: cases", src)
     N.add(h + "Groups", str(len(g)), f"images, {half}: image groups", src)
     for col, name in (("rank_text", "Text"), ("rank_text_images", "WithImages")):
@@ -236,7 +238,7 @@ def images(N: Numbers, res: Path, half: str):
 
 
 COLLECT = [phenopacket, lambda N, r: [notes(N, r, h) for h in ("dev", "fresh", "fresh2", "fresh3")], tp53, llm, yields,
-           lambda N, r: [images(N, r, h) for h in ("dev", "test")]]
+           lambda N, r: [images(N, r, h) for h in ("dev", "test", "all")]]
 
 
 def collect(res="results") -> Numbers:

@@ -305,6 +305,33 @@ Every number quoted in the README and the paper, with the results file it comes 
 | imgTestSkinSinglePrecisionN | 19 | images, test, skin: single findings | results/images_multicare_test/report.md |
 | imgTestSkinConsensusPrecision | 61.5 | images, test, skin: consensus precision against the captions % | results/images_multicare_test/report.md |
 | imgTestSkinConsensusPrecisionN | 13 | images, test, skin: consensus findings | results/images_multicare_test/report.md |
+| imgAllCases | 146 | images, all: cases | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllGroups | 233 | images, all: image groups | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllTextTopOne | 42.5 | images, all: true syndrome in the top 1 %, case text alone | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllTextTopThree | 56.8 | images, all: true syndrome in the top 3 %, case text alone | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllTextTopTen | 69.2 | images, all: true syndrome in the top 10 %, case text alone | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllWithImagesTopOne | 43.8 | images, all: true syndrome in the top 1 %, case text + image findings | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllWithImagesTopThree | 56.8 | images, all: true syndrome in the top 3 %, case text + image findings | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllWithImagesTopTen | 70.5 | images, all: true syndrome in the top 10 %, case text + image findings | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllMovedUp | 11 | images, all: cases where images moved the syndrome up | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllMovedDown | 5 | images, all: cases where images moved the syndrome down | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllKindAccepted | 84.1 | images, all: groups accepted by the kind check % | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllAllSinglePrecision | 23.1 | images, all, all: single precision against the captions % | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllAllSinglePrecisionN | 199 | images, all, all: single findings | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllAllConsensusPrecision | 21.0 | images, all, all: consensus precision against the captions % | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllAllConsensusPrecisionN | 105 | images, all, all: consensus findings | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllScanSinglePrecision | 6.8 | images, all, scan: single precision against the captions % | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllScanSinglePrecisionN | 74 | images, all, scan: single findings | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllScanConsensusPrecision | 9.8 | images, all, scan: consensus precision against the captions % | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllScanConsensusPrecisionN | 41 | images, all, scan: consensus findings | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllPathologySinglePrecision | 82.1 | images, all, pathology: single precision against the captions % | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllPathologySinglePrecisionN | 28 | images, all, pathology: single findings | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllPathologyConsensusPrecision | 60.0 | images, all, pathology: consensus precision against the captions % | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllPathologyConsensusPrecisionN | 10 | images, all, pathology: consensus findings | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllSkinSinglePrecision | 29.0 | images, all, skin: single precision against the captions % | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllSkinSinglePrecisionN | 62 | images, all, skin: single findings | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllSkinConsensusPrecision | 37.5 | images, all, skin: consensus precision against the captions % | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| imgAllSkinConsensusPrecisionN | 32 | images, all, skin: consensus findings | results/images_multicare/report.md + results/images_multicare_test/report.md |
 
 ## onetime
 

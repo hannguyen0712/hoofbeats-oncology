@@ -1653,5 +1653,140 @@
   "value": "13",
   "what": "images, test, skin: consensus findings",
   "source": "results/images_multicare_test/report.md"
+ },
+ "imgAllCases": {
+  "value": "146",
+  "what": "images, all: cases",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllGroups": {
+  "value": "233",
+  "what": "images, all: image groups",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllTextTopOne": {
+  "value": "42.5",
+  "what": "images, all: true syndrome in the top 1 %, case text alone",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllTextTopThree": {
+  "value": "56.8",
+  "what": "images, all: true syndrome in the top 3 %, case text alone",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllTextTopTen": {
+  "value": "69.2",
+  "what": "images, all: true syndrome in the top 10 %, case text alone",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllWithImagesTopOne": {
+  "value": "43.8",
+  "what": "images, all: true syndrome in the top 1 %, case text + image findings",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllWithImagesTopThree": {
+  "value": "56.8",
+  "what": "images, all: true syndrome in the top 3 %, case text + image findings",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllWithImagesTopTen": {
+  "value": "70.5",
+  "what": "images, all: true syndrome in the top 10 %, case text + image findings",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllMovedUp": {
+  "value": "11",
+  "what": "images, all: cases where images moved the syndrome up",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllMovedDown": {
+  "value": "5",
+  "what": "images, all: cases where images moved the syndrome down",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllKindAccepted": {
+  "value": "84.1",
+  "what": "images, all: groups accepted by the kind check %",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllAllSinglePrecision": {
+  "value": "23.1",
+  "what": "images, all, all: single precision against the captions %",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllAllSinglePrecisionN": {
+  "value": "199",
+  "what": "images, all, all: single findings",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllAllConsensusPrecision": {
+  "value": "21.0",
+  "what": "images, all, all: consensus precision against the captions %",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllAllConsensusPrecisionN": {
+  "value": "105",
+  "what": "images, all, all: consensus findings",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllScanSinglePrecision": {
+  "value": "6.8",
+  "what": "images, all, scan: single precision against the captions %",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllScanSinglePrecisionN": {
+  "value": "74",
+  "what": "images, all, scan: single findings",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllScanConsensusPrecision": {
+  "value": "9.8",
+  "what": "images, all, scan: consensus precision against the captions %",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllScanConsensusPrecisionN": {
+  "value": "41",
+  "what": "images, all, scan: consensus findings",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllPathologySinglePrecision": {
+  "value": "82.1",
+  "what": "images, all, pathology: single precision against the captions %",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllPathologySinglePrecisionN": {
+  "value": "28",
+  "what": "images, all, pathology: single findings",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllPathologyConsensusPrecision": {
+  "value": "60.0",
+  "what": "images, all, pathology: consensus precision against the captions %",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllPathologyConsensusPrecisionN": {
+  "value": "10",
+  "what": "images, all, pathology: consensus findings",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllSkinSinglePrecision": {
+  "value": "29.0",
+  "what": "images, all, skin: single precision against the captions %",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllSkinSinglePrecisionN": {
+  "value": "62",
+  "what": "images, all, skin: single findings",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllSkinConsensusPrecision": {
+  "value": "37.5",
+  "what": "images, all, skin: consensus precision against the captions %",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "imgAllSkinConsensusPrecisionN": {
+  "value": "32",
+  "what": "images, all, skin: consensus findings",
+  "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
  }
 }
