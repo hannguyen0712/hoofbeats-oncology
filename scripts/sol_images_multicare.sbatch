@@ -26,8 +26,14 @@ export PATH="$(dirname "$PY"):$PATH"
 export HF_HOME=${HF_HOME:-/scratch/$USER/hf_cache} HF_HUB_OFFLINE=1 VLLM_USE_FLASHINFER_SAMPLER=0 PYTHONUNBUFFERED=1
 MODEL=${MODEL:-Qwen/Qwen2.5-VL-7B-Instruct}
 LIMIT=${LIMIT:-150}
-vllm serve "$MODEL" --host 127.0.0.1 --port 8000 --max-model-len 16384 --gpu-memory-utilization 0.85 \
-    --limit-mm-per-prompt '{"image": 4}' > vllm-mc-$SLURM_JOB_ID.log 2>&1 &
+# a full A100 by default; on a 20 GB slice (-G a100.20gb:1) use MAXLEN=8192 GPU_UTIL=0.95 EAGER=1 (the 7B model's
+# weights take about 16 GB, leaving little for the cache)
+MAXLEN=${MAXLEN:-16384}
+GPU_UTIL=${GPU_UTIL:-0.85}
+EXTRA=""
+[ "${EAGER:-0}" = "1" ] && EXTRA="--enforce-eager"
+vllm serve "$MODEL" --host 127.0.0.1 --port 8000 --max-model-len "$MAXLEN" --gpu-memory-utilization "$GPU_UTIL" \
+    --limit-mm-per-prompt '{"image": 4}' $EXTRA > vllm-mc-$SLURM_JOB_ID.log 2>&1 &
 VLLM_PID=$!
 for i in $(seq 1 120); do curl -s 127.0.0.1:8000/v1/models > /dev/null && break; sleep 5; done
 curl -s 127.0.0.1:8000/v1/models > /dev/null || { echo "[mc] vLLM did not start"; tail -30 vllm-mc-$SLURM_JOB_ID.log; exit 1; }
