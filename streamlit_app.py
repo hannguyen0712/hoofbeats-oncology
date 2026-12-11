@@ -65,8 +65,8 @@ STRENGTH = {"very strong": ("Very strong", "#8E2A25", "#FADCD9"), "strong": ("St
 def strength_tag(level):
     label, fg, bg = STRENGTH[level]
     return f"<span class='str' style='color:{fg};background:{bg}'>{label}</span>"
-FORM = {"case_id": "", "age": None, "sex": "unknown", "setting": "", "example": "", "note": "", "present": [],
-        "absent": [], "other_terms": [], "genes": "", "family": [], "images": {}}
+FORM = {"case_id": "", "name": "", "age": None, "sex": "unknown", "setting": "", "example": "", "note": "", "present": [],
+        "absent": [], "other_terms": [], "genes": "", "family": [], "images": {}, "dropped": []}
 UPLOADS = Path(os.environ.get("ONCO_UPLOADS", ROOT / ".uploads"))     # images uploaded in this session (not in git)
 
 st.set_page_config(page_title="Hoofbeats Oncology · cancer predisposition", page_icon="🦓", layout="wide",
@@ -227,6 +227,7 @@ table.vt{width:100%;border-collapse:separate;border-spacing:0;background:var(--c
 .eyebrow{font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px 0}
 .sect{font-weight:700;color:var(--ink);font-size:1rem;margin:18px 0 8px 0}
 .sub{font-weight:700;color:var(--ink);font-size:0.92rem;margin:14px 0 4px 0}
+.stephd{display:flex;gap:10px;align-items:center;margin:22px 0 2px 0}.stephd i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:700;flex:none}.stephd b{font-family:'Fraunces', Georgia, serif;font-size:1.12rem;font-weight:600;color:var(--ink)}
 .sub .muted{font-weight:400}
 .muted{color:var(--muted);font-size:0.86rem}
 .small{font-size:0.8rem;color:var(--muted);line-height:1.5}
@@ -562,8 +563,9 @@ def analyse(spec_json: str) -> dict:
     return a
 
 
-def spec_from_form(dropped=(), genes=None, f=None):
+def spec_from_form(dropped=None, genes=None, f=None):
     f, names = f or ss.form, hpo_terms(HPO_RELEASE)
+    dropped = f.get("dropped", []) if dropped is None else dropped
     ex = load_json(ROOT / f["example"], {}) if f["example"] else {}
     return {"case_id": f["case_id"], "age": f["age"], "sex": f["sex"] if f["sex"] in ("female", "male") else "",
             "note": f["note"], "present": [names[n] for n in f["present"]], "absent": [names[n] for n in f["absent"]],
@@ -991,22 +993,31 @@ def page_patient():
                             f"<div class='go'>{icon('arrow', 15, 2.6)}</div></div>", unsafe_allow_html=True)
                 st.button(title, key=f"ex-{ex}", help=label, on_click=open_example, args=(ex,))
 
-    with st.expander("Enter your own patient", expanded=bool(f["case_id"]) and not f["example"]):
-        with st.form("patient", border=False):
-            c1, c2, c3, c4, c5 = st.columns([1.3, 0.75, 0.8, 1.2, 0.85], vertical_alignment="bottom")
-            case_id = c1.text_input("Patient ID (no names)", value=f["case_id"], placeholder="e.g. clinic-0042")
-            age = c2.number_input("Age", min_value=0, max_value=120,
-                                  value=int(f["age"]) if f["age"] is not None else None, placeholder="e.g. 17")
-            sexes = ["unknown", "female", "male", "other"]
-            sex = c3.selectbox("Sex", sexes, index=sexes.index(f["sex"]) if f["sex"] in sexes else 0)
-            setting = c4.text_input("Setting (optional)", value=f["setting"], placeholder="e.g. genetics clinic")
-            if c5.form_submit_button("Continue →", type="primary", width="stretch"):
-                if not case_id.strip():
-                    st.error("Please enter a patient ID.")
-                else:
-                    f.update(case_id=re.sub(r"[^A-Za-z0-9_-]+", "-", case_id.strip()), age=age, sex=sex,
-                             setting=setting, example="" if case_id.strip() != f["case_id"] else f["example"])
-                    go("clinical")
+    st.markdown("<div class='h2'>Or create a patient record</div>", unsafe_allow_html=True)
+    st.caption("Start a record, then add the clinical note and any images. Findings are read from the note for you to "
+               "check." + (" This is a public demo: use a made-up name and no real patient details." if PUBLIC_DEMO else ""))
+    with st.container(border=True, key="newrecord"), st.form("patient", border=False):
+        own = not f["example"] and f["case_id"]
+        c1, c2, c3, c4 = st.columns([1.5, 0.7, 0.8, 1.2], vertical_alignment="bottom")
+        name = c1.text_input("Patient name", value=f["name"] if own else "", placeholder="e.g. Jane Doe",
+                             help="Shown on these pages only: it is not used by the analysis and not saved.")
+        age = c2.number_input("Age", min_value=0, max_value=120,
+                              value=int(f["age"]) if own and f["age"] is not None else None, placeholder="e.g. 17")
+        sexes = ["unknown", "female", "male", "other"]
+        sex = c3.selectbox("Sex", sexes, index=sexes.index(f["sex"]) if own and f["sex"] in sexes else 0)
+        setting = c4.text_input("Setting (optional)", value=f["setting"] if own else "", placeholder="e.g. genetics clinic")
+        if st.form_submit_button("Create record →", type="primary"):
+            if not name.strip():
+                st.error("Please enter a name for the record.")
+            else:
+                same = own and name.strip() == f["name"]
+                ss.form = dict(f if same else {k: (list(v) if isinstance(v, list) else dict(v) if isinstance(v, dict)
+                                                   else v) for k, v in FORM.items()},
+                               name=" ".join(name.split())[:80], age=age, sex=sex, setting=setting, example="",
+                               case_id=f["case_id"] if same else "patient-" + hashlib.sha1(
+                                   f"{name}{time.time()}".encode()).hexdigest()[:8])
+                ss.pop("ehr_info", None)
+                go("clinical")
 
     ehr_section()
 
@@ -1092,12 +1103,32 @@ def answer_line(a):
     st.markdown(f"<div class='answer'>{first}{rest}</div>", unsafe_allow_html=True)
 
 
+@st.cache_data(max_entries=64, show_spinner=False)
+def read_note(note: str) -> list[dict]:
+    """Findings the note reader finds in a note, with status and the sentence each was read from."""
+    from onco.reader import case_from_text
+    c = case_from_text(note, obo=str(DATA / "kb" / "hp.obo"))
+    name, q = engine().ont.name, c.meta["quotes"]
+    by = [("present", c.present), ("absent", c.absent)]
+    fam = [t for x in c.meta["relatives"] for t in x.get("terms", [])]
+    out = [{"id": t, "status": st_, "name": name(t), "quote": q.get(f"{t}|{st_}", "")} for st_, ts in by for t in ts]
+    out += [{"id": t, "status": "family", "name": name(t), "quote": q.get(f"{t}|family", "")} for t in dict.fromkeys(fam)]
+    return out
+
+
+def step_head(n, title, sub=""):
+    st.markdown(f"<div class='stephd'><i>{n}</i><b>{html.escape(title)}</b></div>", unsafe_allow_html=True)
+    if sub:
+        st.caption(sub)
+
+
 def page_clinical():
     stepper("clinical")
     f = ss.form
     who = " ".join(x for x in (f"{f['age']}-year-old" if f["age"] is not None else "", f["sex"] if f["sex"] != "unknown" else "") if x)
     st.title("Describe the patient")
-    st.caption(f"Patient {f['case_id'] or 'unnamed'}" + (f" · {who}" if who else "") + (f" · {f['setting']}" if f["setting"] else ""))
+    st.caption(f"Patient {f['name'] or f['case_id'] or 'unnamed'}" + (f" · {who}" if who else "")
+               + (f" · {f['setting']}" if f["setting"] else ""))
     info = ss.get("ehr_info") or {}
     if info.get("case_id") == f["case_id"]:
         words = {"notes": ("clinical note", "clinical notes"), "problems": ("problem-list entry", "problem-list entries"),
@@ -1108,91 +1139,127 @@ def page_clinical():
         st.caption(f"Opened from {where} over FHIR R4: {got or 'no records'}. Check and correct the findings below.")
     names = hpo_terms(HPO_RELEASE)
 
-    # One form: typing does not reload the page, so a single click on the button sends everything.
-    with st.form("findings", border=False):
-        st.markdown("<div class='sub'>Clinical note</div>", unsafe_allow_html=True)
-        note = st.text_area("Clinical note", value=f["note"], height=150, label_visibility="collapsed",
-                            placeholder="Paste or type the note: history, pathology, family history. "
-                                        "Negations such as 'no café-au-lait macules' are understood.")
-        if not note_reader():
-            st.caption("On this server the note is read for tumour results only; pick the findings below.")
+    # 1. the note: read as soon as it is entered, so its findings show up in step 2
+    step_head(1, "Clinical note", "Paste or type the note: history, pathology, family history. Negations such as "
+                                  "'no café-au-lait macules' are understood.")
+    note = st.text_area("Clinical note", value=f["note"], height=170, label_visibility="collapsed",
+                        placeholder="e.g. 34-year-old woman with medullary thyroid carcinoma and a pheochromocytoma. "
+                                    "Her father had a thyroid tumour at 40.")
+    reader_on = note_reader()
+    if reader_on:
+        st.button("Read findings from the note", key="read-note", disabled=not note.strip())
+    else:
+        st.caption("On this server the note is read for tumour results only; pick the findings in step 2.")
+    if note != f["note"]:
+        f.update(note=note, dropped=[])
 
-        n_terms = len(f["present"]) + len(f["absent"])
-        # The two lists hold all ~19,000 HPO findings (about 1.3 MB). They are sent to the browser only once the
-        # expander is opened; while it is closed the findings already chosen are kept as they are.
-        present, absent = f["present"], f["absent"]
-        pick_list = st.expander("Pick findings from a list" + (f" · {n_terms} chosen" if n_terms else " · optional"),
-                                expanded=bool(n_terms) and not f["note"], key="findings-list", on_change="rerun")
-        with pick_list:
-            if pick_list.open:
-                c1, c2 = st.columns(2)
-                present = c1.multiselect("Present", list(names), default=f["present"], placeholder="Type to search")
-                absent = c2.multiselect("Checked and absent", list(names), default=f["absent"],
-                                        placeholder="Type to search")
-            if f["other_terms"]:
-                st.caption(f"Also kept from the example: {len(f['other_terms'])} finding(s) marked as family history "
-                           "or uncertain.")
-        with st.expander("Family history of cancer" + (" · entered" if f["family"] else " · optional"),
-                         expanded=bool(f["family"])):
-            family = []
-            for i, r in enumerate((f["family"] + [{}] * 4)[:max(4, len(f["family"]) + 1)]):
-                c1, c2, c3 = st.columns([1.2, 2, 0.8])
-                rel = c1.selectbox("Relative", RELATIVES, key=f"fam-rel-{i}", index=RELATIVES.index(r["relative"])
-                                   if r.get("relative") in RELATIVES else None, placeholder="Relative",
-                                   label_visibility="visible" if i == 0 else "collapsed")
-                cancer = c2.text_input("Cancer", value=r.get("cancer") or "", key=f"fam-cancer-{i}",
-                                       placeholder="e.g. breast cancer", label_visibility="visible" if i == 0 else "collapsed")
-                age = c3.number_input("Age at diagnosis", min_value=0, max_value=120, key=f"fam-age-{i}",
-                                      value=int(r["age"]) if r.get("age") is not None else None, placeholder="Age",
-                                      label_visibility="visible" if i == 0 else "collapsed")
-                family.append({"relative": rel, "cancer": cancer.strip(), "age": age})
-            st.caption("Leave rows empty if not needed. Relatives named in the note are read automatically.")
-        with st.expander("Known gene result" + (" · entered" if f["genes"] else " · optional"), expanded=bool(f["genes"])):
-            genes = st.text_input("Genes with a pathogenic variant", value=f["genes"], placeholder="e.g. TP53")
-        n_img = sum(len(v) for v in f["images"].values())
-        with st.expander("Images" + (f" · {n_img} saved" if n_img else " · optional"), expanded=bool(n_img)):
-            st.caption("Upload what you have and skip the rest. Each kind of image is described by its own specialist "
-                       "prompt, which also checks the features of the syndromes the note points to. Image findings "
-                       "count less than the note and never meet a referral criterion on their own.")
-            uploads, removed = {}, set()
-            tabs = st.tabs([spec_["title"] + (f" ({len(f['images'].get(k, []))})" if f["images"].get(k) else "")
-                            for k, spec_ in onco_images.SECTIONS.items()])
-            for tab, (k, spec_) in zip(tabs, onco_images.SECTIONS.items()):
-                with tab:
-                    st.caption(spec_["help"])
-                    saved = f["images"].get(k, [])
-                    if saved:
-                        st.markdown("<span class='small'>Saved: " + html.escape(", ".join(
-                            x["name"] + (" (prior" + (f", {x['date']}" if x.get("date") else "") + ")"
-                                         if x.get("when") == "prior" else "") for x in saved)) + "</span>",
+    # 2. findings: those read from the note come pre-selected; untick one to leave it out, or add one it missed
+    step_head(2, "Findings", "Read from the note and selected for you. Untick any that are wrong and add any the "
+                             "note does not mention.")
+    auto = read_note(note) if note.strip() and reader_on else []
+    label = {"present": "{}", "absent": "No {}", "family": "In a relative: {}"}
+    opts = {label[x["status"]].format(x["name"][0].lower() + x["name"][1:] if x["status"] != "present" else x["name"]): x
+            for x in auto}
+    dropped = list(f["dropped"])
+    if opts:
+        keep = st.pills("Findings read from the note", list(opts), selection_mode="multi", label_visibility="collapsed",
+                        default=[k for k, x in opts.items() if x["id"] not in f["dropped"]],
+                        key="auto-" + hashlib.sha1(note.encode()).hexdigest()[:10])
+        dropped = sorted({x["id"] for k, x in opts.items() if k not in keep})
+        with st.expander(f"Where each finding was read · {len(opts)}"):
+            for k, x in opts.items():
+                st.markdown(f"<span class='small'><b>{html.escape(k)}</b> · {html.escape(x['quote'])}</span>",
                             unsafe_allow_html=True)
-                        thumbnails(saved, width=110)
-                        if st.checkbox("Remove the saved images of this section", key=f"img-rm-{k}"):
-                            removed.add(k)
-                    c1, c2 = st.columns([2, 1])
-                    mod = c2.selectbox("Kind", spec_["modalities"], key=f"img-mod-{k}")
-                    loc = c2.text_input("Tissue or body part", key=f"img-loc-{k}", placeholder="e.g. adrenal, colon",
-                                        help="Optional. Pathology and scans are then checked only for the tumours "
-                                             "this tissue or region can show.") if k in ("scan", "pathology") else ""
-                    cur = c1.file_uploader("Images" if not spec_["prior"] else "Current study", accept_multiple_files=True,
-                                           type=["png", "jpg", "jpeg", "webp"], key=f"img-up-{k}")
-                    prior, pdate, cdate = [], None, None
-                    if spec_["prior"]:
-                        c3, c4 = st.columns([2, 1])
-                        prior = c3.file_uploader("Prior study of the same region (optional, to compare)",
-                                                 accept_multiple_files=True, type=["png", "jpg", "jpeg", "webp"],
-                                                 key=f"img-prior-{k}")
-                        pdate = c4.date_input("Date of the prior study", value=None, key=f"img-pdate-{k}")
-                        cdate = c4.date_input("Date of the current study", value=None, key=f"img-cdate-{k}")
-                    uploads[k] = ([(x, "current", cdate, mod, loc) for x in cur or []]
-                                  + [(x, "prior", pdate, mod, loc) for x in prior or []])
+    elif note.strip() and reader_on:
+        st.caption("No findings were recognised in the note yet. Add them below, or describe them in the note.")
+    elif not f["present"] and not f["absent"]:
+        st.caption("Findings read from the note will appear here.")
 
-        b2, b1, _gap = st.columns([1.3, 0.6, 5])
-        submit = b2.form_submit_button("Find likely diagnoses", type="primary", width="stretch")
-        back = b1.form_submit_button("Back", width="stretch")
+    n_terms = len(f["present"]) + len(f["absent"])
+    # The two lists hold all ~19,000 HPO findings (about 1.3 MB). They are sent to the browser only once the
+    # expander is opened; while it is closed the findings already chosen are kept as they are.
+    present, absent = f["present"], f["absent"]
+    pick_list = st.expander(("Findings added by hand" if opts else "Pick findings from a list")
+                            + (f" · {n_terms} chosen" if n_terms else " · optional"),
+                            expanded=bool(n_terms) and not f["note"], key="findings-list", on_change="rerun")
+    with pick_list:
+        if pick_list.open:
+            c1, c2 = st.columns(2)
+            present = c1.multiselect("Present", list(names), default=f["present"], placeholder="Type to search")
+            absent = c2.multiselect("Checked and absent", list(names), default=f["absent"],
+                                    placeholder="Type to search")
+        if f["other_terms"]:
+            st.caption(f"Also kept from the example: {len(f['other_terms'])} finding(s) marked as family history "
+                       "or uncertain.")
+    by_name = names
+    dropped = [t for t in dropped if t not in {by_name.get(n) for n in present}]
+
+    # 3. images
+    n_img = sum(len(v) for v in f["images"].values())
+    step_head(3, "Imaging", "Optional. Upload what you have and skip the rest. Each kind of image is described by its "
+                            "own specialist prompt, which also checks the features of the syndromes the note points "
+                            "to. Image findings count less than the note and never meet a referral criterion on their own.")
+    uploads, removed = {}, set()
+    with st.expander("Images" + (f" · {n_img} saved" if n_img else " · optional"),
+                     expanded=bool(n_img) or not f["example"]):
+        tabs = st.tabs([spec_["title"] + (f" ({len(f['images'].get(k, []))})" if f["images"].get(k) else "")
+                        for k, spec_ in onco_images.SECTIONS.items()])
+        for tab, (k, spec_) in zip(tabs, onco_images.SECTIONS.items()):
+            with tab:
+                st.caption(spec_["help"])
+                saved = f["images"].get(k, [])
+                if saved:
+                    st.markdown("<span class='small'>Saved: " + html.escape(", ".join(
+                        x["name"] + (" (prior" + (f", {x['date']}" if x.get("date") else "") + ")"
+                                     if x.get("when") == "prior" else "") for x in saved)) + "</span>",
+                        unsafe_allow_html=True)
+                    thumbnails(saved, width=110)
+                    if st.checkbox("Remove the saved images of this section", key=f"img-rm-{k}"):
+                        removed.add(k)
+                c1, c2 = st.columns([2, 1])
+                mod = c2.selectbox("Kind", spec_["modalities"], key=f"img-mod-{k}")
+                loc = c2.text_input("Tissue or body part", key=f"img-loc-{k}", placeholder="e.g. adrenal, colon",
+                                    help="Optional. Pathology and scans are then checked only for the tumours "
+                                         "this tissue or region can show.") if k in ("scan", "pathology") else ""
+                cur = c1.file_uploader("Images" if not spec_["prior"] else "Current study", accept_multiple_files=True,
+                                       type=["png", "jpg", "jpeg", "webp"], key=f"img-up-{k}")
+                prior, pdate, cdate = [], None, None
+                if spec_["prior"]:
+                    c3, c4 = st.columns([2, 1])
+                    prior = c3.file_uploader("Prior study of the same region (optional, to compare)",
+                                             accept_multiple_files=True, type=["png", "jpg", "jpeg", "webp"],
+                                             key=f"img-prior-{k}")
+                    pdate = c4.date_input("Date of the prior study", value=None, key=f"img-pdate-{k}")
+                    cdate = c4.date_input("Date of the current study", value=None, key=f"img-cdate-{k}")
+                uploads[k] = ([(x, "current", cdate, mod, loc) for x in cur or []]
+                              + [(x, "prior", pdate, mod, loc) for x in prior or []])
+
+    # 4. what else is known
+    step_head(4, "Family history and gene results", "Optional. Relatives named in the note are read automatically.")
+    with st.expander("Family history of cancer" + (" · entered" if f["family"] else " · optional"),
+                     expanded=bool(f["family"])):
+        family = []
+        for i, r in enumerate((f["family"] + [{}] * 4)[:max(4, len(f["family"]) + 1)]):
+            c1, c2, c3 = st.columns([1.2, 2, 0.8])
+            rel = c1.selectbox("Relative", RELATIVES, key=f"fam-rel-{i}", index=RELATIVES.index(r["relative"])
+                               if r.get("relative") in RELATIVES else None, placeholder="Relative",
+                               label_visibility="visible" if i == 0 else "collapsed")
+            cancer = c2.text_input("Cancer", value=r.get("cancer") or "", key=f"fam-cancer-{i}",
+                                   placeholder="e.g. breast cancer", label_visibility="visible" if i == 0 else "collapsed")
+            age = c3.number_input("Age at diagnosis", min_value=0, max_value=120, key=f"fam-age-{i}",
+                                  value=int(r["age"]) if r.get("age") is not None else None, placeholder="Age",
+                                  label_visibility="visible" if i == 0 else "collapsed")
+            family.append({"relative": rel, "cancer": cancer.strip(), "age": age})
+        st.caption("Leave rows empty if not needed.")
+    with st.expander("Known gene result" + (" · entered" if f["genes"] else " · optional"), expanded=bool(f["genes"])):
+        genes = st.text_input("Genes with a pathogenic variant", value=f["genes"], placeholder="e.g. TP53")
+
+    b2, b1, _gap = st.columns([1.8, 0.6, 4.5])
+    submit = b2.button("Find likely diagnoses", type="primary", width="stretch", key="find")
+    back = b1.button("Back", width="stretch", key="findings-back")
     rows = [{k: x for k, x in r.items() if x not in (None, "")} for r in family if r.get("cancer")]
     if back:
-        f.update(note=note, present=present, absent=absent, genes=genes, family=rows)
+        f.update(note=note, present=present, absent=absent, genes=genes, family=rows, dropped=dropped)
         for k, ups in uploads.items():
             for up, when, date, mod, loc in ups:
                 x = dict(save_upload(up, k, when, date), modality=mod, location=" ".join(str(loc or "").split())[:80])
@@ -1213,7 +1280,7 @@ def page_clinical():
                 x = dict(save_upload(up, k, when, date), modality=mod, location=" ".join(str(loc or "").split())[:80])
                 if x["path"] not in {y["path"] for y in images.get(k, [])}:
                     images.setdefault(k, []).append(x)
-        f.update(note=note, present=present, absent=absent, genes=genes, family=rows,
+        f.update(note=note, present=present, absent=absent, genes=genes, family=rows, dropped=dropped,
                  images={k: v for k, v in images.items() if v}, case_id=f["case_id"] or time.strftime("patient-%H%M%S"))
         ss.gene_demo = None
         spec = spec_from_form()

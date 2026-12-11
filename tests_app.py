@@ -93,17 +93,19 @@ class ManualEntry(unittest.TestCase):
     def test_patient_id_required(self):
         at = new()
         form_button(at, "patient").click().run()
-        self.assertIn("Please enter a patient ID.", [e.value for e in at.error])
+        self.assertIn("Please enter a name for the record.", [e.value for e in at.error])
 
     def test_findings_required_and_overlap_rejected_then_results(self):
         at = new()
-        at.text_input[0].input("clinic 0042")            # widgets in a form are sent with its submit button
+        at.text_input[0].input("Jane  Doe")              # widgets in a form are sent with its submit button
         at.number_input[0].set_value(34)
         at.selectbox[0].select("female")
         form_button(at, "patient").click().run()
         ok(self, at)
         self.assertTrue(has_button(at, "Find likely diagnoses"))
-        self.assertEqual(at.session_state["form"]["case_id"], "clinic-0042")   # cleaned for use as an ID
+        self.assertEqual(at.session_state["form"]["name"], "Jane Doe")
+        self.assertTrue(at.session_state["form"]["case_id"].startswith("patient-"))   # the name is not the ID
+        self.assertIn("Patient Jane Doe", text(at))
 
         button(at, "Find likely diagnoses").click().run()
         self.assertIn("Please enter a note, some findings or an image.", [e.value for e in at.error])
@@ -113,7 +115,6 @@ class ManualEntry(unittest.TestCase):
         at.session_state["findings-list"] = True
         at.run()
         self.assertEqual(len(at.multiselect), 2)
-        # the findings page is one form: values are sent together with its button
         at.multiselect[0].select("Pheochromocytoma").select("Medullary thyroid carcinoma").select("Hyperparathyroidism")
         at.multiselect[1].select("Pheochromocytoma")
         button(at, "Find likely diagnoses").click().run()
@@ -126,6 +127,23 @@ class ManualEntry(unittest.TestCase):
         self.assertEqual(len(a["present"]), 3)
         self.assertIn("Multiple endocrine neoplasia", " ".join(d["name"] for d in a["combined"][:3]))
         self.assertIn("34-year-old", text(at))
+
+    def test_note_findings_are_selected_and_can_be_unticked(self):
+        at = new()
+        at.text_input[0].input("Test Patient")
+        form_button(at, "patient").click().run()
+        at.text_area[0].input("Medullary thyroid carcinoma at 30 and a pheochromocytoma. No hypertension.").run()
+        ok(self, at)
+        pills = at.get("button_group")[0]
+        self.assertIn("Medullary thyroid carcinoma", pills.options)
+        self.assertIn("No hypertension", pills.options)
+        self.assertEqual(set(pills.value), set(pills.options))            # all read findings start selected
+        pills.set_value([o for o in pills.value if o != "No hypertension"]).run()
+        button(at, "Find likely diagnoses").click().run()
+        ok(self, at)
+        a = at.session_state["assessment"]
+        self.assertIn("Pheochromocytoma", [t["term"] for t in a["present"]])
+        self.assertNotIn("Hypertension", [t["term"] for t in a.get("absent") or []])
 
     def test_back_from_findings_keeps_patient(self):
         at = open_example("men2a")
