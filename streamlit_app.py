@@ -8,6 +8,7 @@ import os
 import re
 import threading
 import time
+import traceback
 from pathlib import Path
 from urllib.parse import quote as urlquote
 
@@ -603,10 +604,15 @@ def describe_images(f, first) -> tuple[list[dict], str]:
     out, failed = [], []
     for sec in secs:
         region = next((x.get("location") for x in f["images"][sec] if x.get("location")), "")
-        items = onco_images.checklist(engine().r, sec, leading, known, region=region)
         imgs = [dict(x, modality=x.get("modality") or "") for x in f["images"][sec]]
-        res = onco_images.describe(llm, sec, imgs, f["age"], f["sex"] if f["sex"] in ("female", "male") else "",
-                                   f["note"], items)
+        try:
+            items = onco_images.checklist(engine().r, sec, leading, known, region=region)
+            res = onco_images.describe(llm, sec, imgs, f["age"], f["sex"] if f["sex"] in ("female", "male") else "",
+                                       f["note"], items)
+        except Exception:                       # one section's failure leaves the ranking without its images
+            traceback.print_exc()
+            failed.append(onco_images.SECTIONS[sec]["title"].lower())
+            continue
         if res.error:
             failed.append(onco_images.SECTIONS[sec]["title"].lower())
         pres, absn, quotes = onco_images.findings(res, lambda t: ext.findings(t, source="image"))
