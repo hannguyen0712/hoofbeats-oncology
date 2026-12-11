@@ -622,14 +622,16 @@ def describe_images(f, first) -> tuple[list[dict], str]:
             continue
         if res.error:
             failed.append(onco_images.SECTIONS[sec]["title"].lower())
-        pres, absn, quotes = onco_images.findings(res, lambda t: ext.findings(t, source="image"))
+        pres, absn, quotes = onco_images.findings(res, lambda t: ext.findings(t, source="image"), engine().ont, region)
         out.append({"section": sec, "title": onco_images.SECTIONS[sec]["title"], "present": pres, "absent": absn,
                     "quotes": quotes, "text": res.text, "changes": res.changes, "model": res.model, "error": res.error,
                     "n_images": len(imgs), "n_prior": sum(x.get("when") == "prior" for x in imgs),
                     "paths": [{"path": x["path"], "when": x.get("when") or "current"} for x in imgs],
                     "checklist": [{"id": x["id"], "name": x["name"], "answer": res.checklist.get(x["id"], "not answered")}
                                   for x in res.asked],
-                    "reliability": onco_images.RELIABILITY[sec], "measured": sec in onco_images.MEASURED})
+                    "reliability": onco_images.RELIABILITY[sec], "measured": sec in onco_images.MEASURED,
+                    "agree": list(res.agree), "region": region,
+                    "dropped": [engine().ont.name(t) for t in res.dropped]})
     return out, (f"The image model gave no usable answer for: {', '.join(failed)}." if failed else "")
 
 
@@ -1711,6 +1713,16 @@ def page_results():
                             + "</div>" if shown_ else "<div class='small'>The checklist was not answered.</div>",
                             unsafe_allow_html=True)
             n = len(sec["present"]) + len(sec["absent"])
+            need, of = sec.get("agree") or (1, 1)
+            notes = ([f"Described {of} times; kept the findings at least {need} of the {of} descriptions report."]
+                     if of > 1 else [])
+            if not sec.get("region"):
+                notes.append("Absent findings from images are used only when a tissue or body part is entered.")
+            if sec.get("dropped"):
+                notes.append("Dropped as not shown by this kind of image" + (f" or outside {sec['region']}" if
+                             sec.get("region") else "") + ": " + ", ".join(sec["dropped"]) + ".")
+            if notes:
+                st.caption(" ".join(notes))
             st.caption(f"{n} finding{'' if n == 1 else 's'} read from this section, each counted at "
                        f"{sec['reliability']:.0%} "
                        + ("(measured: share of a vision model's findings that matched the radiologist, parent repo)."

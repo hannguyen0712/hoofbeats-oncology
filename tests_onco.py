@@ -698,5 +698,58 @@ class TestGroundingMixups(unittest.TestCase):
         self.assertFalse(removed, removed)
 
 
+@unittest.skipUnless((Path(__file__).parent / "data/kb/hp.obo").exists(), "needs data/kb")
+class TestImageConsensus(unittest.TestCase):
+    """Kind check, consensus of several descriptions and the body-part filter (onco.images), with a fake model."""
+    @classmethod
+    def setUpClass(cls):
+        from onco.engine import Engine
+        cls.ont = Engine(log=lambda *a: None).ont
+
+    def fake(self, kind, replies):
+        class Fake:
+            model, extra = "fake", {}
+            def chat(s, user, system="", images=()):
+                if user.startswith("What kind of medical image"):
+                    return kind
+                return replies[s.extra.get("seed", 0)]
+        return Fake()
+
+    def reply(self, *items):
+        return json.dumps({"findings": [], "checklist": {str(i): v for i, v in enumerate(items, 1)}})
+
+    def test_kind_consensus_and_region(self):
+        from onco import images as im
+        img = Path(tempfile.mkdtemp()) / "a.png"
+        img.write_bytes(b"x")
+        imgs = [{"path": str(img), "modality": "CT"}]
+        items = [{"id": "HP:0100631", "name": "Neoplasm of the adrenal gland"},
+                 {"id": "HP:0100013", "name": "Neoplasm of the breast"},
+                 {"id": "HP:0000107", "name": "Renal cyst"}]
+        # a skin photograph in the scan section is not described
+        res = im.describe(self.fake("photo", {}), "scan", imgs, items=items, samples=3)
+        self.assertFalse(res.parsed)
+        self.assertIn("photograph", res.error)
+        # adrenal mass in all 3 descriptions, breast mass in all 3, renal cyst in only 1
+        llm = self.fake("radiology", {0: self.reply("present", "present", "present"),
+                                      1: self.reply("present", "present", "cannot assess"),
+                                      2: self.reply("present", "present", "cannot assess")})
+        res = im.describe(llm, "scan", imgs, items=items, samples=3)
+        self.assertEqual(len(res.samples), 2)
+        llm2 = self.fake("radiology", {k: self.reply("present", "absent", "absent") for k in range(3)})
+        res2 = im.describe(llm2, "scan", imgs, items=items, samples=3)
+        self.assertEqual(im.findings(res2, lambda t: [], self.ont)[1], [])          # absent only with a region
+        self.assertIn("HP:0000107", im.findings(res2, lambda t: [], self.ont, region="kidney")[1])
+        present, absent, _ = im.findings(res, lambda t: [], self.ont, region="adrenal")
+        self.assertEqual(res.agree, (2, 3))
+        self.assertIn("HP:0100631", present)           # agreed, and in the adrenal
+        self.assertNotIn("HP:0000107", present)        # only 1 of 3
+        self.assertNotIn("HP:0100013", present)        # agreed, but names another place
+        self.assertIn("HP:0100013", res.dropped)
+        # one description: no consensus, nothing dropped without a region
+        present, _, _ = im.findings(im.describe(llm, "scan", imgs, items=items, samples=1), lambda t: [], self.ont)
+        self.assertEqual(set(present), {"HP:0100631", "HP:0100013", "HP:0000107"})
+
+
 if __name__ == "__main__":
     unittest.main()
