@@ -123,11 +123,11 @@ Every number quoted in the README and the paper, with the results file it comes 
 | notesDevAucYield | 0.67 | case-report notes, dev: AUC, expected yield | results/notes_dev_cases.csv |
 | notesDevAucPremm | 0.83 | case-report notes, dev: AUC, PREMM5 (Lynch-family notes) | results/notes_dev_cases.csv |
 | notesDevFamWithoutTopOne | 47.4 | case-report notes, dev: family Top-1 %, without the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
-| notesDevFamWithoutTopThree | 68.4 | case-report notes, dev: family Top-3 %, without the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
-| notesDevFamWithoutTopTen | 82.1 | case-report notes, dev: family Top-10 %, without the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
+| notesDevFamWithoutTopThree | 68.5 | case-report notes, dev: family Top-3 %, without the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
+| notesDevFamWithoutTopTen | 82.2 | case-report notes, dev: family Top-10 %, without the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
 | notesDevTargetWithoutTopOne | 14.5 | case-report notes, dev: Li-Fraumeni, Lynch and HBOC notes (117): family Top-1 %, without the evidence | results/notes_dev_cases.csv |
 | notesDevFamWithTopOne | 48.6 | case-report notes, dev: family Top-1 %, with the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
-| notesDevFamWithTopThree | 70.5 | case-report notes, dev: family Top-3 %, with the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
+| notesDevFamWithTopThree | 70.6 | case-report notes, dev: family Top-3 %, with the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
 | notesDevFamWithTopTen | 83.9 | case-report notes, dev: family Top-10 %, with the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
 | notesDevTargetWithTopOne | 29.1 | case-report notes, dev: Li-Fraumeni, Lynch and HBOC notes (117): family Top-1 %, with the evidence | results/notes_dev_cases.csv |
 | notesDevTargetN | 117 | case-report notes, dev: Li-Fraumeni, Lynch and HBOC notes | results/notes_dev_cases.csv |
@@ -262,7 +262,7 @@ Every number quoted in the README and the paper, with the results file it comes 
 | tier 1 sensitivity, notes without / with a cue % | 53.7 / 62.6 | 41.3 / 62.1 |
 | earlier share flag (superseded): sensitivity / specificity % | 73.2 / 33.6 | 76.5 / 35.5 |
 | AUC: probability share / expected yield / PREMM5 | 0.62 / 0.67 / 0.83 | 0.65 / 0.68 / 0.90 |
-| family Top-1 / Top-3 %, without → with the tumour-age and pedigree evidence | 47.4 → 48.6 / 68.4 → 70.5 | 61.0 → 64.5 / 74.5 → 77.3 |
+| family Top-1 / Top-3 %, without → with the tumour-age and pedigree evidence | 47.4 → 48.6 / 68.5 → 70.6 | 61.0 → 64.5 / 74.5 → 77.3 |
 | Li-Fraumeni, Lynch and HBOC notes: family Top-1 % | 14.5 → 29.1 (n = 117) | 13.8 → 58.6 (n = 29) |
 | language model alone: sensitivity / specificity % | 59.6 / 84.2 | 53.1 / 83.3 |
 

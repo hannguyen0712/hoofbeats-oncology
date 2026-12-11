@@ -812,6 +812,17 @@ class TestImageConsensus(unittest.TestCase):
         self.assertEqual(len(asked), 3)                # the kind check runs for uploaded images
 
 
+@unittest.skipUnless((Path(__file__).parent / "data/kb/hp.obo").exists(), "needs data/kb")
+class TestOncoSynonyms(unittest.TestCase):
+    def test_breast_cancer_wording_is_read_as_breast_carcinoma(self):
+        from onco.reader import case_from_text
+        obo = str(Path(__file__).parent / "data/kb/hp.obo")
+        read = lambda t: case_from_text(t, obo=obo).present
+        self.assertIn("HP:0003002", read("Core biopsy showed invasive mammary carcinoma."))
+        self.assertIn("HP:0003002", read("Invasive lobular carcinoma of the left breast."))
+        self.assertIn("HP:0003002", read("She had breast adenocarcinoma at 35."))
+        self.assertNotIn("HP:0003002", read("Pancreatic ductal carcinoma."))     # ductal is not only breast
+
 class TestEhr(unittest.TestCase):
     def test_bundles_round_trip(self):
         # every published example is written as FHIR and read back with the parent repo's client

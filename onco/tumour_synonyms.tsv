@@ -1,0 +1,19 @@
+# Breast cancer wording in oncology and pathology notes that neither HPO (2026-09-01) nor the parent reader's
+# hoofbeats/resources/tumour_synonyms.tsv covers. Added to Breast carcinoma (HP:0003002) as exact synonyms by
+# onco/reader.py only, so the parent repo's reader and results are unchanged. Wording shared with other organs
+# ("ductal carcinoma" is also pancreatic) is left out.
+hpo_id	phrase	note
+HP:0003002	mammary carcinoma	"invasive mammary carcinoma" in the Li-Fraumeni example was read as Breast mass and Carcinoma
+HP:0003002	mammary cancer
+HP:0003002	mammary adenocarcinoma
+HP:0003002	breast adenocarcinoma
+HP:0003002	breast malignancy
+HP:0003002	malignant breast tumor
+HP:0003002	malignant breast tumour
+HP:0003002	malignant neoplasm of the breast
+HP:0003002	ductal carcinoma of the breast
+HP:0003002	breast ductal carcinoma
+HP:0003002	ductal breast carcinoma
+HP:0003002	lobular carcinoma of the breast
+HP:0003002	lobular breast carcinoma
+HP:0003002	invasive lobular carcinoma

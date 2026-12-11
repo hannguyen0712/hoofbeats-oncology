@@ -595,12 +595,12 @@
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevFamWithoutTopThree": {
-  "value": "68.4",
+  "value": "68.5",
   "what": "case-report notes, dev: family Top-3 %, without the tumour-age and pedigree evidence",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevFamWithoutTopTen": {
-  "value": "82.1",
+  "value": "82.2",
   "what": "case-report notes, dev: family Top-10 %, without the tumour-age and pedigree evidence",
   "source": "results/notes_dev_cases.csv"
  },
@@ -615,7 +615,7 @@
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevFamWithTopThree": {
-  "value": "70.5",
+  "value": "70.6",
   "what": "case-report notes, dev: family Top-3 %, with the tumour-age and pedigree evidence",
   "source": "results/notes_dev_cases.csv"
  },

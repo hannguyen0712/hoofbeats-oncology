@@ -32,8 +32,21 @@ def _hoofbeats():
 def extractor(obo="data/kb/hp.obo"):
     if obo not in _EXT:
         Extractor, Ontology = _hoofbeats()
-        _EXT[obo] = Extractor(Ontology(obo))
+        ont = Ontology(obo)
+        for h, phrase in onco_synonyms():           # the oncology layer's own synonyms (onco/tumour_synonyms.tsv)
+            t = ont.terms.get(ont.resolve(h) or "")
+            if t is not None and phrase not in t.synonyms:
+                t.synonyms.append(phrase)
+        _EXT[obo] = Extractor(ont)
     return _EXT[obo]
+
+
+def onco_synonyms() -> list[tuple[str, str]]:
+    if os.environ.get("ONCO_SYNONYMS") == "0":     # the reader as before these synonyms (for before/after runs)
+        return []
+    rows = [l.split("\t") for l in (Path(__file__).with_name("tumour_synonyms.tsv")).read_text().splitlines()
+            if l.strip() and not l.startswith("#")]
+    return [(r[0].strip(), r[1].strip()) for r in rows[1:] if len(r) > 1]
 
 
 def case_from_text(text: str, case_id="note", meta=None, obo="data/kb/hp.obo") -> Case:

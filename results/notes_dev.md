@@ -4,17 +4,17 @@ Masked case-report notes from the parent repo (data/cancer_sets: PMC-Patients, M
 
 |  | notes | Top-10 % | family Top-1 % | family Top-3 % | family Top-10 % | referred % |
 |---|---|---|---|---|---|---|
-| syndrome notes | 775 | 69.2 | 48.6 | 70.5 | 83.9 | 64.5 |
+| syndrome notes | 775 | 69.2 | 48.6 | 70.6 | 83.9 | 64.5 |
 | other tumour notes | 577 | - | - | - | - | 14.7 |
 
 ## Ranking: with and without the tumour-age and pedigree evidence
 
 |  | family Top-1 / Top-3 / Top-10 % | Top-10 % |
 |---|---|---|
-| combined ranking, no tumour-age or pedigree evidence | 47.4 / 68.4 / 82.1 | 66.8 |
-| with the evidence (current weights) | 48.6 / 70.5 / 83.9 | 69.2 |
-| Li-Fraumeni, Lynch, HBOC notes only: without | 14.5 / 37.6 / - | - |
-| Li-Fraumeni, Lynch, HBOC notes only: with | 29.1 / 55.6 / - | - |
+| combined ranking, no tumour-age or pedigree evidence | 47.4 / 68.5 / 82.2 | 67.1 |
+| with the evidence (current weights) | 48.6 / 70.6 / 83.9 | 69.2 |
+| Li-Fraumeni, Lynch, HBOC notes only: without | 14.5 / 38.5 / - | - |
+| Li-Fraumeni, Lynch, HBOC notes only: with | 29.1 / 56.4 / - | - |
 
 ## Referral: syndrome notes referred (sensitivity) and other tumour notes not referred (specificity)
 
@@ -23,14 +23,14 @@ Masked case-report notes from the parent repo (data/cancer_sets: PMC-Patients, M
 | probability share on syndromes >= 1.4% (the earlier flag) | 73.2 | 33.6 |
 | family history criteria | 11.1 | 99.3 |
 | tumour result | 2.6 | 100.0 |
-| tumour testing guidelines (germline_tumours.tsv, Revised Bethesda) | 25.5 | 95.1 |
+| tumour testing guidelines (germline_tumours.tsv, Revised Bethesda) | 25.8 | 95.1 |
 | whole-patient criteria (incl. PREMM5) | 46.8 | 93.9 |
 | tier 1: any criterion (refer) | 58.6 | 89.8 |
 | tiers 1 and 2: a criterion, or a high share (refer or consider) | 64.5 | 85.3 |
 | expected yield >= 15% | 59.9 | 62.9 |
 | expected yield >= 20% | 25.2 | 92.4 |
-| expected yield >= 30% | 7.9 | 99.1 |
-| expected yield >= 50% | 2.7 | 99.5 |
+| expected yield >= 30% | 8.0 | 99.1 |
+| expected yield >= 50% | 2.8 | 99.5 |
 
 Other tumour notes name no syndrome or predisposition gene, but some of those patients may carry one, so specificity is a lower bound.
 
@@ -40,8 +40,8 @@ Cumulative. Sensitivity on syndrome notes (95% bootstrap over syndromes), its me
 
 | signals | sensitivity % (95% CI) | mean over syndromes % | specificity % (95% CI) |
 |---|---|---|---|
-| tumour testing guidelines (tumour type and age alone; Revised Bethesda) | 25.5 (17.1 to 34.4) | 24.5 | 95.1 (93.3 to 96.9) |
-| + tumour results (MMR deficiency, SDHB, SMARCB1/SMARCA4 loss, DICER1) | 26.3 (17.4 to 35.6) | 24.8 | 95.1 (93.3 to 96.9) |
+| tumour testing guidelines (tumour type and age alone; Revised Bethesda) | 25.8 (17.3 to 34.7) | 24.6 | 95.1 (93.3 to 96.9) |
+| + tumour results (MMR deficiency, SDHB, SMARCB1/SMARCA4 loss, DICER1) | 26.6 (17.8 to 35.9) | 25.0 | 95.1 (93.3 to 96.9) |
 | + family history criteria = published guideline rules | 30.7 (21.6 to 39.8) | 28.3 | 94.8 (92.9 to 96.5) |
 | + several primaries, tumour pairs, polyp counts, childhood checklist | 44.4 (36.1 to 52.3) | 43.3 | 92.7 (90.6 to 94.6) |
 | + syndrome diagnostic criteria (NF1, TSC, NF2, BHD, HLRCC, Gorlin, Carney, A-T, DC, HDGC, JPS) | 55.9 (50.0 to 61.5) | 53.8 | 92.5 (90.4 to 94.5) |
@@ -56,8 +56,8 @@ A cue is a syndrome abbreviation or eponym, inheritance wording or a genetic tes
 | syndrome notes | notes | tier 1 % | tiers 1 and 2 % | family Top-1 % | family Top-3 % |
 |---|---|---|---|---|---|
 | no cue (closest to an undiagnosed patient) | 352 | 53.7 | 58.2 | 45.5 | 69.3 |
-| a cue | 423 | 62.6 | 69.7 | 51.3 | 71.4 |
-| all | 775 | 58.6 | 64.5 | 48.6 | 70.5 |
+| a cue | 423 | 62.6 | 69.7 | 51.3 | 71.6 |
+| all | 775 | 58.6 | 64.5 | 48.6 | 70.6 |
 
 ## Separating syndrome notes from other tumour notes (AUC)
 
@@ -71,11 +71,11 @@ A cue is a syndrome abbreviation or eponym, inheritance wording or a genetic tes
 
 | syndrome | notes | Top-10 % | family Top-1 % | family Top-3 % | referred % |
 |---|---|---|---|---|---|
-| VHL | 51 | 69 | 41 | 61 | 73 |
 | NF1 | 51 | 90 | 82 | 94 | 73 |
+| VHL | 51 | 69 | 41 | 61 | 73 |
 | Tuberous sclerosis | 47 | 79 | 72 | 85 | 68 |
 | Lynch | 46 | 65 | 30 | 59 | 70 |
-| HBOC | 43 | 58 | 23 | 51 | 53 |
+| HBOC | 43 | 58 | 23 | 53 | 53 |
 | MEN1 | 42 | 90 | 69 | 98 | 69 |
 | FAP | 40 | 42 | 15 | 35 | 52 |
 | Peutz-Jeghers | 36 | 92 | 53 | 92 | 75 |
@@ -84,26 +84,26 @@ A cue is a syndrome abbreviation or eponym, inheritance wording or a genetic tes
 | Li-Fraumeni | 28 | 71 | 36 | 57 | 68 |
 | Xeroderma pigmentosum | 26 | 58 | 35 | 50 | 54 |
 | Gorlin | 26 | 77 | 73 | 81 | 69 |
-| Ataxia-telangiectasia | 23 | 30 | 48 | 78 | 57 |
 | DICER1 | 23 | 87 | 61 | 87 | 87 |
+| Ataxia-telangiectasia | 23 | 30 | 48 | 78 | 57 |
 | NF2 | 22 | 73 | 36 | 73 | 41 |
 | Fanconi anemia | 21 | 48 | 38 | 71 | 52 |
 | Carney complex | 20 | 80 | 70 | 80 | 80 |
-| Muir-Torre | 16 | 75 | 44 | 56 | 88 |
 | HLRCC | 16 | 81 | 56 | 69 | 56 |
+| Muir-Torre | 16 | 75 | 44 | 56 | 88 |
 | MEN2 | 15 | 87 | 67 | 87 | 93 |
 | Juvenile polyposis | 13 | 85 | 69 | 77 | 69 |
 | Dyskeratosis congenita | 12 | 67 | 67 | 83 | 42 |
 | Hereditary PGL/PCC | 11 | 73 | 55 | 64 | 73 |
 | HDGC | 11 | 45 | 18 | 36 | 82 |
-| Schwannomatosis | 9 | 44 | 78 | 78 | 11 |
+| Beckwith-Wiedemann | 9 | 56 | 44 | 67 | 44 |
 | Werner | 9 | 44 | 78 | 78 | 22 |
 | CMMRD | 9 | 67 | 33 | 44 | 100 |
-| Beckwith-Wiedemann | 9 | 56 | 44 | 67 | 44 |
+| Schwannomatosis | 9 | 44 | 78 | 78 | 11 |
 | Heritable retinoblastoma | 8 | 62 | 12 | 50 | 62 |
 | BAP1 | 7 | 57 | 14 | 29 | 29 |
-| Rhabdoid predisposition | 6 | 17 | 0 | 17 | 50 |
 | Familial melanoma | 6 | 83 | 67 | 83 | 33 |
+| Rhabdoid predisposition | 6 | 17 | 0 | 17 | 50 |
 | Bloom | 4 | 0 | 0 | 50 | 50 |
 | Rothmund-Thomson | 3 | 33 | 33 | 67 | 100 |
 | Nijmegen breakage | 2 | 50 | 50 | 100 | 50 |
