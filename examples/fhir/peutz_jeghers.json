@@ -1,0 +1,220 @@
+{
+ "resourceType": "Bundle",
+ "type": "transaction",
+ "entry": [
+  {
+   "fullUrl": "Patient/hb-peutz-jeghers",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "hb-peutz-jeghers",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:hoofbeats",
+       "code": "published-example"
+      }
+     ]
+    },
+    "active": true,
+    "identifier": [
+     {
+      "system": "urn:hoofbeats:example",
+      "value": "examples/published/peutz_jeghers.json"
+     },
+     {
+      "system": "https://pubmed.ncbi.nlm.nih.gov",
+      "value": "15200509"
+     }
+    ],
+    "name": [
+     {
+      "text": "Published patient (PMID 15200509)"
+     }
+    ],
+    "gender": "female",
+    "birthDate": "2006-01-01"
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Patient/hb-peutz-jeghers"
+   }
+  },
+  {
+   "fullUrl": "Condition/hb-peutz-jeghers-c0",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "hb-peutz-jeghers-c0",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:hoofbeats",
+       "code": "published-example"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/hb-peutz-jeghers"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item",
+        "display": "Problem List Item"
+       }
+      ]
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+       "code": "confirmed"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://purl.obolibrary.org/obo/hp",
+       "code": "HP:0032451",
+       "display": "Oral melanotic macule"
+      }
+     ],
+     "text": "Oral melanotic macule"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Condition/hb-peutz-jeghers-c0"
+   }
+  },
+  {
+   "fullUrl": "Condition/hb-peutz-jeghers-c1",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "hb-peutz-jeghers-c1",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:hoofbeats",
+       "code": "published-example"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/hb-peutz-jeghers"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item",
+        "display": "Problem List Item"
+       }
+      ]
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+       "code": "confirmed"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://purl.obolibrary.org/obo/hp",
+       "code": "HP:0032454",
+       "display": "Labial melanotic macule"
+      }
+     ],
+     "text": "Labial melanotic macule"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Condition/hb-peutz-jeghers-c1"
+   }
+  },
+  {
+   "fullUrl": "Condition/hb-peutz-jeghers-c2",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "hb-peutz-jeghers-c2",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:hoofbeats",
+       "code": "published-example"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/hb-peutz-jeghers"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item",
+        "display": "Problem List Item"
+       }
+      ]
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+       "code": "confirmed"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://purl.obolibrary.org/obo/hp",
+       "code": "HP:0004390",
+       "display": "Hamartomatous polyposis"
+      }
+     ],
+     "text": "Hamartomatous polyposis"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Condition/hb-peutz-jeghers-c2"
+   }
+  }
+ ]
+}

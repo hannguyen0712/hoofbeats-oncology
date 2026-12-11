@@ -376,5 +376,57 @@ class Actions(unittest.TestCase):
         self.assertTrue(has_button(at, "Start a new patient"))
 
 
+class Ehr(unittest.TestCase):
+    def test_open_from_ehr_matches_the_example(self):
+        # the same published patient, read over FHIR from the bundled records, reaches the same leading syndrome
+        at = new()
+        at.selectbox(key="ehr-pick").select_index([o for o in at.selectbox(key="ehr-pick").options].index(
+            next(o for o in at.selectbox(key="ehr-pick").options if "24331334" in o))).run()
+        button(at, key="ehr-open").click().run()
+        ok(self, at)
+        self.assertEqual(at.session_state["page"], "clinical")
+        self.assertIn("Read over FHIR R4", text(at))
+        self.assertEqual(at.session_state["form"]["example"], "examples/published/men2a.json")
+        button(at, "Find likely diagnoses").click().run()
+        ok(self, at)
+        via_ehr = at.session_state["assessment"]["syndromes"][0]["name"]
+        direct = results("men2a").session_state["assessment"]["syndromes"][0]["name"]
+        self.assertEqual(via_ehr, direct)
+
+    def test_smart_callback_reads_the_patient_in_context(self):
+        # the EHR's sign-in returns to the app with a code: the token names the patient, who is read and opened
+        from hoofbeats import fhir
+        from onco import ehr
+        srv = ehr.BundleServer(ROOT / "examples" / "fhir")
+        os.environ.update(SMART_CLIENT_ID="demo", SMART_REDIRECT_URI="http://localhost:8501")
+        saved = (fhir.exchange_code, fhir.fetch)
+        fhir.exchange_code = lambda *a, **k: {"access_token": "t", "patient": "hb-li-fraumeni"}
+        fhir.fetch = srv
+        try:
+            state = fhir.StateStore(ROOT / "results" / "smart_state").put(
+                {"iss": ehr.BUNDLED, "verifier": "v", "token_endpoint": "https://x.invalid/token"})
+            at = AppTest.from_file(APP, default_timeout=600)
+            at.query_params["state"] = state
+            at.query_params["code"] = "c"
+            at.run()
+            ok(self, at)
+            self.assertEqual(at.session_state["page"], "clinical")
+            self.assertEqual(at.session_state["form"]["age"], 28)
+            self.assertIn("phyllodes", at.session_state["form"]["note"])
+        finally:
+            fhir.exchange_code, fhir.fetch = saved
+            for k in ("SMART_CLIENT_ID", "SMART_REDIRECT_URI"):
+                os.environ.pop(k, None)
+
+    def test_launch_without_setup_says_so(self):
+        os.environ.pop("SMART_CLIENT_ID", None)
+        os.environ.pop("EPIC_CLIENT_ID", None)
+        at = AppTest.from_file(APP, default_timeout=600)
+        at.query_params["iss"] = "https://fhir.epic.com/interconnect-fhir-oauth/api/FHIR/R4"
+        at.query_params["launch"] = "abc"
+        at.run()
+        self.assertIn("EHR launch is not set up", text(at))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -209,7 +209,7 @@ def fill_form(c, base, example=""):
 
 def ehr_launch():
     from hoofbeats import fhir
-    q, store = st.query_params, fhir.StateStore(SESSIONS.parent / "smart_state")
+    q, store = st.query_params.to_dict(), fhir.StateStore(SESSIONS.parent / "smart_state")
     client_id, redirect = os.environ.get("EPIC_CLIENT_ID"), os.environ.get("SMART_REDIRECT_URI")
     if "iss" in q and "launch" in q:
         iss = q["iss"]

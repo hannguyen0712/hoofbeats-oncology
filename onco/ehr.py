@@ -1,0 +1,132 @@
+"""Published examples as FHIR R4 records, read back with the SMART on FHIR client in hoofbeats.fhir."""
+from __future__ import annotations
+
+import base64
+import json
+import re
+import urllib.parse
+from datetime import date
+from pathlib import Path
+
+HPO = "http://purl.obolibrary.org/obo/hp"
+TAG = {"system": "urn:hoofbeats", "code": "published-example"}
+EXAMPLE_ID = "urn:hoofbeats:example"
+BUNDLED = "https://demo-ehr.hoofbeats.invalid/fhir"     # the base the bundled records answer to
+NOTE_CATEGORY = {"coding": [{"system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+                             "code": "clinical-note", "display": "Clinical Note"}]}
+NOTE_TYPE = {"coding": [{"system": "http://loinc.org", "code": "34117-2", "display": "History and physical note"}],
+             "text": "Case report"}
+PROBLEM = {"coding": [{"system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                       "code": "problem-list-item", "display": "Problem List Item"}]}
+ACTIVE = {"coding": [{"system": "http://terminology.hl7.org/CodeSystem/condition-clinical", "code": "active"}]}
+CONFIRMED = {"coding": [{"system": "http://terminology.hl7.org/CodeSystem/condition-ver-status", "code": "confirmed"}]}
+SEX = {"FEMALE": "female", "MALE": "male", "OTHER_SEX": "other"}
+
+
+def phenopacket_subject(store: Path, pp_id: str) -> dict:
+    """Sex and age at last encounter from the example's phenopacket, when the store has it."""
+    hit = next(iter(sorted(Path(store).rglob(f"{pp_id}.json"))), None)
+    if not hit:
+        return {}
+    s = json.loads(hit.read_text()).get("subject", {})
+    m = re.match(r"P(\d+)Y", ((s.get("timeAtLastEncounter") or {}).get("age") or {}).get("iso8601duration", ""))
+    return {"sex": SEX.get(s.get("sex", "")), "age": int(m.group(1)) if m else None}
+
+
+def to_bundle(example: Path, names: dict, store: Path | None = None, today: date | None = None) -> dict:
+    """A transaction bundle (PUT, so loading twice changes nothing) for one published example."""
+    ex = json.loads(Path(example).read_text())
+    src = ex.get("source") or {}
+    sub = phenopacket_subject(store, src["phenopacket"]) if store and src.get("phenopacket") else {}
+    age, sex = ex.get("age") or sub.get("age"), ex.get("sex") or sub.get("sex")
+    pid = "hb-" + re.sub(r"[^a-z0-9]+", "-", Path(example).stem.lower())
+    pmid = src.get("pmid") or next((p.split(":")[1] for p in ex.get("source_pmids", [])), "")
+    cite = src.get("citation") or f"PMID {pmid}"
+    meta = {"tag": [TAG]}
+    patient = {"resourceType": "Patient", "id": pid, "meta": meta, "active": True,
+               "identifier": [{"system": EXAMPLE_ID, "value": f"examples/published/{Path(example).name}"},
+                              {"system": "https://pubmed.ncbi.nlm.nih.gov", "value": pmid}],
+               "name": [{"text": f"Published patient (PMID {pmid})"}]}
+    if sex:
+        patient["gender"] = sex
+    if age is not None:
+        y = (today or date.today()).year
+        patient["birthDate"] = f"{y - int(age)}-01-01"      # age at report; the day is not published
+    out = [patient]
+    ref = {"reference": f"Patient/{pid}"}
+    if ex.get("note_text"):
+        out.append({"resourceType": "DocumentReference", "id": f"{pid}-note", "meta": meta, "status": "current",
+                    "type": NOTE_TYPE, "category": [NOTE_CATEGORY], "subject": ref,
+                    "date": f"{(today or date.today()).isoformat()}T00:00:00Z",
+                    "description": f"Case text from {cite} ({src.get('licence', 'see source')}); syndrome names and "
+                                   "gene symbols masked.",
+                    "content": [{"attachment": {"contentType": "text/plain; charset=utf-8",
+                                                "data": base64.b64encode(ex["note_text"].encode()).decode()}}]})
+    for i, t in enumerate(x for x in ex.get("hpo_terms", []) if x.get("status", "present") == "present"):
+        label = names.get(t["id"], t["id"])
+        out.append({"resourceType": "Condition", "id": f"{pid}-c{i}", "meta": meta, "subject": ref,
+                    "category": [PROBLEM], "clinicalStatus": ACTIVE, "verificationStatus": CONFIRMED,
+                    "code": {"coding": [{"system": HPO, "code": t["id"], "display": label}], "text": label}})
+    for i, r in enumerate(ex.get("family_history") or []):
+        cond = {"code": {"text": r["cancer"]}}
+        if isinstance(r.get("age"), (int, float)):
+            cond["onsetAge"] = {"value": r["age"], "unit": "years", "system": "http://unitsofmeasure.org", "code": "a"}
+        out.append({"resourceType": "FamilyMemberHistory", "id": f"{pid}-f{i}", "meta": meta, "status": "completed",
+                    "patient": ref, "relationship": {"text": r.get("relative") or "relative"}, "condition": [cond]})
+    return {"resourceType": "Bundle", "type": "transaction",
+            "entry": [{"fullUrl": f"{r['resourceType']}/{r['id']}", "resource": r,
+                       "request": {"method": "PUT", "url": f"{r['resourceType']}/{r['id']}"}} for r in out]}
+
+
+class BundleServer:
+    """Answers the FHIR reads hoofbeats.fhir.FhirClient makes, from bundle files: the same client code runs where no
+    FHIR server can be reached (the public demo). Supports read by id and search by patient and category."""
+
+    def __init__(self, folder: Path, base: str = BUNDLED):
+        self.base, self.res = base.rstrip("/"), {}
+        for f in sorted(Path(folder).glob("*.json")):
+            for e in json.loads(f.read_text()).get("entry", []):
+                r = e["resource"]
+                self.res[(r["resourceType"], r["id"])] = r
+
+    def __call__(self, method, url, headers=None, data=None, timeout=30):
+        u = urllib.parse.urlparse(url)
+        path = u.path[len(urllib.parse.urlparse(self.base).path):].strip("/").split("/")
+        q = dict(urllib.parse.parse_qsl(u.query))
+        if method != "GET" or not url.startswith(self.base):
+            return 404, {}, b'{"resourceType": "OperationOutcome"}'
+        if len(path) == 2:
+            r = self.res.get((path[0], path[1]))
+            return (200, {}, json.dumps(r).encode()) if r else (404, {}, b'{"resourceType": "OperationOutcome"}')
+        rtype, pid, cat = path[0], q.get("patient", "").split("/")[-1], q.get("category")
+
+        def keep(r):
+            who = (r.get("subject") or r.get("patient") or {}).get("reference", "").split("/")[-1]
+            cats = {c.get("code") for cc in r.get("category", []) for c in cc.get("coding", [])}
+            return (not pid or who == pid or (rtype == "Patient" and r["id"] == pid)) and (not cat or cat in cats)
+        hits = [r for (t, _), r in self.res.items() if t == rtype and keep(r)]
+        return 200, {}, json.dumps({"resourceType": "Bundle", "type": "searchset", "total": len(hits),
+                                    "entry": [{"resource": r} for r in hits]}).encode()
+
+
+def patients(base: str, get) -> list[dict]:
+    """The published-example patients on this server: id, label, age, sex."""
+    from hoofbeats.fhir import FhirClient, age_years
+    found = FhirClient(base, "", get).search("Patient", _tag=f"{TAG['system']}|{TAG['code']}", _count=50)
+    return [{"id": p["id"], "label": (p.get("name") or [{}])[0].get("text") or p["id"],
+             "age": age_years(p.get("birthDate")), "sex": p.get("gender")} for p in found]
+
+
+def import_case(base: str, pid: str, get, token: str = "") -> tuple[dict, dict, list[str]]:
+    """Read one patient over FHIR into a case (hoofbeats.fhir.to_case), the example it came from, and what was read."""
+    from hoofbeats.fhir import FhirClient, to_case
+    rec = FhirClient(base, token, get).patient_record(pid)
+    case = to_case(rec, base)
+    # coded HPO problems become findings directly; their labels stay in the note's problem list for the evidence page
+    hpo = [c for x in rec["Condition"] for c in (x.get("code") or {}).get("coding", []) if c.get("system") == HPO]
+    if hpo:
+        case["hpo_terms"] = [{"id": c["code"], "status": "present"} for c in hpo]
+    example = next((i["value"] for i in rec["Patient"].get("identifier", []) if i.get("system") == EXAMPLE_ID), "")
+    read = {"notes": len(rec["notes"]), "problems": len(rec["Condition"]),
+            "family history": len(rec["FamilyMemberHistory"]), "observations": len(rec["Observation"])}
+    return case, {"example": example, "read": read, "server": base}, rec["errors"]

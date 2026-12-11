@@ -37,3 +37,4 @@ results/case_notes_review.md
 .pytest_cache/
 /data/phenopacket-store/
 .uploads/
+results/smart_state/

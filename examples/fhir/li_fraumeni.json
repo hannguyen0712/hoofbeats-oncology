@@ -1,0 +1,97 @@
+{
+ "resourceType": "Bundle",
+ "type": "transaction",
+ "entry": [
+  {
+   "fullUrl": "Patient/hb-li-fraumeni",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "hb-li-fraumeni",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:hoofbeats",
+       "code": "published-example"
+      }
+     ]
+    },
+    "active": true,
+    "identifier": [
+     {
+      "system": "urn:hoofbeats:example",
+      "value": "examples/published/li_fraumeni.json"
+     },
+     {
+      "system": "https://pubmed.ncbi.nlm.nih.gov",
+      "value": "28356770"
+     }
+    ],
+    "name": [
+     {
+      "text": "Published patient (PMID 28356770)"
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1998-01-01"
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Patient/hb-li-fraumeni"
+   }
+  },
+  {
+   "fullUrl": "DocumentReference/hb-li-fraumeni-note",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "hb-li-fraumeni-note",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:hoofbeats",
+       "code": "published-example"
+      }
+     ]
+    },
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34117-2",
+       "display": "History and physical note"
+      }
+     ],
+     "text": "Case report"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+        "code": "clinical-note",
+        "display": "Clinical Note"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/hb-li-fraumeni"
+    },
+    "date": "2026-12-11T00:00:00Z",
+    "description": "Case text from Nandikolla AG, Venugopal S, Anampa J. Breast cancer in patients with Li-Fraumeni syndrome - a case-series study and review of literature. Breast Cancer (Dove Med Press). 2017;9:207-215. doi:10.2147/BCTT.S134241 (CC BY-NC); syndrome names and gene symbols masked.",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain; charset=utf-8",
+       "data": "QSAyOC15ZWFyLW9sZCBIaXNwYW5pYyBmZW1hbGUgcHJlc2VudGVkIHdpdGggbGVmdCBicmVhc3QgbWFsaWduYW50IHBoeWxsb2RlcyB0dW1vciBhbmQgd2FzIHRyZWF0ZWQgd2l0aCBzdXJnaWNhbCByZXNlY3Rpb24uIEF0IGFnZSAyOSBzaGUgbm90aWNlZCBhIHJpZ2h0IGJyZWFzdCBtYXNzIHdpdGggcmlnaHQgYnJlYXN0IGRpYWdub3N0aWMgbWFtbW9ncmFtIGFuZCBNUkkgcmV2ZWFsaW5nIGEgMS43IGNtIG1hc3MgYXQgdGhlIHVwcGVyIG91dGVyIHF1YWRyYW50IGFuZCBwcm9taW5lbnQgcmlnaHQgYXhpbGxhcnkgbm9kZXMuIEJyZWFzdCBtYXNzIGNvcmUgYmlvcHN5IHNob3dlZCBpbnZhc2l2ZSBtYW1tYXJ5IGNhcmNpbm9tYSwgaGlnaCBudWNsZWFyIGdyYWRlIHdpdGggbHltcGhvcGxhc21hY3l0aWMgaW5maWx0cmF0ZSwgRVIvUFIvSEVSMiBuZWdhdGl2ZS4gU2hlIHdhcyByZWZlcnJlZCBmb3IgZ2VuZXRpYyBjb3Vuc2VsaW5nIGFuZCB3YXMgZm91bmQgdG8gaGF2ZSBhIFttYXNrZWRdIFttYXNrZWRdIHBhdGhvZ2VuaWMgbXV0YXRpb24gY29tcGF0aWJsZSB3aXRoIFttYXNrZWRdLiBTaGUgdW5kZXJ3ZW50IHJpZ2h0IHNpbXBsZSBtYXN0ZWN0b215IHdpdGggU0xOQiByZXZlYWxpbmcgYSBwVDJOMW1pIGR1Y3RhbCBjYXJjaW5vbWEuIFNoZSB0aGVuIHJlY2VpdmVkIGFkanV2YW50IGRvc2UtZGVuc2UgZG94b3J1YmljaW4vY3ljbG9waG9zcGhhbWlkZSBmb3IgNCBjeWNsZXMgYW5kIHdlZWtseSBwYWNsaXRheGVsIGZvciAxMiBjeWNsZXMsIGZvbGxvd2VkIGJ5IGFkanV2YW50IHJhZGlvdGhlcmFweSB0byB0aGUgY2hlc3Qgd2FsbC4gQXQgYWdlIDMzLCBhIGZvbGxvdy11cCBtYW1tb2dyYW0gcmV2ZWFsZWQgYSBuZXcgbGVmdCB1cHBlciBvdXRlciBxdWFkcmFudCBtYXNzLiBCcmVhc3QgbWFzcyBiaW9wc3kgd2FzIGNvbnNpc3RlbnQgd2l0aCBoaWdobHkgY2VsbHVsYXIgc3BpbmRsZSBjZWxsIG5lb3BsYXNtIHdpdGggbW9kZXJhdGUgYXR5cGlhLiBTaGUgdW5kZXJ3ZW50IGxlZnQgbWFzdGVjdG9teSB3aXRoIFNMTkIgYW5kIHRoZSBzdXJnaWNhbCBzcGVjaW1lbiB3YXMgY29uc2lzdGVudCB3aXRoIHNwaW5kbGUgY2VsbCBzYXJjb21hIGFyaXNpbmcgZnJvbSB0aGUgcGF0aWVudCdzIHByaW9yIHBoeWxsb2RlcyB0dW1vci4gQXQgYWdlIDM2LCBhbm51YWwgc3VydmVpbGxhbmNlIHdpdGggUEVULUNUIHJldmVhbGVkIGF2aWQgdXB0YWtlIGluIHRoZSB1dGVydXMgKEZpZ3VyZSAyKS4gR2l2ZW4gdGhlIGRpYWdub3NpcyBvZiBbbWFza2VkXSBhbmQgY29uY2VybiBmb3IgbWFsaWduYW5jeSwgc2hlIHVuZGVyd2VudCB0b3RhbCBhYmRvbWluYWwgaHlzdGVyZWN0b215IHBsdXMgYmlsYXRlcmFsIG9vcGhvcmVjdG9teSB3aGljaCByZXZlYWxlZCBhIDUgY20gaGlnaC1ncmFkZSBsZWlvbXlvc2FyY29tYSAocFQxYU54KS4gRWlnaHRlZW4gbW9udGhzIGxhdGVyLCBhIHN1cnZlaWxsYW5jZSBjb21wdXRlZCB0b21vZ3JhcGh5IChDVCkgb2YgdGhlIGNoZXN0IHNob3dlZCBtdWx0aXBsZSBzdWJjZW50aW1ldGVyIG5vZHVsZXMgaW4gYm90aCBsdW5nczsgYSBiaW9wc3kgcmV2ZWFsZWQgbWV0YXN0YXRpYyBsZWlvbXlvc2FyY29tYSBhbmQgc2hlIHdhcyBzdGFydGVkIG9uIGdlbWNpdGFiaW5lL2RvY2V0YXhlbCBmb3IgOCBjeWNsZXMuIE1vc3QgcmVjZW50IGltYWdpbmcgcmV2ZWFsZWQgc3RhYmxlIGRpc2Vhc2UuIE9mIG5vdGUsIGhlciBkYXVnaHRlciB3YXMgcmVjZW50bHkgZGlhZ25vc2VkIHdpdGggcmhhYmRvbXlvc2FyY29tYSBhdCBhZ2UgMyB5ZWFycy4="
+      }
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "DocumentReference/hb-li-fraumeni-note"
+   }
+  }
+ ]
+}

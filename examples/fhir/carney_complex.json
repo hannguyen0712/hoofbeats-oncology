@@ -1,0 +1,97 @@
+{
+ "resourceType": "Bundle",
+ "type": "transaction",
+ "entry": [
+  {
+   "fullUrl": "Patient/hb-carney-complex",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "hb-carney-complex",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:hoofbeats",
+       "code": "published-example"
+      }
+     ]
+    },
+    "active": true,
+    "identifier": [
+     {
+      "system": "urn:hoofbeats:example",
+      "value": "examples/published/carney_complex.json"
+     },
+     {
+      "system": "https://pubmed.ncbi.nlm.nih.gov",
+      "value": "39050568"
+     }
+    ],
+    "name": [
+     {
+      "text": "Published patient (PMID 39050568)"
+     }
+    ],
+    "gender": "male",
+    "birthDate": "2003-01-01"
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Patient/hb-carney-complex"
+   }
+  },
+  {
+   "fullUrl": "DocumentReference/hb-carney-complex-note",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "hb-carney-complex-note",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:hoofbeats",
+       "code": "published-example"
+      }
+     ]
+    },
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34117-2",
+       "display": "History and physical note"
+      }
+     ],
+     "text": "Case report"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
+        "code": "clinical-note",
+        "display": "Clinical Note"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/hb-carney-complex"
+    },
+    "date": "2026-12-11T00:00:00Z",
+    "description": "Case text from PMID 39050568 (CC BY); syndrome names and gene symbols masked.",
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain; charset=utf-8",
+       "data": "QSAyMy15ZWFyLW9sZCBDaGluZXNlIG1hbGUgd2FzIGFkbWl0dGVkIHRvIG91ciBFbmRvY3Jpbm9sb2d5IERlcGFydG1lbnQgb2YgWmhhbmd6aG91IE11bmljaXBhbCBIb3NwaXRhbCBkdWUgdG8gb2Jlc2l0eSBhbmQgaHlwZXJwaWdtZW50YXRpb24uIFBoeXNpY2FsIGV4YW1pbmF0aW9uIHJldmVhbGVkIHRoYXQgYSBtYXhpbXVtIGJsb29kIHByZXNzdXJlIDE1MC85M21tSGcsIHdhaXN0IGNpcmN1bWZlcmVuY2UgMTAyY20sIHdlaWdodCA3MGtnLCBoZWlnaHQgMTcwY20sIEJNSSAyNC4yMmtnL20yLCBmdWxsIG1vb24gZmFjZSwgc2V2ZXJhbCBzcG90dHkgc2tpbiBwaWdtZW50YXRpb24gb24gdGhlIGxpcCBtdWNvc2EgKCBGaWd1cmXCoDJBICksIEJ1ZmZhbG8gaHVtcCAoIEZpZ3VyZcKgMkIgKSwgY2VudHJhbCBvYmVzaXR5IGFuZCBwdXJwbGUgc3RyaWFlIG9mIHRoZSBhYmRvbWVuICggRmlndXJlwqAyQyApLCB0aGluIHNraW4gb24gYm90aCBsZWdzIGFuZCBiYXJlIHZlaW5zICggRmlndXJlwqAyRCApLiBUaGUgcGF0aWVudOKAmXMgc2lnbnMgYW5kIHN5bXB0b21zIHN1Z2dlc3QgQ3VzaGluZ+KAmXMgc3luZHJvbWUgYW5kIHNob3VsZCBiZSBmdXJ0aGVyIGV2YWx1YXRlZC4gSGUgaGFkIG1lZGljYWwgaGlzdG9yeSBvZiByZWN1cnJlbnQgY2FyZGlhYyBteXhvbWEgYW5kIHVuZGVyd2VudCBjYXJkaWFjIG15eG9tYSBzdXJnZXJ5IGluIDIwMDYgYW5kIDIwMTIgcmVzcGVjdGl2ZWx5LCBhbmQgcmVjb3ZlcmVkIHdlbGwgYWZ0ZXIgc3VyZ2VyeS4gSGlzIGZhdGhlciBoYXMgYSBoaXN0b3J5IG9mIGNhcmRpYWMgbXl4b21hIGFuZCB1bmRlcndlbnQgY2FyZGlhYyBteXhvbWEgc3VyZ2VyeSBpbiBKdWx5IDIwMTguIFRoZSBsYWIgcmVwb3J0IGluZGljYXRlcyBlbGV2YXRlZCBzZXJ1bSBjb3J0aXNvbCBsZXZlbHMsIGRlY3JlYXNlZCBzZXJ1bSBhZHJlbm9jb3J0aWNvdHJvcGljIGhvcm1vbmUgKEFDVEgpIGxldmVscywgYW5kIGVsZXZhdGVkIHVyaW5hcnkgZnJlZSBjb3J0aXNvbCBsZXZlbHMuIFRoZSBjbGFzc2ljIGxvdy1kb3NlIGRleGFtZXRoYXNvbmUgc3VwcHJlc3Npb24gdGVzdCAoMW1nKSBzaG93cyBubyBzdXBwcmVzc2lvbiBvZiBjb3J0aXNvbC4gU2ltaWxhcmx5LCB0aGUgaGlnaC1kb3NlIGRleGFtZXRoYXNvbmUgc3VwcHJlc3Npb24gdGVzdCAoOG1nKSBhbHNvIGluZGljYXRlcyBubyBzdXBwcmVzc2lvbi4gU2VydW0gc2V4IGhvcm1vbmVzIGFuZCB0aHlyb2lkIGZ1bmN0aW9uIHRlc3RzIGFyZSB3aXRoaW4gbm9ybWFsIGxpbWl0cyAoIFRhYmxlwqAxICDigJxCZWZvcmUgZGlhZ25vc2lz4oCdKS4gVGhlc2UgZmluZGluZ3Mgc3VnZ2VzdCBhbiBhYm5vcm1hbCBlbGV2YXRpb24gaW4gY29ydGlzb2wgcmh5dGhtIHdpdGggcmVkdWNlZCBBQ1RIIGxldmVscywgYW5kIGJvdGggdGhlIGxvdy1kb3NlIGFuZCBoaWdoLWRvc2UgZGV4YW1ldGhhc29uZSBzdXBwcmVzc2lvbiB0ZXN0cyBpbmRpY2F0ZSB0aGF0IGNvcnRpc29sIGlzIG5vdCBzdXBwcmVzc2VkLCBzdWdnZXN0aW5nIGEgbm9uLUFDVEgtZGVwZW5kZW50IEN1c2hpbmfigJlzIHN5bmRyb21lLgoKVGhlIG1hZ25ldGljIHJlc29uYW5jZSBpbWFnaW5nIChNUkkpIHNjYW4gcmV2ZWFsZWQgbXVsdGlwbGUgc21hbGwgbm9kdWxlcyBpbiB0aGUgYmlsYXRlcmFsIGFkcmVuYWwgZ2xhbmRzLCB3aXRoIHRoZSBsYXJnZXIgb25lIG1lYXN1cmluZyBhYm91dCAwLjhjbVgwLjZjbSAoIEZpZ3VyZcKgMkYgKS4gVGhlIGx1bWJhciBMMy00IHZlcnRlYnJhbCBib2R5IHdhcyBvY2N1cGllZCByZXRyb3Blcml0b25lYWxseSwgc3VnZ2VzdGluZyBuZXVyb2dlbmljIHR1bW9yICggRmlndXJlwqAyRyApLiBFY2hvY2FyZGlvZ3JhcGh5IChwb3N0LWNhcmRpYWMgbXl4b21hIHN1cmdlcnkpIGluZGljYXRlcyBhbiBlamVjdGlvbiBmcmFjdGlvbiBvZiA1OCUsIHdpdGggbWlsZCBtaXRyYWwgYW5kIHRyaWN1c3BpZCByZWd1cmdpdGF0aW9uLiBJbiBPY3RvYmVyIDIwMjAsIHRoZSBwYXRpZW50IHVuZGVyd2VudCBsYXBhcm9zY29waWMtYXNzaXN0ZWQgcmlnaHQgYWRyZW5hbGVjdG9teSBhbmQgcmV0cm9wZXJpdG9uZWFsIG5lb3BsYXNtcyByZXNlY3Rpb24gaW4gdGhlIDkwMHRoIEhvc3BpdGFsLiBBZnRlciByaWdodCBhZHJlbmFsZWN0b215LCBwb3N0b3BlcmF0aXZlIHBhdGhvbG9neSBzaG93ZWQgaXJyZWd1bGFyIHRpc3N1ZSwgbWVkaXVtIHRleHR1cmUsIGdyYXktYnJvd24gc2VjdGlvbiwgZ29sZGVuIHllbGxvdyBmb2NpLCBhbmQgbm9kdWxhciBoeXBlcnBsYXNpYSBvZiB0aGUgYWRyZW5hbCBjb3J0ZXguIENvbWJpbmVkIHdpdGggYmxvb2QgdGVzdCByZXN1bHRzLCB0aGUgcGF0aWVudCB3YXMgZGlhZ25vc2VkIHdpdGggcHJpbWFyeSBwaWdtZW50ZWQgbm9kdWxhciBhZHJlbmFsIGRpc2Vhc2VzIChQUE5BRCkuIEFmdGVyIHJldHJvcGVyaXRvbmVhbCBuZW9wbGFzbXMgcmVzZWN0aW9uLCBwb3N0b3BlcmF0aXZlIHBhdGhvbG9neSBzaG93ZWQgYSBub2R1bGUgbWVhc3VyaW5nIGFib3V0IDMuN2Ntw5czLjFjbcOXMi4zY20sIGdyYXktYmxhY2sgc2VjdGlvbiwgc29mdCB0ZXh0dXJlLCBjbGVhciBib3VuZGFyeSwgc3BpbmRsZSBjZWxsIHR1bW9yIHJpY2ggaW4gcGlnbWVudCBhbmQgZmF0LiBJbW11bm9oaXN0b2NoZW1pY2FsIHN0YWluaW5nIHNob3dlZDogSE1CNDUgKysrLCBTLTEwMCArLCBLaS02NyA8MSUsIE1lbGFuIEEgKyssIFNPWDEwICsrKywgUDE2ICssIEgzSzI3TUUzICssIFBBUyArIChwb3NpdGl2ZSBmb3IgbGFtZWxsYXIgY2FsY2lmaWNhdGlvbiBib2RpZXMpLCBkaWFnbm9zZWQgYXMgcHNhbW1vbWF0b3VzIG1lbGFub3RpYyBzY2h3YW5ub21hIChQTVMpLiBQbGFpbiBhbmQgZW5oYW5jZWQgTVJJIHNjYW5zIG9mIHRoZSBicmFpbiBzaG93ZWQgYmlsYXRlcmFsIHBhcmF2ZW50cmljdWxhciBpbmZhcmN0aW9uLCB3aXRoIG5vIGFibm9ybWFsaXRpZXMgaW4gdGhlIHBpdHVpdGFyeSBnbGFuZC4gQ29sb3IgRG9wcGxlciB1bHRyYXNvdW5kIHNob3dlZCBhYm5vcm1hbCBlY2hvIG5vZHVsZXMgaW4gdGhlIGxlZnQgdGVzdGlzIGFuZCBjYWxjaWZpZWQgcGxhcXVlcyBpbiB0aGUgcmlnaHQgdGVzdGlzLiBDYXJkaWFjIGNvbG9yIERvcHBsZXIgdWx0cmFzb3VuZCBzaG93ZWQgYSBzbWFsbCBhbW91bnQgb2YgcmVndXJnaXRhdGlvbiBpbiB0aGUgbWl0cmFsIGFuZCB0cmljdXNwaWQgdmFsdmVzLCB3aXRoIG5vIGFibm9ybWFsaXRpZXMgaW4gdGhlIG92ZXJhbGwgc3lzdG9saWMgYW5kIGRpYXN0b2xpYyBmdW5jdGlvbiBvZiB0aGUgbGVmdCB2ZW50cmljbGUuIFRoeXJvaWQgdWx0cmFzb3VuZCBzaG93ZWQgbm8gb2J2aW91cyBhYm5vcm1hbGl0aWVzLg=="
+      }
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "DocumentReference/hb-carney-complex-note"
+   }
+  }
+ ]
+}

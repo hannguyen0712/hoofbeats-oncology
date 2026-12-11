@@ -1,0 +1,279 @@
+{
+ "resourceType": "Bundle",
+ "type": "transaction",
+ "entry": [
+  {
+   "fullUrl": "Patient/hb-men2a",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "hb-men2a",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:hoofbeats",
+       "code": "published-example"
+      }
+     ]
+    },
+    "active": true,
+    "identifier": [
+     {
+      "system": "urn:hoofbeats:example",
+      "value": "examples/published/men2a.json"
+     },
+     {
+      "system": "https://pubmed.ncbi.nlm.nih.gov",
+      "value": "24331334"
+     }
+    ],
+    "name": [
+     {
+      "text": "Published patient (PMID 24331334)"
+     }
+    ],
+    "gender": "female",
+    "birthDate": "2006-01-01"
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Patient/hb-men2a"
+   }
+  },
+  {
+   "fullUrl": "Condition/hb-men2a-c0",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "hb-men2a-c0",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:hoofbeats",
+       "code": "published-example"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/hb-men2a"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item",
+        "display": "Problem List Item"
+       }
+      ]
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+       "code": "confirmed"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://purl.obolibrary.org/obo/hp",
+       "code": "HP:0025388",
+       "display": "Thyroid nodule"
+      }
+     ],
+     "text": "Thyroid nodule"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Condition/hb-men2a-c0"
+   }
+  },
+  {
+   "fullUrl": "Condition/hb-men2a-c1",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "hb-men2a-c1",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:hoofbeats",
+       "code": "published-example"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/hb-men2a"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item",
+        "display": "Problem List Item"
+       }
+      ]
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+       "code": "confirmed"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://purl.obolibrary.org/obo/hp",
+       "code": "HP:0003528",
+       "display": "Elevated circulating calcitonin concentration"
+      }
+     ],
+     "text": "Elevated circulating calcitonin concentration"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Condition/hb-men2a-c1"
+   }
+  },
+  {
+   "fullUrl": "Condition/hb-men2a-c2",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "hb-men2a-c2",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:hoofbeats",
+       "code": "published-example"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/hb-men2a"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item",
+        "display": "Problem List Item"
+       }
+      ]
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+       "code": "confirmed"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://purl.obolibrary.org/obo/hp",
+       "code": "HP:0002666",
+       "display": "Pheochromocytoma"
+      }
+     ],
+     "text": "Pheochromocytoma"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Condition/hb-men2a-c2"
+   }
+  },
+  {
+   "fullUrl": "Condition/hb-men2a-c3",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "hb-men2a-c3",
+    "meta": {
+     "tag": [
+      {
+       "system": "urn:hoofbeats",
+       "code": "published-example"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/hb-men2a"
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item",
+        "display": "Problem List Item"
+       }
+      ]
+     }
+    ],
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+       "code": "confirmed"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://purl.obolibrary.org/obo/hp",
+       "code": "HP:0100735",
+       "display": "Hypertensive crisis"
+      }
+     ],
+     "text": "Hypertensive crisis"
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Condition/hb-men2a-c3"
+   }
+  }
+ ]
+}

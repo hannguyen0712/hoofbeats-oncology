@@ -6,6 +6,7 @@ import html
 import json
 import os
 import re
+import sys
 import threading
 import time
 import traceback
@@ -19,10 +20,13 @@ from onco.engine import Engine, text as summary
 from onco.predisposition import relatives_from_text
 from onco import followup as onco_fu
 from onco import images as onco_images
+from onco import ehr as onco_ehr
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("ONCO_DATA", ROOT / "data"))
 PUBLIC_DEMO = os.environ.get("PUBLIC_DEMO") == "1"
+# a FHIR server holding the published examples (scripts/make_fhir_bundles.py --load); unset: the bundled records
+EHR_BASE = os.environ.get("EHR_FHIR_BASE", "").rstrip("/")
 RELATIVES = ["mother", "father", "sister", "brother", "daughter", "son", "maternal grandmother", "maternal grandfather",
              "paternal grandmother", "paternal grandfather", "maternal aunt", "maternal uncle", "paternal aunt",
              "paternal uncle", "half-sister", "half-brother", "niece", "nephew", "cousin"]
@@ -775,6 +779,120 @@ def open_example(ex):
     nav("clinical")
 
 
+def ehr_source():
+    """The FHIR base to read from and the function that fetches from it."""
+    if EHR_BASE:
+        from hoofbeats.fhir import fetch
+        return EHR_BASE, fetch
+    return onco_ehr.BUNDLED, onco_ehr.BundleServer(ROOT / "examples" / "fhir")
+
+
+@st.cache_data(ttl=600, show_spinner=False)
+def ehr_patients(base: str) -> list[dict]:
+    try:
+        return onco_ehr.patients(base, ehr_source()[1])
+    except Exception as e:
+        print(f"[ehr] patient list failed: {e}", file=sys.stderr)
+        return []
+
+
+def fill_from_ehr(case: dict, info: dict):
+    """Put a case read over FHIR into the form; a published example keeps its paper, so leakage control still applies."""
+    ex = info["example"] if info["example"] in ONCOLOGY_EXAMPLES else ""
+    fill_form(case)
+    ss.form.update(example=ex)
+    ss.ehr_info = dict(info, case_id=ss.form["case_id"])
+
+
+def open_ehr(pid: str):
+    """Button callback: read one patient over FHIR and open the findings page."""
+    base, get = ehr_source()
+    try:
+        case, info, errors = onco_ehr.import_case(base, pid, get)
+    except Exception as e:
+        print(f"[ehr] import failed: {e}", file=sys.stderr)
+        ss.ehr_error = "Could not read this patient from the FHIR server. Try again."
+        return
+    for e in errors:
+        print(f"[ehr] skipped: {e}", file=sys.stderr)
+    fill_from_ehr(case, info)
+    nav("clinical")
+
+
+def ehr_section():
+    base = ehr_source()[0]
+    people = ehr_patients(base)
+    st.markdown("<div class='h2'>Open a patient from the EHR</div>", unsafe_allow_html=True)
+    st.caption("The published patients above, held as FHIR R4 records (note, problem list, family history) and read "
+               "with the same SMART on FHIR client used for an EHR launch. "
+               + ("Server: " + base if EHR_BASE else "Records bundled with the demo; set EHR_FHIR_BASE to read from a "
+                  "FHIR server."))
+    if ss.get("ehr_error"):
+        st.error(ss.pop("ehr_error"))
+    if not people:
+        st.info("No patients found on the FHIR server.")
+        return
+    label = lambda p: p["label"] + "".join(f" · {x}" for x in (p.get("sex"), f"{p['age']} y" if p.get("age") is not None
+                                                                else None) if x)
+    c1, c2 = st.columns([3, 1], vertical_alignment="bottom")
+    pick = c1.selectbox("Patient", people, format_func=label, key="ehr-pick")
+    c2.button("Open from EHR →", key="ehr-open", width="stretch", on_click=open_ehr, args=(pick["id"],))
+
+
+def smart_launch():
+    """SMART on FHIR EHR launch (hoofbeats.fhir): the EHR opens the app with iss and launch, the app signs in with
+    PKCE, reads the patient in context and opens the findings page."""
+    from hoofbeats import fhir
+    q, store = st.query_params.to_dict(), fhir.StateStore(ROOT / "results" / "smart_state")
+    client_id = os.environ.get("SMART_CLIENT_ID") or os.environ.get("EPIC_CLIENT_ID")
+    redirect = os.environ.get("SMART_REDIRECT_URI")
+    if "iss" in q and "launch" in q:
+        iss = q["iss"]
+        if not (client_id and redirect):
+            st.error("EHR launch is not set up on this server (SMART_CLIENT_ID and SMART_REDIRECT_URI).")
+        elif not fhir.allowed_iss(iss):
+            st.error("This server does not accept launches from that EHR (SMART_ALLOWED_ISS).")
+        elif PUBLIC_DEMO and fhir.policy_for(iss) != "open":
+            st.error("This public demo accepts launches from test sandboxes only, never from a real EHR.")
+        else:
+            try:
+                conf = fhir.smart_config(iss)
+                verifier, challenge = fhir.pkce()
+                state = store.put({"iss": iss, "verifier": verifier, "token_endpoint": conf["token_endpoint"]})
+                url = fhir.authorize_url(conf, client_id, redirect, os.environ.get("SMART_SCOPE", fhir.SCOPE_EHR),
+                                         state, challenge, iss, q["launch"])
+                st.info("Signing in with the EHR...")
+                st.link_button("Continue to the EHR sign-in", url, type="primary")
+            except Exception as e:
+                print(f"[smart] launch failed: {e}", file=sys.stderr)
+                st.error("Could not reach this EHR's sign-in. Launch the app again.")
+        st.stop()
+    if "state" in q and ("code" in q or "error" in q):
+        saved = store.pop(q["state"])
+        st.query_params.clear()
+        if not saved:
+            st.error("This sign-in has expired or was already used. Launch the app from the EHR again.")
+            st.stop()
+        if "error" in q:
+            st.error(f"The EHR sign-in was not completed ({q.get('error_description') or q['error']}).")
+            st.stop()
+        try:
+            tok = fhir.exchange_code({"token_endpoint": saved["token_endpoint"]}, q["code"], saved["verifier"],
+                                     client_id, redirect, os.environ.get("SMART_CLIENT_SECRET"))
+            if not tok.get("patient"):
+                raise fhir.FhirError("no patient in the launch context")
+            with st.spinner("Reading the patient's record from the EHR..."):
+                case, info, errors = onco_ehr.import_case(saved["iss"], tok["patient"], fhir.fetch, tok["access_token"])
+        except Exception as e:
+            print(f"[smart] import failed: {e}", file=sys.stderr)
+            st.error("Could not read this patient from the EHR. Launch the app again.")
+            st.stop()
+        for e in errors:
+            print(f"[smart] skipped: {e}", file=sys.stderr)
+        fill_from_ehr(case, info)
+        ss.page = "clinical"
+
+
 def page_patient():
     stepper("patient")
     f = ss.form
@@ -826,6 +944,8 @@ def page_patient():
                     f.update(case_id=re.sub(r"[^A-Za-z0-9_-]+", "-", case_id.strip()), age=age, sex=sex,
                              setting=setting, example="" if case_id.strip() != f["case_id"] else f["example"])
                     go("clinical")
+
+    ehr_section()
 
 
 def lead_genes(a):
@@ -897,6 +1017,10 @@ def page_clinical():
     who = " ".join(x for x in (f"{f['age']}-year-old" if f["age"] is not None else "", f["sex"] if f["sex"] != "unknown" else "") if x)
     st.title("Describe the patient")
     st.caption(f"Patient {f['case_id'] or 'unnamed'}" + (f" · {who}" if who else "") + (f" · {f['setting']}" if f["setting"] else ""))
+    info = ss.get("ehr_info") or {}
+    if info.get("case_id") == f["case_id"]:
+        got = ", ".join(f"{n} {k}" for k, n in info["read"].items() if n)
+        st.caption(f"Read over FHIR R4 from {info['server']}: {got or 'no records'}. Check and correct the findings below.")
     names = hpo_terms(HPO_RELEASE)
 
     # One form: typing does not reload the page, so a single click on the button sends everything.
@@ -2130,6 +2254,7 @@ def page_validation():
         st.markdown(kpis(ev.get("dev referral") or {}), unsafe_allow_html=True)
 
 
+smart_launch()
 warm_up()
 {"patient": page_patient, "clinical": page_clinical, "results": page_results,
  "evidence": page_evidence, "validation": page_validation}.get(ss.page, page_patient)()

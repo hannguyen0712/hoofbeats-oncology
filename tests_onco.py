@@ -751,5 +751,28 @@ class TestImageConsensus(unittest.TestCase):
         self.assertEqual(set(present), {"HP:0100631", "HP:0100013", "HP:0000107"})
 
 
+class TestEhr(unittest.TestCase):
+    def test_bundles_round_trip(self):
+        # every published example is written as FHIR and read back with the parent repo's client
+        import tempfile
+        from onco import ehr
+        names = {"HP:0002666": "Pheochromocytoma"}
+        with tempfile.TemporaryDirectory() as d:
+            for ex in sorted((Path(__file__).resolve().parent / "examples/published").glob("*.json")):
+                (Path(d) / ex.name).write_text(json.dumps(ehr.to_bundle(ex, names)))
+            srv = ehr.BundleServer(Path(d))
+            people = ehr.patients(ehr.BUNDLED, srv)
+            self.assertEqual(len(people), len(list((Path(__file__).resolve().parent / "examples/published").glob("*.json"))))
+            case, info, errors = ehr.import_case(ehr.BUNDLED, "hb-men2a", srv)
+            self.assertEqual(errors, [])
+            self.assertEqual(info["example"], "examples/published/men2a.json")
+            self.assertIn("Pheochromocytoma", case["note_text"])
+            self.assertIn({"id": "HP:0002666", "status": "present"}, case["hpo_terms"])
+            case, info, _ = ehr.import_case(ehr.BUNDLED, "hb-li-fraumeni", srv)
+            self.assertEqual(info["read"]["notes"], 1)
+            self.assertTrue(case["note_text"].startswith("Clinical note"))
+            self.assertEqual(srv("GET", ehr.BUNDLED + "/Patient/nobody")[0], 404)
+
+
 if __name__ == "__main__":
     unittest.main()
