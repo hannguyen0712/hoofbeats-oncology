@@ -1,11 +1,11 @@
 {
  "ppDevTierOneSens": {
-  "value": "16.2",
+  "value": "18.0",
   "what": "Phenopacket Store dev: referral, tier 1 (a criterion), sensitivity, CPS patients",
   "source": "results/evaluation.json"
  },
  "ppDevTierOneSensCI": {
-  "value": "0.0 to 38.3",
+  "value": "1.9 to 41.4",
   "what": "95% interval of the above",
   "source": "results/evaluation.json"
  },
@@ -20,12 +20,12 @@
   "source": "results/evaluation.json"
  },
  "ppDevTierBothSens": {
-  "value": "27.9",
+  "value": "28.8",
   "what": "Phenopacket Store dev: referral, tiers 1 and 2, sensitivity, CPS patients",
   "source": "results/evaluation.json"
  },
  "ppDevTierBothSensCI": {
-  "value": "12.1 to 50.0",
+  "value": "12.9 to 51.0",
   "what": "95% interval of the above",
   "source": "results/evaluation.json"
  },
@@ -525,32 +525,32 @@
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevTierOneSpec": {
-  "value": "89.8",
+  "value": "89.9",
   "what": "case-report notes, dev: TierOne specificity %",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevTierOneSpecCI": {
-  "value": "87.2 to 92.2",
+  "value": "87.3 to 92.3",
   "what": "case-report notes, dev: TierOne specificity, 95% interval over papers",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevTierBothSens": {
-  "value": "64.5",
+  "value": "64.4",
   "what": "case-report notes, dev: TierBoth sensitivity %",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevTierBothSensCI": {
-  "value": "59.8 to 69.1",
+  "value": "59.7 to 68.9",
   "what": "case-report notes, dev: TierBoth sensitivity, 95% interval over syndromes",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevTierBothSpec": {
-  "value": "85.3",
+  "value": "85.4",
   "what": "case-report notes, dev: TierBoth specificity %",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevTierBothSpecCI": {
-  "value": "82.2 to 88.3",
+  "value": "82.4 to 88.3",
   "what": "case-report notes, dev: TierBoth specificity, 95% interval over papers",
   "source": "results/notes_dev_cases.csv"
  },
@@ -585,17 +585,17 @@
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevAucPremm": {
-  "value": "0.83",
+  "value": "0.84",
   "what": "case-report notes, dev: AUC, PREMM5 (Lynch-family notes)",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevFamWithoutTopOne": {
-  "value": "47.4",
+  "value": "47.0",
   "what": "case-report notes, dev: family Top-1 %, without the tumour-age and pedigree evidence",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevFamWithoutTopThree": {
-  "value": "68.5",
+  "value": "68.4",
   "what": "case-report notes, dev: family Top-3 %, without the tumour-age and pedigree evidence",
   "source": "results/notes_dev_cases.csv"
  },
@@ -610,7 +610,7 @@
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevFamWithTopOne": {
-  "value": "48.6",
+  "value": "48.4",
   "what": "case-report notes, dev: family Top-1 %, with the tumour-age and pedigree evidence",
   "source": "results/notes_dev_cases.csv"
  },

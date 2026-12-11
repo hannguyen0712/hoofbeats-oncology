@@ -4,12 +4,12 @@ Every number quoted in the README and the paper, with the results file it comes 
 
 | key | value | what | source |
 |---|---|---|---|
-| ppDevTierOneSens | 16.2 | Phenopacket Store dev: referral, tier 1 (a criterion), sensitivity, CPS patients | results/evaluation.json |
-| ppDevTierOneSensCI | 0.0 to 38.3 | 95% interval of the above | results/evaluation.json |
+| ppDevTierOneSens | 18.0 | Phenopacket Store dev: referral, tier 1 (a criterion), sensitivity, CPS patients | results/evaluation.json |
+| ppDevTierOneSensCI | 1.9 to 41.4 | 95% interval of the above | results/evaluation.json |
 | ppDevTierOneSpec | 100.0 | Phenopacket Store dev: referral, tier 1 (a criterion), specificity, other tumour patients | results/evaluation.json |
 | ppDevTierOneSpecCI | 100.0 to 100.0 | 95% interval of the above | results/evaluation.json |
-| ppDevTierBothSens | 27.9 | Phenopacket Store dev: referral, tiers 1 and 2, sensitivity, CPS patients | results/evaluation.json |
-| ppDevTierBothSensCI | 12.1 to 50.0 | 95% interval of the above | results/evaluation.json |
+| ppDevTierBothSens | 28.8 | Phenopacket Store dev: referral, tiers 1 and 2, sensitivity, CPS patients | results/evaluation.json |
+| ppDevTierBothSensCI | 12.9 to 51.0 | 95% interval of the above | results/evaluation.json |
 | ppDevTierBothSpec | 100.0 | Phenopacket Store dev: referral, tiers 1 and 2, specificity, other tumour patients | results/evaluation.json |
 | ppDevTierBothSpecCI | 100.0 to 100.0 | 95% interval of the above | results/evaluation.json |
 | ppDevPanelTop | 68.5 | Phenopacket Store dev: causal gene in the suggested genes (top) | results/evaluation.json |
@@ -109,24 +109,24 @@ Every number quoted in the README and the paper, with the results file it comes 
 | notesDevPapers | 1256 | case-report notes, dev: papers | results/notes_dev_cases.csv |
 | notesDevTierOneSens | 58.6 | case-report notes, dev: TierOne sensitivity % | results/notes_dev_cases.csv |
 | notesDevTierOneSensCI | 52.8 to 63.8 | case-report notes, dev: TierOne sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
-| notesDevTierOneSpec | 89.8 | case-report notes, dev: TierOne specificity % | results/notes_dev_cases.csv |
-| notesDevTierOneSpecCI | 87.2 to 92.2 | case-report notes, dev: TierOne specificity, 95% interval over papers | results/notes_dev_cases.csv |
-| notesDevTierBothSens | 64.5 | case-report notes, dev: TierBoth sensitivity % | results/notes_dev_cases.csv |
-| notesDevTierBothSensCI | 59.8 to 69.1 | case-report notes, dev: TierBoth sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
-| notesDevTierBothSpec | 85.3 | case-report notes, dev: TierBoth specificity % | results/notes_dev_cases.csv |
-| notesDevTierBothSpecCI | 82.2 to 88.3 | case-report notes, dev: TierBoth specificity, 95% interval over papers | results/notes_dev_cases.csv |
+| notesDevTierOneSpec | 89.9 | case-report notes, dev: TierOne specificity % | results/notes_dev_cases.csv |
+| notesDevTierOneSpecCI | 87.3 to 92.3 | case-report notes, dev: TierOne specificity, 95% interval over papers | results/notes_dev_cases.csv |
+| notesDevTierBothSens | 64.4 | case-report notes, dev: TierBoth sensitivity % | results/notes_dev_cases.csv |
+| notesDevTierBothSensCI | 59.7 to 68.9 | case-report notes, dev: TierBoth sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
+| notesDevTierBothSpec | 85.4 | case-report notes, dev: TierBoth specificity % | results/notes_dev_cases.csv |
+| notesDevTierBothSpecCI | 82.4 to 88.3 | case-report notes, dev: TierBoth specificity, 95% interval over papers | results/notes_dev_cases.csv |
 | notesDevShareFlagSens | 73.2 | case-report notes, dev: ShareFlag sensitivity % | results/notes_dev_cases.csv |
 | notesDevShareFlagSensCI | 67.3 to 78.2 | case-report notes, dev: ShareFlag sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
 | notesDevShareFlagSpec | 33.6 | case-report notes, dev: ShareFlag specificity % | results/notes_dev_cases.csv |
 | notesDevShareFlagSpecCI | 29.9 to 37.7 | case-report notes, dev: ShareFlag specificity, 95% interval over papers | results/notes_dev_cases.csv |
 | notesDevAucShare | 0.62 | case-report notes, dev: AUC, probability share on syndromes | results/notes_dev_cases.csv |
 | notesDevAucYield | 0.67 | case-report notes, dev: AUC, expected yield | results/notes_dev_cases.csv |
-| notesDevAucPremm | 0.83 | case-report notes, dev: AUC, PREMM5 (Lynch-family notes) | results/notes_dev_cases.csv |
-| notesDevFamWithoutTopOne | 47.4 | case-report notes, dev: family Top-1 %, without the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
-| notesDevFamWithoutTopThree | 68.5 | case-report notes, dev: family Top-3 %, without the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
+| notesDevAucPremm | 0.84 | case-report notes, dev: AUC, PREMM5 (Lynch-family notes) | results/notes_dev_cases.csv |
+| notesDevFamWithoutTopOne | 47.0 | case-report notes, dev: family Top-1 %, without the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
+| notesDevFamWithoutTopThree | 68.4 | case-report notes, dev: family Top-3 %, without the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
 | notesDevFamWithoutTopTen | 82.2 | case-report notes, dev: family Top-10 %, without the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
 | notesDevTargetWithoutTopOne | 14.5 | case-report notes, dev: Li-Fraumeni, Lynch and HBOC notes (117): family Top-1 %, without the evidence | results/notes_dev_cases.csv |
-| notesDevFamWithTopOne | 48.6 | case-report notes, dev: family Top-1 %, with the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
+| notesDevFamWithTopOne | 48.4 | case-report notes, dev: family Top-1 %, with the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
 | notesDevFamWithTopThree | 70.6 | case-report notes, dev: family Top-3 %, with the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
 | notesDevFamWithTopTen | 83.9 | case-report notes, dev: family Top-10 %, with the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
 | notesDevTargetWithTopOne | 29.1 | case-report notes, dev: Li-Fraumeni, Lynch and HBOC notes (117): family Top-1 %, with the evidence | results/notes_dev_cases.csv |
@@ -257,12 +257,12 @@ Every number quoted in the README and the paper, with the results file it comes 
 |  | dev | fresh |
 |---|---|---|
 | syndrome / other tumour notes | 775 / 577 | 392 / 1195 |
-| tier 1 (refer): sensitivity / specificity % | 58.6 / 89.8 | 50.5 / 90.5 |
-| tiers 1 and 2: sensitivity / specificity % | 64.5 / 85.3 | 57.7 / 87.1 |
+| tier 1 (refer): sensitivity / specificity % | 58.6 / 89.9 | 50.5 / 90.5 |
+| tiers 1 and 2: sensitivity / specificity % | 64.4 / 85.4 | 57.7 / 87.1 |
 | tier 1 sensitivity, notes without / with a cue % | 53.7 / 62.6 | 41.3 / 62.1 |
 | earlier share flag (superseded): sensitivity / specificity % | 73.2 / 33.6 | 76.5 / 35.5 |
-| AUC: probability share / expected yield / PREMM5 | 0.62 / 0.67 / 0.83 | 0.65 / 0.68 / 0.90 |
-| family Top-1 / Top-3 %, without → with the tumour-age and pedigree evidence | 47.4 → 48.6 / 68.5 → 70.6 | 61.0 → 64.5 / 74.5 → 77.3 |
+| AUC: probability share / expected yield / PREMM5 | 0.62 / 0.67 / 0.84 | 0.65 / 0.68 / 0.90 |
+| family Top-1 / Top-3 %, without → with the tumour-age and pedigree evidence | 47.0 → 48.4 / 68.4 → 70.6 | 61.0 → 64.5 / 74.5 → 77.3 |
 | Li-Fraumeni, Lynch and HBOC notes: family Top-1 % | 14.5 → 29.1 (n = 117) | 13.8 → 58.6 (n = 29) |
 | language model alone: sensitivity / specificity % | 59.6 / 84.2 | 53.1 / 83.3 |
 

@@ -316,12 +316,12 @@ that were never used before, run once with the weights, thresholds and criteria 
 |  | dev | fresh |
 |---|---|---|
 | syndrome / other tumour notes | 775 / 577 | 392 / 1195 |
-| tier 1 (refer): sensitivity / specificity % | 58.6 / 89.8 | 50.5 / 90.5 |
-| tiers 1 and 2: sensitivity / specificity % | 64.5 / 85.3 | 57.7 / 87.1 |
+| tier 1 (refer): sensitivity / specificity % | 58.6 / 89.9 | 50.5 / 90.5 |
+| tiers 1 and 2: sensitivity / specificity % | 64.4 / 85.4 | 57.7 / 87.1 |
 | tier 1 sensitivity, notes without / with a cue % | 53.7 / 62.6 | 41.3 / 62.1 |
 | earlier share flag (superseded): sensitivity / specificity % | 73.2 / 33.6 | 76.5 / 35.5 |
-| AUC: probability share / expected yield / PREMM5 | 0.62 / 0.67 / 0.83 | 0.65 / 0.68 / 0.90 |
-| family Top-1 / Top-3 %, without → with the tumour-age and pedigree evidence | 47.4 → 48.6 / 68.4 → 70.5 | 61.0 → 64.5 / 74.5 → 77.3 |
+| AUC: probability share / expected yield / PREMM5 | 0.62 / 0.67 / 0.84 | 0.65 / 0.68 / 0.90 |
+| family Top-1 / Top-3 %, without → with the tumour-age and pedigree evidence | 47.0 → 48.4 / 68.4 → 70.6 | 61.0 → 64.5 / 74.5 → 77.3 |
 | Li-Fraumeni, Lynch and HBOC notes: family Top-1 % | 14.5 → 29.1 (n = 117) | 13.8 → 58.6 (n = 29) |
 | language model alone: sensitivity / specificity % | 59.6 / 84.2 | 53.1 / 83.3 |
 <!-- /numbers -->
