@@ -1154,19 +1154,30 @@ def page_clinical():
         f.update(note=note, dropped=[])
 
     # 2. findings: those read from the note come pre-selected; untick one to leave it out, or add one it missed
-    step_head(2, "Findings", "Read from the note and selected for you. Untick any that are wrong and add any the "
-                             "note does not mention.")
+    step_head(2, "Findings", "Read from the note and the patient's record, and selected for you. Untick any that "
+                             "are wrong and add any that are missing.")
     auto = read_note(note) if note.strip() and reader_on else []
+    # findings already in the record (an example's coded findings, an EHR problem list, or ones added by hand) are
+    # shown and selected the same way as those read from the note
+    ont = engine().ont
+    rec = "From the patient's record (a coded finding)"
+    auto += [{"id": names[n], "status": "present", "name": n, "quote": rec} for n in f["present"] if n in names]
+    auto += [{"id": names[n], "status": "absent", "name": n, "quote": rec} for n in f["absent"] if n in names]
+    auto += [{"id": t["id"], "status": "family", "name": ont.name(t["id"]), "quote": rec} for t in f["other_terms"]
+             if t.get("status") == "family" and t["id"] in ont.terms]
     label = {"present": "{}", "absent": "No {}", "family": "In a relative: {}"}
-    opts = {label[x["status"]].format(x["name"][0].lower() + x["name"][1:] if x["status"] != "present" else x["name"]): x
-            for x in auto}
+    opts = {}
+    for x in auto:
+        opts.setdefault(label[x["status"]].format(x["name"][0].lower() + x["name"][1:] if x["status"] != "present"
+                                                  else x["name"]), x)
     dropped = list(f["dropped"])
     if opts:
-        keep = st.pills("Findings read from the note", list(opts), selection_mode="multi", label_visibility="collapsed",
+        keep = st.pills("Findings", list(opts), selection_mode="multi", label_visibility="collapsed",
                         default=[k for k, x in opts.items() if x["id"] not in f["dropped"]],
-                        key="auto-" + hashlib.sha1(note.encode()).hexdigest()[:10])
+                        key="auto-" + hashlib.sha1(json.dumps([note, f["present"], f["absent"],
+                                                               f["other_terms"]]).encode()).hexdigest()[:10])
         dropped = sorted({x["id"] for k, x in opts.items() if k not in keep})
-        with st.expander(f"Where each finding was read · {len(opts)}"):
+        with st.expander(f"Where each finding came from · {len(opts)}"):
             for k, x in opts.items():
                 st.markdown(f"<span class='small'><b>{html.escape(k)}</b> · {html.escape(x['quote'])}</span>",
                             unsafe_allow_html=True)
@@ -1179,9 +1190,8 @@ def page_clinical():
     # The two lists hold all ~19,000 HPO findings (about 1.3 MB). They are sent to the browser only once the
     # expander is opened; while it is closed the findings already chosen are kept as they are.
     present, absent = f["present"], f["absent"]
-    pick_list = st.expander(("Findings added by hand" if opts else "Pick findings from a list")
-                            + (f" · {n_terms} chosen" if n_terms else " · optional"),
-                            expanded=bool(n_terms) and not f["note"], key="findings-list", on_change="rerun")
+    pick_list = st.expander("Add findings from a list" + (f" · {n_terms} chosen" if n_terms else " · optional"),
+                            expanded=False, key="findings-list", on_change="rerun")
     with pick_list:
         if pick_list.open:
             c1, c2 = st.columns(2)
@@ -1192,7 +1202,8 @@ def page_clinical():
             st.caption(f"Also kept from the example: {len(f['other_terms'])} finding(s) marked as family history "
                        "or uncertain.")
     by_name = names
-    dropped = [t for t in dropped if t not in {by_name.get(n) for n in present}]
+    # a finding added again by hand counts again
+    dropped = [t for t in dropped if t not in {by_name.get(n) for n in set(present) - set(f["present"])}]
 
     # 3. images
     n_img = sum(len(v) for v in f["images"].values())

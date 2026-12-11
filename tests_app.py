@@ -381,7 +381,18 @@ class Actions(unittest.TestCase):
         button(at, "Edit findings").click().run()
         ok(self, at)
         self.assertTrue(has_button(at, "Find likely diagnoses"))
-        self.assertEqual(len(at.multiselect[0].value), n)
+        chips = at.get("button_group")[0]                 # the example's findings, shown and selected
+        self.assertEqual(len(chips.value), n)
+
+    def test_example_findings_are_chips_and_can_be_unticked(self):
+        at = open_example("men2a")
+        chips = at.get("button_group")[0]
+        self.assertIn("Pheochromocytoma", chips.options)
+        self.assertEqual(set(chips.value), set(chips.options))
+        chips.set_value([o for o in chips.value if o != "Pheochromocytoma"]).run()
+        button(at, "Find likely diagnoses").click().run()
+        ok(self, at)
+        self.assertNotIn("Pheochromocytoma", [t["term"] for t in at.session_state["assessment"]["present"]])
 
     def test_start_new_patient_clears(self):
         at = results("men2a")
