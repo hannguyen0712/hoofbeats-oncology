@@ -823,6 +823,18 @@ class TestOncoSynonyms(unittest.TestCase):
         self.assertIn("HP:0003002", read("She had breast adenocarcinoma at 35."))
         self.assertNotIn("HP:0003002", read("Pancreatic ductal carcinoma."))     # ductal is not only breast
 
+    def test_reader_version_follows_its_word_lists(self):
+        import os
+        from onco import reader
+        f = Path(reader.__file__).with_name("tumour_synonyms.tsv")
+        before, st_ = reader.version(), f.stat()
+        try:
+            os.utime(f, ns=(st_.st_atime_ns, st_.st_mtime_ns + 1_000_000_000))   # as if the list was edited
+            self.assertNotEqual(reader.version(), before)
+        finally:
+            os.utime(f, ns=(st_.st_atime_ns, st_.st_mtime_ns))
+        self.assertEqual(reader.version(), before)
+
 class TestEhr(unittest.TestCase):
     def test_bundles_round_trip(self):
         # every published example is written as FHIR and read back with the parent repo's client

@@ -71,8 +71,8 @@ A cue is a syndrome abbreviation or eponym, inheritance wording or a genetic tes
 
 | syndrome | notes | Top-10 % | family Top-1 % | family Top-3 % | referred % |
 |---|---|---|---|---|---|
-| NF1 | 51 | 90 | 82 | 94 | 73 |
 | VHL | 51 | 69 | 41 | 61 | 73 |
+| NF1 | 51 | 90 | 82 | 94 | 73 |
 | Tuberous sclerosis | 47 | 79 | 72 | 85 | 68 |
 | Lynch | 46 | 65 | 30 | 59 | 70 |
 | HBOC | 43 | 58 | 23 | 53 | 53 |
@@ -84,26 +84,26 @@ A cue is a syndrome abbreviation or eponym, inheritance wording or a genetic tes
 | Li-Fraumeni | 28 | 71 | 36 | 57 | 68 |
 | Xeroderma pigmentosum | 26 | 58 | 35 | 50 | 54 |
 | Gorlin | 26 | 77 | 73 | 81 | 69 |
-| DICER1 | 23 | 87 | 61 | 87 | 87 |
 | Ataxia-telangiectasia | 23 | 30 | 48 | 78 | 57 |
+| DICER1 | 23 | 87 | 61 | 87 | 87 |
 | NF2 | 22 | 73 | 36 | 73 | 41 |
 | Fanconi anemia | 21 | 48 | 38 | 71 | 52 |
 | Carney complex | 20 | 80 | 70 | 80 | 80 |
-| HLRCC | 16 | 81 | 56 | 69 | 56 |
 | Muir-Torre | 16 | 75 | 44 | 56 | 88 |
+| HLRCC | 16 | 81 | 56 | 69 | 56 |
 | MEN2 | 15 | 87 | 67 | 87 | 93 |
 | Juvenile polyposis | 13 | 85 | 69 | 77 | 69 |
 | Dyskeratosis congenita | 12 | 67 | 67 | 83 | 42 |
 | Hereditary PGL/PCC | 11 | 73 | 55 | 64 | 73 |
 | HDGC | 11 | 45 | 18 | 36 | 82 |
-| Beckwith-Wiedemann | 9 | 56 | 44 | 67 | 44 |
+| Schwannomatosis | 9 | 44 | 78 | 78 | 11 |
 | Werner | 9 | 44 | 78 | 78 | 22 |
 | CMMRD | 9 | 67 | 33 | 44 | 100 |
-| Schwannomatosis | 9 | 44 | 78 | 78 | 11 |
+| Beckwith-Wiedemann | 9 | 56 | 44 | 67 | 44 |
 | Heritable retinoblastoma | 8 | 62 | 12 | 50 | 62 |
 | BAP1 | 7 | 57 | 14 | 29 | 29 |
-| Familial melanoma | 6 | 83 | 67 | 83 | 33 |
 | Rhabdoid predisposition | 6 | 17 | 0 | 17 | 50 |
+| Familial melanoma | 6 | 83 | 67 | 83 | 33 |
 | Bloom | 4 | 0 | 0 | 50 | 50 |
 | Rothmund-Thomson | 3 | 33 | 33 | 67 | 100 |
 | Nijmegen breakage | 2 | 50 | 50 | 100 | 50 |

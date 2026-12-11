@@ -29,16 +29,29 @@ def _hoofbeats():
     return Extractor, Ontology
 
 
+def version() -> str:
+    """Changes whenever the reader's code or word lists change (this file, onco/*.tsv, the parent reader and its
+    resources), so a server keeps no result read with an older reader."""
+    import hashlib
+    root = Path(__file__).resolve().parents[1]
+    files = [Path(__file__), *sorted(Path(__file__).parent.glob("*.tsv")), root / "hoofbeats" / "data.py",
+             *sorted((root / "hoofbeats" / "resources").glob("*.tsv"))]
+    sig = [(f.name, f.stat().st_size, f.stat().st_mtime_ns) for f in files if f.exists()]
+    return hashlib.sha1(repr(sig).encode()).hexdigest()[:12] + ("" if os.environ.get("ONCO_SYNONYMS") != "0" else "-0")
+
+
 def extractor(obo="data/kb/hp.obo"):
-    if obo not in _EXT:
+    key = (obo, version())
+    if key not in _EXT:
         Extractor, Ontology = _hoofbeats()
         ont = Ontology(obo)
         for h, phrase in onco_synonyms():           # the oncology layer's own synonyms (onco/tumour_synonyms.tsv)
             t = ont.terms.get(ont.resolve(h) or "")
             if t is not None and phrase not in t.synonyms:
                 t.synonyms.append(phrase)
-        _EXT[obo] = Extractor(ont)
-    return _EXT[obo]
+        _EXT.clear()                                # an older reader is not kept
+        _EXT[key] = Extractor(ont)
+    return _EXT[key]
 
 
 def onco_synonyms() -> list[tuple[str, str]]:

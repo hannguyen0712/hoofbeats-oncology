@@ -437,6 +437,15 @@ class Actions(unittest.TestCase):
 
 
 class Ehr(unittest.TestCase):
+    def test_li_fraumeni_reads_the_breast_carcinoma(self):
+        # 'invasive mammary carcinoma' in the note (onco/tumour_synonyms.tsv); the saved analysis carries the reader version
+        at = results("li_fraumeni")
+        a = at.session_state["assessment"]
+        self.assertIn("Breast carcinoma", [t["term"] for t in a["present"]])
+        self.assertEqual(a["combined"][0]["name"], "Li-Fraumeni syndrome")
+        self.assertGreater(a["combined"][0]["probability"], 0.3)
+        self.assertTrue(at.session_state["spec"]["reader"])
+
     def test_example_cards_open_through_the_ehr(self):
         # a card reads the patient's FHIR record: note or problem list, age and sex, and the paper's figure
         at = open_example("men2a")

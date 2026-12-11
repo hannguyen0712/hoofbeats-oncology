@@ -634,7 +634,8 @@ def spec_from_form(dropped=None, genes=None, f=None):
             "genes": genes if genes is not None else [g.strip().upper() for g in f["genes"].split(",") if g.strip()],
             "family": [{"relative": r.get("relative") or "", "cancer": r["cancer"], "age": r.get("age")} for r in f["family"]],
             "truth": ex.get("truth", []), "papers": ex.get("source_pmids", []), "dropped": sorted(dropped),
-            "images": [], "gene_results": [], "tumour_results": [], "tests": []}
+            "images": [], "gene_results": [], "tumour_results": [], "tests": [],
+            "reader": reader_version()}     # saved analyses are reused only with the same reader
 
 
 @st.cache_resource(show_spinner=False)
@@ -1167,9 +1168,17 @@ def answer_line(a):
     st.markdown(f"<div class='answer'>{first}{rest}</div>", unsafe_allow_html=True)
 
 
+def reader_version() -> str:
+    try:
+        from onco.reader import version
+        return version()
+    except Exception:
+        return ""
+
+
 @st.cache_data(max_entries=64, show_spinner=False)
-def read_note(note: str) -> list[dict]:
-    """Findings the note reader finds in a note, with status and the sentence each was read from."""
+def read_note(note: str, version: str = "") -> list[dict]:
+    """version: the reader's (onco.reader.version), so a changed reader reads the note again."""
     from onco.reader import case_from_text
     c = case_from_text(note, obo=str(DATA / "kb" / "hp.obo"))
     name, q = engine().ont.name, c.meta["quotes"]
@@ -1220,7 +1229,7 @@ def page_clinical():
     # 2. findings: those read from the note come pre-selected; untick one to leave it out, or add one it missed
     step_head(2, "Findings", "Read from the note and the patient's record, and selected for you. Untick any that "
                              "are wrong and add any that are missing.")
-    auto = read_note(note) if note.strip() and reader_on else []
+    auto = read_note(note, version=reader_version()) if note.strip() and reader_on else []
     # findings already in the record (an example's coded findings, an EHR problem list, or ones added by hand) are
     # shown and selected the same way as those read from the note
     ont = engine().ont

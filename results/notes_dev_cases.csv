@@ -104,7 +104,7 @@ pmcp:3572359-1,syndrome,Cowden,1.0,2.0,1.0,2.0,False,False,False,pattern,True,Tr
 pmcp:4466284-1,syndrome,Cowden,4.0,3.0,4.0,3.0,False,False,False,pattern,True,True,False,0.007588963749096451,0,0.133,0.9476656219435211,,genetic test result
 pmcp:10959054-1,syndrome,Cowden,1.0,1.0,1.0,1.0,False,False,True,criteria,True,True,True,0.1337348017631991,1,0.23173752667170028,0.9947104959848013,PREMM5 2.5% or more (Lynch),
 pmcp:9320325-1,syndrome,Cowden,2.0,2.0,2.0,2.0,False,False,True,criteria,True,True,True,0.33831842230888703,0,0.33831842230888703,0.9995985914989627,Multiple hamartomatous or juvenile polyps; Multiple hamartomatous or juvenile polyps; PREMM5 2.5% or more (Lynch),inheritance wording
-pmcp:9829268-1,syndrome,Cowden,1.0,1.0,1.0,1.0,True,False,True,criteria,True,True,True,0.027178165412179725,1,0.20661501812391614,0.990189702903364,PREMM5 2.5% or more (Lynch),genetic test result
+pmcp:9829268-1,syndrome,Cowden,1.0,1.0,1.0,1.0,True,False,True,criteria,True,True,True,0.027178165412179725,1,0.20661501812391614,0.9901897005874402,PREMM5 2.5% or more (Lynch),genetic test result
 pmcp:9084904-1,syndrome,Cowden,30.0,9.0,30.0,9.0,False,False,False,low,False,True,False,0.022297792298281778,0,0.1747101490661945,0.12342362149768883,,
 pmcp:3703684-1,syndrome,Cowden,1.0,1.0,1.0,1.0,False,False,False,low,False,True,False,0.01602808936584564,0,0.1747101490661945,0.0911776047131104,,
 pmcp:4432404-1,syndrome,Cowden,84.0,3.0,84.0,3.0,False,False,False,criteria,True,False,True,0.031619470513874745,1,,0.0013870382537963428,Childhood: features of a predisposition syndrome,genetic test result
@@ -237,7 +237,7 @@ pmcp:5471796-1,syndrome,HBOC,154.0,83.0,154.0,83.0,False,False,False,low,False,T
 pmcp:4766327-1,syndrome,HBOC,1.0,1.0,2.0,2.0,True,False,True,criteria,True,True,False,0.012406333452588451,5,0.3549107867198164,0.9344915937689506,,
 pmcp:6192270-1,syndrome,HBOC,1224.0,74.0,1224.0,74.0,False,False,False,low,False,False,False,0.00947195916875156,0,0.1314088513892059,8.617835571655594e-05,,inheritance wording
 pmcp:10981852-1,syndrome,HBOC,4219.0,202.0,4219.0,202.0,False,False,False,low,False,False,False,0.00711159689591171,0,0.133,2.9318596008716796e-05,,inheritance wording; genetic test result
-pmcp:2075500-1,syndrome,HBOC,1.0,1.0,6.0,5.0,True,False,True,criteria,True,True,False,0.011877267523763887,2,0.8240299710231545,0.9955429127002978,,
+pmcp:2075500-1,syndrome,HBOC,1.0,1.0,6.0,5.0,True,False,True,criteria,True,True,False,0.011877267523763887,2,0.8240299710231545,0.9955429127003761,,
 pmcp:6821909-3,syndrome,HBOC,2.0,2.0,3.0,3.0,True,False,True,criteria,True,True,False,0.008570356578633156,1,0.34774723342136815,0.8458101251741776,,
 pmcp:3788828-1,syndrome,HBOC,1.0,1.0,1.0,1.0,False,False,False,pattern,True,True,False,0.007304106629191112,0,0.22495211714896382,0.8648801076198835,,genetic test result
 pmcp:9957471-1,syndrome,HBOC,3.0,3.0,3.0,3.0,True,False,True,criteria,True,True,False,0.010249883067105881,1,0.31173494927012046,0.8458101251741776,,inheritance wording
@@ -252,7 +252,7 @@ pmcp:4025152-1,syndrome,HBOC,99.0,21.0,276.0,52.0,False,False,False,low,False,Tr
 pmcp:5023896-1,syndrome,HBOC,1.0,1.0,1.0,1.0,True,False,True,criteria,True,True,False,0.01530968957412875,4,0.48117308853118407,0.9712808746984346,,
 pmcp:6821909-2,syndrome,HBOC,1.0,1.0,3.0,3.0,True,False,True,criteria,True,True,True,0.01391772772723459,4,0.963391229296899,0.6336854522091875,Bilateral breast cancer,
 pmcp:6821909-1,syndrome,HBOC,2.0,2.0,2.0,2.0,True,False,True,criteria,True,True,False,0.009562437737230384,1,0.3518165103556545,0.6336854522091875,,
-pmcp:10644634-1,syndrome,HBOC,1.0,1.0,1.0,1.0,True,False,False,criteria,True,True,False,0.006229967175258937,2,0.42931664454185386,0.9098313239247877,,inheritance wording
+pmcp:10644634-1,syndrome,HBOC,1.0,1.0,1.0,1.0,True,False,False,criteria,True,True,False,0.006229967175258937,2,0.42931664454185386,0.9098313239251061,,inheritance wording
 pmcp:9889585-3,syndrome,HDGC,2.0,2.0,2.0,2.0,False,False,False,low,False,True,False,0.011017882024876408,0,0.1747101490661945,0.6373657980240879,,
 pmcp:9889585-2,syndrome,HDGC,274.0,141.0,274.0,141.0,False,False,False,low,False,True,False,0.007588963749096451,0,0.133,0.6468502610922733,,
 pmcp:11142867-1,syndrome,HDGC,181.0,22.0,181.0,22.0,False,False,False,criteria,True,False,True,0.0540336089587022,0,0.1747101490661945,0.0002470375002020626,Hereditary diffuse gastric cancer: IGCLC criteria; PREMM5 2.5% or more (Lynch),
@@ -924,7 +924,7 @@ multicare:PMC5554634_01,syndrome,Gorlin,1.0,1.0,1.0,1.0,False,False,False,criter
 multicare:PMC6384928_02,syndrome,Gorlin,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.010249883067105881,0,0.20873597595358476,0.9996266728676914,Gorlin: basal cell nevus syndrome features,syndrome abbreviation or eponym; genetic test result
 multicare:PMC6681253_01,syndrome,HBOC,2.0,2.0,14.0,7.0,False,False,False,low,False,True,False,0.006442711325995667,1,0.26941784144898223,0.05864427398604145,,genetic test result
 multicare:PMC10034383_01,syndrome,HBOC,3866.0,207.0,3866.0,207.0,False,False,False,low,False,False,False,0.013228000460586718,0,0.133,0.010144743618716352,,inheritance wording; genetic test result
-multicare:PMC6884546_01,syndrome,HBOC,4.0,3.0,4.0,3.0,False,False,False,low,False,True,False,,0,0.133,0.833540495457854,,inheritance wording
+multicare:PMC6884546_01,syndrome,HBOC,4.0,3.0,4.0,3.0,False,False,False,low,False,True,False,,0,0.133,0.833540495399812,,inheritance wording
 multicare:PMC12945401_01,syndrome,HBOC,2726.0,89.0,2854.0,94.0,True,False,False,criteria,True,False,True,0.017116030843644194,3,0.2646145115032487,0.003155061011293331,Hereditary diffuse gastric cancer: IGCLC criteria,inheritance wording; genetic test result
 multicare:PMC8255550_01,syndrome,HBOC,1.0,1.0,1.0,1.0,True,False,True,criteria,True,True,False,0.01646674975907857,5,0.9484372468740281,0.957597654482438,,inheritance wording; genetic test result
 multicare:PMC6884546_03,syndrome,HBOC,557.0,157.0,557.0,157.0,False,False,False,low,False,True,False,,0,0.133,0.4011301867380035,,
@@ -941,7 +941,7 @@ multicare:PMC11396326_01,syndrome,HLRCC,1.0,1.0,1.0,1.0,False,False,False,criter
 multicare:PMC8138227_03,syndrome,Heritable retinoblastoma,908.0,19.0,908.0,19.0,False,False,False,low,False,True,False,,0,,0.019564464380991468,,
 multicare:PMC8138227_02,syndrome,Heritable retinoblastoma,683.0,9.0,683.0,9.0,False,False,False,low,False,False,False,,0,,0.012165735095123576,,
 multicare:PMC5367777_01,syndrome,Li-Fraumeni,9.0,6.0,9.0,6.0,True,False,True,criteria,True,True,False,0.013921134210129193,1,0.35775422567283527,0.9013510904062214,,syndrome abbreviation or eponym; genetic test result
-multicare:PMC5367777_04,syndrome,Li-Fraumeni,1.0,1.0,8.0,5.0,True,False,True,criteria,True,True,False,0.013546857982362829,1,0.4749182986944374,0.9603703828964326,,syndrome abbreviation or eponym
+multicare:PMC5367777_04,syndrome,Li-Fraumeni,1.0,1.0,8.0,5.0,True,False,True,criteria,True,True,False,0.013546857982362829,1,0.4749182986944374,0.9603703828866741,,syndrome abbreviation or eponym
 multicare:PMC8440986_01,syndrome,Li-Fraumeni,1.0,1.0,1.0,1.0,True,False,False,criteria,True,True,True,0.02069232399038703,11,0.9999195515320225,0.9994359081479662,Bilateral breast cancer,syndrome abbreviation or eponym; genetic test result
 multicare:PMC5367777_03,syndrome,Li-Fraumeni,1.0,1.0,1.0,1.0,True,False,True,criteria,True,True,False,0.01602808936584564,2,0.3571904550081531,0.9986181361423867,,syndrome abbreviation or eponym
 multicare:PMC5367777_02,syndrome,Li-Fraumeni,114.0,54.0,114.0,54.0,False,False,False,low,False,True,False,0.01602808936584564,0,0.1747101490661945,0.6242409943924945,,syndrome abbreviation or eponym; inheritance wording; genetic test result
@@ -1120,7 +1120,7 @@ multicare:PMC11184913_01,other tumour,,,,,,False,False,False,low,False,False,Fal
 multicare:PMC11288952_02,other tumour,,,,,,False,False,False,low,False,False,False,0.008288185789305139,0,0.133,1.2649475159792665e-05,,
 multicare:PMC11340849_01,other tumour,,,,,,False,False,False,low,False,False,False,0.012601761171412486,0,0.13132252139761869,1.2012806262106453e-08,,
 multicare:PMC11372402_02,other tumour,,,,,,False,False,False,low,False,True,False,0.007444141274952921,0,0.1965172611754528,0.7546569985122596,,
-multicare:PMC11372402_03,other tumour,,,,,,False,False,True,criteria,True,True,False,0.008946020198869463,0,0.2547768292027604,0.11728185602964354,,
+multicare:PMC11372402_03,other tumour,,,,,,False,False,True,criteria,True,True,False,0.008946020198869463,0,0.2547768292027604,0.11728185600731135,,
 multicare:PMC11729272_01,other tumour,,,,,,False,False,False,low,False,True,False,0.007588963749096451,0,0.133,0.7176818425355805,,
 multicare:PMC11736962_01,other tumour,,,,,,False,False,False,low,False,True,False,0.031619470513874745,0,0.08499999999999999,0.01813650884435869,,
 multicare:PMC11746038_02,other tumour,,,,,,False,False,False,low,False,True,False,0.008220292563453168,0,0.1747101490661945,0.25066948728014093,,
