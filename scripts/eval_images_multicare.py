@@ -46,6 +46,16 @@ MAX_IMAGES = 4
 # app takes
 SECTION_OF = {"radiology": "scan", "pathology": "pathology", "medical photograph": "skin", "endoscopy": "endoscopy",
               "ophthalmic imaging": "eye"}
+
+
+def section_of(row):
+    """The app section for a MultiCaRe image_type, whatever its spelling ("medical_photograph", "Medical photograph");
+    None for charts and tracings."""
+    kind = " ".join(str(row.get("image_type") or "").lower().replace("_", " ").replace("-", " ").split())
+    if kind in SECTION_OF:
+        return SECTION_OF[kind]
+    return next((v for k, v in (("photo", "skin"), ("ophthalm", "eye"), ("endoscop", "endoscopy"),
+                                ("patholog", "pathology"), ("radiolog", "scan")) if k in kind), None)
 csv.field_size_limit(10 ** 9)
 
 
@@ -63,13 +73,17 @@ def cmd_download(a):
         print("[download] captions_and_labels.csv", flush=True)
         urllib.request.urlretrieve(ZENODO + "captions_and_labels.csv?download=1", cap)
     want = {x["id"].split(":", 1)[1] for x in selected(a.half)}
-    files = defaultdict(set)
+    files, kinds = defaultdict(set), defaultdict(int)
     with cap.open(encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
-            if row["patient_id"] in want and row["image_type"] in SECTION_OF:
+            if row["patient_id"] in want and section_of(row):
                 files[row["patient_id"][:4]].add(row["file"])
+                kinds[row["image_type"]] += 1
+    print("[download] image types:", dict(kinds), flush=True)
     img = DATA / "images"
     img.mkdir(exist_ok=True)
+    have = {p.name for p in img.iterdir()}
+    files = {k: v - have for k, v in files.items() if v - have}
     print(f"[download] {sum(map(len, files.values()))} figures of {len(want)} cases, in {len(files)} archives", flush=True)
     for part, names in sorted(files.items()):
         z = DATA / f"{part}.zip"
@@ -115,7 +129,7 @@ def cmd_run(a):
     rows = {}
     with (DATA / "captions_and_labels.csv").open(encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
-            if row["image_type"] in SECTION_OF and (DATA / "images" / row["file"]).exists():
+            if section_of(row) and (DATA / "images" / row["file"]).exists():
                 rows.setdefault(row["patient_id"], []).append(row)
     truth = cs.alias_truth(e.r)
     recs = [x for x in selected(a.half) if any(t in e.cps.diseases for t in x["truth"])
@@ -133,7 +147,7 @@ def cmd_run(a):
         known = list(c.present) + list(c.absent)
         by_sec = defaultdict(list)
         for row in rows[x["id"].split(":", 1)[1]]:
-            by_sec[SECTION_OF[row["image_type"]]].append(row)
+            by_sec[section_of(row)].append(row)
         for sec, figs in sorted(by_sec.items()):
             figs = figs[:MAX_IMAGES]
             region = next((f.get("radiology_region_granular") or f.get("radiology_region") or "" for f in figs
