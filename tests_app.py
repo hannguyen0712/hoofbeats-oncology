@@ -95,7 +95,7 @@ class ManualEntry(unittest.TestCase):
         form_button(at, "patient").click().run()
         self.assertIn("Please enter a name for the record.", [e.value for e in at.error])
 
-    def test_findings_required_and_overlap_rejected_then_results(self):
+    def test_findings_required_then_search_and_results(self):
         at = new()
         at.text_input[0].input("Jane  Doe")              # widgets in a form are sent with its submit button
         at.number_input[0].set_value(34)
@@ -110,17 +110,23 @@ class ManualEntry(unittest.TestCase):
         button(at, "Find likely diagnoses").click().run()
         self.assertIn("Please enter a note, some findings or an image.", [e.value for e in at.error])
 
-        # the finding lists are sent to the browser only once their expander is opened
-        self.assertEqual(len(at.multiselect), 0)
-        at.session_state["findings-list"] = True
-        at.run()
-        self.assertEqual(len(at.multiselect), 2)
-        at.multiselect[0].select("Pheochromocytoma").select("Medullary thyroid carcinoma").select("Hyperparathyroidism")
-        at.multiselect[1].select("Pheochromocytoma")
-        button(at, "Find likely diagnoses").click().run()
-        self.assertTrue(any("Marked both present and absent" in e.value for e in at.error))
-
-        at.multiselect[1].unselect("Pheochromocytoma")
+        # findings are added from a search: every word typed starts a word of the finding or of a synonym
+        at.text_input(key="find-q").input("thyr carc").run()
+        names = [m.value.split(" <span")[0] for m in at.markdown]
+        self.assertIn("Medullary thyroid carcinoma", names)           # words in any order, prefixes of words
+        at.text_input(key="find-q").input("chromaffin").run()
+        self.assertTrue(any("Pheochromocytoma" in m.value and "Chromaffin" in m.value for m in at.markdown))  # synonym
+        at.text_input(key="find-q").input("birthmark").run()
+        self.assertTrue(any(m.value.startswith("Cafe-au-lait spot") for m in at.markdown))    # lay term
+        for q, hp in [("pheochromocytoma", "HP:0002666"), ("medullary thyroid", "HP:0002865"),
+                      ("hyperparathyroidism", "HP:0000843")]:
+            at.text_input(key="find-q").input(q).run()
+            button(at, key=f"add-present-{hp}").click().run()
+        self.assertEqual(at.session_state["find-q"], "")              # the box is cleared after each finding
+        at.text_input(key="find-q").input("pheochromocytoma").run()
+        self.assertFalse(any(b.key == "add-absent-HP:0002666" for b in at.button))   # already chosen: not offered
+        chips = at.get("button_group")[0]
+        self.assertEqual(set(chips.value), {"Pheochromocytoma", "Medullary thyroid carcinoma", "Hyperparathyroidism"})
         button(at, "Find likely diagnoses").click().run()
         ok(self, at)
         a = at.session_state["assessment"]

@@ -12,6 +12,7 @@ import sys
 import threading
 import time
 import traceback
+import unicodedata
 from pathlib import Path
 from urllib.parse import quote as urlquote
 
@@ -350,6 +351,57 @@ def hpo_terms(_release: str) -> dict:
     ont = engine().ont
     return {ont.name(t): t for t in sorted(ont.descendants("HP:0000118"))
             if t in ont.terms and not ont.terms[t].obsolete and t != "HP:0000118"}
+
+
+def words(text: str) -> list[str]:
+    """Lower-case words without accents: 'Café-au-lait macules' -> ['cafe', 'au', 'lait', 'macules']."""
+    t = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    return re.findall(r"[a-z0-9]+", t)
+
+
+@st.cache_resource(show_spinner=False)
+def finding_index(_release: str) -> list[tuple]:
+    """(name, id, words of the name, (synonym, its words) for each synonym, lay terms included) for every finding,
+    in alphabetical order."""
+    ont = engine().ont
+    if note_reader():                   # the note reader's copy of HPO also keeps related and lay synonyms
+        from onco.reader import extractor
+        ont = extractor(str(DATA / "kb" / "hp.obo")).ont
+    term = lambda t: ont.terms.get(t)
+    syn = lambda t: [(x, words(x)) for x in dict.fromkeys(list(getattr(term(t), "synonyms", []))
+                                                          + [x for x, _ in getattr(term(t), "extra_synonyms", [])])]
+    return sorted(((n, t, words(n), syn(t)) for n, t in hpo_terms(_release).items()), key=lambda x: x[0].lower())
+
+
+@st.cache_data(max_entries=256, show_spinner=False)
+def search_findings(query: str, _release: str) -> list[dict]:
+    """Findings where every word typed starts a word of the name (or of a synonym): 'thyr carc' finds Medullary thyroid
+    carcinoma. Names that start with the first word typed come first, then the other name matches, then matches by
+    synonym only; each group in alphabetical order."""
+    q = words(query)
+    if not q:
+        return []
+    fits = lambda ws: all(any(w.startswith(x) for w in ws) for x in q)
+    groups = ([], [], [])
+    for name, t, nw, syns in finding_index(_release):
+        if fits(nw):
+            groups[0 if nw and nw[0].startswith(q[0]) else 1].append({"name": name, "id": t, "via": ""})
+        else:
+            via = next((x for x, ws in syns if fits(ws)), None)
+            if via is not None:
+                groups[2].append({"name": name, "id": t, "via": via})
+    return groups[0] + groups[1] + groups[2]
+
+
+def add_finding(name: str, status: str):
+    """Button callback: add a finding as present or absent (moving it out of the other list) and select it."""
+    f = ss.form
+    other = "absent" if status == "present" else "present"
+    f[other] = [n for n in f[other] if n != name]
+    if name not in f[status]:
+        f[status] = f[status] + [name]
+    f["dropped"] = [t for t in f["dropped"] if t != hpo_terms(HPO_RELEASE).get(name)]
+    ss["find-q"] = ""
 
 
 @st.cache_data(show_spinner=False)
@@ -1186,24 +1238,29 @@ def page_clinical():
     elif not f["present"] and not f["absent"]:
         st.caption("Findings read from the note will appear here.")
 
-    n_terms = len(f["present"]) + len(f["absent"])
-    # The two lists hold all ~19,000 HPO findings (about 1.3 MB). They are sent to the browser only once the
-    # expander is opened; while it is closed the findings already chosen are kept as they are.
+    f["dropped"] = dropped                  # kept while findings are added below (the chips are then redrawn)
     present, absent = f["present"], f["absent"]
-    pick_list = st.expander("Add findings from a list" + (f" · {n_terms} chosen" if n_terms else " · optional"),
-                            expanded=False, key="findings-list", on_change="rerun")
-    with pick_list:
-        if pick_list.open:
-            c1, c2 = st.columns(2)
-            present = c1.multiselect("Present", list(names), default=f["present"], placeholder="Type to search")
-            absent = c2.multiselect("Checked and absent", list(names), default=f["absent"],
-                                    placeholder="Type to search")
-        if f["other_terms"]:
-            st.caption(f"Also kept from the example: {len(f['other_terms'])} finding(s) marked as family history "
-                       "or uncertain.")
-    by_name = names
-    # a finding added again by hand counts again
-    dropped = [t for t in dropped if t not in {by_name.get(n) for n in set(present) - set(f["present"])}]
+    q = st.text_input("Add a finding", key="find-q", placeholder="Type a word and press Enter: thyroid, polyps, "
+                      "café-au-lait…", help="Every word you type must start a word of the finding or of one of its "
+                                           "synonyms, in any order: 'thyr carc' finds Medullary thyroid carcinoma.")
+    if q.strip():
+        hits = search_findings(q, HPO_RELEASE)
+        shown = [h for h in hits if h["name"] not in present + absent][:12]
+        if not hits:
+            st.caption("No finding matches every word. Try fewer or shorter words.")
+        for h in shown:
+            c1, c2, c3 = st.columns([5, 1, 1], vertical_alignment="center")
+            c1.markdown(f"{html.escape(h['name'])}" + (f" <span class='small'>· {html.escape(h['via'])}</span>"
+                                                       if h["via"] else ""), unsafe_allow_html=True)
+            c2.button("Present", key=f"add-present-{h['id']}", width="stretch", on_click=add_finding,
+                      args=(h["name"], "present"))
+            c3.button("Absent", key=f"add-absent-{h['id']}", width="stretch", on_click=add_finding,
+                      args=(h["name"], "absent"))
+        if len(hits) > len(shown) + sum(h["name"] in present + absent for h in hits):
+            st.caption(f"{len(hits)} findings match; showing the first {len(shown)}. Add a word to narrow them.")
+    if f["other_terms"]:
+        st.caption(f"Also kept from the example: {len(f['other_terms'])} finding(s) marked as family history "
+                   "or uncertain.")
 
     # 3. images
     n_img = sum(len(v) for v in f["images"].values())
