@@ -2,7 +2,7 @@
 
 Cancer predisposition screening from a patient's findings, with every explanation checked against its evidence.
 
-**Live demo:** LIVE_DEMO_URL &nbsp;·&nbsp; **Video:** VIDEO_URL
+**Live demo:** [hoofbeats-oncology.streamlit.app](https://hoofbeats-oncology.streamlit.app/) &nbsp;·&nbsp; **Video:** VIDEO_URL
 
 > Research prototype, not for clinical use. Do not enter real patient data. All examples are de-identified
 > published patients (Phenopacket Store) or synthetic notes.
