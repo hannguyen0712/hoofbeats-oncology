@@ -7,6 +7,7 @@ import html
 import json
 import os
 import re
+import shutil
 import sys
 import threading
 import time
@@ -373,6 +374,8 @@ def go(page):
 
 def nav(page, **state):
     """Button callback: runs before the script, so the next page is drawn in one pass instead of two."""
+    if "assessment" in state and state["assessment"] is None:
+        drop_session_uploads()          # a new patient: the last patient's images go
     for k, v in state.items():
         ss[k] = v
     if page == "clinical":
@@ -473,6 +476,8 @@ def build_case(spec: dict):
             "absent": [t for t in keep(absent) if t not in present], "genes": genes, "truth": spec["truth"],
             "papers": spec["papers"], "family_history": spec["family"], "notes": notes}
     c = from_profile({k: v for k, v in prof.items() if v not in ("", None)}, e.ont, spec["case_id"])
+    # the record says both "X" and "no X": counted as present, and the page says so
+    c.meta["conflicts"] = [t for t in keep(absent) if t in present]
     c.meta["reliability"] = {t: p for t, p in img_rel.items() if t not in told_p | told_a}
     c.meta["genes_negative"] = [g for g in negative if g not in genes]
     c.meta["words"] = words
@@ -539,6 +544,7 @@ def model_checked(spec_json: str, d: str, trace_json: str, pack_json: str) -> di
 def analyse(spec_json: str) -> dict:
     spec, e = json.loads(spec_json), engine()
     c, quotes, read, named, fam, drop = build_case(spec)
+    conflicts = [e.ont.name(t) for t in c.meta.pop("conflicts", [])]
     a = e.assess(c)
     a["tests_entered"] = spec.get("tests", [])
     a["images"] = spec.get("images") or []
@@ -550,7 +556,7 @@ def analyse(spec_json: str) -> dict:
         got = None
     onco_fu.annotate(a, spec, got[1] if got else None)
     a["read"] = {"note_read": read, "reader": note_reader(), "quotes": quotes, "words": c.meta.get("words") or {},
-                 "dropped": sorted(drop), "named": named,
+                 "dropped": sorted(drop), "named": named, "conflicts": conflicts,
                  "family_terms": [{"id": t, "term": e.ont.name(t)} for t in fam]}
     a["summary"] = summary(a)
     return a
@@ -574,12 +580,37 @@ def vision():
     return onco_images.vision_model()
 
 
+UPLOAD_HOURS = 2
+
+
+def purge_uploads(max_hours=UPLOAD_HOURS):
+    """Delete image folders of sessions older than max_hours: uploads are kept for a session only."""
+    try:
+        for d in UPLOADS.iterdir():
+            if d.is_dir() and time.time() - d.stat().st_mtime > max_hours * 3600:
+                shutil.rmtree(d, ignore_errors=True)
+    except OSError:
+        pass
+
+
+def session_folder() -> Path:
+    purge_uploads()
+    folder = UPLOADS / ss.setdefault("sid", hashlib.sha1(f"{time.time()}{os.getpid()}".encode()).hexdigest()[:12])
+    folder.mkdir(parents=True, exist_ok=True)
+    os.utime(folder)                    # in use: keep it for another UPLOAD_HOURS
+    return folder
+
+
+def drop_session_uploads():
+    if ss.get("sid"):
+        shutil.rmtree(UPLOADS / ss["sid"], ignore_errors=True)
+
+
 def save_upload(up, section, when, date=None) -> dict:
     """Write an uploaded image to this session's folder; the file name is its content hash, so a second upload of the
     same image is the same file."""
     data = up.getvalue()
-    folder = UPLOADS / ss.setdefault("sid", hashlib.sha1(str(time.time()).encode()).hexdigest()[:12])
-    folder.mkdir(parents=True, exist_ok=True)
+    folder = session_folder()
     path = folder / f"{section}-{hashlib.sha1(data).hexdigest()[:16]}{Path(up.name).suffix.lower() or '.png'}"
     if not path.exists():
         path.write_bytes(data)
@@ -732,7 +763,8 @@ def stepper(active):
             st.warning("Public demo. Do not enter real patient information: anything typed here is processed on a "
                        "shared cloud server. Use the examples or published cases.")
         st.markdown("<div class='sidenote'>Decision support only, validated on published case reports. "
-                    "Nothing you enter is stored.</div>", unsafe_allow_html=True)
+                    "Images you upload are kept only for your session (deleted within "
+                    f"{UPLOAD_HOURS} hours); nothing else you enter is saved.</div>", unsafe_allow_html=True)
 
 
 RIBBON_SVG = re.sub(r"<!--.*?-->\s*", "", (ROOT / "assets/ribbon.svg").read_text(encoding="utf-8"), flags=re.S)
@@ -817,8 +849,7 @@ def ehr_images(media: list[dict]) -> list[dict]:
             if not m.get("data"):
                 continue
             data = base64.b64decode(m["data"])
-            folder = UPLOADS / ss.setdefault("sid", hashlib.sha1(str(time.time()).encode()).hexdigest()[:12])
-            folder.mkdir(parents=True, exist_ok=True)
+            folder = session_folder()
             path = folder / f"ehr-{hashlib.sha1(data).hexdigest()[:16]}{'.png' if 'png' in m.get('contentType', '') else '.jpg'}"
             path.write_bytes(data)
         out.append({"path": str(path), "modality": m.get("modality") or "Other"})
@@ -987,7 +1018,15 @@ def lead_genes(a):
     by = ((a["flag"].get("yield") or {}).get("by_gene") or {})
     own = set(syn[0].get("top_genes") or []) if syn else set()
     genes = [g for g in (syn[0]["genes"] if syn else []) if g in a["panel"]]
-    return sorted(genes, key=lambda g: (g not in own, -by.get(g, 0)))
+    # a gene with a reported disease-causing variant comes first, whatever family leads on the findings
+    causal = reported_causal(a)
+    return causal + [g for g in sorted(genes, key=lambda g: (g not in own, -by.get(g, 0))) if g not in causal]
+
+
+def reported_causal(a):
+    """Genes with a pathogenic or likely pathogenic variant entered for this patient."""
+    return list(dict.fromkeys(g for x in a.get("gene_rows") or [] if x.get("classification") in onco_fu.CAUSAL
+                              for g in x.get("genes") or []))
 
 
 def prior_changes(a):
@@ -1034,7 +1073,17 @@ def answer_line(a):
                     f"<b>{html.escape(syndrome_name(syn[1]))}</b> are about as likely, so the panel "
                     "covers both.")
     top = (a.get("combined") or [None])[0]
-    if top and not top.get("cps"):
+    causal = reported_causal(a)
+    if causal:
+        # a reported variant changes the question from 'what to test' to 'what it fits and who else to test'
+        conf = [x for x in a.get("followup_status") or [] if x.get("status") == "confirmed"]
+        fits = [conf[0]["name"]] + list(conf[0].get("tied") or []) if conf else []
+        rest = (f" A disease-causing <b>{html.escape(', '.join(causal))}</b> variant was reported"
+                + (f"; it fits <b>{html.escape(fits[0])}</b>." if len(fits) == 1 else
+                   "; it fits " + ", ".join(f"<b>{html.escape(n)}</b>" for n in fits[:-1])
+                   + f" or <b>{html.escape(fits[-1])}</b>, which the laboratory report tells apart." if fits else ".")
+                + " Next: genetic counselling and testing relatives for the same variant.")
+    elif top and not top.get("cps"):
         # the leading diagnosis is not a cancer predisposition syndrome: say so instead of naming only syndromes
         rest = (f" The most likely diagnosis overall is <b>{html.escape(top['name'])}</b>, which is not a cancer "
                 "predisposition syndrome; its evidence is below."
@@ -1598,7 +1647,11 @@ def page_results():
         x = fstatus.get(d["id"])
         why = lambda: f"<div class='small' style='margin:2px 0 4px 0'>{html.escape(x['why'])}</div>" if x.get("why") else ""
         if x and x["status"] == "confirmed":
-            return tag("Molecular evidence reported: needs clinical review", "supports", title=x["why"]) + why()
+            label = ("Fits the variant, as does " + ", ".join(x["tied"]) if x.get("tied")
+                     else "Molecular evidence reported: needs clinical review")
+            return tag(label, "supports", title=x["why"]) + why()
+        if x and x["status"] == "also fits the variant":
+            return tag("Also fits the variant", "supports", title=x["why"]) + why()
         if x and x["status"] == "same gene, fits less":
             return tag("Same gene, fits less well", "missing", title=x["why"]) + why()
         if actions["picked"] == d["id"]:
@@ -1831,6 +1884,9 @@ def page_results():
         dropped = a["read"]["dropped"]
         st.caption("If something was read wrongly, remove it and the results update."
                    + (f" {len(dropped)} removed by you." if dropped else ""))
+        if a["read"].get("conflicts"):
+            st.warning("The record says both that the patient has and does not have: "
+                       + ", ".join(a["read"]["conflicts"]) + ". Counted as present; remove it below if that is wrong.")
         for i, t in enumerate(present + absent):
             c1, c2 = st.columns([7, 1], vertical_alignment="center")
             status_ = "present" if t["id"] in by_id else "absent"
@@ -1968,8 +2024,9 @@ def page_results():
             with card("next"):
                 st.markdown("<div class='sub' style='margin-top:0'>Next steps</div>", unsafe_allow_html=True)
                 for x in confirmed:
-                    st.markdown(f"Molecular evidence reported for **{x['name']}**. It needs clinical review (the "
-                                "report and the findings) before the diagnosis is confirmed.")
+                    who = onco_fu.or_list([f"**{n}**" for n in [x["name"]] + list(x.get("tied") or [])])
+                    st.markdown(f"Molecular evidence reported for {who}. It needs clinical review (the report and the "
+                                "findings) before the diagnosis is confirmed.")
                     st.caption(x["why"][:1].upper() + x["why"][1:] + ".")
                     if x.get("surveillance"):
                         st.markdown("<div class='small'><b>Surveillance in published guidance</b> (a summary; the "

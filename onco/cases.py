@@ -87,6 +87,25 @@ def from_profile(obj: dict, ont, path="") -> Case:
                 obj.get("truth", []), obj.get("genes", []), obj.get("papers", []), {"path": str(path), **meta})
 
 
+def from_example(obj: dict, ont, path="") -> Case | None:
+    """The app's published examples (examples/published/*.json): HPO terms with a status, the case's note, its
+    diagnosis and its papers (so the case's own paper is removed before scoring). Fields may be lists or their text."""
+    if "hpo_terms" not in obj and "note_text" not in obj:
+        return None
+    import ast
+    lit = lambda v: ast.literal_eval(v) if isinstance(v, str) and v[:1] in "[{" else v
+    terms = lit(obj.get("hpo_terms")) or []
+    ids = lambda st: list(dict.fromkeys(i for t in terms if t.get("status", "present") == st
+                                        and (i := ont.lookup(str(t.get("id") or "")))))
+    note = obj.get("note_text") or ""
+    meta = {k: obj[k] for k in ("age", "sex") if obj.get(k)}
+    meta.update(notes=note, text=note, family_history=obj.get("family_history") or None,
+                relatives=relatives(obj.get("family_history"), ont), markers=tumour_markers(note))
+    meta = {k: v for k, v in meta.items() if v not in (None, "")} | {"relatives": meta["relatives"], "markers": meta["markers"]}
+    return Case(obj.get("case_id") or Path(path).stem, ids("present"), ids("absent"), list(lit(obj.get("truth")) or []),
+                list(obj.get("genes") or []), list(lit(obj.get("source_pmids")) or []), {"path": str(path), **meta})
+
+
 def read_case(path, ont) -> Case:
     obj = json.loads(Path(path).read_text(encoding="utf-8"))
-    return from_phenopacket(obj, path) or from_profile(obj, ont, path)
+    return from_phenopacket(obj, path) or from_example(obj, ont, path) or from_profile(obj, ont, path)

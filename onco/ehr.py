@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 import re
 import urllib.parse
 from datetime import date
@@ -31,6 +32,30 @@ def phenopacket_subject(store: Path, pp_id: str) -> dict:
     s = json.loads(hit.read_text()).get("subject", {})
     m = re.match(r"P(\d+)Y", ((s.get("timeAtLastEncounter") or {}).get("age") or {}).get("iso8601duration", ""))
     return {"sex": SEX.get(s.get("sex", "")), "age": int(m.group(1)) if m else None}
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def example_age(example: str) -> int | None:
+    """A published example's age at report. The FHIR birthDate is only that age counted back from the day the record
+    was written, so read the age from the example (or its phenopacket) instead: it must not grow by a year each
+    January."""
+    path = ROOT / example
+    if not example or not path.is_file():
+        return None
+    ex = json.loads(path.read_text())
+    if ex.get("age") is not None:
+        return int(ex["age"])
+    src = ex.get("source") or {}
+    if isinstance(src, str):
+        try:
+            import ast
+            src = ast.literal_eval(src)
+        except (ValueError, SyntaxError):
+            src = {}
+    store = Path(os.environ.get("ONCO_DATA", ROOT / "data")) / "phenopacket-store"
+    return phenopacket_subject(store, src["phenopacket"]).get("age") if src.get("phenopacket") and store.exists() else None
 
 
 def patient_id(example) -> str:
@@ -125,8 +150,13 @@ def patients(base: str, get) -> list[dict]:
     """The published-example patients on this server: id, label, age, sex."""
     from hoofbeats.fhir import FhirClient, age_years
     found = FhirClient(base, "", get).search("Patient", _tag=f"{TAG['system']}|{TAG['code']}", _count=50)
-    return [{"id": p["id"], "label": (p.get("name") or [{}])[0].get("text") or p["id"],
-             "age": age_years(p.get("birthDate")), "sex": p.get("gender")} for p in found]
+    ex = lambda p: next((i["value"] for i in p.get("identifier", []) if i.get("system") == EXAMPLE_ID), "")
+    out = []
+    for p in found:
+        age = example_age(ex(p)) if ex(p) else None
+        out.append({"id": p["id"], "label": (p.get("name") or [{}])[0].get("text") or p["id"],
+                    "age": age if age is not None else age_years(p.get("birthDate")), "sex": p.get("gender")})
+    return out
 
 
 def import_case(base: str, pid: str, get, token: str = "") -> tuple[dict, dict, list[str]]:
@@ -140,6 +170,9 @@ def import_case(base: str, pid: str, get, token: str = "") -> tuple[dict, dict, 
     if hpo:
         case["hpo_terms"] = [{"id": c["code"], "status": "present"} for c in hpo]
     example = next((i["value"] for i in rec["Patient"].get("identifier", []) if i.get("system") == EXAMPLE_ID), "")
+    fixed = example_age(example) if example else None
+    if fixed is not None:               # a published patient keeps the age of the report, whatever today's date
+        case["age"] = fixed
     try:
         media = FhirClient(base, token, get).search("Media", patient=pid)
     except Exception as e:                  # images are optional: the record is read without them

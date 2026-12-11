@@ -102,6 +102,13 @@ def gene_effects(results: list[dict]) -> tuple[list[str], list[str], list[dict]]
         else:
             row["effect"] = f"{cls or 'unclassified'} variant: not used (only pathogenic or likely pathogenic counts)"
         rows.append(row)
+    both = [g for g in causal if g in negative]
+    for row in rows:
+        clash = [g for g in row["genes"] if g in both]
+        if clash:
+            row["conflict"] = clash
+            row["effect"] += (f". Conflicts with another result for {', '.join(clash)}: check both reports; the "
+                              "disease-causing variant is kept")
     return causal, [g for g in negative if g not in causal], rows
 
 
@@ -122,7 +129,24 @@ def statuses(a: dict, rows: list[dict], wk) -> list[dict]:
     probs = {d["id"]: d["probability"] for d in a["combined"]}
     shown = list({d["id"]: d for d in (a.get("after_gene") or []) + a["combined"]}.values())
     after = {"top": [{"id": d["id"], "name": d["name"]} for d in shown], "tests": {}}
-    return [{k: v for k, v in x.items() if k != "next_tests"} for x in hb_statuses(wk, {}, after, hrows, probs)]
+    out = [{k: v for k, v in x.items() if k != "next_tests"} for x in hb_statuses(wk, {}, after, hrows, probs)]
+    # "allelic disease": another disease of the same gene that fits the result's inheritance as well. Then the variant
+    # supports both, and only the findings or the variant itself (the laboratory report) tell them apart
+    for x in out:
+        if x["status"] != "confirmed":
+            continue
+        tied = [y for y in out if y["status"] == "same gene, fits less" and "(allelic disease)" in (y.get("why") or "")
+                and any(re.search(rf"\bvariant in [^,]*\b{re.escape(g)}\b", y["why"]) for g in x.get("genes") or [])]
+        if tied:
+            x["tied"] = [y["name"] for y in tied]
+            x["why"] += ("; " + ", ".join(x["tied"]) + (" are" if len(tied) > 1 else " is") + " caused by the same gene with the same inheritance, so the "
+                         "variant alone does not tell them apart: of these it has the highest probability from the "
+                         "findings, and the laboratory report (which change it is) decides")
+            for y in tied:
+                y["status"], y["why"] = "also fits the variant", (
+                    f"also caused by {', '.join(x.get('genes') or [])} with the same inheritance; a lower probability "
+                    f"from the findings than {x['name']}, and the laboratory report decides")
+    return out
 
 
 def surveillance(genes, sex=None, age=None) -> list[dict]:
@@ -170,9 +194,10 @@ def next_steps(a: dict, spec: dict) -> list[dict]:
     text = "\n".join([spec.get("note") or ""] + ([f"Tumours recorded: {', '.join(kinds)}."] if kinds else [])
                      + [x.get("sentence", "") for x in spec.get("tumour_results") or []])
     done = {x["test"] for x in spec.get("tumour_results") or []}
-    steps = tumour_steps(text, done, note=spec.get("note") or "")
     fl, genes_res = a["flag"], spec.get("gene_results") or []
     causal = [g for x in a.get("gene_rows") or [] if x["classification"] in CAUSAL for g in x["genes"]]
+    # a tumour test looks for a germline cause; once one is reported it no longer changes what to do next
+    steps = [] if causal else tumour_steps(text, done, note=spec.get("note") or "")
     vus = [g for x in a.get("gene_rows") or [] if x["classification"].startswith("uncertain") for g in x["genes"]]
     negative = a.get("genes_negative") or []
     lead = [g for s in (a.get("syndromes") or [])[:1] for g in s.get("genes_by_member") or s["genes"] if g in a["panel"]]
@@ -181,7 +206,7 @@ def next_steps(a: dict, spec: dict) -> list[dict]:
         steps.append({"kind": "germline", "test": "Genetic counselling and testing of relatives for the same variant",
                       "who": "genetics service",
                       "why": (f"a {', '.join(causal)} variant was reported"
-                              + (f" and fits {confirmed[0]['name']}" if confirmed else "")
+                              + (f" and fits {or_list([confirmed[0]['name']] + list(confirmed[0].get('tied') or []))}" if confirmed else "")
                               + ". First-degree relatives can be tested for this one variant; a negative result in them "
                                 "is then a true negative"), "effort": 2})
     elif fl.get("tier") in ("criteria", "pattern") and not genes_res:
@@ -206,15 +231,22 @@ def next_steps(a: dict, spec: dict) -> list[dict]:
     return steps
 
 
+def or_list(names: list) -> str:
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " or " + names[-1]
+
+
 def annotate(a: dict, spec: dict, wk=None) -> dict:
     """Add the follow-up to an assessment: what each germline result did, the disease statuses, surveillance after a
     confirmed syndrome, what each tumour result did, and the next steps."""
     causal, negative, rows = gene_effects(spec.get("gene_results") or [])
     a["gene_rows"] = rows
     a["followup_status"] = statuses(a, rows, wk)
-    conf = {x["id"] for x in a["followup_status"] if x["status"] == "confirmed"}
+    first = {x["id"] for x in a["followup_status"] if x["status"] == "confirmed"}
+    also = {x["id"] for x in a["followup_status"] if x["status"] == "also fits the variant"}
+    conf = first | also                       # the confirmed disease, then those the variant fits equally well
     was = [d["id"] for d in a["combined"]]
-    a["combined"] = [d for d in a["combined"] if d["id"] in conf] + [d for d in a["combined"] if d["id"] not in conf]
+    a["combined"] = ([d for d in a["combined"] if d["id"] in first] + [d for d in a["combined"] if d["id"] in also]
+                     + [d for d in a["combined"] if d["id"] not in conf])
     for i, d in enumerate(a["combined"]):     # app rule: the confirmed disease goes first; "lifted" = its old place
         if d["id"] in conf and was.index(d["id"]) > i:
             d["lifted"] = was.index(d["id"]) + 1
