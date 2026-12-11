@@ -236,7 +236,8 @@ class Engine:
                         "evidence": r.evidence(bare, d, exclude), "grounded": part4.explain(r, bare, d, exclude)["kept"]}
                        for d, p in ranking.top(k)],
             "next_findings": [{"term": self.ont.name(t), "bits": b} for t, b in next_findings(r, ranking, bare, exclude)],
-            "next_tests": next_tests(bare, self.rc.diseases, cal, order[:k], exclude),
+            # tests only for cancer predisposition syndromes (this app is for rare cancers), best-ranked first
+            "next_tests": next_tests(bare, self.rc.diseases, cal, [d for d in order if d in cps.diseases][:k], exclude),
         }
         if c.genes:
             # app rule: the reported gene's diseases come first (by score), then the rest. The similar-patient and
@@ -245,10 +246,12 @@ class Engine:
             sg, hit = self.combined(c, exclude), self.rc.gene_vector(c.genes)
             after = [self.rc.diseases[i] for i in np.lexsort((np.arange(len(sg)), -sg, ~hit))]
             out["after_gene"] = [{"id": d, "name": r.db.names[d]} for d in after[:5]]
-            # the gene's best 3 diseases are also in the main list, so the follow-up can mark the one the variant fits
+            # the gene's best 3 cancer predisposition syndromes are also in the main list, so the follow-up can mark
+            # the one the variant fits (this app is for cancer: other diseases of the gene are not added)
             have = {x["id"] for x in out["combined"]}
-            out["combined"] += [{"id": d, "name": r.db.names[d], "cps": d in cps.diseases, "similar": similar(d),
-                                 "gene_added": True, **checked(d)} for d in after[:int(hit.sum())][:3] if d not in have]
+            out["combined"] += [{"id": d, "name": r.db.names[d], "cps": True, "similar": similar(d), "gene_added": True,
+                                 **checked(d)} for d in [d for d in after[:int(hit.sum())]
+                                                         if d in cps.diseases and d not in have][:3]]
         if c.truth:
             out["ranks"] = {kk: v for kk, v in self.ranks(c, exclude).items() if kk not in ("order", "share")}
             out["evaluable"] = any(r.db.annotations(t, exclude) for t in c.truth if t in r.db.names)
