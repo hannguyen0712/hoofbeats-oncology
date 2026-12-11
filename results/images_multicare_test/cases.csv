@@ -1,0 +1,80 @@
+case,image_findings,label,rank_text,rank_text_images
+multicare:PMC8053604_01,12,Fanconi anemia,2,2
+multicare:PMC11380823_02,4,Schwannomatosis,1,1
+multicare:PMC6382451_01,2,FAP,7,8
+multicare:PMC11787702_01,6,Peutz-Jeghers,1,1
+multicare:PMC12819633_01,10,Peutz-Jeghers,1,1
+multicare:PMC8085342_01,2,Lynch,1,1
+multicare:PMC12847019_01,0,Lynch,1,1
+multicare:PMC4755470_01,12,Heritable retinoblastoma,3,3
+multicare:PMC7250236_01,6,Nijmegen breakage,3,1
+multicare:PMC11758192_01,12,MEN2,1,1
+multicare:PMC11029105_01,6,NF1,539,539
+multicare:PMC13051509_01,14,VHL,1,1
+multicare:PMC12685661_01,10,HDGC,5,5
+multicare:PMC12842832_01,1,Lynch,106,105
+multicare:PMC11782919_01,0,HLRCC,24,24
+multicare:PMC11184617_01,0,Lynch,1,1
+multicare:PMC4778692_01,0,FAP,6,6
+multicare:PMC11759448_01,10,Dyskeratosis congenita,461,461
+multicare:PMC8326088_02,4,NF1,1,1
+multicare:PMC11217479_01,0,Lynch,2,2
+multicare:PMC11822284_01,12,Schwannomatosis,1,1
+multicare:PMC5465697_01,7,Lynch,268,268
+multicare:PMC5622810_01,15,Tuberous sclerosis,17,19
+multicare:PMC11380823_01,13,Schwannomatosis,2,4
+multicare:PMC7433959_01,6,Gorlin,16,9
+multicare:PMC10352934_01,0,FAP,6,6
+multicare:PMC8264542_01,0,Muir-Torre,5,5
+multicare:PMC6089094_01,0,Xeroderma pigmentosum,8,8
+multicare:PMC6582702_02,1,MEN1,1,1
+multicare:PMC11821365_01,0,Muir-Torre,17,17
+multicare:PMC6294057_01,5,FAP,1,1
+multicare:PMC4329681_01,12,NF1,1,1
+multicare:PMC12968810_01,0,Dyskeratosis congenita,2,2
+multicare:PMC10285479_01,12,Cowden,3,3
+multicare:PMC6319687_01,1,Lynch,27,27
+multicare:PMC11130347_01,0,FAP,16,16
+multicare:PMC13175788_01,0,VHL,225,225
+multicare:PMC11829512_01,4,Werner,41,45
+multicare:PMC11798618_01,12,NF1,3,3
+multicare:PMC3125655_01,6,NF1,1,1
+multicare:PMC12399879_01,0,Carney complex,1,1
+multicare:PMC11765542_01,2,NF1,1,1
+multicare:PMC12971395_02,1,Gorlin,54,54
+multicare:PMC11299040_01,13,VHL,36,36
+multicare:PMC5533473_01,12,Lynch,2,2
+multicare:PMC10729767_02,0,NF1,1,1
+multicare:PMC4778692_02,12,FAP,1,1
+multicare:PMC12932172_01,12,NF1,2,2
+multicare:PMC11759197_03,14,Birt-Hogg-Dube,1,1
+multicare:PMC11377275_01,13,Lynch,1,1
+multicare:PMC3994684_01,0,VHL,1,1
+multicare:PMC5838845_01,2,VHL,25,14
+multicare:PMC10756904_01,0,VHL,1,1
+multicare:PMC3748667_01,0,Peutz-Jeghers,1,1
+multicare:PMC2841381_01,12,VHL,3,3
+multicare:PMC3039620_01,1,MEN1,1,1
+multicare:PMC9104120_01,0,NF1,765,765
+multicare:PMC11195025_01,0,DICER1,1,1
+multicare:PMC6582702_05,0,MEN1,151,151
+multicare:PMC3481920_01,2,NF1,1,1
+multicare:PMC3971937_01,1,VHL,1,1
+multicare:PMC5778558_01,13,NF1,1,1
+multicare:PMC7683229_01,0,MEN1,4,4
+multicare:PMC3693655_01,12,NF1,1,1
+multicare:PMC11130347_02,0,FAP,8,8
+multicare:PMC7784179_01,11,NF1,39,39
+multicare:PMC7027183_01,0,Tuberous sclerosis,1,1
+multicare:PMC10853602_01,4,NF1,772,755
+multicare:PMC11263193_01,0,VHL,14,14
+multicare:PMC6784618_01,12,NF1,1,1
+multicare:PMC10017992_02,12,Dyskeratosis congenita,110,110
+multicare:PMC11785670_01,0,Peutz-Jeghers,2,2
+multicare:PMC11785519_01,13,VHL,7,7
+multicare:PMC6093594_02,3,FAP,262,13
+multicare:PMC6354681_01,0,Peutz-Jeghers,1,1
+multicare:PMC11150652_01,0,NF1,1,1
+multicare:PMC7295258_01,12,MEN1,3,2
+multicare:PMC11254673_04,0,Tuberous sclerosis,276,276
+multicare:PMC9210185_03,3,Tuberous sclerosis,1,1

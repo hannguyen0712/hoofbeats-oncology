@@ -1,0 +1,127 @@
+accepted,agree,case,consensus_found,consensus_recalled,consensus_right,error,label,n_images,ref,region,section,single_found,single_recalled,single_right
+True,2/3,multicare:PMC8053604_01,0,0,0,,Fanconi anemia,2,1,,pathology,0,0,0
+True,2/3,multicare:PMC8053604_01,0,0,0,,Fanconi anemia,4,1,head,scan,0,0,0
+True,2/3,multicare:PMC8053604_01,1,1,1,,Fanconi anemia,2,3,,skin,1,1,1
+True,2/3,multicare:PMC11380823_02,0,0,0,,Schwannomatosis,3,1,ankle,scan,1,0,0
+True,2/3,multicare:PMC6382451_01,2,0,0,,FAP,2,2,,endoscopy,2,0,0
+False,,multicare:PMC6382451_01,,,,"the images look like a scan or X-ray, not Pathology slides; upload them in the matching section",FAP,3,0,,pathology,,,
+False,,multicare:PMC6382451_01,,,,"the images look like an endoscopy image, not Skin and body photographs; upload them in the matching section",FAP,1,0,,skin,,,
+True,2/3,multicare:PMC11787702_01,0,0,0,,Peutz-Jeghers,2,0,,pathology,0,0,0
+True,2/3,multicare:PMC11787702_01,0,0,0,,Peutz-Jeghers,2,0,pelvis,scan,0,0,0
+True,2/3,multicare:PMC12819633_01,0,0,0,,Peutz-Jeghers,1,0,abdomen,scan,1,0,0
+True,2/3,multicare:PMC8085342_01,0,0,0,,Lynch,1,0,thorax,scan,0,0,0
+True,2/3,multicare:PMC12847019_01,0,0,0,,Lynch,3,1,,pathology,0,0,0
+True,2/3,multicare:PMC4755470_01,0,0,0,,Heritable retinoblastoma,3,2,,pathology,0,0,0
+True,2/3,multicare:PMC4755470_01,0,0,0,,Heritable retinoblastoma,3,1,head,scan,1,0,0
+True,2/3,multicare:PMC7250236_01,1,0,0,,Nijmegen breakage,1,0,thorax,scan,6,0,0
+True,2/3,multicare:PMC7250236_01,0,0,0,,Nijmegen breakage,1,0,,skin,0,0,0
+True,2/3,multicare:PMC11758192_01,0,0,0,,MEN2,1,3,abdomen,scan,0,0,0
+True,2/3,multicare:PMC11029105_01,0,0,0,,NF1,4,0,neck,scan,0,0,0
+True,2/3,multicare:PMC13051509_01,0,0,0,,VHL,4,0,abdomen,scan,0,0,0
+True,2/3,multicare:PMC12685661_01,2,0,0,,HDGC,2,0,,endoscopy,3,0,0
+True,2/3,multicare:PMC12685661_01,0,0,0,,HDGC,2,1,,pathology,0,0,0
+True,2/3,multicare:PMC12685661_01,1,0,0,,HDGC,4,0,abdomen,scan,0,0,0
+True,2/3,multicare:PMC12842832_01,1,1,1,,Lynch,4,1,head,scan,1,1,1
+True,2/3,multicare:PMC11782919_01,0,0,0,,HLRCC,2,1,,pathology,0,0,0
+False,,multicare:PMC11184617_01,,,,"the images look like a scan or X-ray, not Pathology slides; upload them in the matching section",Lynch,4,6,,pathology,,,
+True,2/3,multicare:PMC4778692_01,0,0,0,,FAP,3,1,head,scan,0,0,0
+True,2/3,multicare:PMC11759448_01,0,0,0,,Dyskeratosis congenita,2,2,abdomen,scan,0,0,0
+True,2/3,multicare:PMC11759448_01,0,0,0,,Dyskeratosis congenita,2,0,,skin,0,0,0
+True,2/3,multicare:PMC8326088_02,0,0,0,,NF1,4,1,neck,scan,0,0,0
+True,2/3,multicare:PMC11217479_01,0,0,0,,Lynch,4,0,pelvis,scan,0,0,0
+True,,multicare:PMC11822284_01,,,,the image model's reply was not the JSON asked for,Schwannomatosis,1,1,,pathology,,,
+True,2/3,multicare:PMC11822284_01,4,0,0,,Schwannomatosis,3,1,head,scan,12,0,0
+False,,multicare:PMC11822284_01,,,,"the images look like an endoscopy image, not Skin and body photographs; upload them in the matching section",Schwannomatosis,1,0,,skin,,,
+True,2/3,multicare:PMC5465697_01,0,0,0,,Lynch,1,0,,endoscopy,0,0,0
+True,2/3,multicare:PMC5465697_01,0,0,0,,Lynch,3,0,abdomen,scan,0,0,0
+True,2/3,multicare:PMC5622810_01,0,0,0,,Tuberous sclerosis,1,0,,pathology,0,0,0
+True,2/3,multicare:PMC5622810_01,0,0,0,,Tuberous sclerosis,3,2,thorax,scan,0,0,0
+True,2/3,multicare:PMC11380823_01,0,0,0,,Schwannomatosis,2,1,,pathology,0,0,0
+True,2/3,multicare:PMC11380823_01,12,0,0,,Schwannomatosis,2,1,thigh,scan,12,0,0
+True,2/3,multicare:PMC11380823_01,1,0,0,,Schwannomatosis,2,0,,skin,2,0,0
+True,2/3,multicare:PMC7433959_01,0,0,0,,Gorlin,3,1,,pathology,0,0,0
+True,2/3,multicare:PMC7433959_01,0,0,0,,Gorlin,3,0,head,scan,1,0,0
+True,2/3,multicare:PMC7433959_01,2,0,0,,Gorlin,4,2,,skin,0,0,0
+True,2/3,multicare:PMC10352934_01,0,0,0,,FAP,1,1,,pathology,0,0,0
+True,2/3,multicare:PMC8264542_01,0,0,0,,Muir-Torre,1,0,,endoscopy,0,0,0
+False,,multicare:PMC8264542_01,,,,"the images look like an eye examination image, not Pathology slides; upload them in the matching section",Muir-Torre,4,2,,pathology,,,
+True,2/3,multicare:PMC8264542_01,0,0,0,,Muir-Torre,2,0,,skin,1,0,0
+False,,multicare:PMC6089094_01,,,,"the images look like a scan or X-ray, not Pathology slides; upload them in the matching section",Xeroderma pigmentosum,4,3,,pathology,,,
+True,2/3,multicare:PMC6089094_01,0,0,0,,Xeroderma pigmentosum,1,1,,skin,1,0,0
+False,,multicare:PMC6582702_02,,,,"the images look like a scan or X-ray, not Pathology slides; upload them in the matching section",MEN1,1,0,,pathology,,,
+True,2/3,multicare:PMC6582702_02,0,0,0,,MEN1,1,0,abdomen,scan,1,0,0
+True,2/3,multicare:PMC11821365_01,0,0,0,,Muir-Torre,1,1,,skin,0,0,0
+True,2/3,multicare:PMC6294057_01,5,0,0,,FAP,4,1,,endoscopy,8,0,0
+True,2/3,multicare:PMC6294057_01,0,0,0,,FAP,4,1,,pathology,0,0,0
+False,,multicare:PMC6294057_01,,,,"the images look like an endoscopy image, not Skin and body photographs; upload them in the matching section",FAP,3,0,,skin,,,
+True,2/3,multicare:PMC4329681_01,0,0,0,,NF1,2,0,hand,scan,0,0,0
+True,2/2,multicare:PMC12968810_01,0,0,0,,Dyskeratosis congenita,2,0,,pathology,0,0,0
+True,2/3,multicare:PMC10285479_01,0,0,0,,Cowden,2,0,abdomen,scan,0,0,0
+False,,multicare:PMC6319687_01,,,,"the images look like a scan or X-ray, not Pathology slides; upload them in the matching section",Lynch,1,1,,pathology,,,
+True,2/3,multicare:PMC6319687_01,0,0,0,,Lynch,4,2,abdomen,scan,0,0,0
+True,2/3,multicare:PMC11130347_01,0,0,0,,FAP,1,0,,pathology,0,0,0
+True,2/3,multicare:PMC13175788_01,0,0,0,,VHL,4,1,,eye,1,0,0
+True,2/3,multicare:PMC11829512_01,3,0,0,,Werner,1,0,,endoscopy,3,0,0
+True,2/3,multicare:PMC11829512_01,0,0,0,,Werner,2,1,,pathology,0,0,0
+True,2/3,multicare:PMC11829512_01,1,0,0,,Werner,4,0,breast,scan,1,0,0
+True,2/3,multicare:PMC11798618_01,0,0,0,,NF1,3,1,thorax,scan,0,0,0
+True,2/3,multicare:PMC11798618_01,0,0,0,,NF1,1,0,,skin,0,0,0
+True,2/3,multicare:PMC3125655_01,0,0,0,,NF1,4,1,thorax,scan,0,0,0
+True,2/3,multicare:PMC3125655_01,4,1,3,,NF1,3,2,,skin,8,1,4
+True,2/3,multicare:PMC12399879_01,1,0,0,,Carney complex,3,0,,pathology,1,0,0
+True,,multicare:PMC12399879_01,,,,the image model's reply was not the JSON asked for,Carney complex,4,0,thorax,scan,,,
+False,,multicare:PMC12399879_01,,,,"the images look like a scan or X-ray, not Skin and body photographs; upload them in the matching section",Carney complex,1,0,,skin,,,
+True,2/3,multicare:PMC11765542_01,2,1,2,,NF1,1,1,,skin,2,1,2
+True,2/3,multicare:PMC12971395_02,0,0,0,,Gorlin,1,0,hand,scan,0,0,0
+True,2/3,multicare:PMC11299040_01,0,0,0,,VHL,4,0,abdomen,scan,0,0,0
+False,,multicare:PMC11299040_01,,,,"the images look like an endoscopy image, not Skin and body photographs; upload them in the matching section",VHL,1,0,,skin,,,
+True,2/3,multicare:PMC5533473_01,0,0,0,,Lynch,2,0,ankle,scan,0,0,0
+True,2/3,multicare:PMC10729767_02,0,0,0,,NF1,1,0,,pathology,0,0,0
+True,2/3,multicare:PMC4778692_02,0,0,0,,FAP,1,1,head,scan,0,0,0
+True,2/3,multicare:PMC12932172_01,1,2,1,,NF1,3,2,,pathology,1,2,1
+True,2/3,multicare:PMC12932172_01,0,0,0,,NF1,4,0,abdomen,scan,0,0,0
+True,2/3,multicare:PMC11759197_03,1,0,0,,Birt-Hogg-Dube,4,0,thorax,scan,2,0,0
+True,2/3,multicare:PMC11377275_01,0,0,0,,Lynch,4,0,abdomen,scan,0,0,0
+False,,multicare:PMC3994684_01,,,,"the images look like an endoscopy image, not Skin and body photographs; upload them in the matching section",VHL,3,0,,skin,,,
+True,2/3,multicare:PMC5838845_01,1,0,0,,VHL,1,1,,pathology,1,0,0
+True,2/3,multicare:PMC5838845_01,1,0,0,,VHL,4,0,head,scan,1,0,0
+True,2/3,multicare:PMC10756904_01,0,0,0,,VHL,1,1,,pathology,0,0,0
+True,2/3,multicare:PMC3748667_01,0,0,0,,Peutz-Jeghers,3,4,,pathology,0,0,0
+True,2/3,multicare:PMC2841381_01,0,0,0,,VHL,3,0,,eye,1,0,0
+True,2/3,multicare:PMC2841381_01,0,0,0,,VHL,1,0,abdomen,scan,0,0,0
+False,,multicare:PMC2841381_01,,,,"the images look like an eye examination image, not Skin and body photographs; upload them in the matching section",VHL,1,0,,skin,,,
+True,2/3,multicare:PMC3039620_01,1,1,1,,MEN1,1,1,,pathology,0,0,0
+False,,multicare:PMC9104120_01,,,,"the images look like a photograph, not CT, MRI, PET or ultrasound; upload them in the matching section",NF1,4,0,elbow,scan,,,
+True,2/3,multicare:PMC11195025_01,0,0,0,,DICER1,4,1,,pathology,0,0,0
+True,2/3,multicare:PMC6582702_05,0,0,0,,MEN1,1,3,,pathology,0,0,0
+True,2/3,multicare:PMC3481920_01,2,1,2,,NF1,4,4,,skin,3,1,2
+True,2/3,multicare:PMC3971937_01,1,0,0,,VHL,4,0,,eye,1,0,0
+True,2/3,multicare:PMC3971937_01,0,0,0,,VHL,3,1,,pathology,0,0,0
+True,,multicare:PMC3971937_01,,,,the image model's reply was not the JSON asked for,VHL,4,0,head,scan,,,
+True,2/3,multicare:PMC5778558_01,1,0,0,,NF1,4,0,head,scan,1,0,0
+True,2/3,multicare:PMC5778558_01,0,0,0,,NF1,2,0,,skin,0,0,0
+True,2/3,multicare:PMC7683229_01,0,0,0,,MEN1,2,0,,pathology,0,0,0
+True,2/3,multicare:PMC3693655_01,0,0,0,,NF1,2,1,,pathology,1,1,1
+True,2/3,multicare:PMC3693655_01,0,0,0,,NF1,1,0,abdomen,scan,0,0,0
+True,2/3,multicare:PMC11130347_02,0,0,0,,FAP,4,1,head,scan,0,0,0
+True,2/3,multicare:PMC7784179_01,0,0,0,,NF1,2,3,head,scan,1,0,0
+False,,multicare:PMC7027183_01,,,,"the images look like a photograph, not CT, MRI, PET or ultrasound; upload them in the matching section",Tuberous sclerosis,1,0,neck,scan,,,
+False,,multicare:PMC10853602_01,,,,"the images look like a scan or X-ray, not Pathology slides; upload them in the matching section",NF1,1,0,,pathology,,,
+True,2/3,multicare:PMC10853602_01,0,0,0,,NF1,2,1,thorax,scan,0,0,0
+True,2/3,multicare:PMC10853602_01,1,0,0,,NF1,2,1,,skin,1,0,0
+False,,multicare:PMC11263193_01,,,,"the images look like an eye examination image, not Pathology slides; upload them in the matching section",VHL,1,1,,pathology,,,
+False,,multicare:PMC11263193_01,,,,"the images look like an eye examination image, not CT, MRI, PET or ultrasound; upload them in the matching section",VHL,1,0,thorax,scan,,,
+True,2/3,multicare:PMC6784618_01,0,0,0,,NF1,3,3,,pathology,2,3,2
+True,2/3,multicare:PMC6784618_01,1,0,0,,NF1,1,1,abdomen,scan,1,0,0
+True,2/3,multicare:PMC10017992_02,0,0,0,,Dyskeratosis congenita,1,0,hand,scan,0,0,0
+True,2/3,multicare:PMC11785670_01,0,0,0,,Peutz-Jeghers,4,0,,endoscopy,5,0,0
+True,2/3,multicare:PMC11785519_01,0,0,0,,VHL,2,0,,endoscopy,0,0,0
+True,2/3,multicare:PMC11785519_01,0,0,0,,VHL,4,2,abdomen,scan,1,1,1
+False,,multicare:PMC11785519_01,,,,"the images look like an endoscopy image, not Skin and body photographs; upload them in the matching section",VHL,1,0,,skin,,,
+True,2/3,multicare:PMC6093594_02,3,0,0,,FAP,1,0,,endoscopy,3,0,0
+False,,multicare:PMC6354681_01,,,,"the images look like an endoscopy image, not Skin and body photographs; upload them in the matching section",Peutz-Jeghers,2,0,,skin,,,
+True,2/3,multicare:PMC11150652_01,0,0,0,,NF1,4,1,,pathology,1,1,1
+False,,multicare:PMC11150652_01,,,,"the images look like an endoscopy image, not Skin and body photographs; upload them in the matching section",NF1,1,0,,skin,,,
+True,2/3,multicare:PMC7295258_01,1,0,0,,MEN1,2,1,pelvis,scan,4,0,0
+True,,multicare:PMC11254673_04,,,,the image model's reply was not the JSON asked for,Tuberous sclerosis,4,1,,pathology,,,
+True,2/3,multicare:PMC9210185_03,0,0,0,,Tuberous sclerosis,4,2,head,scan,0,0,0
