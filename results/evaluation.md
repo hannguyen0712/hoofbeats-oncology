@@ -1,4 +1,4 @@
-# Oncology evaluation (2026-12-09)
+# Oncology evaluation (2026-12-11)
 
 304 cancer predisposition syndromes (CPS). Up to 10 published patients per disease and group; dev = diseases on the dev side of configs/split.json, held = the rest. Each patient's own papers are removed from the knowledge base before scoring. Referral: tier 1, a published criterion (family history, tumour result, tumour testing guideline, whole-patient); tier 2, no criterion but 85% or more of the probability on syndromes. Patients come with findings only (no notes, relatives or tumour results). The earlier share flag (threshold for 90% dev sensitivity: 0.014; shipped: 0.014) is superseded by the tiers and kept only for comparison. Intervals: 95% bootstrap over diseases. Ranks among syndromes count only the 304 CPS, and ranks among syndrome families only their 218 families, not all 8465 diseases: a random order of the families would put the right one in the top 10 for 4.6% of patients.
 
@@ -67,9 +67,9 @@ Ranker against combined at Top-1, diseases where they differ:
 
 | measure | value |
 |---|---|
-| referral, tier 1 (a criterion): sensitivity, CPS patients | 16.2 (0.0 to 38.3) |
+| referral, tier 1 (a criterion): sensitivity, CPS patients | 18.0 (1.9 to 41.4) |
 | referral, tier 1 (a criterion): specificity, other tumour patients | 100.0 (100.0 to 100.0) |
-| referral, tiers 1 and 2: sensitivity, CPS patients | 27.9 (12.1 to 50.0) |
+| referral, tiers 1 and 2: sensitivity, CPS patients | 28.8 (12.9 to 51.0) |
 | referral, tiers 1 and 2: specificity, other tumour patients | 100.0 (100.0 to 100.0) |
 | earlier share flag (superseded): sensitivity, CPS patients | 90.1 (76.0 to 100.0) |
 | earlier share flag (superseded): specificity, other tumour patients | 76.5 (50.0 to 100.0) |
