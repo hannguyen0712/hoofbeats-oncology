@@ -111,10 +111,9 @@ Free-text findings are read by the note reader; checklist answers become their H
 finding counts at its section's reliability (likelihood ratio mixed toward 1, `onco.ranker.mix`): 20%, the share
 of a small vision model's scan findings that matched the radiologist on MedPix in the parent repo. **Only the scan
 value was measured; the other sections use it until they are measured on images of their own kind.** On cancer case
-reports (MultiCaRe, below), 2-of-3 consensus raised pathology precision against the captions from 29% to 72% at the
-same recall (32%) on the dev half, but this did not hold on the locked test half (71% of 7 findings with one
-description, 50% of 4 with consensus); scan findings matched the captions 22% to 34% of the time on dev and 4% on
-test. Image findings
+reports (MultiCaRe, below), 2-of-3 consensus did not reliably raise precision against the captions (all sections: 31% to 23% on dev, 16% to 19% on test); pathology 86% of 21
+findings with one description against 67% of 6 with consensus on the dev half, 71% of 7 against 50% of 4 on the
+locked test half; scan findings matched the captions 12 to 19% of the time on dev and 4% on test. Image findings
 never meet a referral criterion and do not drive the profile or published-patient similarity (`onco.engine.trusted`).
 The image model is `VISION_MODEL` at `VISION_ENDPOINT` (a model on this computer; real patients' images never leave
 it), or Gemini's free tier when `PUBLIC_DEMO=1` and `GEMINI_API_KEY` are set (published or synthetic images only).
@@ -485,13 +484,16 @@ Three findings shape how to read this:
   6, SMAD4 juvenile polyposis-HHT).
 - **Small numbers.** Only 17 CPS diseases have held-out patients, so the intervals are wide.
 - **Image evaluation is small.** MultiCaRe, Qwen2.5-VL-7B, 2-of-3 consensus, settings fixed on the dev half
-  (2026-12-10: 67 cases, 107 image groups) and then run once on the locked test half (2026-12-11: 79 cases, 126
-  groups; `results/images_multicare_test/report.md`). The kind check accepted 86% (dev) and 83% (test) of images in
-  their labelled section. With image findings the syndrome was in the top 10 for 70.1% of dev cases (67.2% from the
-  text alone) and 72.2% of test cases (70.9%; 95% CI 61 to 82%), and first for 44.3% of test cases (43.0%): a small
-  gain that held, within the noise of 79 cases. Precision against the captions did not hold up: consensus raised
-  pathology precision from 29% to 72% on dev but gave 50% (2 of 4) against 71% (5 of 7) with one description on
-  test, and scan findings matched 4% of the time on test. Captions name only what the authors wanted to show, so
+  (2026-12-10) and then run once on the locked test half; both halves run on the final code on 2026-12-11 (dev: 67
+  cases, 107 image groups, `results/images_multicare/report.md`; test: 79 cases, 126 groups,
+  `results/images_multicare_test/report.md`). The kind check accepted 85% (dev) and 83% (test) of images in their
+  labelled section. With image findings the syndrome was in the top 10 for 68.7% of dev cases (67.2% from the text
+  alone) and 72.2% of test cases (70.9%; 95% CI 61 to 82%); over all 146 cases, 70.5% against 69.2%, and first for
+  43.8% against 42.5% (images moved the syndrome up in 11 cases and down in 5): a small gain, the same on both
+  halves, within the noise of these numbers. The dev run of 2026-12-10, on earlier code with sampled descriptions,
+  gave 70.1% top 10 and a lower top 1 (38.8%). Precision against the captions is low and consensus did not reliably raise it:
+  pathology 86% (18 of 21) with one description against 67% (4 of 6) with consensus on dev, 71% (5 of 7) against
+  50% (2 of 4) on test; scan findings matched 4% of the time on test. Captions name only what the authors wanted to show, so
   precision is a lower bound, but the per-section numbers are too small to support a claim. Section reliabilities
   are not changed; endoscopy and eye have too few groups to judge.
 - **Not a variant tool.** LIRICAL and Exomiser rank from phenotype plus a VCF. Here a gene result is just a reported

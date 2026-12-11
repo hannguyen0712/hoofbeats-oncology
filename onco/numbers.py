@@ -206,7 +206,39 @@ def yields(N: Numbers, res: Path):
     N.add("yieldGroupsTable", js["groups"], "the groups", src)
 
 
-COLLECT = [phenopacket, lambda N, r: [notes(N, r, h) for h in ("dev", "fresh", "fresh2", "fresh3")], tp53, llm, yields]
+def images(N: Numbers, res: Path, half: str):
+    """Image context on MultiCaRe case reports (scripts/eval_images_multicare.py): the syndrome's rank with and without
+    image findings, the kind check and the findings against the captions, per half."""
+    folder = lambda x: res / ("images_multicare" if x == "dev" else f"images_multicare_{x}")
+    parts = ("dev", "test") if half == "all" else (half,)   # all: both halves pooled (dev also chose the settings)
+    if not all((folder(x) / "cases.csv").exists() for x in parts):
+        return
+    c = pd.concat([pd.read_csv(folder(x) / "cases.csv") for x in parts], ignore_index=True)
+    g = pd.concat([pd.read_csv(folder(x) / "groups.csv") for x in parts], ignore_index=True)
+    h, src = "img" + cap(half), " + ".join(str(folder(x) / "report.md") for x in parts)
+    N.add(h + "Cases", str(len(c)), f"images, {half}: cases", src)
+    N.add(h + "Groups", str(len(g)), f"images, {half}: image groups", src)
+    for col, name in (("rank_text", "Text"), ("rank_text_images", "WithImages")):
+        r = pd.to_numeric(c[col], errors="coerce")
+        for k, word in ((1, "One"), (3, "Three"), (10, "Ten")):
+            N.add(f"{h}{name}Top{word}", _f(100 * (r <= k).mean()), f"images, {half}: true syndrome in the top {k} %, "
+                  + ("case text alone" if name == "Text" else "case text + image findings"), src)
+    ra, rb = pd.to_numeric(c["rank_text"], errors="coerce"), pd.to_numeric(c["rank_text_images"], errors="coerce")
+    N.add(h + "MovedUp", str(int((rb < ra).sum())), f"images, {half}: cases where images moved the syndrome up", src)
+    N.add(h + "MovedDown", str(int((rb > ra).sum())), f"images, {half}: cases where images moved the syndrome down", src)
+    N.add(h + "KindAccepted", _f(100 * _bool(g["accepted"]).mean()), f"images, {half}: groups accepted by the "
+          "kind check %", src)
+    for sec, part in [("all", g)] + [(x, g[g["section"] == x]) for x in ("scan", "pathology", "skin")]:
+        for mode in ("single", "consensus"):
+            found, right = part[f"{mode}_found"].sum(), part[f"{mode}_right"].sum()
+            key = f"{h}{sec.capitalize()}{mode.capitalize()}Precision"
+            N.add(key, _f(100 * right / found) if found else "–", f"images, {half}, {sec}: {mode} precision against "
+                  "the captions %", src)
+            N.add(key + "N", str(int(found)), f"images, {half}, {sec}: {mode} findings", src)
+
+
+COLLECT = [phenopacket, lambda N, r: [notes(N, r, h) for h in ("dev", "fresh", "fresh2", "fresh3")], tp53, llm, yields,
+           lambda N, r: [images(N, r, h) for h in ("dev", "test", "all")]]
 
 
 def collect(res="results") -> Numbers:
