@@ -21,7 +21,10 @@ For each patient it reports:
   most similar published patient.
 - **Ranker probabilities.** Each disease's probability, with evidence lines that cite their papers.
 - **Next findings.** The findings that would best separate the leading diagnoses.
-- **After a gene result.** The re-ranked list, once the reported gene is added to the combined ranking.
+- **After a gene result.** The re-ranked list, once the reported gene is added to the combined ranking. The gene's
+  own cancer predisposition syndromes are listed first, and its best three are added to the main list even when the
+  findings alone left them out; non-cancer diseases of the gene are not added. When the follow-up confirms one, it
+  moves to the top of the main list, labelled "Fits the reported gene", with its place on the findings alone.
 - **Whole-patient criteria and PREMM5.** Two or more primary cancers, bilateral breast cancer, two tumours of one
   syndrome (MEN1, MEN2, VHL, breast and ovarian), polyp counts, the Jongmans checklist for children, and PREMM5 for
   Lynch syndrome. The published clinical diagnostic criteria for NF1, tuberous sclerosis, NF2-related
@@ -91,12 +94,25 @@ endoscopy; eye examination. Upload what you have and skip the rest. Each section
   checklist, so a kidney biopsy is not asked about osteosarcoma (`onco.images.REGIONS` maps the words; an
   unrecognised entry asks everything);
 - prior scans: a scan section takes a prior study and its date, and each lesion is called new, larger, stable,
-  smaller or resolved, with growth only at RECIST 1.1's threshold (20% and 5 mm).
+  smaller or resolved, with growth only at RECIST 1.1's threshold (20% and 5 mm);
+- kind check: before describing, the model is asked what kind of image it is. A section whose images are clearly
+  another kind (a CT uploaded as a skin photograph) is not described, and the page says where to upload it
+  (`IMAGE_CHECK_KIND=0` turns this off);
+- consensus: each section is described 3 times (the extra two at temperature 0.7 with a fixed seed) and only the
+  findings at least 2 of them report with the same status are kept, checklist answers included (`IMAGE_SAMPLES`,
+  `IMAGE_AGREE`; `IMAGE_SAMPLES=1` turns it off);
+- cancer and body-part filter: a finding is kept only if this kind of image can show it (the section's HPO roots),
+  and for scans and pathology with a tissue or body part, findings at another place are dropped, judged by the term
+  and its parent terms (on a heart scan, peptic ulcer is under "Abnormality of the stomach" and is dropped);
+- absent findings from images count only when a tissue or body part is entered: without one, nothing says which
+  organs the image shows, and a vision model answers "absent" for organs outside it.
 
 Free-text findings are read by the note reader; checklist answers become their HPO findings directly. Every image
 finding counts at its section's reliability (likelihood ratio mixed toward 1, `onco.ranker.mix`): 20%, the share
 of a small vision model's scan findings that matched the radiologist on MedPix in the parent repo. **Only the scan
-value was measured; the other sections use it until they are measured on images of their own kind.** Image findings
+value was measured; the other sections use it until they are measured on images of their own kind.** On cancer case
+reports (MultiCaRe, below), 2-of-3 consensus raised pathology precision against the captions from 29% to 72% at the
+same recall (32%); scan findings matched the captions 22% to 34% of the time, close to the 20% used. Image findings
 never meet a referral criterion and do not drive the profile or published-patient similarity (`onco.engine.trusted`).
 The image model is `VISION_MODEL` at `VISION_ENDPOINT` (a model on this computer; real patients' images never leave
 it), or Gemini's free tier when `PUBLIC_DEMO=1` and `GEMINI_API_KEY` are set (published or synthetic images only).
@@ -109,7 +125,8 @@ findings (mismatch repair immunohistochemistry or MSI, SDHB, INI1, BRG1, DICER1;
 MLH1 loss), each with the share of abnormal results that are inherited; then the germline decision (a multigene
 panel, leading family's genes first, when a criterion is met or most of the probability is on syndromes, sent with
 the tumour test if both are due); then what a germline result means. The tests that tell the leading diseases apart
-(MAxO, LOINC2HPO and `hoofbeats/resources/oncology_tests.tsv`) follow.
+(MAxO, LOINC2HPO and `hoofbeats/resources/oncology_tests.tsv`) follow; they are worked out for the leading cancer
+predisposition syndromes only, so a non-cancer disease shown in the list has no tests of its own.
 
 **Results** (Enter a result: Germline, Tumour, Other test):
 
@@ -246,6 +263,7 @@ Each run answers one question. All of them remove a patient's own papers from th
 | `python eval_tumour_rules.py notes` | how often the parent repo's tumour testing rules fire | `data/cancer_sets`, dev half | no |
 | `python scripts/adversarial_onco.py`, `scripts/nli_onco.py` | whether explanations survive misleading findings | Phenopacket Store | no |
 | `python scripts/llm_referral_onco.py --half dev` | baseline: does a language model alone, given the same masked note, refer as well? | `data/cancer_sets`, any set | no (the model is not tuned) |
+| `python scripts/eval_images_multicare.py run` (`scripts/sol_images_multicare.sbatch`) | image kind check, findings against the authors' captions (one description and 2-of-3 consensus) and the syndrome's rank with and without images | MultiCaRe figures of CPS case reports, dev half | no |
 | `python -m onco numbers --readme onco/README.md` | every number quoted here and in the paper, from the saved results | `results/` | nothing is scored |
 
 A fresh notes set is built once from the raw datasets, leaving out every paper already in `*_selected.jsonl`:
@@ -358,6 +376,8 @@ median expected yield is 20% (44% for carriers whose first tumour was before 18)
 | `onco/engine.py` | the two rankers, the combined score and the assessment report |
 | `onco/images.py` | image sections, their prompts and checklists, prior-scan comparison, reliability |
 | `onco/followup.py` | germline and tumour results, disease statuses, next steps |
+| `scripts/eval_images_multicare.py`, `scripts/sol_images_multicare.sbatch` | image evaluation on MultiCaRe cancer case reports (download on a login node, run on a GPU node) |
+| `scripts/sol_image_consensus.sbatch` | one-figure check of the kind check, consensus and body-part filter with a local vision model |
 | `streamlit_app.py`, `onco/ui.py` | the web app and its input helpers |
 | `onco/evaluate.py` | held-out oncology evaluation with disease-level bootstrap intervals |
 | `configs/split.json` | dev diseases from the parent repo's frozen split; every other disease is held out |
@@ -462,10 +482,11 @@ Three findings shape how to read this:
 - **Some syndromes are known only from one paper.** For those, leakage control leaves the system blind (demo case
   6, SMAD4 juvenile polyposis-HHT).
 - **Small numbers.** Only 17 CPS diseases have held-out patients, so the intervals are wide.
-- **The image prompts are not evaluated on oncology images yet.** The sectioned prompts, the syndrome checklists
-  and the prior-scan comparison are new; only the scan reliability comes from a measurement (general radiology,
-  MedPix). Measuring each section on images of its kind (for example MultiCaRe's oncology figures, with their
-  captions as the reference) is the next step before the reliabilities can differ by section.
+- **Image evaluation is on a small dev set.** MultiCaRe, dev half (2026-12-10, Qwen2.5-VL-7B): 67 cases, 107 image
+  groups. The kind check accepted 86% of images in their labelled section; 2-of-3 consensus raised pathology precision
+  from 29% to 72% at the same recall; with image findings the syndrome was in the top 10 for 70.1% of cases (67.2%
+  from the text alone) and first for 38.8% (41.8%). Section reliabilities are not changed from this dev set;
+  endoscopy and eye have too few groups (6 and 4) to judge.
 - **Not a variant tool.** LIRICAL and Exomiser rank from phenotype plus a VCF. Here a gene result is just a reported
   gene symbol.
 

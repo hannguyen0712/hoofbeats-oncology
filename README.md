@@ -19,8 +19,12 @@ Given a clinical note or a list of HPO findings, Hoofbeats oncology:
 4. **Explains each disease with checked sentences.** Every sentence cites patient (P) and knowledge (K) evidence
    items. Checks remove sentences with wrong citations, wrong numbers, dropped qualifiers, certainty or risk
    wording, unsupported tumours, genes not of the disease, or citations of the patient's own paper.
-5. **Suggests the next tests.** It shows the tests that best tell the leading diseases apart, with their effort. A
-   test result or a gene result can be entered, and the diagnosis updates.
+5. **Suggests the next tests.** It shows the tests that best tell the leading cancer syndromes apart, with their
+   effort. A test result or a gene result can be entered, and the diagnosis updates; a disease confirmed by a
+   reported gene moves to the top, labelled "Fits the reported gene".
+6. **Reads images, if any.** Scans, pathology slides, blood films, skin photographs, endoscopy and eye images each
+   have their own prompt. Each section is checked to be the right kind of image, described 3 times (findings kept
+   when 2 agree), and limited to what that image and body part can show (`onco/README.md`, Images).
 
 The patient's own paper is removed before scoring, so a published example cannot copy its answer from its source.
 
