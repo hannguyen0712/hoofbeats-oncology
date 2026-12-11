@@ -53,7 +53,7 @@ layout are in [onco/README.md](onco/README.md).
   Agreement between labellers (fresh): Qwen κ = 1.00 on 50 sentences; Phi κ = 0.53 on all 212, the disagreements
   coming mostly from two labelling rules (`results/llm_onco/labels/phi_agreement.md`). fresh2 has one labeller per
   model. Details: `results/llm_onco/fresh2_results.md`. Which check catches what: `results/ablation_part4_onco.md`.
-  Speed: about 8 s per patient end to end, checks about 0.2 ms per sentence (`results/speed_onco.md`).
+  Speed: about 0.1-0.2 s per patient end to end once the server is running (the first patient also loads the test catalog, about 5 s); checks about 0.2 ms per sentence (`results/speed_onco.md`).
 
 - **Planted errors** (templated wrong sentences on held-out patients): 601 / 601 removed, 181 / 181 correct
   sentences kept; an NLI model alone (`cross-encoder/nli-deberta-v3-base`) removes 361 / 601. Details:

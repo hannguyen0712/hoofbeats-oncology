@@ -9,9 +9,15 @@ import numpy as np
 REFERRAL = re.compile(r"\b(evaluation|assessment|consultation|referral|counsel+ing)\b", re.I)
 
 
-@lru_cache(maxsize=1)
 def _workup(kb="data/kb"):
-    # the parent repo's ranker (for its test catalog and disease profiles) and workupper; None if not available
+    # the parent repo's ranker (for its test catalog and disease profiles) and workupper; None if not available.
+    # One cache entry per folder: _workup() and _workup("data/kb") used to be two keys of a one-entry cache, so each
+    # analysis in the app loaded the knowledge base twice (about 20 s)
+    return _load_workup(str(kb))
+
+
+@lru_cache(maxsize=4)
+def _load_workup(kb):
     try:
         from .reader import _hoofbeats
         _hoofbeats()
