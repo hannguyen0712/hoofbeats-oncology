@@ -377,21 +377,38 @@ class Actions(unittest.TestCase):
 
 
 class Ehr(unittest.TestCase):
-    def test_open_from_ehr_matches_the_example(self):
-        # the same published patient, read over FHIR from the bundled records, reaches the same leading syndrome
-        at = new()
-        at.selectbox(key="ehr-pick").select_index([o for o in at.selectbox(key="ehr-pick").options].index(
-            next(o for o in at.selectbox(key="ehr-pick").options if "24331334" in o))).run()
-        button(at, key="ehr-open").click().run()
+    def test_example_cards_open_through_the_ehr(self):
+        # a card reads the patient's FHIR record: note or problem list, age and sex, and the paper's figure
+        at = open_example("men2a")
         ok(self, at)
-        self.assertEqual(at.session_state["page"], "clinical")
-        self.assertIn("Read over FHIR R4", text(at))
+        self.assertIn("Opened from the demo EHR over FHIR R4: 4 problem-list entries", text(at))
         self.assertEqual(at.session_state["form"]["example"], "examples/published/men2a.json")
-        button(at, "Find likely diagnoses").click().run()
-        ok(self, at)
-        via_ehr = at.session_state["assessment"]["syndromes"][0]["name"]
-        direct = results("men2a").session_state["assessment"]["syndromes"][0]["name"]
-        self.assertEqual(via_ehr, direct)
+        self.assertEqual((at.session_state["form"]["age"], at.session_state["form"]["sex"]), (20, "female"))
+        at = open_example("carney_complex")
+        self.assertIn("1 clinical note, 1 image", text(at))
+        self.assertEqual(sum(len(v) for v in at.session_state["form"]["images"].values()), 1)
+        self.assertNotIn("Open a patient from the EHR", text(new()))     # no second list of the same patients
+
+    def test_fhir_server_picker_matches_the_example(self):
+        # with EHR_FHIR_BASE set, patients are picked from that server; the same patient ranks the same
+        from hoofbeats import fhir
+        from onco import ehr
+        saved = fhir.fetch
+        fhir.fetch = ehr.BundleServer(ROOT / "examples" / "fhir", "http://localhost:8080/fhir")
+        os.environ["EHR_FHIR_BASE"] = "http://localhost:8080/fhir"
+        try:
+            at = new()
+            sb = at.selectbox(key="ehr-pick")
+            sb.select_index(next(i for i, o in enumerate(sb.options) if "24331334" in o)).run()
+            button(at, key="ehr-open").click().run()
+            ok(self, at)
+            self.assertIn("Opened from http://localhost:8080/fhir", text(at))
+            button(at, "Find likely diagnoses").click().run()
+            via_server = at.session_state["assessment"]["syndromes"][0]["name"]
+        finally:
+            fhir.fetch = saved
+            os.environ.pop("EHR_FHIR_BASE", None)
+        self.assertEqual(via_server, results("men2a").session_state["assessment"]["syndromes"][0]["name"])
 
     def test_smart_callback_reads_the_patient_in_context(self):
         # the EHR's sign-in returns to the app with a code: the token names the patient, who is read and opened

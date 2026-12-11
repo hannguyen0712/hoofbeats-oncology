@@ -766,11 +766,14 @@ class TestEhr(unittest.TestCase):
             case, info, errors = ehr.import_case(ehr.BUNDLED, "hb-men2a", srv)
             self.assertEqual(errors, [])
             self.assertEqual(info["example"], "examples/published/men2a.json")
-            self.assertIn("Pheochromocytoma", case["note_text"])
+            self.assertNotIn("note_text", case)          # coded findings are findings, not note text
             self.assertIn({"id": "HP:0002666", "status": "present"}, case["hpo_terms"])
             case, info, _ = ehr.import_case(ehr.BUNDLED, "hb-li-fraumeni", srv)
             self.assertEqual(info["read"]["notes"], 1)
-            self.assertTrue(case["note_text"].startswith("Clinical note"))
+            self.assertTrue(case["note_text"].startswith("Clinical note (Case report):"))
+            case, info, _ = ehr.import_case(ehr.BUNDLED, "hb-carney-complex", srv)
+            self.assertEqual(info["read"]["images"], 1)
+            self.assertTrue(case["media"][0]["url"].startswith("examples/published/figures/"))
             self.assertEqual(srv("GET", ehr.BUNDLED + "/Patient/nobody")[0], 404)
 
 

@@ -11,7 +11,7 @@ from pathlib import Path
 HPO = "http://purl.obolibrary.org/obo/hp"
 TAG = {"system": "urn:hoofbeats", "code": "published-example"}
 EXAMPLE_ID = "urn:hoofbeats:example"
-BUNDLED = "https://demo-ehr.hoofbeats.invalid/fhir"     # the base the bundled records answer to
+BUNDLED = "https://demo-ehr.hoofbeats.invalid/fhir"     # never resolves (.invalid is reserved); shown as "the demo EHR"
 NOTE_CATEGORY = {"coding": [{"system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-documentreference-category",
                              "code": "clinical-note", "display": "Clinical Note"}]}
 NOTE_TYPE = {"coding": [{"system": "http://loinc.org", "code": "34117-2", "display": "History and physical note"}],
@@ -33,13 +33,17 @@ def phenopacket_subject(store: Path, pp_id: str) -> dict:
     return {"sex": SEX.get(s.get("sex", "")), "age": int(m.group(1)) if m else None}
 
 
+def patient_id(example) -> str:
+    return "hb-" + re.sub(r"[^a-z0-9]+", "-", Path(example).stem.lower())
+
+
 def to_bundle(example: Path, names: dict, store: Path | None = None, today: date | None = None) -> dict:
     """A transaction bundle (PUT, so loading twice changes nothing) for one published example."""
     ex = json.loads(Path(example).read_text())
     src = ex.get("source") or {}
     sub = phenopacket_subject(store, src["phenopacket"]) if store and src.get("phenopacket") else {}
     age, sex = ex.get("age") or sub.get("age"), ex.get("sex") or sub.get("sex")
-    pid = "hb-" + re.sub(r"[^a-z0-9]+", "-", Path(example).stem.lower())
+    pid = patient_id(example)
     pmid = src.get("pmid") or next((p.split(":")[1] for p in ex.get("source_pmids", [])), "")
     cite = src.get("citation") or f"PMID {pmid}"
     meta = {"tag": [TAG]}
@@ -57,7 +61,6 @@ def to_bundle(example: Path, names: dict, store: Path | None = None, today: date
     if ex.get("note_text"):
         out.append({"resourceType": "DocumentReference", "id": f"{pid}-note", "meta": meta, "status": "current",
                     "type": NOTE_TYPE, "category": [NOTE_CATEGORY], "subject": ref,
-                    "date": f"{(today or date.today()).isoformat()}T00:00:00Z",
                     "description": f"Case text from {cite} ({src.get('licence', 'see source')}); syndrome names and "
                                    "gene symbols masked.",
                     "content": [{"attachment": {"contentType": "text/plain; charset=utf-8",
@@ -67,6 +70,15 @@ def to_bundle(example: Path, names: dict, store: Path | None = None, today: date
         out.append({"resourceType": "Condition", "id": f"{pid}-c{i}", "meta": meta, "subject": ref,
                     "category": [PROBLEM], "clinicalStatus": ACTIVE, "verificationStatus": CONFIRMED,
                     "code": {"coding": [{"system": HPO, "code": t["id"], "display": label}], "text": label}})
+    for i, x in enumerate(ex.get("images") or []):
+        f = Path(example).parent / x["path"]
+        if f.exists():
+            ctype = "image/png" if f.suffix.lower() == ".png" else "image/jpeg"
+            out.append({"resourceType": "Media", "id": f"{pid}-m{i}", "meta": meta, "status": "completed",
+                        "subject": ref, "modality": {"text": x.get("modality") or "Other"},
+                        "content": {"contentType": ctype, "title": x.get("id") or f.name,
+                                    "url": f.relative_to(Path(example).parents[2]).as_posix(),
+                                    "data": base64.b64encode(f.read_bytes()).decode()}})
     for i, r in enumerate(ex.get("family_history") or []):
         cond = {"code": {"text": r["cancer"]}}
         if isinstance(r.get("age"), (int, float)):
@@ -121,12 +133,21 @@ def import_case(base: str, pid: str, get, token: str = "") -> tuple[dict, dict, 
     """Read one patient over FHIR into a case (hoofbeats.fhir.to_case), the example it came from, and what was read."""
     from hoofbeats.fhir import FhirClient, to_case
     rec = FhirClient(base, token, get).patient_record(pid)
-    case = to_case(rec, base)
-    # coded HPO problems become findings directly; their labels stay in the note's problem list for the evidence page
-    hpo = [c for x in rec["Condition"] for c in (x.get("code") or {}).get("coding", []) if c.get("system") == HPO]
+    # problems coded in HPO become findings directly; the rest go into the note's problem list for the note reader
+    is_hpo = lambda x: any(c.get("system") == HPO for c in (x.get("code") or {}).get("coding", []))
+    hpo = [c for x in rec["Condition"] if is_hpo(x) for c in x["code"]["coding"] if c.get("system") == HPO]
+    case = to_case(dict(rec, Condition=[x for x in rec["Condition"] if not is_hpo(x)]), base)
     if hpo:
         case["hpo_terms"] = [{"id": c["code"], "status": "present"} for c in hpo]
     example = next((i["value"] for i in rec["Patient"].get("identifier", []) if i.get("system") == EXAMPLE_ID), "")
+    try:
+        media = FhirClient(base, token, get).search("Media", patient=pid)
+    except Exception as e:                  # images are optional: the record is read without them
+        media, rec["errors"] = [], rec["errors"] + [f"Media: {e}"[:200]]
+    case["media"] = [{"title": (m.get("content") or {}).get("title", ""), "modality": (m.get("modality") or {}).get("text", ""),
+                      "url": (m.get("content") or {}).get("url", ""), "data": (m.get("content") or {}).get("data", ""),
+                      "contentType": (m.get("content") or {}).get("contentType", "")} for m in media]
     read = {"notes": len(rec["notes"]), "problems": len(rec["Condition"]),
-            "family history": len(rec["FamilyMemberHistory"]), "observations": len(rec["Observation"])}
+            "family history": len(rec["FamilyMemberHistory"]), "observations": len(rec["Observation"]),
+            "images": len(media)}
     return case, {"example": example, "read": read, "server": base}, rec["errors"]

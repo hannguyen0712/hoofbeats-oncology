@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import gc
 import hashlib
 import html
@@ -774,8 +775,18 @@ FIRST_EXAMPLE = next(iter(ONCOLOGY_EXAMPLES))
 
 
 def open_example(ex):
-    """Button callback: fill the form from a published example and open the findings page."""
-    fill_form(load_json(ROOT / ex, {}), example=ex)
+    """Button callback: open a published example the way an EHR launch would, by reading its FHIR record
+    (onco.ehr); the example file itself is the fallback."""
+    base, get = ehr_source()
+    try:
+        case, info, errors = onco_ehr.import_case(base, onco_ehr.patient_id(ex), get)
+        for e in errors:
+            print(f"[ehr] skipped: {e}", file=sys.stderr)
+        fill_from_ehr(case, info)
+    except Exception as e:
+        print(f"[ehr] {ex} read from its file instead: {e}", file=sys.stderr)
+        fill_form(load_json(ROOT / ex, {}), example=ex)
+        ss.pop("ehr_info", None)
     nav("clinical")
 
 
@@ -796,11 +807,30 @@ def ehr_patients(base: str) -> list[dict]:
         return []
 
 
+def ehr_images(media: list[dict]) -> list[dict]:
+    """FHIR Media as saved images: a file of this app when the url names one, else the image data, written to this
+    session's folder."""
+    out = []
+    for m in media:
+        path = ROOT / m["url"] if m.get("url") and not m["url"].startswith(("http:", "https:")) else None
+        if not (path and path.resolve().is_relative_to(ROOT) and path.exists()):
+            if not m.get("data"):
+                continue
+            data = base64.b64decode(m["data"])
+            folder = UPLOADS / ss.setdefault("sid", hashlib.sha1(str(time.time()).encode()).hexdigest()[:12])
+            folder.mkdir(parents=True, exist_ok=True)
+            path = folder / f"ehr-{hashlib.sha1(data).hexdigest()[:16]}{'.png' if 'png' in m.get('contentType', '') else '.jpg'}"
+            path.write_bytes(data)
+        out.append({"path": str(path), "modality": m.get("modality") or "Other"})
+    return out
+
+
 def fill_from_ehr(case: dict, info: dict):
     """Put a case read over FHIR into the form; a published example keeps its paper, so leakage control still applies."""
     ex = info["example"] if info["example"] in ONCOLOGY_EXAMPLES else ""
-    fill_form(case)
-    ss.form.update(example=ex)
+    fill_form(dict(case, images=ehr_images(case.get("media") or [])))
+    if ex:                              # the example's own ID, as when it was opened from its file
+        ss.form.update(example=ex, case_id=load_json(ROOT / ex, {}).get("case_id") or ss.form["case_id"])
     ss.ehr_info = dict(info, case_id=ss.form["case_id"])
 
 
@@ -820,13 +850,15 @@ def open_ehr(pid: str):
 
 
 def ehr_section():
+    if not EHR_BASE:                    # the example cards above already open through the bundled records
+        return
     base = ehr_source()[0]
     people = ehr_patients(base)
     st.markdown("<div class='h2'>Open a patient from the EHR</div>", unsafe_allow_html=True)
     st.caption("The published patients above, held as FHIR R4 records (note, problem list, family history) and read "
                "with the same SMART on FHIR client used for an EHR launch. "
-               + ("Server: " + base if EHR_BASE else "Records bundled with the demo; set EHR_FHIR_BASE to read from a "
-                  "FHIR server."))
+               + ("Server: " + base if EHR_BASE else "Here the records are bundled with the app, so no FHIR server is "
+                  "needed; set EHR_FHIR_BASE to read them from one."))
     if ss.get("ehr_error"):
         st.error(ss.pop("ehr_error"))
     if not people:
@@ -1019,8 +1051,12 @@ def page_clinical():
     st.caption(f"Patient {f['case_id'] or 'unnamed'}" + (f" · {who}" if who else "") + (f" · {f['setting']}" if f["setting"] else ""))
     info = ss.get("ehr_info") or {}
     if info.get("case_id") == f["case_id"]:
-        got = ", ".join(f"{n} {k}" for k, n in info["read"].items() if n)
-        st.caption(f"Read over FHIR R4 from {info['server']}: {got or 'no records'}. Check and correct the findings below.")
+        words = {"notes": ("clinical note", "clinical notes"), "problems": ("problem-list entry", "problem-list entries"),
+                 "family history": ("family history entry", "family history entries"),
+                 "observations": ("observation", "observations"), "images": ("image", "images")}
+        got = ", ".join(f"{n} {words[k][n != 1]}" for k, n in info["read"].items() if n)
+        where = "the demo EHR" if info["server"] == onco_ehr.BUNDLED else info["server"]
+        st.caption(f"Opened from {where} over FHIR R4: {got or 'no records'}. Check and correct the findings below.")
     names = hpo_terms(HPO_RELEASE)
 
     # One form: typing does not reload the page, so a single click on the button sends everything.

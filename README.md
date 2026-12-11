@@ -38,10 +38,10 @@ layout are in [onco/README.md](onco/README.md).
 ## EHR integration (SMART on FHIR)
 
 The published examples are also held as FHIR R4 records in `examples/fhir/` (Patient, the case text as a clinical
-note, curated findings as problem-list conditions with their HPO codes). "Open a patient from the EHR" on the first
-page reads them with the parent repo's SMART on FHIR client (`hoofbeats/fhir.py`, the same code an Epic launch uses),
-fills the findings page and keeps the patient's paper out of the knowledge base. The records hold only what each
-source publishes; age and sex come from its phenopacket.
+note, curated findings as problem-list conditions with their HPO codes, the paper's figures as Media). Each example
+card opens its patient by reading that record with the parent repo's SMART on FHIR client (`hoofbeats/fhir.py`, the
+same code an Epic launch uses), and keeps the patient's paper out of the knowledge base. The records hold only what
+each source publishes; age and sex come from its phenopacket.
 
 ```
 python scripts/make_fhir_bundles.py                                   # rewrite examples/fhir/ from examples/published/
@@ -51,7 +51,7 @@ EHR_FHIR_BASE=http://localhost:8080/fhir streamlit run streamlit_app.py
 ```
 
 Without `EHR_FHIR_BASE` the app answers the same FHIR requests from the bundled files, so the public demo needs no
-server. For an EHR launch (an EHR, or a SMART sandbox that simulates one, opens the app with `iss` and `launch`),
+server; with it, the cards read from that server and a patient list appears on the first page. For an EHR launch (an EHR, or a SMART sandbox that simulates one, opens the app with `iss` and `launch`),
 register the app's URL as launch URL and redirect URI and set `SMART_CLIENT_ID` (and `SMART_CLIENT_SECRET` for a
 confidential client), `SMART_REDIRECT_URI` (the app's URL) and `SMART_ALLOWED_ISS` (the FHIR base URLs to accept).
 With `PUBLIC_DEMO=1` only sandbox hosts listed in `EPIC_SANDBOX_HOSTS` are accepted. No real EHR has been connected.

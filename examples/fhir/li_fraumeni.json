@@ -77,7 +77,6 @@
     "subject": {
      "reference": "Patient/hb-li-fraumeni"
     },
-    "date": "2026-12-11T00:00:00Z",
     "description": "Case text from Nandikolla AG, Venugopal S, Anampa J. Breast cancer in patients with Li-Fraumeni syndrome - a case-series study and review of literature. Breast Cancer (Dove Med Press). 2017;9:207-215. doi:10.2147/BCTT.S134241 (CC BY-NC); syndrome names and gene symbols masked.",
     "content": [
      {

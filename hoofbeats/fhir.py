@@ -366,7 +366,8 @@ def to_case(rec: dict, iss: str, today: date | None = None) -> dict:
         elif name and (val := o.get("valueString") or _text(o.get("valueCodeableConcept"))):
             lab_text.append(f"{name}: {val}")
     genes, gene_text = genomics([o for o in obs if "genomic" in cat(o)])
-    blocks = [f"Clinical note ({n['type'] or 'note'}, {n['date']}):\n{n['text']}" for n in rec.get("notes", [])]
+    blocks = [f"Clinical note ({n['type'] or 'note'}" + (f", {n['date']}" if n["date"] else "") + f"):\n{n['text']}"
+              for n in rec.get("notes", [])]
     for head, items in (("Problem list", active), ("Past medical history", past),
                         ("Family history", family_lines(rec.get("FamilyMemberHistory", []))),
                         ("Lab results", lab_text), ("Genetic testing", gene_text)):
