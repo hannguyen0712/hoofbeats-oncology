@@ -1,7 +1,6 @@
 """The demo app's own functions without its page (for scripts and checks): imports, constants and function
 definitions of streamlit_app.py, nothing that draws."""
 import ast
-import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]

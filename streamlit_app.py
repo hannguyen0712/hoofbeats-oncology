@@ -238,6 +238,11 @@ table.vt{width:100%;border-collapse:separate;border-spacing:0;background:var(--c
 .sub .muted{font-weight:400}
 .muted{color:var(--muted);font-size:0.86rem}
 .small{font-size:0.8rem;color:var(--muted);line-height:1.5}
+details.more{font-size:0.8rem;color:var(--muted);line-height:1.5;margin:2px 0 4px 0}
+details.more summary{cursor:pointer;color:var(--text);list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:' ›';}
+details.more[open] summary::after{content:' ‹';}
 .rule{height:1px;background:var(--line);margin:2px 0}
 .tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:1px 10px 1px 8px;font-size:0.74rem;
      font-weight:600;margin:2px 6px 2px 0;line-height:1.7;white-space:nowrap;background:var(--soft);color:var(--text)}
@@ -298,6 +303,7 @@ table.vt{width:100%;border-collapse:separate;border-spacing:0;background:var(--c
 .ns:last-child{border-bottom:none}
 .ns b{display:block;font-weight:700;color:var(--ink);font-size:0.9rem;line-height:1.35}
 .ns span{display:block;font-size:0.8rem;color:var(--muted);line-height:1.45;margin-top:2px}
+.ns span.stepn{display:inline-flex;margin:0 8px 0 0;vertical-align:1px}
 .doc{font-family:ui-monospace,Menlo,monospace;font-size:0.84rem;line-height:1.65;white-space:pre-wrap;
      background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink)}
 .doc mark{background:#FEF0C7;color:var(--ink);padding:0 2px;border-radius:3px;outline:2px solid #FDB022}
@@ -1566,8 +1572,8 @@ def decision_row(a):
     label, tone, _note = tier_of(fl)
     fg = TONE[tone][0]
     y = fl.get("yield")
-    yld = (f"<div class='big'>x{y['yield'] / y['prior']:.1f}</div><div class='why'>the yield of unselected patients with "
-           f"cancer ({y['prior']:.0%}); model rate {y['yield']:.0%}, not calibrated</div>") if y else \
+    yld = (f"<div class='big'>{y['yield'] / y['prior']:.1f}×</div><div class='why'>the chance a gene panel finds a "
+           f"variant, against {y['prior']:.0%} for any patient with cancer</div>") if y else \
         "<div class='big'>–</div><div class='why'>Not estimated without a tumour.</div>"
     key = lead_genes(a) + [g for g in a["genes"] if g not in a["panel"]]
     rest = [g for g in a["panel"] if g not in key]
@@ -1579,7 +1585,9 @@ def decision_row(a):
     st.markdown("<div class='verdict'>"
                 f"<div><div class='eyebrow'>Germline referral</div>{tag(label, tone, 'tier')}"
                 f"<div class='meter'><div style='width:{max(1, fl['share'] * 100):.0f}%;background:{fg}'></div></div>"
-                f"<div class='small'>{fl['share']:.0%} syndrome share</div></div>"
+                f"<div class='small' title='With no guideline criterion met, a review is suggested from "
+                f"{fl.get('tier_threshold', 0):.0%}'>{fl['share']:.0%} of the likelihood is on inherited cancer "
+                "syndromes</div></div>"
                 f"<div><div class='eyebrow'>Testing yield</div>{yld}</div>"
                 f"<div><div class='eyebrow'>Genes to test first</div>{genes}</div>"
                 "</div>", unsafe_allow_html=True)
@@ -1657,7 +1665,7 @@ def criteria_tab(a):
     y = fl.get("yield")
     if y:
         top = sorted(y["by_gene"].items(), key=lambda kv: -kv[1])[:3]
-        block(f"Expected germline testing yield: x{y['yield'] / y['prior']:.1f} that of unselected patients with cancer",
+        block(f"Expected germline testing yield: {y['yield'] / y['prior']:.1f}× that of unselected patients with cancer",
               f"<div class='small'>Relative to the {y['prior']:.0%} of unselected patients with cancer in whom a germline "
               f"panel finds a pathogenic variant (model rate {y['yield']:.0%}); driven by {html.escape(y['driver'])}"
               + (" (largest contributions: " + ", ".join(f"{g} {v:.1%}" for g, v in top if v >= 0.005) + ")"
@@ -1808,7 +1816,11 @@ def page_results():
 
     def status(d):
         x = fstatus.get(d["id"])
-        why = lambda: f"<div class='small' style='margin:2px 0 4px 0'>{html.escape(x['why'])}</div>" if x.get("why") else ""
+        def why():
+            text = x.get("why") or ""
+            if len(text) <= 120:
+                return f"<div class='small' style='margin:2px 0 4px 0'>{html.escape(text)}</div>" if text else ""
+            return f"<details class='more'><summary>Why</summary>{html.escape(text)}</details>"
         if x and x["status"] == "confirmed":
             label = ("Fits the variant, as does " + ", ".join(x["tied"]) if x.get("tied")
                      else "Molecular evidence reported: needs clinical review")
@@ -2012,8 +2024,8 @@ def page_results():
                         f"<div class='bar'><div style='width:{max(2, top['probability'] * 100):.0f}%'></div></div></div>",
                         unsafe_allow_html=True)
             if top.get("lifted"):
-                st.caption(f"Moved to the top because a disease-causing variant in its gene was reported. The "
-                           f"percentage is the estimate from the findings alone, where it was "
+                st.caption("Moved to the top because a disease-causing variant in its gene was reported. The "
+                           "percentage is the estimate from the findings alone, where it was "
                            + ("outside the top 8." if top.get("gene_added") else f"#{top['lifted']}."))
             details(top, nxt, first=True)
             if len(lst) > 1 and top["id"] not in actions["rejected"]:
@@ -2249,7 +2261,8 @@ def page_results():
                         if not gsel or not found:
                             st.error("Choose the genes and the result first; nothing was changed.")
                         elif found == "variant found" and (len(gsel) != 1 or not cls):
-                            st.error("A variant is entered for one gene, with its classification.")
+                            st.error("For a variant, choose one gene and its classification (for example pathogenic); "
+                                     "enter each variant on its own. Nothing was changed.")
                         else:
                             row = {"genes": gsel, "result": found, "classification": cls if found == "variant found" else "",
                                    "zygosity": zyg if found == "variant found" else ""}

@@ -91,10 +91,10 @@ def phenopacket(N: Numbers, res: Path):
             S = split.capitalize()
             (once_r, once_c), (wo_r, wo_c) = list(b["summary"].values())
             N.add(f"pp{S}CpsTumourOnceRanker", _f(once_r), f"Phenopacket {split}, CPS + tumour: ranker Top-1 %, each disease once", src)
-            N.add(f"pp{S}CpsTumourOnceCombined", _f(once_c), f"the same, combined", src)
+            N.add(f"pp{S}CpsTumourOnceCombined", _f(once_c), "the same, combined", src)
             N.add(f"pp{S}CpsTumourLargestName", list(b["summary"])[1], f"Phenopacket {split}, CPS + tumour: largest disease", src)
-            N.add(f"pp{S}CpsTumourWithoutLargestRanker", _f(wo_r), f"ranker Top-1 % without the largest disease", src)
-            N.add(f"pp{S}CpsTumourWithoutLargestCombined", _f(wo_c), f"combined Top-1 % without the largest disease", src)
+            N.add(f"pp{S}CpsTumourWithoutLargestRanker", _f(wo_r), "ranker Top-1 % without the largest disease", src)
+            N.add(f"pp{S}CpsTumourWithoutLargestCombined", _f(wo_c), "combined Top-1 % without the largest disease", src)
     c = js.get("control")
     if c:
         N.add("ppControlN", str(c["patients"]), "published patients without cancer (control)", src)

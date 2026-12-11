@@ -607,6 +607,17 @@ class TestImagesAndFollowup(unittest.TestCase):
         self.assertIn("not used", rows[1]["effect"])
         self.assertIn("uninformative", rows[2]["effect"])
 
+    def test_relative_named_twice_is_one_relative(self):
+        from onco.predisposition import relatives_from_text as rel
+        once = rel("Her mother had breast cancer at 45. Her mother's breast cancer was treated with surgery.")
+        self.assertEqual([(x["relative"], x["age"]) for x in once], [("mother", 45.0)])
+        aunt = rel("Her maternal aunt had ovarian cancer at 50. The aunt's ovarian cancer recurred.")
+        self.assertEqual(len(aunt), 1)
+        two = rel("Her sister had breast cancer at 40. Her sister had breast cancer at 45.")
+        self.assertEqual(len(two), 2)               # different ages: two sisters
+        sides = rel("Her maternal aunt had ovarian cancer at 50 and her paternal aunt had ovarian cancer at 60.")
+        self.assertEqual(len(sides), 2)
+
     def test_conflicting_gene_results_are_flagged(self):
         from onco import followup as fu
         causal, negative, rows = fu.gene_effects([

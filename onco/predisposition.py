@@ -299,6 +299,27 @@ def relatives_from_text(text: str) -> list[dict]:
                 out.append({"relative": name.lower(), "degree": degree_of(name), "sibling": bool(re.search(r"sister|brother|sibling", name, re.I)),
                             "side": side_of(name), "sex": sex_of(name), "terms": terms, "age": age, "evidence": sent.strip()[:200]})
             pending = []
+    return _merge_mentions(out)
+
+
+def _merge_mentions(rel: list[dict]) -> list[dict]:
+    """A relative named again later in the note ("Her mother had breast cancer at 45. Her mother's cancer was treated
+    ...") is the same person, not a second relative: same name and a shared cancer, with the same age or one age
+    unknown. Two relatives of the same kind with different ages stay apart (two sisters at 40 and 45)."""
+    def named(y, x):          # "aunt" again after "maternal aunt" is the same aunt; "maternal" vs "paternal" is not
+        a, b = sorted((y["relative"], x["relative"]), key=len)
+        return a == b or (not side_of(a) and b.endswith(" " + a))
+
+    out = []
+    for x in rel:
+        fits = [y for y in out if named(y, x) and set(y["terms"]) & set(x["terms"])
+                and (y["age"] is None or x["age"] is None or y["age"] == x["age"])]
+        same = fits[0] if len(fits) == 1 else None
+        if same is None:
+            out.append(x)
+            continue
+        same["terms"] = list(dict.fromkeys(same["terms"] + x["terms"]))
+        same["age"] = same["age"] if same["age"] is not None else x["age"]
     return out
 
 
