@@ -19,6 +19,14 @@ prompts that follow the suspected diseases, and comparison of scans taken at dif
    increase in the longest diameter; Eisenhauer et al., Eur J Cancer 2009, PMID 19097774). A new lesion in another
    organ is a finding of its own (a second tumour).
 
+4. Kind check, consensus and body part (as in the parent repo's image context, here limited to what matters for
+   cancer). Before describing, the model is asked what kind of image it is; a section whose images are clearly of
+   another kind (a skin photograph in the scan section) is not described. Each section is described IMAGE_SAMPLES
+   times (default 3; the extra ones at temperature 0.7 with a fixed seed) and only the findings at least IMAGE_AGREE
+   of them report are kept (default 2: on MedPix, 2 of 5 raised both precision and recall over one description).
+   Findings must be ones this kind of image can show (section_terms: tumours and the organs of the section), and for
+   scans and pathology with a tissue or body part entered, findings that name another place are dropped.
+
 Every image finding is weighted by its section's reliability (the chance it is real): the likelihood ratio is mixed
 toward 1 (onco.ranker.mix). Only the scan section's value was measured (parent repo, MedPix: about 20% of a small
 vision model's findings matched the radiologist's); the other sections use the same value until they are measured.
@@ -26,9 +34,11 @@ Image findings never meet a referral criterion on their own (onco.engine.trusted
 """
 from __future__ import annotations
 
+import copy
 import json
 import os
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 
 # reliability by section (chance an image finding is real). "scan" was measured in the parent repo (MedPix, precision
@@ -37,6 +47,10 @@ RELIABILITY = {"scan": 0.2, "pathology": 0.2, "blood": 0.2, "skin": 0.2, "endosc
 MEASURED = {"scan"}
 CHECKLIST_SIZE = 12          # features asked per section
 CONFIDENCE = {"possible": 1, "probable": 2, "definite": 3}
+SAMPLES = int(os.environ.get("IMAGE_SAMPLES", "3"))     # descriptions per section; 1 turns the consensus off
+AGREE = int(os.environ.get("IMAGE_AGREE", "2"))         # a finding is kept when at least this many report it
+SAMPLE_TEMPERATURE = 0.7
+CHECK_KIND = os.environ.get("IMAGE_CHECK_KIND", "1") != "0"
 
 # section -> what it is, who reads it, what to go through, oncology rules, and which part of HPO its checklist comes from
 SECTIONS = {
@@ -221,6 +235,9 @@ class SectionResult:
     parsed: bool = True
     model: str = ""
     error: str = ""
+    samples: list = field(default_factory=list)       # the other descriptions of the same images (consensus)
+    agree: tuple = (1, 1)                             # (findings kept when reported by, of descriptions)
+    dropped: list = field(default_factory=list)       # HPO ids dropped: not shown by this kind of image or elsewhere
 
 
 PHYSIOLOGY = re.compile(r"physiology|function|behavio|metabolism|homeostasis|circulating|concentration", re.I)
@@ -434,9 +451,8 @@ def parse(section: str, raw: str, items=(), min_confidence="possible") -> Sectio
     return res
 
 
-def findings(res: SectionResult, read) -> tuple[list[str], list[str], dict[str, str]]:
-    """(present HPO ids, absent HPO ids, quotes) from one section's result. read(text) -> hoofbeats findings (the note
-    reader). A checklist answer gives its HPO finding directly; the free text is read like a note."""
+def _read_one(res: SectionResult, read) -> tuple[list[str], list[str], dict[str, str]]:
+    """(present, absent, quotes) from one description: its free text read like a note, plus its checklist answers."""
     present, absent, quotes = [], [], {}
     label = SECTIONS[res.section]["title"]
     for f in (read(res.text) if res.text else []):
@@ -453,6 +469,54 @@ def findings(res: SectionResult, read) -> tuple[list[str], list[str], dict[str, 
             absent.append(t)
             quotes[f"{t}|absent"] = f"{label}, checklist: {names.get(t, t)} absent"
     return present, [t for t in absent if t not in present], quotes
+
+
+_TERMS = {}
+
+
+def fits_image(ont, section: str, t: str, region=None) -> bool:
+    """Whether HPO term t is something this kind of image can show (section_terms) and, for scans and pathology with
+    a tissue or body part, not a finding that names another place (an adrenal scan does not report a breast tumour).
+    A term that names no place at all is kept."""
+    key = (id(ont), section)
+    if key not in _TERMS:
+        _TERMS[key] = section_terms(ont, section)
+    t = ont.resolve(t) if hasattr(ont, "resolve") else t
+    if not t or t not in _TERMS[key]:
+        return False
+    place = region_words(region) if section in ("pathology", "scan") else None
+    if place is None:
+        return True
+    names = [ont.name(t)] + [ont.name(u) for u in ont.ancestors(t) if u != t]
+    if any(place.search(n) for n in names):
+        return True
+    anywhere = re.compile(r"\b(?:" + "|".join(REGIONS.values()) + ")", re.I)
+    return not anywhere.search(ont.name(t))
+
+
+def findings(res: SectionResult, read, ont=None, region=None) -> tuple[list[str], list[str], dict[str, str]]:
+    """(present HPO ids, absent HPO ids, quotes) from one section's result. read(text) -> hoofbeats findings (the note
+    reader). A checklist answer gives its HPO finding directly; the free text is read like a note.
+    With several descriptions (res.samples), a finding is kept when at least AGREE of them report it with the same
+    status. With ont, findings this kind of image cannot show, or that name a place other than region, are dropped
+    (res.dropped)."""
+    runs = [_read_one(x, read) for x in [res] + [x for x in res.samples if x.parsed]]
+    need = min(AGREE, len(runs)) if len(runs) > 1 else 1
+    res.agree = (need, len(runs))
+    votes = Counter((t, st) for p, a, _ in runs for st, ts in (("present", set(p)), ("absent", set(a))) for t in ts)
+    present = [t for t in dict.fromkeys(t for p, _, _ in runs for t in p) if votes[(t, "present")] >= need]
+    absent = [t for t in dict.fromkeys(t for _, a, _ in runs for t in a)
+              if votes[(t, "absent")] >= need and t not in present]
+    if ont is not None:
+        res.dropped = [t for t in present + absent if not fits_image(ont, res.section, t, region)]
+        present = [t for t in present if t not in res.dropped]
+        absent = [t for t in absent if t not in res.dropped]
+    quotes = {}
+    for _, _, q in runs:
+        for k, v in q.items():
+            if k.split("|")[0] in present + absent:
+                quotes.setdefault(k, v)
+    return present, absent, quotes
 
 
 # ------------------------------------------------------------------ the vision model
@@ -485,16 +549,50 @@ def vision_model():
     return llm
 
 
-def describe(llm, section: str, images: list[dict], age=None, sex=None, question="", items=()) -> SectionResult:
-    """One request per section (its images together, current and prior)."""
+# what kind of image each section takes (the answers of KIND_PROMPT); a gross specimen, endoscopy or eye picture can
+# also look like a photograph
+KINDS = {"scan": {"radiology"}, "pathology": {"microscopy", "photo"}, "blood": {"microscopy"}, "skin": {"photo"},
+         "endoscopy": {"endoscopy", "photo"}, "eye": {"eye", "photo"}}
+KIND_NAMES = {"radiology": "a scan or X-ray", "microscopy": "a microscope slide", "photo": "a photograph",
+              "endoscopy": "an endoscopy image", "eye": "an eye examination image"}
+KIND_PROMPT = """What kind of medical image is this? Answer with one word from this list:
+radiology (X-ray, CT, MRI, PET, ultrasound, mammogram), microscopy (histology, immunohistochemistry, cytology, blood
+smear, bone marrow), photo (a photograph of a person's face, skin, mouth or body), endoscopy, eye (fundus photograph,
+slit lamp, OCT), other.
+Reply with the one word only."""
+
+
+def image_kind(llm, images: list[dict]) -> str:
+    """The kind of the section's first current image as the model sees it, or "" when it does not say."""
+    first = next((x for x in images if x.get("when") != "prior"), images[0])
+    raw = llm.chat(KIND_PROMPT, "", images=(first["path"],))
+    words = re.findall(r"[a-z]+", str(raw or "").lower())
+    return next((w for w in words if w in KIND_NAMES or w == "other"), "")
+
+
+def describe(llm, section: str, images: list[dict], age=None, sex=None, question="", items=(),
+             samples=None) -> SectionResult:
+    """One request per section (its images together, current and prior), repeated `samples` times (default SAMPLES)
+    for the consensus in findings(). A section whose images are clearly another kind of image is not described."""
     system, user = prompt(section, images, age, sex, question, items)
+    paths = tuple(img["path"] for img in images)
+    fail = lambda why: SectionResult(section, list(paths), "", parsed=False, model=getattr(llm, "model", ""), error=why)
     try:
-        raw = llm.chat(user, system, images=tuple(img["path"] for img in images))
+        kind = image_kind(llm, images) if CHECK_KIND else ""
+        if kind in KIND_NAMES and kind not in KINDS[section]:
+            return fail(f"the images look like {KIND_NAMES[kind]}, not {SECTIONS[section]['title']}; upload them in "
+                        "the matching section")
+        raw = llm.chat(user, system, images=paths)
+        extra = []
+        for k in range(1, max(1, SAMPLES if samples is None else samples)):
+            smp = copy.copy(llm)
+            smp.extra = {**(getattr(llm, "extra", None) or {}), "temperature": SAMPLE_TEMPERATURE, "seed": k}
+            extra.append(smp.chat(user, system, images=paths))
     except (Exception, SystemExit) as e:   # the page says the images were not described, and ranks without them
-        return SectionResult(section, [img["path"] for img in images], "", parsed=False,
-                             model=getattr(llm, "model", ""), error=type(e).__name__)
+        return fail(type(e).__name__)
     res = parse(section, raw, items)
-    res.images, res.model = [img["path"] for img in images], getattr(llm, "model", "")
+    res.images, res.model = list(paths), getattr(llm, "model", "")
+    res.samples = [parse(section, x, items) for x in extra]
     if not res.parsed:
         res.error = "the image model's reply was not the JSON asked for"
     return res
