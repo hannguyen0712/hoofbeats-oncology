@@ -32,6 +32,13 @@ ONCOLOGY_EXAMPLES = {"examples/published/li_fraumeni.json": "Breast cancer and s
                      "examples/published/men1.json": "Pituitary macroadenoma, gastrinoma, thymoma",
                      "examples/published/peutz_jeghers.json": "Lip and mouth freckles, hamartomatous polyps",
                      "examples/published/rhabdoid_predisposition.json": "Atypical teratoid/rhabdoid tumour, schwannoma"}
+
+
+def gene_row(gene):
+    """The result row the 'Add <gene>: pathogenic' demo button enters (warm_up analyses the same row ahead)."""
+    return {"genes": [gene], "result": "variant found", "classification": "pathogenic", "zygosity": "not stated"}
+
+
 GENE_DEMO = {"examples/published/li_fraumeni.json": "TP53", "examples/published/men2a.json": "RET", "examples/published/rhabdoid_predisposition.json": "SMARCB1"}
 # Colour is used only where it means something. Each pastel is a background; the text on it is the dark shade of the
 # same hue (contrast above 4.5:1). The brand teal is for buttons, links and the most-likely bar only.
@@ -657,6 +664,11 @@ def warm_up():
             engine(), note_reader(), gene_names(HPO_RELEASE)
             for ex in ONCOLOGY_EXAMPLES:
                 analyse(json.dumps(spec_from_form(f=form_from_case(load_json(ROOT / ex, {}), ex)), sort_keys=True))
+            # then the 'Add <gene>: pathogenic' demos, the same spec plus the gene row the button adds
+            for ex, gene in GENE_DEMO.items():
+                spec = spec_from_form(f=form_from_case(load_json(ROOT / ex, {}), ex))
+                analyse(json.dumps(dict(spec, gene_results=(spec.get("gene_results") or []) + [gene_row(gene)]),
+                                   sort_keys=True))
         except Exception:
             pass
     threading.Thread(target=work, name="hoofbeats-warm-up", daemon=True).start()
@@ -1001,8 +1013,13 @@ def page_clinical():
             if f["images"]:
                 with st.spinner("Describing the images (one specialist prompt per kind of image)…"):
                     spec["images"], spec["images_note"] = describe_images(f, ss.assessment)
-                if spec["images"] or spec["images_note"]:
+                if spec["images"]:
                     run(spec, "Ranking again with the image findings…")
+                elif spec["images_note"]:
+                    # nothing was read from the images, so the ranking is unchanged: keep it and add the note, instead
+                    # of analysing the whole record again (about 20 s for the Carney example on a cold cache)
+                    ss.assessment = {**ss.assessment, "images_note": spec["images_note"]}
+                    ss.spec = spec
             if not ss.assessment["present"]:
                 gone = [x["term"] for x in ss.assessment.get("absent") or []]
                 st.error(("Only findings the patient does not have were read (" + ", ".join(gone[:4])
@@ -1351,8 +1368,7 @@ def gene_demo(a):
             for s in a["syndromes"] + a["syndromes_only"]:
                 for m in s["members"]:
                     ss.gene_demo["ranks"].setdefault(m["id"], m["rank"])
-            row = {"genes": [gene], "result": "variant found", "classification": "pathogenic", "zygosity": "not stated"}
-            if run(dict(ss.spec, gene_results=(ss.spec.get("gene_results") or []) + [row])):
+            if run(dict(ss.spec, gene_results=(ss.spec.get("gene_results") or []) + [gene_row(gene)])):
                 st.rerun()
 
 
