@@ -675,6 +675,23 @@ class TestGroundingMixups(unittest.TestCase):
         self.assertEqual([x.id for x in paired_patient(s, self.pack)], ["P1"])
         self.assertEqual(paired_patient("Webbed neck is present [P1, K2].", self.pack), [])
 
+    def test_disease_name_is_not_a_claim(self):
+        # "due to" inside the disease's own name is not causal wording, and a disease named like the finding still
+        # names it (template sentences for such diseases were hidden before)
+        from onco.part4 import check_trace
+        case, orig = type("C", (), {})(), self.r.terms
+        self.r.terms = lambda c, absent=False: [] if absent else ["HP:0000465"]
+        try:
+            for name in ("Webbed neck syndrome due to X deficiency", "Webbed neck"):
+                s = f"The patient has a webbed neck, which {name} shows in ~40% of cases [P1, K2]."
+                kept, removed = check_trace({"supports": [s]}, self.pack, self.r, case, [name])
+                self.assertFalse(removed, (name, removed))
+            s = "The patient has a webbed neck, which is due to Noonan syndrome 1 [P1, K2]."
+            kept, removed = check_trace({"supports": [s]}, self.pack, self.r, case, ["Noonan syndrome 1"])
+            self.assertTrue(removed)          # causal wording outside the name is still removed
+        finally:
+            self.r.terms = orig
+
     def test_prompt_v4_names_the_disease_and_its_sentences_pass(self):
         # one model left 'Immunodeficiency 124' out of its supports sentences; prompt v4 asks for the name every time
         import grounding as g

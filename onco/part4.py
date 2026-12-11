@@ -432,7 +432,9 @@ def check_sentence(s, pack, r, case, disease_names=(), section=None, ex=frozense
         longer = {n for o in items if o.hpo_id != it.hpo_id for n in names_of(r, o.hpo_id)
                   if any(m in n and m != n for m in names)}
         named = body
-        for n in sorted(longer | {x.lower() for x in disease_names}, key=len, reverse=True):
+        # a disease named like the finding ("Pulmonic stenosis") still names it, so only other disease names are
+        # taken out of the sentence here
+        for n in sorted(longer | {x.lower() for x in disease_names if x.lower() not in names}, key=len, reverse=True):
             named = named.replace(n, " ")
         if names and not any(n in named for n in names):
             return {"ok": False, "reason": f"V3: does not name the finding of {it.id}"}
@@ -467,7 +469,11 @@ def check_sentence(s, pack, r, case, disease_names=(), section=None, ex=frozense
             return {"ok": False, "reason": f"V4: {num} is not in the cited evidence"}
     # V6: no certainty, causal or risk wording, no guess about the patient; no other disease; a link between a finding
     # and the disease needs a knowledge item ('X, which is a feature of D [P3]' cites only the patient)
-    m = CERTAINTY.search(body) or HEDGE.search(body)
+    # the disease's own name is not the sentence's claim: "... due to ADA deficiency" in a name is not causal wording
+    plain = body
+    for n in sorted((x.lower() for x in disease_names), key=len, reverse=True):
+        plain = plain.replace(n, " ")
+    m = CERTAINTY.search(plain) or HEDGE.search(plain)
     if m:
         return {"ok": False, "reason": f"V6: claims more than the evidence ('{m.group(0)}')"}
     if not any(i.kind == "knowledge" for i in items) and any(n.lower() in body for n in disease_names):
@@ -476,7 +482,7 @@ def check_sentence(s, pack, r, case, disease_names=(), section=None, ex=frozense
     if others:
         return {"ok": False, "reason": f"V6: names another disease ({sorted(others)[0]})"}
     if onco:
-        m = RISK.search(body)
+        m = RISK.search(plain)
         if m:
             return {"ok": False, "reason": f"V6: states a risk the evidence does not give ('{m.group(0)}')"}
         tum = unsupported_tumours(body, items, r, disease_names)
