@@ -22,7 +22,7 @@ prompts that follow the suspected diseases, and comparison of scans taken at dif
 4. Kind check, consensus and body part (as in the parent repo's image context, here limited to what matters for
    cancer). Before describing, the model is asked what kind of image it is; a section whose images are clearly of
    another kind (a skin photograph in the scan section) is not described. Each section is described IMAGE_SAMPLES
-   times (default 3; the extra ones at temperature 0.7 with a fixed seed) and only the findings at least IMAGE_AGREE
+   times (default 3, 1 in the public demo; the extra ones at temperature 0.7 with a fixed seed) and only the findings at least IMAGE_AGREE
    of them report are kept (default 2: on MedPix, 2 of 5 raised both precision and recall over one description).
    Findings must be ones this kind of image can show (section_terms: tumours and the organs of the section), and for
    scans and pathology with a tissue or body part entered, findings that name another place are dropped.
@@ -38,6 +38,7 @@ import copy
 import json
 import os
 import re
+import sys
 from collections import Counter
 from dataclasses import dataclass, field
 
@@ -47,7 +48,9 @@ RELIABILITY = {"scan": 0.2, "pathology": 0.2, "blood": 0.2, "skin": 0.2, "endosc
 MEASURED = {"scan"}
 CHECKLIST_SIZE = 12          # features asked per section
 CONFIDENCE = {"possible": 1, "probable": 2, "definite": 3}
-SAMPLES = int(os.environ.get("IMAGE_SAMPLES", "3"))     # descriptions per section; 1 turns the consensus off
+# descriptions per section; 1 turns the consensus off. The public demo describes once: each request counts against
+# the image model's free-tier limits
+SAMPLES = int(os.environ.get("IMAGE_SAMPLES", "1" if os.environ.get("PUBLIC_DEMO") == "1" else "3"))
 AGREE = int(os.environ.get("IMAGE_AGREE", "2"))         # a finding is kept when at least this many report it
 SAMPLE_TEMPERATURE = 0.7
 CHECK_KIND = os.environ.get("IMAGE_CHECK_KIND", "1") != "0"
@@ -579,15 +582,30 @@ def image_kind(llm, images: list[dict]) -> str:
     return next((w for w in words if w in KIND_NAMES or w == "other"), "")
 
 
+def why_failed(e: BaseException) -> str:
+    """A failed request to the image model, in words the page can show."""
+    msg = str(e)
+    if type(e).__name__ == "QuotaExhausted":
+        return ("the image model's free daily limit is used up; try again after the daily reset" if "daily" in msg
+                else "the image model's rate limit was reached; try again in a minute")
+    if "no reply within" in msg or "cannot reach" in msg or "connection" in msg:
+        return "the image model could not be reached in time; try again"
+    m = re.search(r"HTTP (\d{3})", msg)
+    if m:
+        return (f"the image model refused the request (HTTP {m.group(1)}"
+                + ("; check the model name and API key" if m.group(1) in ("400", "401", "403", "404") else "") + ")")
+    return f"the image model failed ({type(e).__name__})"
+
+
 def describe(llm, section: str, images: list[dict], age=None, sex=None, question="", items=(),
-             samples=None) -> SectionResult:
+             samples=None, check_kind=None) -> SectionResult:
     """One request per section (its images together, current and prior), repeated `samples` times (default SAMPLES)
     for the consensus in findings(). A section whose images are clearly another kind of image is not described."""
     system, user = prompt(section, images, age, sex, question, items)
     paths = tuple(img["path"] for img in images)
     fail = lambda why: SectionResult(section, list(paths), "", parsed=False, model=getattr(llm, "model", ""), error=why)
     try:
-        kind = image_kind(llm, images) if CHECK_KIND else ""
+        kind = image_kind(llm, images) if (CHECK_KIND if check_kind is None else check_kind) else ""
         if kind in KIND_NAMES and kind not in KINDS[section]:
             return fail(f"the images look like {KIND_NAMES[kind]}, not {SECTIONS[section]['title']}; upload them in "
                         "the matching section")
@@ -598,7 +616,8 @@ def describe(llm, section: str, images: list[dict], age=None, sex=None, question
             smp.extra = {**(getattr(llm, "extra", None) or {}), "temperature": SAMPLE_TEMPERATURE, "seed": k}
             extra.append(smp.chat(user, system, images=paths))
     except (Exception, SystemExit) as e:   # the page says the images were not described, and ranks without them
-        return fail(type(e).__name__)
+        print(f"[images] {section}: {type(e).__name__}: {e}", file=sys.stderr)
+        return fail(why_failed(e))
     res = parse(section, raw, items)
     res.images, res.model = list(paths), getattr(llm, "model", "")
     res.samples = [parse(section, x, items) for x in extra]

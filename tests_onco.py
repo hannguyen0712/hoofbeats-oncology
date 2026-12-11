@@ -784,6 +784,33 @@ class TestImageConsensus(unittest.TestCase):
         present, _, _ = im.findings(im.describe(llm, "scan", imgs, items=items, samples=1), lambda t: [], self.ont)
         self.assertEqual(set(present), {"HP:0100631", "HP:0100013", "HP:0000107"})
 
+    def test_failures_are_explained_and_example_figures_skip_the_kind_check(self):
+        from hoofbeats.llm import QuotaExhausted
+        from onco import images as im
+        img = Path(tempfile.mkdtemp()) / "a.png"
+        img.write_bytes(b"x")
+        imgs, asked = [{"path": str(img), "modality": "Other"}], []
+
+        class Busy:
+            model, extra = "fake", {}
+            def chat(s, user, system="", images=()):
+                raise QuotaExhausted("fake: still rate-limited after 6 tries: quota exceeded")
+        res = im.describe(Busy(), "skin", imgs, samples=1)
+        self.assertEqual(res.error, "the image model's rate limit was reached; try again in a minute")
+        self.assertIn("daily limit", im.why_failed(QuotaExhausted("fake: daily free-tier quota used up")))
+        self.assertIn("check the model name", im.why_failed(RuntimeError("gemini-x: HTTP 404 not found")))
+        self.assertIn("could not be reached", im.why_failed(RuntimeError("m: no reply within 300 s")))
+
+        class Counting:
+            model, extra = "fake", {}
+            def chat(s, user, system="", images=()):
+                asked.append(user[:30])
+                return "photo" if user.startswith("What kind") else json.dumps({"findings": []})
+        im.describe(Counting(), "skin", imgs, samples=1, check_kind=False)
+        self.assertEqual(len(asked), 1)                # one request: no kind check, one description
+        im.describe(Counting(), "skin", imgs, samples=1)
+        self.assertEqual(len(asked), 3)                # the kind check runs for uploaded images
+
 
 class TestEhr(unittest.TestCase):
     def test_bundles_round_trip(self):

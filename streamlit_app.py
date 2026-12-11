@@ -228,6 +228,12 @@ table.vt{width:100%;border-collapse:separate;border-spacing:0;background:var(--c
 .eyebrow{font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px 0}
 .sect{font-weight:700;color:var(--ink);font-size:1rem;margin:18px 0 8px 0}
 .sub{font-weight:700;color:var(--ink);font-size:0.92rem;margin:14px 0 4px 0}
+.st-key-findbox{gap:0.15rem}.st-key-findbox [data-testid="stHorizontalBlock"]{padding:1px 4px;border-radius:8px}
+.st-key-findbox [data-testid="stHorizontalBlock"]:hover{background:var(--soft)}
+.st-key-findbox [data-testid="stMarkdownContainer"]{margin-bottom:0 !important}
+.st-key-findbox [data-testid="stMarkdownContainer"] p{margin:0 !important;font-size:0.9rem;line-height:1.9rem}
+.st-key-findbox [data-testid="stColumn"]{align-self:center}
+.st-key-findbox .stButton button{min-height:1.9rem;padding:0 10px;font-size:0.82rem}
 .stephd{display:flex;gap:10px;align-items:center;margin:22px 0 2px 0}.stephd i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:700;flex:none}.stephd b{font-family:'Fraunces', Georgia, serif;font-size:1.12rem;font-weight:600;color:var(--ink)}
 .sub .muted{font-weight:400}
 .muted{color:var(--muted);font-size:0.86rem}
@@ -391,6 +397,9 @@ def search_findings(query: str, _release: str) -> list[dict]:
             if via is not None:
                 groups[2].append({"name": name, "id": t, "via": via})
     return groups[0] + groups[1] + groups[2]
+
+
+FIND_MAX = 150                          # rows in the search box: more would slow the page
 
 
 def add_finding(name: str, status: str):
@@ -704,14 +713,16 @@ def describe_images(f, first) -> tuple[list[dict], str]:
         imgs = [dict(x, modality=x.get("modality") or "") for x in f["images"][sec]]
         try:
             items = onco_images.checklist(engine().r, sec, leading, known, region=region)
+            # the published examples' own figures need no check of what kind of image they are (one request less)
+            ours = all(Path(x["path"]).resolve().is_relative_to((ROOT / "examples").resolve()) for x in imgs)
             res = onco_images.describe(llm, sec, imgs, f["age"], f["sex"] if f["sex"] in ("female", "male") else "",
-                                       f["note"], items)
+                                       f["note"], items, check_kind=False if ours else None)
         except Exception:                       # one section's failure leaves the ranking without its images
             traceback.print_exc()
-            failed.append(onco_images.SECTIONS[sec]["title"].lower())
+            failed.append(f"{onco_images.SECTIONS[sec]['title'].lower()} (an error on this server)")
             continue
         if res.error:
-            failed.append(onco_images.SECTIONS[sec]["title"].lower())
+            failed.append(f"{onco_images.SECTIONS[sec]['title'].lower()} ({res.error})")
         pres, absn, quotes = onco_images.findings(res, lambda t: ext.findings(t, source="image"), engine().ont, region)
         out.append({"section": sec, "title": onco_images.SECTIONS[sec]["title"], "present": pres, "absent": absn,
                     "quotes": quotes, "text": res.text, "changes": res.changes, "model": res.model, "error": res.error,
@@ -722,7 +733,8 @@ def describe_images(f, first) -> tuple[list[dict], str]:
                     "reliability": onco_images.RELIABILITY[sec], "measured": sec in onco_images.MEASURED,
                     "agree": list(res.agree), "region": region,
                     "dropped": [engine().ont.name(t) for t in res.dropped]})
-    return out, (f"The image model gave no usable answer for: {', '.join(failed)}." if failed else "")
+    return out, ("The images were not described for " + "; ".join(failed) + ". The ranking uses the note and the "
+                 "findings only." if failed else "")
 
 
 def run(spec, wait="Updating the diagnosis…", at_least=0.0):
@@ -1245,19 +1257,26 @@ def page_clinical():
                                            "synonyms, in any order: 'thyr carc' finds Medullary thyroid carcinoma.")
     if q.strip():
         hits = search_findings(q, HPO_RELEASE)
-        shown = [h for h in hits if h["name"] not in present + absent][:12]
+        rest = [h for h in hits if h["name"] not in present + absent]
+        shown = rest[:FIND_MAX]
         if not hits:
             st.caption("No finding matches every word. Try fewer or shorter words.")
-        for h in shown:
-            c1, c2, c3 = st.columns([5, 1, 1], vertical_alignment="center")
-            c1.markdown(f"{html.escape(h['name'])}" + (f" <span class='small'>· {html.escape(h['via'])}</span>"
-                                                       if h["via"] else ""), unsafe_allow_html=True)
-            c2.button("Present", key=f"add-present-{h['id']}", width="stretch", on_click=add_finding,
-                      args=(h["name"], "present"))
-            c3.button("Absent", key=f"add-absent-{h['id']}", width="stretch", on_click=add_finding,
-                      args=(h["name"], "absent"))
-        if len(hits) > len(shown) + sum(h["name"] in present + absent for h in hits):
-            st.caption(f"{len(hits)} findings match; showing the first {len(shown)}. Add a word to narrow them.")
+        elif not rest:
+            st.caption("Every matching finding is already chosen.")
+        else:
+            st.caption(f"{len(rest)} finding{'s' if len(rest) != 1 else ''} match"
+                       + (f"; the first {FIND_MAX} are listed. Add a word to narrow them." if len(rest) > FIND_MAX
+                          else "."))
+            # all matches in one box of fixed height that scrolls, like an open dropdown
+            with st.container(height=min(46 * len(shown) + 18, 320), border=True, key="findbox"):
+                for h in shown:
+                    c1, c2, c3 = st.columns([5, 1, 1], vertical_alignment="center", gap="small")
+                    c1.markdown(f"{html.escape(h['name'])}" + (f" <span class='small'>· {html.escape(h['via'])}</span>"
+                                                               if h["via"] else ""), unsafe_allow_html=True)
+                    c2.button("Present", key=f"add-present-{h['id']}", width="stretch", on_click=add_finding,
+                              args=(h["name"], "present"))
+                    c3.button("Absent", key=f"add-absent-{h['id']}", width="stretch", on_click=add_finding,
+                              args=(h["name"], "absent"))
     if f["other_terms"]:
         st.caption(f"Also kept from the example: {len(f['other_terms'])} finding(s) marked as family history "
                    "or uncertain.")

@@ -123,6 +123,10 @@ class ManualEntry(unittest.TestCase):
             at.text_input(key="find-q").input(q).run()
             button(at, key=f"add-present-{hp}").click().run()
         self.assertEqual(at.session_state["find-q"], "")              # the box is cleared after each finding
+        at.text_input(key="find-q").input("a").run()                 # many matches: listed in one scrolling box
+        self.assertTrue(any("findings match; the first 150 are listed" in c.value for c in at.caption))
+        self.assertEqual(sum(1 for x in at.button if x.key and x.key.startswith("add-present-")), 150)
+        at.text_input(key="find-q").input("").run()
         at.text_input(key="find-q").input("pheochromocytoma").run()
         self.assertFalse(any(b.key == "add-absent-HP:0002666" for b in at.button))   # already chosen: not offered
         chips = at.get("button_group")[0]
