@@ -297,6 +297,16 @@ def region_words(region: str | None):
     text = " ".join(str(region or "").lower().split())
     parts = [v for k, v in REGIONS.items() if re.search(rf"\b{k}\b", text)]
     return re.compile(r"\b(?:" + "|".join(parts) + ")", re.I) if parts else None
+ANYWHERE = re.compile(r"\b(?:" + "|".join(REGIONS.values()) + ")", re.I)
+
+
+def at_place(ont, t, place) -> bool:
+    """Whether term t can be at this place: its name or an ancestor's names the place, or none of them names any
+    place (REGIONS) at all. "Peptic ulcer" is under "Abnormality of the stomach", so it is not at the heart."""
+    names = [ont.name(t)] + [ont.name(u) for u in ont.ancestors(t) if u != t]
+    return any(place.search(n) for n in names) or not any(ANYWHERE.search(n) for n in names)
+
+
 BLOOD_OK = re.compile(r"anemia|anaemia|cytopenia|penia|macrocyt|dysplas|blast|leuk|myelo|marrow|hypocellular", re.I)
 
 
@@ -322,7 +332,6 @@ def checklist(r, section: str, diseases: list[str], known=(), exclude=frozenset(
     neo = ont.descendants("HP:0002664") if "HP:0002664" in ont.terms else set()
     known = set(known)
     place = region_words(region) if section in ("pathology", "scan") else None
-    at = lambda t: place.search(ont.name(t)) or any(place.search(ont.name(u)) for u in ont.ancestors(t))
     lists = []
     for d in diseases:
         feats = []
@@ -340,7 +349,7 @@ def checklist(r, section: str, diseases: list[str], known=(), exclude=frozenset(
                     continue
             if section == "skin" and SKIN_NOT.search(name):
                 continue
-            if place and t in neo and not at(t):
+            if place and not at_place(ont, t, place):
                 continue
             feats.append(t)
         lists.append(list(dict.fromkeys(feats)))
@@ -476,8 +485,8 @@ _TERMS = {}
 
 def fits_image(ont, section: str, t: str, region=None) -> bool:
     """Whether HPO term t is something this kind of image can show (section_terms) and, for scans and pathology with
-    a tissue or body part, not a finding that names another place (an adrenal scan does not report a breast tumour).
-    A term that names no place at all is kept."""
+    a tissue or body part, not a finding at another place (at_place: an adrenal scan does not report a breast tumour
+    or a peptic ulcer). A term that names no place, itself or through its ancestors, is kept."""
     key = (id(ont), section)
     if key not in _TERMS:
         _TERMS[key] = section_terms(ont, section)
@@ -487,11 +496,7 @@ def fits_image(ont, section: str, t: str, region=None) -> bool:
     place = region_words(region) if section in ("pathology", "scan") else None
     if place is None:
         return True
-    names = [ont.name(t)] + [ont.name(u) for u in ont.ancestors(t) if u != t]
-    if any(place.search(n) for n in names):
-        return True
-    anywhere = re.compile(r"\b(?:" + "|".join(REGIONS.values()) + ")", re.I)
-    return not anywhere.search(ont.name(t))
+    return at_place(ont, t, place)
 
 
 def findings(res: SectionResult, read, ont=None, region=None) -> tuple[list[str], list[str], dict[str, str]]:
