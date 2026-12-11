@@ -829,6 +829,16 @@ def prior_changes(a):
             "radiology report.</div>", unsafe_allow_html=True)
 
 
+def syndrome_name(s):
+    """A syndrome's display name for the answer sentence: a bare cancer name ('Breast cancer', an OMIM susceptibility
+    entry) reads as the patient's cancer, so it becomes 'hereditary breast cancer'."""
+    name = s.get("label") or s["name"]
+    if (re.search(r"(cancer|carcinoma|tumou?r)$", name, re.I) and not re.search(r"syndrome|,| with |^(familial|hereditary)",
+                                                                                 name, re.I)):
+        return "hereditary " + name[:1].lower() + name[1:]
+    return name
+
+
 def answer_line(a):
     """One plain sentence that says what the page means, for someone seeing it for the first time."""
     fl = a["flag"]
@@ -842,21 +852,21 @@ def answer_line(a):
     rest = ""
     if syn:
         genes = lead_genes(a)[:2]
-        rest = (f" The best fit is <b>{html.escape(syn[0].get('label') or syn[0]['name'])}</b>"
+        rest = (f" The best fit is <b>{html.escape(syndrome_name(syn[0]))}</b>"
                 + (f", so test <b>{html.escape(', '.join(genes))}</b> first." if genes else "."))
         prob = {x["id"]: x.get("probability") or 0 for x in a.get("combined") or []}
         p0, p1 = (prob.get(syn[0]["id"]), prob.get(syn[1]["id"])) if len(syn) > 1 else (None, None)
         if p0 and p1 and p0 < 1.25 * p1:
             # a near tie: naming one family's genes 'first' would claim more than the ranking shows
-            rest = (f" No one syndrome stands out: <b>{html.escape(syn[0].get('label') or syn[0]['name'])}</b> and "
-                    f"<b>{html.escape(syn[1].get('label') or syn[1]['name'])}</b> are about as likely, so the panel "
+            rest = (f" No one syndrome stands out: <b>{html.escape(syndrome_name(syn[0]))}</b> and "
+                    f"<b>{html.escape(syndrome_name(syn[1]))}</b> are about as likely, so the panel "
                     "covers both.")
     top = (a.get("combined") or [None])[0]
     if top and not top.get("cps"):
         # the leading diagnosis is not a cancer predisposition syndrome: say so instead of naming only syndromes
         rest = (f" The most likely diagnosis overall is <b>{html.escape(top['name'])}</b>, which is not a cancer "
                 "predisposition syndrome; its evidence is below."
-                + (f" Among cancer syndromes, the best fit is <b>{html.escape(syn[0].get('label') or syn[0]['name'])}"
+                + (f" Among cancer syndromes, the best fit is <b>{html.escape(syndrome_name(syn[0]))}"
                    "</b>." if syn else ""))
     st.markdown(f"<div class='answer'>{first}{rest}</div>", unsafe_allow_html=True)
 
@@ -988,7 +998,11 @@ def page_clinical():
                 if spec["images"] or spec["images_note"]:
                     run(spec, "Ranking again with the image findings…")
             if not ss.assessment["present"]:
-                st.error("No findings were recognised. Pick them from the list.")
+                gone = [x["term"] for x in ss.assessment.get("absent") or []]
+                st.error(("Only findings the patient does not have were read (" + ", ".join(gone[:4])
+                          + (" and more" if len(gone) > 4 else "") + "). Add at least one finding the patient has, "
+                          "in the note or from the list.") if gone else
+                         "No findings were recognised. Pick them from the list.")
                 return
             go("results")
 
