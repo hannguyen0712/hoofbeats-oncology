@@ -146,7 +146,7 @@ def report(df, e: Engine, out):
             if grp.startswith("cps") and "combined first" in x:
                 diff, summary = by_disease(x, e)
                 js[f"{split} {grp} by disease"] = {"diseases": diff, "summary": summary}
-                parts.append(f"Ranker against combined at Top-1, diseases where they differ:\n\n"
+                parts.append("Ranker against combined at Top-1, diseases where they differ:\n\n"
                              + table(["disease", "patients", "distinct finding sets", "ranker Top-1 %", "combined Top-1 %",
                                       "combined ranks first (most often)"], diff) + "\n\n"
                              + table(["Top-1 %", "ranker", "combined"], [[k, f"{a:.1f}", f"{b:.1f}"] for k, (a, b) in summary.items()]))
