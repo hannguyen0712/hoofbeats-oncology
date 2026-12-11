@@ -736,6 +736,10 @@ class TestImageConsensus(unittest.TestCase):
                                       2: self.reply("present", "present", "cannot assess")})
         res = im.describe(llm, "scan", imgs, items=items, samples=3)
         self.assertEqual(len(res.samples), 2)
+        llm2 = self.fake("radiology", {k: self.reply("present", "absent", "absent") for k in range(3)})
+        res2 = im.describe(llm2, "scan", imgs, items=items, samples=3)
+        self.assertEqual(im.findings(res2, lambda t: [], self.ont)[1], [])          # absent only with a region
+        self.assertIn("HP:0000107", im.findings(res2, lambda t: [], self.ont, region="kidney")[1])
         present, absent, _ = im.findings(res, lambda t: [], self.ont, region="adrenal")
         self.assertEqual(res.agree, (2, 3))
         self.assertIn("HP:0100631", present)           # agreed, and in the adrenal

@@ -1716,6 +1716,8 @@ def page_results():
             need, of = sec.get("agree") or (1, 1)
             notes = ([f"Described {of} times; kept the findings at least {need} of the {of} descriptions report."]
                      if of > 1 else [])
+            if not sec.get("region"):
+                notes.append("Absent findings from images are used only when a tissue or body part is entered.")
             if sec.get("dropped"):
                 notes.append("Dropped as not shown by this kind of image" + (f" or outside {sec['region']}" if
                              sec.get("region") else "") + ": " + ", ".join(sec["dropped"]) + ".")

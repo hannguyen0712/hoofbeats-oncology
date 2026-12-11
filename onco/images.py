@@ -504,7 +504,9 @@ def findings(res: SectionResult, read, ont=None, region=None) -> tuple[list[str]
     reader). A checklist answer gives its HPO finding directly; the free text is read like a note.
     With several descriptions (res.samples), a finding is kept when at least AGREE of them report it with the same
     status. With ont, findings this kind of image cannot show, or that name a place other than region, are dropped
-    (res.dropped)."""
+    (res.dropped), and absent findings are kept only when a region is given: without one nothing says which organs
+    the image shows, and a vision model answers "absent" for organs outside it (Sol run, Carney CT: pituitary and
+    palate called absent on an abdominal scan)."""
     runs = [_read_one(x, read) for x in [res] + [x for x in res.samples if x.parsed]]
     need = min(AGREE, len(runs)) if len(runs) > 1 else 1
     res.agree = (need, len(runs))
@@ -514,6 +516,8 @@ def findings(res: SectionResult, read, ont=None, region=None) -> tuple[list[str]
               if votes[(t, "absent")] >= need and t not in present]
     if ont is not None:
         res.dropped = [t for t in present + absent if not fits_image(ont, res.section, t, region)]
+        if not str(region or "").strip():
+            absent = []
         present = [t for t in present if t not in res.dropped]
         absent = [t for t in absent if t not in res.dropped]
     quotes = {}
