@@ -607,6 +607,23 @@ class TestImagesAndFollowup(unittest.TestCase):
         self.assertIn("not used", rows[1]["effect"])
         self.assertIn("uninformative", rows[2]["effect"])
 
+    def test_conflicting_gene_results_are_flagged(self):
+        from onco import followup as fu
+        causal, negative, rows = fu.gene_effects([
+            {"genes": ["RET"], "result": "variant found", "classification": "pathogenic"},
+            {"genes": ["RET"], "result": "no variant found"}])
+        self.assertEqual(causal, ["RET"])
+        self.assertEqual(negative, [])
+        self.assertTrue(all("Conflicts with another result for RET" in r["effect"] for r in rows))
+
+    def test_no_tumour_test_after_a_causal_variant(self):
+        from onco import followup as fu
+        a = {"flag": {"tier": "criteria"}, "syndromes": [{"genes": ["SDHB"]}], "panel": ["SDHB"],
+             "gene_rows": [{"genes": ["SDHB"], "classification": "pathogenic"}], "genes_negative": [],
+             "followup_status": []}
+        steps = fu.next_steps(a, {"note": "Paraganglioma of the neck at 30.", "gene_results": [{}]})
+        self.assertNotIn("tumour", [x["kind"] for x in steps])
+
     def test_next_steps(self):
         from onco import followup as fu
         a = {"flag": {"tier": "criteria"}, "syndromes": [{"genes": ["MLH1", "MSH2"]}], "panel": ["MLH1", "MSH2", "APC"],
@@ -792,6 +809,25 @@ class TestEhr(unittest.TestCase):
             self.assertEqual(info["read"]["images"], 1)
             self.assertTrue(case["media"][0]["url"].startswith("examples/published/figures/"))
             self.assertEqual(srv("GET", ehr.BUNDLED + "/Patient/nobody")[0], 404)
+
+    def test_example_age_does_not_drift(self):
+        # the bundle's birthDate counts back from the day it was written; the age shown is the report's
+        from onco import ehr
+        self.assertEqual(ehr.example_age("examples/published/li_fraumeni.json"), 28)
+        case, _, _ = ehr.import_case(ehr.BUNDLED, "hb-li-fraumeni", ehr.BundleServer(ehr.ROOT / "examples/fhir"))
+        self.assertEqual(case["age"], 28)
+
+
+@unittest.skipUnless((Path(__file__).parent / "data/kb/hp.obo").exists(), "needs data/kb")
+class TestPublishedExampleFiles(unittest.TestCase):
+    def test_cli_reads_the_example_format(self):
+        from onco.cases import read_case
+        from onco.kb import Ontology
+        c = read_case(Path(__file__).resolve().parent / "examples/published/men2a.json",
+                      Ontology(Path(__file__).resolve().parent / "data/kb/hp.obo"))
+        self.assertTrue(c.present)
+        self.assertTrue(c.truth)
+        self.assertTrue(c.papers)
 
 
 if __name__ == "__main__":

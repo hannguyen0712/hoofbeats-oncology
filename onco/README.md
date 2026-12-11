@@ -62,14 +62,14 @@ streamlit run streamlit_app.py
 The first start downloads HPO v2026-09-01 and Phenopacket Store 0.1.27 into `data/` (about 70 MB) unless they are
 already there; `ONCO_DATA` points it elsewhere. It follows the main hoofbeats site: patient, findings (note, HPO
 findings, genes, family history table) and diagnosis, with the cancer predisposition check, syndrome families, germline
-genes, checked explanations and a gene result that updates the list. The five published examples are the main site's
+genes, checked explanations and a gene result that updates the list. The six published examples are the main site's
 (`examples/published/`, with the Carney complex note's findings as read by the main reader), and the evidence page shows
 `results/evaluation.json` and the reviewed cases in `results/demo.json`. Notes are read for tumour results; findings
 are read from the note too when the main hoofbeats repo is next to this one or in `HOOFBEATS_PATH`. Set
 `PUBLIC_DEMO=1` to show the do-not-enter-patient-data banner.
 
 To deploy on Streamlit Community Cloud: New app → this repository, branch `main`, main file `streamlit_app.py`,
-Python 3.11 or later. It needs about 400 MB of memory and takes about 10 seconds to load once the data are downloaded.
+Python 3.11 or later. It needs about 1.2 GB of memory and takes about 10 seconds to load once the data are downloaded.
 
 ## Images, next steps and follow-up
 

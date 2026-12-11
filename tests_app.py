@@ -189,6 +189,27 @@ class Actions(unittest.TestCase):
         self.assertEqual(at.session_state["assessment"]["genes"], [])
         self.assertTrue(has_button(at, "Add TP53: pathogenic"))
 
+    def test_variant_that_fits_two_diseases_names_both(self):
+        at = results("men2a")
+        button(at, "Add RET: pathogenic").click().run()
+        ok(self, at)
+        a, t = at.session_state["assessment"], text(at)
+        conf = [x for x in a["followup_status"] if x["status"] == "confirmed"]
+        self.assertEqual(len(conf), 1)
+        self.assertIn("Multiple endocrine neoplasia IIA", conf[0]["tied"])
+        self.assertIn("Fits the variant, as does", t)
+        self.assertIn("which the laboratory report tells apart", t)
+        # the two diseases the variant fits come first, in that order
+        self.assertEqual([d["name"] for d in a["combined"][:2]], [conf[0]["name"], conf[0]["tied"][0]])
+
+    def test_note_that_contradicts_a_finding_is_shown(self):
+        at = open_example("men2a")
+        at.session_state["form"]["note"] = "The patient has no pheochromocytoma."
+        at.run()
+        button(at, "Find likely diagnoses").click().run()
+        ok(self, at)
+        self.assertEqual(at.session_state["assessment"]["read"]["conflicts"], ["Pheochromocytoma"])
+
     def test_remove_and_restore_finding(self):
         at = results("men2a")
         n = len(at.session_state["assessment"]["present"])
