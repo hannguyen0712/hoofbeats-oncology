@@ -40,7 +40,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 ZENODO = "https://zenodo.org/records/20416562/files/"
 DATA = Path("data/multicare")
-OUT = Path("results/images_multicare")
+OUT_DEV = Path("results/images_multicare")
+
+
+def out_dir(half: str) -> Path:
+    """The dev half keeps its folder; any other half writes beside it, so a test run never overwrites dev."""
+    return OUT_DEV if half == "dev" else Path(f"results/images_multicare_{half}")
 MAX_IMAGES = 4
 # MultiCaRe image_type -> section of the app (onco.images.SECTIONS); charts and ECG/EEG tracings are not images the
 # app takes
@@ -213,6 +218,7 @@ def cmd_run(a):
         out_cases.append({"case": j["rec"]["id"], "label": j["rec"]["label"], "rank_text": r0, "rank_text_images": r1,
                           "image_findings": len(rel)})
 
+    OUT = out_dir(a.half)
     OUT.mkdir(parents=True, exist_ok=True)
     for name, data in (("groups.csv", out_groups), ("cases.csv", out_cases)):
         with (OUT / name).open("w", newline="", encoding="utf-8") as fh:
