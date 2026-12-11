@@ -19,5 +19,7 @@ The numbers are the same with the checks as run and with the current checks (`*_
 The one unsupported Phi sentence shown: "The patient record does not mention labial or oral melanotic macules, which
 Peutz-Jeghers syndrome shows in ~93% of cases [K6]"; K6 is about oral melanotic macules only.
 
-Agreement between labellers is reported on the fresh set (`labels/`, Qwen: kappa 1.00 on 50 sentences; Phi: kappa 0.53
-on 212 sentences, broken down in `phi_agreement.md`). fresh2 has one labeller per model.
+Agreement between labellers: fresh set (`labels/`), Qwen kappa 1.00 on 50 sentences and Phi kappa 0.53 on 212
+(`phi_agreement.md`); fresh2, Qwen: 286 of 294 sentences (97.3%), kappa 0.62 (`fresh2_qwen_agreement.md`). With the
+second labeller's labels as the reference, 4 of the 279 Qwen sentences shown are unsupported (1.4%, ≤ 3.3%), three of
+them incomplete rather than wrong. fresh2 Phi has one labeller.

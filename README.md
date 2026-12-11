@@ -76,8 +76,10 @@ With `PUBLIC_DEMO=1` only sandbox hosts listed in `EPIC_SANDBOX_HOSTS` are accep
   | supported sentences removed | 6 | 8 | 0 | 3 |
 
   Agreement between labellers (fresh): Qwen κ = 1.00 on 50 sentences; Phi κ = 0.53 on all 212, the disagreements
-  coming mostly from two labelling rules (`results/llm_onco/labels/phi_agreement.md`). fresh2 has one labeller per
-  model. Details: `results/llm_onco/fresh2_results.md`. Which check catches what: `results/ablation_part4_onco.md`.
+  coming mostly from two labelling rules (`results/llm_onco/labels/phi_agreement.md`). fresh2, Qwen: 286 of 294
+  sentences (97.3%), κ = 0.62; with the second labeller as the reference, 4 of 279 shown are unsupported (≤ 3.3%),
+  three of them incomplete rather than wrong (`results/llm_onco/labels/fresh2_qwen_agreement.md`). fresh2 Phi has
+  one labeller. Details: `results/llm_onco/fresh2_results.md`. Which check catches what: `results/ablation_part4_onco.md`.
   Speed: about 0.1-0.2 s per patient end to end once the server is running (the first patient also loads the test catalog, about 5 s); checks about 0.2 ms per sentence (`results/speed_onco.md`).
 
 - **Planted errors** (templated wrong sentences on held-out patients): 601 / 601 removed, 181 / 181 correct
