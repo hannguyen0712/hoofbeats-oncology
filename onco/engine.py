@@ -236,7 +236,8 @@ class Engine:
                         "evidence": r.evidence(bare, d, exclude), "grounded": part4.explain(r, bare, d, exclude)["kept"]}
                        for d, p in ranking.top(k)],
             "next_findings": [{"term": self.ont.name(t), "bits": b} for t, b in next_findings(r, ranking, bare, exclude)],
-            "next_tests": next_tests(bare, self.rc.diseases, cal, order[:k], exclude),
+            # tests only for cancer predisposition syndromes (this app is for rare cancers), best-ranked first
+            "next_tests": next_tests(bare, self.rc.diseases, cal, [d for d in order if d in cps.diseases][:k], exclude),
         }
         if c.genes:
             # app rule: the reported gene's diseases come first (by score), then the rest. The similar-patient and
