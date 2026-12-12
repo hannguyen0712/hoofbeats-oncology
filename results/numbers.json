@@ -634,6 +634,96 @@
   "what": "case-report notes, dev: Li-Fraumeni, Lynch and HBOC notes",
   "source": "results/notes_dev_cases.csv"
  },
+ "notesDevNLiFraumeni": {
+  "value": "28",
+  "what": "case-report notes, dev: Li-Fraumeni notes",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevNLynch": {
+  "value": "46",
+  "what": "case-report notes, dev: Lynch notes",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevNHBOC": {
+  "value": "43",
+  "what": "case-report notes, dev: HBOC notes",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevClinicalPct": {
+  "value": "16.0",
+  "what": "case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes, % of syndrome notes",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevClinicalN": {
+  "value": "124",
+  "what": "case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevClinicalSyndromes": {
+  "value": "3",
+  "what": "case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: syndromes",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevClinicalTierOneSens": {
+  "value": "65.3",
+  "what": "case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: TierOne sensitivity %",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevClinicalTierOneSensCI": {
+  "value": "50.0 to 72.5",
+  "what": "case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: TierOne sensitivity, 95% interval over syndromes",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevClinicalTierBothSens": {
+  "value": "70.2",
+  "what": "case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: TierBoth sensitivity %",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevClinicalTierBothSensCI": {
+  "value": "68.1 to 72.5",
+  "what": "case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: TierBoth sensitivity, 95% interval over syndromes",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevClinicalFamTopThree": {
+  "value": "87.9",
+  "what": "case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: family Top-3 %",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevNonClinicalN": {
+  "value": "651",
+  "what": "case-report notes, dev: syndrome notes without NF1, TSC, Gorlin",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevNonClinicalSyndromes": {
+  "value": "33",
+  "what": "case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: syndromes",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevNonClinicalTierOneSens": {
+  "value": "57.3",
+  "what": "case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: TierOne sensitivity %",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevNonClinicalTierOneSensCI": {
+  "value": "50.9 to 63.1",
+  "what": "case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: TierOne sensitivity, 95% interval over syndromes",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevNonClinicalTierBothSens": {
+  "value": "63.3",
+  "what": "case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: TierBoth sensitivity %",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevNonClinicalTierBothSensCI": {
+  "value": "57.7 to 68.5",
+  "what": "case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: TierBoth sensitivity, 95% interval over syndromes",
+  "source": "results/notes_dev_cases.csv"
+ },
+ "notesDevNonClinicalFamTopThree": {
+  "value": "67.3",
+  "what": "case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: family Top-3 %",
+  "source": "results/notes_dev_cases.csv"
+ },
  "notesDevCuePct": {
   "value": "54.6",
   "what": "case-report notes, dev: syndrome notes with a cue %",
@@ -812,6 +902,96 @@
  "notesFreshTargetN": {
   "value": "29",
   "what": "case-report notes, fresh: Li-Fraumeni, Lynch and HBOC notes",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshNLiFraumeni": {
+  "value": "1",
+  "what": "case-report notes, fresh: Li-Fraumeni notes",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshNLynch": {
+  "value": "24",
+  "what": "case-report notes, fresh: Lynch notes",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshNHBOC": {
+  "value": "4",
+  "what": "case-report notes, fresh: HBOC notes",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshClinicalPct": {
+  "value": "59.4",
+  "what": "case-report notes, fresh: NF1, tuberous sclerosis and Gorlin notes, % of syndrome notes",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshClinicalN": {
+  "value": "233",
+  "what": "case-report notes, fresh: NF1, tuberous sclerosis and Gorlin notes",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshClinicalSyndromes": {
+  "value": "3",
+  "what": "case-report notes, fresh: NF1, tuberous sclerosis and Gorlin notes: syndromes",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshClinicalTierOneSens": {
+  "value": "43.3",
+  "what": "case-report notes, fresh: NF1, tuberous sclerosis and Gorlin notes: TierOne sensitivity %",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshClinicalTierOneSensCI": {
+  "value": "17.1 to 64.6",
+  "what": "case-report notes, fresh: NF1, tuberous sclerosis and Gorlin notes: TierOne sensitivity, 95% interval over syndromes",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshClinicalTierBothSens": {
+  "value": "52.4",
+  "what": "case-report notes, fresh: NF1, tuberous sclerosis and Gorlin notes: TierBoth sensitivity %",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshClinicalTierBothSensCI": {
+  "value": "36.6 to 70.7",
+  "what": "case-report notes, fresh: NF1, tuberous sclerosis and Gorlin notes: TierBoth sensitivity, 95% interval over syndromes",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshClinicalFamTopThree": {
+  "value": "82.4",
+  "what": "case-report notes, fresh: NF1, tuberous sclerosis and Gorlin notes: family Top-3 %",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshNonClinicalN": {
+  "value": "159",
+  "what": "case-report notes, fresh: syndrome notes without NF1, TSC, Gorlin",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshNonClinicalSyndromes": {
+  "value": "24",
+  "what": "case-report notes, fresh: syndrome notes without NF1, TSC, Gorlin: syndromes",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshNonClinicalTierOneSens": {
+  "value": "61.0",
+  "what": "case-report notes, fresh: syndrome notes without NF1, TSC, Gorlin: TierOne sensitivity %",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshNonClinicalTierOneSensCI": {
+  "value": "47.5 to 69.6",
+  "what": "case-report notes, fresh: syndrome notes without NF1, TSC, Gorlin: TierOne sensitivity, 95% interval over syndromes",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshNonClinicalTierBothSens": {
+  "value": "65.4",
+  "what": "case-report notes, fresh: syndrome notes without NF1, TSC, Gorlin: TierBoth sensitivity %",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshNonClinicalTierBothSensCI": {
+  "value": "52.6 to 72.9",
+  "what": "case-report notes, fresh: syndrome notes without NF1, TSC, Gorlin: TierBoth sensitivity, 95% interval over syndromes",
+  "source": "results/notes_fresh_cases.csv"
+ },
+ "notesFreshNonClinicalFamTopThree": {
+  "value": "69.8",
+  "what": "case-report notes, fresh: syndrome notes without NF1, TSC, Gorlin: family Top-3 %",
   "source": "results/notes_fresh_cases.csv"
  },
  "notesFreshCuePct": {
@@ -1174,6 +1354,96 @@
   "what": "language model, dev: notes with a parsed reply",
   "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
  },
+ "llmDevPairTierOneSensDiff": {
+  "value": "-1.0",
+  "what": "dev: TierOne minus language model, sensitivity points",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevPairTierOneSensDiffCI": {
+  "value": "-7.4 to +4.6",
+  "what": "paired 95% interval over syndromes",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevPairTierOneSensP": {
+  "value": "0.70",
+  "what": "exact McNemar p, syndrome notes",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevPairTierOneSensOnlySystem": {
+  "value": "156",
+  "what": "syndrome notes referred by the system only",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevPairTierOneSensOnlyModel": {
+  "value": "164",
+  "what": "syndrome notes referred by the language model only",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevPairTierOneSpecDiff": {
+  "value": "+5.7",
+  "what": "dev: TierOne minus language model, specificity points",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevPairTierOneSpecDiffCI": {
+  "value": "+2.1 to +9.3",
+  "what": "paired 95% interval over papers",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevPairTierOneSpecP": {
+  "value": "0.002",
+  "what": "exact McNemar p, other tumour notes",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevPairTierBothSensDiff": {
+  "value": "+4.8",
+  "what": "dev: TierBoth minus language model, sensitivity points",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevPairTierBothSensDiffCI": {
+  "value": "-0.1 to +9.4",
+  "what": "paired 95% interval over syndromes",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevPairTierBothSensP": {
+  "value": "0.04",
+  "what": "exact McNemar p, syndrome notes",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevPairTierBothSensOnlySystem": {
+  "value": "168",
+  "what": "syndrome notes referred by the system only",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevPairTierBothSensOnlyModel": {
+  "value": "131",
+  "what": "syndrome notes referred by the language model only",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevPairTierBothSpecDiff": {
+  "value": "+1.2",
+  "what": "dev: TierBoth minus language model, specificity points",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevPairTierBothSpecDiffCI": {
+  "value": "-2.6 to +4.9",
+  "what": "paired 95% interval over papers",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevPairTierBothSpecP": {
+  "value": "0.59",
+  "what": "exact McNemar p, other tumour notes",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevClinicalSens": {
+  "value": "62.1",
+  "what": "language model, dev: sensitivity %, clinical syndrome notes",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevNonClinicalSens": {
+  "value": "59.1",
+  "what": "language model, dev: sensitivity %, nonclinical syndrome notes",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
  "llmFreshSens": {
   "value": "53.1",
   "what": "language model alone, fresh notes: sensitivity %",
@@ -1217,6 +1487,96 @@
  "llmFreshNotes": {
   "value": "1587",
   "what": "language model, fresh: notes with a parsed reply",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshPairTierOneSensDiff": {
+  "value": "-2.6",
+  "what": "fresh: TierOne minus language model, sensitivity points",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshPairTierOneSensDiffCI": {
+  "value": "-14.3 to +9.5",
+  "what": "paired 95% interval over syndromes",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshPairTierOneSensP": {
+  "value": "0.45",
+  "what": "exact McNemar p, syndrome notes",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshPairTierOneSensOnlySystem": {
+  "value": "67",
+  "what": "syndrome notes referred by the system only",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshPairTierOneSensOnlyModel": {
+  "value": "77",
+  "what": "syndrome notes referred by the language model only",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshPairTierOneSpecDiff": {
+  "value": "+7.2",
+  "what": "fresh: TierOne minus language model, specificity points",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshPairTierOneSpecDiffCI": {
+  "value": "+4.7 to +9.7",
+  "what": "paired 95% interval over papers",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshPairTierOneSpecP": {
+  "value": "<0.001",
+  "what": "exact McNemar p, other tumour notes",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshPairTierBothSensDiff": {
+  "value": "+4.6",
+  "what": "fresh: TierBoth minus language model, sensitivity points",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshPairTierBothSensDiffCI": {
+  "value": "-4.5 to +15.0",
+  "what": "paired 95% interval over syndromes",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshPairTierBothSensP": {
+  "value": "0.13",
+  "what": "exact McNemar p, syndrome notes",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshPairTierBothSensOnlySystem": {
+  "value": "73",
+  "what": "syndrome notes referred by the system only",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshPairTierBothSensOnlyModel": {
+  "value": "55",
+  "what": "syndrome notes referred by the language model only",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshPairTierBothSpecDiff": {
+  "value": "+3.8",
+  "what": "fresh: TierBoth minus language model, specificity points",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshPairTierBothSpecDiffCI": {
+  "value": "+1.2 to +6.4",
+  "what": "paired 95% interval over papers",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshPairTierBothSpecP": {
+  "value": "0.006",
+  "what": "exact McNemar p, other tumour notes",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshClinicalSens": {
+  "value": "50.6",
+  "what": "language model, fresh: sensitivity %, clinical syndrome notes",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshNonClinicalSens": {
+  "value": "56.6",
+  "what": "language model, fresh: sensitivity %, nonclinical syndrome notes",
   "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
  },
  "yieldGroups": {

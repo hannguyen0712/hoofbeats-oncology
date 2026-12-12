@@ -17,6 +17,8 @@ from .tp53 import SUBSETS
 
 TIER1, BOTH = "referral, tier 1 (a criterion)", "referral, tiers 1 and 2"
 TARGETS = ("Li-Fraumeni", "Lynch", "HBOC")
+# syndromes usually diagnosed on examination, which case reports over-represent; results are also given without them
+CLINICAL = ("NF1", "Tuberous sclerosis", "Gorlin")
 
 
 class Numbers:
@@ -53,6 +55,30 @@ def _ci(values, groups):
 
 def _bool(s):
     return s.astype(str).str.lower().eq("true")
+
+
+def _mcnemar(a, b) -> tuple[int, int, float]:
+    """Notes only a gets right, notes only b gets right, and the exact two-sided McNemar p-value."""
+    a, b = np.asarray(a, bool), np.asarray(b, bool)
+    x, y = int((a & ~b).sum()), int((~a & b).sum())
+    n = x + y
+    p = min(1.0, 2 * sum(math.comb(n, k) for k in range(min(x, y) + 1)) / 2 ** n) if n else 1.0
+    return x, y, p
+
+
+def _boot_diff(a, b, groups, n=4000, seed=0) -> tuple[float, float]:
+    """95% interval of mean(a) - mean(b) for paired values, resampling whole groups (syndromes or papers)."""
+    df = pd.DataFrame({"a": np.asarray(a, float), "b": np.asarray(b, float), "g": np.asarray(groups)})
+    g = df.groupby("g")
+    sa, sb, cnt = g.a.sum().values, g.b.sum().values, g.a.count().values
+    idx = np.random.default_rng(seed).integers(0, len(cnt), (n, len(cnt)))
+    d = (sa[idx].sum(1) - sb[idx].sum(1)) / cnt[idx].sum(1)
+    lo, hi = np.percentile(d, [2.5, 97.5])
+    return 100 * lo, 100 * hi
+
+
+def _p(p: float) -> str:
+    return "<0.001" if p < 0.001 else f"{p:.3f}" if p < 0.01 else f"{p:.2f}"
 
 
 def phenopacket(N: Numbers, res: Path):
@@ -139,6 +165,20 @@ def notes(N: Numbers, res: Path, half: str):
         N.add(f"notes{H}Target{k}TopOne", _f(100 * (tgt[col] <= 1).mean()),
               what(f"Li-Fraumeni, Lynch and HBOC notes ({len(tgt)}): family Top-1 %, {k.lower()} the evidence"), src)
     N.add(f"notes{H}TargetN", str(int(syn.label.isin(TARGETS).sum())), what("Li-Fraumeni, Lynch and HBOC notes"), src)
+    for lab in TARGETS:
+        N.add(f"notes{H}N{re.sub(r'[^A-Za-z]', '', lab)}", str(int(syn.label.eq(lab).sum())), what(f"{lab} notes"), src)
+    clin = syn.label.isin(CLINICAL)
+    N.add(f"notes{H}ClinicalPct", _f(100 * clin.mean()), what("NF1, tuberous sclerosis and Gorlin notes, % of syndrome notes"), src)
+    for k, s_ in (("Clinical", syn[clin]), ("NonClinical", syn[~clin])):
+        name = "NF1, tuberous sclerosis and Gorlin notes" if k == "Clinical" else "syndrome notes without NF1, TSC, Gorlin"
+        N.add(f"notes{H}{k}N", str(len(s_)), what(name), src)
+        N.add(f"notes{H}{k}Syndromes", str(s_.label.nunique()), what(f"{name}: syndromes"), src)
+        for m, col in (("TierOne", s_.tier.eq("criteria")), ("TierBoth", s_.refer)):
+            v, ci = _ci(col, s_.label) if len(s_) else ("–", "–")
+            N.add(f"notes{H}{k}{m}Sens", v, what(f"{name}: {m} sensitivity %"), src)
+            N.add(f"notes{H}{k}{m}SensCI", ci, what(f"{name}: {m} sensitivity, 95% interval over syndromes"), src)
+        N.add(f"notes{H}{k}FamTopThree", _f(100 * (s_.family_rank <= 3).mean()) if len(s_) else "–",
+              what(f"{name}: family Top-3 %"), src)
     if "cues" in d:
         cue = d.cues.fillna("").astype(str).str.len() > 0
         N.add(f"notes{H}CuePct", _f(100 * cue[syn.index].mean()), what("syndrome notes with a cue %"), src)
@@ -192,6 +232,31 @@ def llm(N: Numbers, res: Path):
             N.add(f"llm{H}{k}Spec", v, f"language model alone, {half} notes: specificity %", f)
             N.add(f"llm{H}{k}SpecCI", ci, "95% interval over papers", f)
         N.add(f"llm{H}Notes", str(len(d)), f"language model, {half}: notes with a parsed reply", f)
+        if not sysf.exists():
+            continue
+        # paired with the system on the same notes: McNemar's exact test and a paired bootstrap interval
+        sy = pd.read_csv(sysf)[["case", "tier", "family_rank"]]
+        p = d.merge(sy, on="case")
+        syn, oth = p[p.group == "syndrome"], p[p.group != "syndrome"]
+        for name, sys_ in (("TierOne", lambda x: x.tier.eq("criteria")), ("TierBoth", lambda x: x.tier.isin(["criteria", "pattern"]))):
+            a, b = sys_(syn).values, syn.llm.values
+            x, y, pv = _mcnemar(a, b)
+            lo, hi = _boot_diff(a, b, syn.label)
+            N.add(f"llm{H}Pair{name}SensDiff", f"{100 * (a.mean() - b.mean()):+.1f}", f"{half}: {name} minus language model, sensitivity points", f)
+            N.add(f"llm{H}Pair{name}SensDiffCI", f"{lo:+.1f} to {hi:+.1f}", "paired 95% interval over syndromes", f)
+            N.add(f"llm{H}Pair{name}SensP", _p(pv), "exact McNemar p, syndrome notes", f)
+            N.add(f"llm{H}Pair{name}SensOnlySystem", str(x), "syndrome notes referred by the system only", f)
+            N.add(f"llm{H}Pair{name}SensOnlyModel", str(y), "syndrome notes referred by the language model only", f)
+            a, b = ~sys_(oth).values, ~oth.llm.values
+            x, y, pv = _mcnemar(a, b)
+            lo, hi = _boot_diff(a, b, oth.paper)
+            N.add(f"llm{H}Pair{name}SpecDiff", f"{100 * (a.mean() - b.mean()):+.1f}", f"{half}: {name} minus language model, specificity points", f)
+            N.add(f"llm{H}Pair{name}SpecDiffCI", f"{lo:+.1f} to {hi:+.1f}", "paired 95% interval over papers", f)
+            N.add(f"llm{H}Pair{name}SpecP", _p(pv), "exact McNemar p, other tumour notes", f)
+        clin = syn.label.isin(CLINICAL)
+        for k, s_ in (("Clinical", syn[clin]), ("NonClinical", syn[~clin])):
+            v, ci = _ci(s_.llm, s_.label) if len(s_) else ("–", "–")
+            N.add(f"llm{H}{k}Sens", v, f"language model, {half}: sensitivity %, {k.lower()} syndrome notes", f)
 
 
 def yields(N: Numbers, res: Path):

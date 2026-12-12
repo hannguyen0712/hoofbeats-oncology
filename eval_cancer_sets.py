@@ -140,6 +140,13 @@ def cmd_filter(a):
                 for x in read_jsonl([f])}
         recs = (x for x in recs if (x.get("pmid") or x.get("pmcid") or x["id"]) not in used)
     kept = cs.select(tee(recs), e_r, a.per_label, a.negatives, seed=a.seed, min_words=a.min_words)
+    if a.only:                  # a targeted set: these syndromes only, with the other tumour notes as before
+        only = {x.strip() for x in a.only.split(",")}
+        unknown = only - set(cs.alias_truth(e_r))
+        if unknown:
+            raise SystemExit(f"unknown syndrome label(s): {', '.join(sorted(unknown))}")
+        kept = [x for x in kept if not x["label"] or x["label"] in only]
+        print("[filter] " + ", ".join(f"{lab}: {sum(x['label'] == lab for x in kept)}" for lab in sorted(only)))
     out.write_text("".join(json.dumps(x) + "\n" for x in kept))
     print(f"[filter] {sum(bool(x['label']) for x in kept)} syndrome notes, {sum(not x['label'] for x in kept)} other tumour notes -> {out}")
     if pairs and not a.fresh:
@@ -594,6 +601,7 @@ def main():
                    help="leave out every paper in data/cancer_sets/*_selected.jsonl and *_fresh*.jsonl and write "
                         "<source>_<tag>.jsonl (a new test set)")
     s.add_argument("--seed", type=int, default=7)
+    s.add_argument("--only", help="comma-separated syndrome labels to keep, e.g. 'HBOC,Li-Fraumeni' (a targeted set)")
     s.add_argument("--tag", default="fresh",
                    help="with --fresh: write <source>_<tag>.jsonl, leaving out the papers of every earlier fresh set too")
     s = sub.add_parser("notes")

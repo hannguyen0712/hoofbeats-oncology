@@ -846,6 +846,19 @@ class TestOncoSynonyms(unittest.TestCase):
             os.utime(f, ns=(st_.st_atime_ns, st_.st_mtime_ns))
         self.assertEqual(reader.version(), before)
 
+class TestPairedReferral(unittest.TestCase):
+    def test_mcnemar_and_paired_interval(self):
+        from onco.numbers import _boot_diff, _mcnemar
+        a = [True] * 10 + [False] * 10
+        b = [True] * 5 + [False] * 15
+        x, y, p = _mcnemar(a, b)
+        self.assertEqual((x, y), (5, 0))
+        self.assertAlmostEqual(p, 2 / 2 ** 5)                     # exact: 2 x (1/2)^5
+        self.assertEqual(_mcnemar(a, a)[2], 1.0)
+        lo, hi = _boot_diff(a, b, [i % 4 for i in range(20)])
+        self.assertTrue(0 <= lo <= 25 <= hi <= 50)                # the observed difference is 25 points
+
+
 class TestEhr(unittest.TestCase):
     def test_bundles_round_trip(self):
         # every published example is written as FHIR and read back with the parent repo's client

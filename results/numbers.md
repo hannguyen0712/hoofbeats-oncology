@@ -131,6 +131,24 @@ Every number quoted in the README and the paper, with the results file it comes 
 | notesDevFamWithTopTen | 83.9 | case-report notes, dev: family Top-10 %, with the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
 | notesDevTargetWithTopOne | 29.1 | case-report notes, dev: Li-Fraumeni, Lynch and HBOC notes (117): family Top-1 %, with the evidence | results/notes_dev_cases.csv |
 | notesDevTargetN | 117 | case-report notes, dev: Li-Fraumeni, Lynch and HBOC notes | results/notes_dev_cases.csv |
+| notesDevNLiFraumeni | 28 | case-report notes, dev: Li-Fraumeni notes | results/notes_dev_cases.csv |
+| notesDevNLynch | 46 | case-report notes, dev: Lynch notes | results/notes_dev_cases.csv |
+| notesDevNHBOC | 43 | case-report notes, dev: HBOC notes | results/notes_dev_cases.csv |
+| notesDevClinicalPct | 16.0 | case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes, % of syndrome notes | results/notes_dev_cases.csv |
+| notesDevClinicalN | 124 | case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes | results/notes_dev_cases.csv |
+| notesDevClinicalSyndromes | 3 | case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: syndromes | results/notes_dev_cases.csv |
+| notesDevClinicalTierOneSens | 65.3 | case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: TierOne sensitivity % | results/notes_dev_cases.csv |
+| notesDevClinicalTierOneSensCI | 50.0 to 72.5 | case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: TierOne sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
+| notesDevClinicalTierBothSens | 70.2 | case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: TierBoth sensitivity % | results/notes_dev_cases.csv |
+| notesDevClinicalTierBothSensCI | 68.1 to 72.5 | case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: TierBoth sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
+| notesDevClinicalFamTopThree | 87.9 | case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: family Top-3 % | results/notes_dev_cases.csv |
+| notesDevNonClinicalN | 651 | case-report notes, dev: syndrome notes without NF1, TSC, Gorlin | results/notes_dev_cases.csv |
+| notesDevNonClinicalSyndromes | 33 | case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: syndromes | results/notes_dev_cases.csv |
+| notesDevNonClinicalTierOneSens | 57.3 | case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: TierOne sensitivity % | results/notes_dev_cases.csv |
+| notesDevNonClinicalTierOneSensCI | 50.9 to 63.1 | case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: TierOne sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
+| notesDevNonClinicalTierBothSens | 63.3 | case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: TierBoth sensitivity % | results/notes_dev_cases.csv |
+| notesDevNonClinicalTierBothSensCI | 57.7 to 68.5 | case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: TierBoth sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
+| notesDevNonClinicalFamTopThree | 67.3 | case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: family Top-3 % | results/notes_dev_cases.csv |
 | notesDevCuePct | 54.6 | case-report notes, dev: syndrome notes with a cue % | results/notes_dev_cases.csv |
 | notesDevNoCueN | 352 | case-report notes, dev: syndrome notes, NoCue | results/notes_dev_cases.csv |
 | notesDevNoCueTierOneSens | 53.7 | case-report notes, dev: tier 1 sensitivity %, NoCue | results/notes_dev_cases.csv |
@@ -167,6 +185,24 @@ Every number quoted in the README and the paper, with the results file it comes 
 | notesFreshFamWithTopTen | 87.2 | case-report notes, fresh: family Top-10 %, with the tumour-age and pedigree evidence | results/notes_fresh_cases.csv |
 | notesFreshTargetWithTopOne | 58.6 | case-report notes, fresh: Li-Fraumeni, Lynch and HBOC notes (29): family Top-1 %, with the evidence | results/notes_fresh_cases.csv |
 | notesFreshTargetN | 29 | case-report notes, fresh: Li-Fraumeni, Lynch and HBOC notes | results/notes_fresh_cases.csv |
+| notesFreshNLiFraumeni | 1 | case-report notes, fresh: Li-Fraumeni notes | results/notes_fresh_cases.csv |
+| notesFreshNLynch | 24 | case-report notes, fresh: Lynch notes | results/notes_fresh_cases.csv |
+| notesFreshNHBOC | 4 | case-report notes, fresh: HBOC notes | results/notes_fresh_cases.csv |
+| notesFreshClinicalPct | 59.4 | case-report notes, fresh: NF1, tuberous sclerosis and Gorlin notes, % of syndrome notes | results/notes_fresh_cases.csv |
+| notesFreshClinicalN | 233 | case-report notes, fresh: NF1, tuberous sclerosis and Gorlin notes | results/notes_fresh_cases.csv |
+| notesFreshClinicalSyndromes | 3 | case-report notes, fresh: NF1, tuberous sclerosis and Gorlin notes: syndromes | results/notes_fresh_cases.csv |
+| notesFreshClinicalTierOneSens | 43.3 | case-report notes, fresh: NF1, tuberous sclerosis and Gorlin notes: TierOne sensitivity % | results/notes_fresh_cases.csv |
+| notesFreshClinicalTierOneSensCI | 17.1 to 64.6 | case-report notes, fresh: NF1, tuberous sclerosis and Gorlin notes: TierOne sensitivity, 95% interval over syndromes | results/notes_fresh_cases.csv |
+| notesFreshClinicalTierBothSens | 52.4 | case-report notes, fresh: NF1, tuberous sclerosis and Gorlin notes: TierBoth sensitivity % | results/notes_fresh_cases.csv |
+| notesFreshClinicalTierBothSensCI | 36.6 to 70.7 | case-report notes, fresh: NF1, tuberous sclerosis and Gorlin notes: TierBoth sensitivity, 95% interval over syndromes | results/notes_fresh_cases.csv |
+| notesFreshClinicalFamTopThree | 82.4 | case-report notes, fresh: NF1, tuberous sclerosis and Gorlin notes: family Top-3 % | results/notes_fresh_cases.csv |
+| notesFreshNonClinicalN | 159 | case-report notes, fresh: syndrome notes without NF1, TSC, Gorlin | results/notes_fresh_cases.csv |
+| notesFreshNonClinicalSyndromes | 24 | case-report notes, fresh: syndrome notes without NF1, TSC, Gorlin: syndromes | results/notes_fresh_cases.csv |
+| notesFreshNonClinicalTierOneSens | 61.0 | case-report notes, fresh: syndrome notes without NF1, TSC, Gorlin: TierOne sensitivity % | results/notes_fresh_cases.csv |
+| notesFreshNonClinicalTierOneSensCI | 47.5 to 69.6 | case-report notes, fresh: syndrome notes without NF1, TSC, Gorlin: TierOne sensitivity, 95% interval over syndromes | results/notes_fresh_cases.csv |
+| notesFreshNonClinicalTierBothSens | 65.4 | case-report notes, fresh: syndrome notes without NF1, TSC, Gorlin: TierBoth sensitivity % | results/notes_fresh_cases.csv |
+| notesFreshNonClinicalTierBothSensCI | 52.6 to 72.9 | case-report notes, fresh: syndrome notes without NF1, TSC, Gorlin: TierBoth sensitivity, 95% interval over syndromes | results/notes_fresh_cases.csv |
+| notesFreshNonClinicalFamTopThree | 69.8 | case-report notes, fresh: syndrome notes without NF1, TSC, Gorlin: family Top-3 % | results/notes_fresh_cases.csv |
 | notesFreshCuePct | 44.4 | case-report notes, fresh: syndrome notes with a cue % | results/notes_fresh_cases.csv |
 | notesFreshNoCueN | 218 | case-report notes, fresh: syndrome notes, NoCue | results/notes_fresh_cases.csv |
 | notesFreshNoCueTierOneSens | 41.3 | case-report notes, fresh: tier 1 sensitivity %, NoCue | results/notes_fresh_cases.csv |
@@ -239,6 +275,24 @@ Every number quoted in the README and the paper, with the results file it comes 
 | llmDevNoCueSpec | 84.2 | language model alone, dev notes: specificity % | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmDevNoCueSpecCI | 81.2 to 87.2 | 95% interval over papers | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmDevNotes | 1352 | language model, dev: notes with a parsed reply | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierOneSensDiff | -1.0 | dev: TierOne minus language model, sensitivity points | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierOneSensDiffCI | -7.4 to +4.6 | paired 95% interval over syndromes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierOneSensP | 0.70 | exact McNemar p, syndrome notes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierOneSensOnlySystem | 156 | syndrome notes referred by the system only | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierOneSensOnlyModel | 164 | syndrome notes referred by the language model only | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierOneSpecDiff | +5.7 | dev: TierOne minus language model, specificity points | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierOneSpecDiffCI | +2.1 to +9.3 | paired 95% interval over papers | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierOneSpecP | 0.002 | exact McNemar p, other tumour notes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierBothSensDiff | +4.8 | dev: TierBoth minus language model, sensitivity points | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierBothSensDiffCI | -0.1 to +9.4 | paired 95% interval over syndromes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierBothSensP | 0.04 | exact McNemar p, syndrome notes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierBothSensOnlySystem | 168 | syndrome notes referred by the system only | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierBothSensOnlyModel | 131 | syndrome notes referred by the language model only | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierBothSpecDiff | +1.2 | dev: TierBoth minus language model, specificity points | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierBothSpecDiffCI | -2.6 to +4.9 | paired 95% interval over papers | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierBothSpecP | 0.59 | exact McNemar p, other tumour notes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevClinicalSens | 62.1 | language model, dev: sensitivity %, clinical syndrome notes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevNonClinicalSens | 59.1 | language model, dev: sensitivity %, nonclinical syndrome notes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmFreshSens | 53.1 | language model alone, fresh notes: sensitivity % | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmFreshSensCI | 47.1 to 60.9 | 95% interval over syndromes | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmFreshSpec | 83.3 | language model alone, fresh notes: specificity % | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
@@ -248,6 +302,24 @@ Every number quoted in the README and the paper, with the results file it comes 
 | llmFreshNoCueSpec | 83.3 | language model alone, fresh notes: specificity % | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmFreshNoCueSpecCI | 81.2 to 85.4 | 95% interval over papers | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmFreshNotes | 1587 | language model, fresh: notes with a parsed reply | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshPairTierOneSensDiff | -2.6 | fresh: TierOne minus language model, sensitivity points | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshPairTierOneSensDiffCI | -14.3 to +9.5 | paired 95% interval over syndromes | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshPairTierOneSensP | 0.45 | exact McNemar p, syndrome notes | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshPairTierOneSensOnlySystem | 67 | syndrome notes referred by the system only | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshPairTierOneSensOnlyModel | 77 | syndrome notes referred by the language model only | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshPairTierOneSpecDiff | +7.2 | fresh: TierOne minus language model, specificity points | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshPairTierOneSpecDiffCI | +4.7 to +9.7 | paired 95% interval over papers | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshPairTierOneSpecP | <0.001 | exact McNemar p, other tumour notes | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshPairTierBothSensDiff | +4.6 | fresh: TierBoth minus language model, sensitivity points | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshPairTierBothSensDiffCI | -4.5 to +15.0 | paired 95% interval over syndromes | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshPairTierBothSensP | 0.13 | exact McNemar p, syndrome notes | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshPairTierBothSensOnlySystem | 73 | syndrome notes referred by the system only | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshPairTierBothSensOnlyModel | 55 | syndrome notes referred by the language model only | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshPairTierBothSpecDiff | +3.8 | fresh: TierBoth minus language model, specificity points | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshPairTierBothSpecDiffCI | +1.2 to +6.4 | paired 95% interval over papers | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshPairTierBothSpecP | 0.006 | exact McNemar p, other tumour notes | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshClinicalSens | 50.6 | language model, fresh: sensitivity %, clinical syndrome notes | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshNonClinicalSens | 56.6 | language model, fresh: sensitivity %, nonclinical syndrome notes | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
 | yieldGroups | 16 | published cancer-type groups the expected yield is checked against | results/yield_calibration.json |
 | yieldSpearman | 0.69 | Spearman correlation, model against published relative yield | results/yield_calibration.json |
 | yieldFoldError | 1.15 | median fold error of the relative yield | results/yield_calibration.json |
