@@ -1,0 +1,143 @@
+{
+ "operating points": {
+  "notes": 1587,
+  "syndrome": 392,
+  "other": 1195,
+  "auc system": 0.7492645803091111,
+  "auc model": 0.6778050550764239,
+  "auc diff CI": [
+   0.009671532163741484,
+   0.1416748238452254
+  ],
+  "tier1": [
+   0.5051020408163265,
+   0.905439330543933
+  ],
+  "tiers12": [
+   0.576530612244898,
+   0.8711297071129707
+  ],
+  "model": [
+   0.5306122448979592,
+   0.8334728033472804
+  ],
+  "model sens at tier1 spec": 0.48921832884097033,
+  "model sens at tiers12 spec": 0.5089526376588371,
+  "system sens at model spec": 0.596938775510204,
+  "model probability levels": 13,
+  "tier1 minus model at tier1 spec CI": [
+   -0.10429115141235613,
+   0.16032993258167177
+  ],
+  "system minus model at model spec CI": [
+   -0.015446950703576323,
+   0.1716328400696666
+  ],
+  "pauc80 system": 0.4698660714285714,
+  "pauc80 model": 0.42857304784910927
+ },
+ "false positives": {
+  "other": 1195,
+  "tier1": 113,
+  "tier2": 41,
+  "by group": {
+   "tumour_rules": 58,
+   "markers": 0,
+   "family_rules": 3,
+   "patient_rules": 69
+  },
+  "only one group": {
+   "tumour_rules": 41,
+   "markers": 0,
+   "family_rules": 1,
+   "patient_rules": 54
+  }
+ },
+ "tp53": {
+  "carriers": 890,
+  "no relative with cancer": 0.5213483146067416,
+  "no age": 0.14831460674157304,
+  "chompret with relatives and age": 0.5511221945137157,
+  "chompret without relatives": 0.0,
+  "chompret": 0.250561797752809
+ },
+ "rescored": {
+  "current code": {
+   "tier1": [
+    0.5510204081632653,
+    0.9037656903765691
+   ],
+   "tiers12": [
+    0.6071428571428571,
+    0.8686192468619247
+   ]
+  },
+  "masked sentences dropped": {
+   "tier1": [
+    0.4719387755102041,
+    0.9037656903765691
+   ],
+   "tiers12": [
+    0.5255102040816326,
+    0.8686192468619247
+   ]
+  },
+  "false positive rules": {
+   "PREMM5 2.5% or more (Lynch)": 55,
+   "Breast carcinoma before 51": 17,
+   "Paraganglioma at any age": 11,
+   "Chompret (Li-Fraumeni)": 10,
+   "Childhood: features of a predisposition syndrome": 10,
+   "Pheochromocytoma at any age": 6,
+   "Childhood: tumour type that suggests a predisposition": 6,
+   "Breast carcinoma in a male": 4,
+   "Retinoblastoma at any age": 4,
+   "Revised Bethesda: colorectal and another Lynch cancer": 3,
+   "Colorectal cancer before 50": 3,
+   "Adrenocortical carcinoma at any age": 3
+  },
+  "false positives": 115,
+  "target families in other reports": {
+   "Li-Fraumeni": {
+    "top1 with": 44,
+    "top1 without": 25,
+    "top3 with": 100,
+    "top3 without": 54,
+    "moved into top3": 51,
+    "moved out of top3": 5
+   },
+   "Lynch": {
+    "top1 with": 10,
+    "top1 without": 5,
+    "top3 with": 37,
+    "top3 without": 16,
+    "moved into top3": 22,
+    "moved out of top3": 1
+   },
+   "HBOC": {
+    "top1 with": 8,
+    "top1 without": 6,
+    "top3 with": 35,
+    "top3 without": 27,
+    "moved into top3": 10,
+    "moved out of top3": 2
+   }
+  },
+  "any target first, with / without": [
+   62,
+   36
+  ]
+ },
+ "screen": {
+  "missed without relative": 132,
+  "screen finds a relative with a tumour": 2,
+  "family history denied": 18,
+  "neither": 112,
+  "all notes: reader found / screen found": {
+   "both": 91,
+   "reader only": 97,
+   "screen only": 19,
+   "neither": 1380
+  }
+ }
+}

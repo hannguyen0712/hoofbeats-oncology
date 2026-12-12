@@ -20,32 +20,36 @@ Every number quoted in the README and the paper, with the results file it comes 
 | ppDevCpsCombinedTopTen | 66.7 | Phenopacket Store dev, cps: combined, Top-10 % | results/evaluation.json |
 | ppDevCpsRankerGeneTopOne | 44.4 | Phenopacket Store dev, cps: ranker + gene, Top-1 % | results/evaluation.json |
 | ppDevCpsRankerGeneTopTen | 63.5 | Phenopacket Store dev, cps: ranker + gene, Top-10 % | results/evaluation.json |
-| ppDevCpsCombinedGeneTopOne | 66.7 | Phenopacket Store dev, cps: combined + gene, Top-1 % | results/evaluation.json |
-| ppDevCpsCombinedGeneTopTen | 84.1 | Phenopacket Store dev, cps: combined + gene, Top-10 % | results/evaluation.json |
+| ppDevCpsCombinedGeneTopOne | 90.5 | Phenopacket Store dev, cps: combined + gene, Top-1 % | results/evaluation.json |
+| ppDevCpsCombinedGeneTopTen | 100.0 | Phenopacket Store dev, cps: combined + gene, Top-10 % | results/evaluation.json |
 | ppDevCpsAmongSyndromesTopOne | 47.6 | Phenopacket Store dev, cps: combined, rank among syndromes only, Top-1 % | results/evaluation.json |
 | ppDevCpsAmongSyndromesTopTen | 82.5 | Phenopacket Store dev, cps: combined, rank among syndromes only, Top-10 % | results/evaluation.json |
 | ppDevCpsAmongFamiliesTopOne | 82.5 | Phenopacket Store dev, cps: combined, rank among syndrome families, Top-1 % | results/evaluation.json |
 | ppDevCpsAmongFamiliesTopTen | 100.0 | Phenopacket Store dev, cps: combined, rank among syndrome families, Top-10 % | results/evaluation.json |
+| ppDevCpsRankerAmongFamiliesTopOne | 42.9 | Phenopacket Store dev, cps: ranker, rank among syndrome families, Top-1 % | results/evaluation.json |
+| ppDevCpsRankerAmongFamiliesTopTen | 92.1 | Phenopacket Store dev, cps: ranker, rank among syndrome families, Top-10 % | results/evaluation.json |
 | ppDevCpsTumourRankerTopOne | 14.6 | Phenopacket Store dev, cps + tumour: ranker, Top-1 % | results/evaluation.json |
 | ppDevCpsTumourRankerTopTen | 31.2 | Phenopacket Store dev, cps + tumour: ranker, Top-10 % | results/evaluation.json |
 | ppDevCpsTumourCombinedTopOne | 39.6 | Phenopacket Store dev, cps + tumour: combined, Top-1 % | results/evaluation.json |
 | ppDevCpsTumourCombinedTopTen | 70.8 | Phenopacket Store dev, cps + tumour: combined, Top-10 % | results/evaluation.json |
 | ppDevCpsTumourRankerGeneTopOne | 25.0 | Phenopacket Store dev, cps + tumour: ranker + gene, Top-1 % | results/evaluation.json |
 | ppDevCpsTumourRankerGeneTopTen | 72.9 | Phenopacket Store dev, cps + tumour: ranker + gene, Top-10 % | results/evaluation.json |
-| ppDevCpsTumourCombinedGeneTopOne | 77.1 | Phenopacket Store dev, cps + tumour: combined + gene, Top-1 % | results/evaluation.json |
-| ppDevCpsTumourCombinedGeneTopTen | 89.6 | Phenopacket Store dev, cps + tumour: combined + gene, Top-10 % | results/evaluation.json |
+| ppDevCpsTumourCombinedGeneTopOne | 95.8 | Phenopacket Store dev, cps + tumour: combined + gene, Top-1 % | results/evaluation.json |
+| ppDevCpsTumourCombinedGeneTopTen | 100.0 | Phenopacket Store dev, cps + tumour: combined + gene, Top-10 % | results/evaluation.json |
 | ppDevCpsTumourAmongSyndromesTopOne | 45.8 | Phenopacket Store dev, cps + tumour: combined, rank among syndromes only, Top-1 % | results/evaluation.json |
 | ppDevCpsTumourAmongSyndromesTopTen | 75.0 | Phenopacket Store dev, cps + tumour: combined, rank among syndromes only, Top-10 % | results/evaluation.json |
 | ppDevCpsTumourAmongFamiliesTopOne | 81.2 | Phenopacket Store dev, cps + tumour: combined, rank among syndrome families, Top-1 % | results/evaluation.json |
 | ppDevCpsTumourAmongFamiliesTopTen | 97.9 | Phenopacket Store dev, cps + tumour: combined, rank among syndrome families, Top-10 % | results/evaluation.json |
+| ppDevCpsTumourRankerAmongFamiliesTopOne | 41.7 | Phenopacket Store dev, cps + tumour: ranker, rank among syndrome families, Top-1 % | results/evaluation.json |
+| ppDevCpsTumourRankerAmongFamiliesTopTen | 85.4 | Phenopacket Store dev, cps + tumour: ranker, rank among syndrome families, Top-10 % | results/evaluation.json |
 | ppDevOtherRankerTopOne | 0.0 | Phenopacket Store dev, other + tumour: ranker, Top-1 % | results/evaluation.json |
 | ppDevOtherRankerTopTen | 17.6 | Phenopacket Store dev, other + tumour: ranker, Top-10 % | results/evaluation.json |
 | ppDevOtherCombinedTopOne | 11.8 | Phenopacket Store dev, other + tumour: combined, Top-1 % | results/evaluation.json |
 | ppDevOtherCombinedTopTen | 11.8 | Phenopacket Store dev, other + tumour: combined, Top-10 % | results/evaluation.json |
 | ppDevOtherRankerGeneTopOne | 11.8 | Phenopacket Store dev, other + tumour: ranker + gene, Top-1 % | results/evaluation.json |
 | ppDevOtherRankerGeneTopTen | 29.4 | Phenopacket Store dev, other + tumour: ranker + gene, Top-10 % | results/evaluation.json |
-| ppDevOtherCombinedGeneTopOne | 35.3 | Phenopacket Store dev, other + tumour: combined + gene, Top-1 % | results/evaluation.json |
-| ppDevOtherCombinedGeneTopTen | 41.2 | Phenopacket Store dev, other + tumour: combined + gene, Top-10 % | results/evaluation.json |
+| ppDevOtherCombinedGeneTopOne | 100.0 | Phenopacket Store dev, other + tumour: combined + gene, Top-1 % | results/evaluation.json |
+| ppDevOtherCombinedGeneTopTen | 100.0 | Phenopacket Store dev, other + tumour: combined + gene, Top-10 % | results/evaluation.json |
 | ppHeldTierOneSens | 38.5 | Phenopacket Store held: referral, tier 1 (a criterion), sensitivity, CPS patients | results/evaluation.json |
 | ppHeldTierOneSensCI | 8.3 to 65.8 | 95% interval of the above | results/evaluation.json |
 | ppHeldTierOneSpec | 96.0 | Phenopacket Store held: referral, tier 1 (a criterion), specificity, other tumour patients | results/evaluation.json |
@@ -62,32 +66,36 @@ Every number quoted in the README and the paper, with the results file it comes 
 | ppHeldCpsCombinedTopTen | 47.8 | Phenopacket Store held, cps: combined, Top-10 % | results/evaluation.json |
 | ppHeldCpsRankerGeneTopOne | 39.1 | Phenopacket Store held, cps: ranker + gene, Top-1 % | results/evaluation.json |
 | ppHeldCpsRankerGeneTopTen | 78.3 | Phenopacket Store held, cps: ranker + gene, Top-10 % | results/evaluation.json |
-| ppHeldCpsCombinedGeneTopOne | 56.5 | Phenopacket Store held, cps: combined + gene, Top-1 % | results/evaluation.json |
-| ppHeldCpsCombinedGeneTopTen | 91.3 | Phenopacket Store held, cps: combined + gene, Top-10 % | results/evaluation.json |
+| ppHeldCpsCombinedGeneTopOne | 65.2 | Phenopacket Store held, cps: combined + gene, Top-1 % | results/evaluation.json |
+| ppHeldCpsCombinedGeneTopTen | 100.0 | Phenopacket Store held, cps: combined + gene, Top-10 % | results/evaluation.json |
 | ppHeldCpsAmongSyndromesTopOne | 34.8 | Phenopacket Store held, cps: combined, rank among syndromes only, Top-1 % | results/evaluation.json |
 | ppHeldCpsAmongSyndromesTopTen | 78.3 | Phenopacket Store held, cps: combined, rank among syndromes only, Top-10 % | results/evaluation.json |
 | ppHeldCpsAmongFamiliesTopOne | 87.0 | Phenopacket Store held, cps: combined, rank among syndrome families, Top-1 % | results/evaluation.json |
 | ppHeldCpsAmongFamiliesTopTen | 95.7 | Phenopacket Store held, cps: combined, rank among syndrome families, Top-10 % | results/evaluation.json |
+| ppHeldCpsRankerAmongFamiliesTopOne | 65.2 | Phenopacket Store held, cps: ranker, rank among syndrome families, Top-1 % | results/evaluation.json |
+| ppHeldCpsRankerAmongFamiliesTopTen | 95.7 | Phenopacket Store held, cps: ranker, rank among syndrome families, Top-10 % | results/evaluation.json |
 | ppHeldCpsTumourRankerTopOne | 52.4 | Phenopacket Store held, cps + tumour: ranker, Top-1 % | results/evaluation.json |
 | ppHeldCpsTumourRankerTopTen | 66.7 | Phenopacket Store held, cps + tumour: ranker, Top-10 % | results/evaluation.json |
 | ppHeldCpsTumourCombinedTopOne | 26.2 | Phenopacket Store held, cps + tumour: combined, Top-1 % | results/evaluation.json |
 | ppHeldCpsTumourCombinedTopTen | 66.7 | Phenopacket Store held, cps + tumour: combined, Top-10 % | results/evaluation.json |
 | ppHeldCpsTumourRankerGeneTopOne | 59.5 | Phenopacket Store held, cps + tumour: ranker + gene, Top-1 % | results/evaluation.json |
 | ppHeldCpsTumourRankerGeneTopTen | 69.0 | Phenopacket Store held, cps + tumour: ranker + gene, Top-10 % | results/evaluation.json |
-| ppHeldCpsTumourCombinedGeneTopOne | 57.1 | Phenopacket Store held, cps + tumour: combined + gene, Top-1 % | results/evaluation.json |
-| ppHeldCpsTumourCombinedGeneTopTen | 76.2 | Phenopacket Store held, cps + tumour: combined + gene, Top-10 % | results/evaluation.json |
+| ppHeldCpsTumourCombinedGeneTopOne | 66.7 | Phenopacket Store held, cps + tumour: combined + gene, Top-1 % | results/evaluation.json |
+| ppHeldCpsTumourCombinedGeneTopTen | 100.0 | Phenopacket Store held, cps + tumour: combined + gene, Top-10 % | results/evaluation.json |
 | ppHeldCpsTumourAmongSyndromesTopOne | 52.4 | Phenopacket Store held, cps + tumour: combined, rank among syndromes only, Top-1 % | results/evaluation.json |
 | ppHeldCpsTumourAmongSyndromesTopTen | 69.0 | Phenopacket Store held, cps + tumour: combined, rank among syndromes only, Top-10 % | results/evaluation.json |
 | ppHeldCpsTumourAmongFamiliesTopOne | 61.9 | Phenopacket Store held, cps + tumour: combined, rank among syndrome families, Top-1 % | results/evaluation.json |
 | ppHeldCpsTumourAmongFamiliesTopTen | 71.4 | Phenopacket Store held, cps + tumour: combined, rank among syndrome families, Top-10 % | results/evaluation.json |
+| ppHeldCpsTumourRankerAmongFamiliesTopOne | 69.0 | Phenopacket Store held, cps + tumour: ranker, rank among syndrome families, Top-1 % | results/evaluation.json |
+| ppHeldCpsTumourRankerAmongFamiliesTopTen | 76.2 | Phenopacket Store held, cps + tumour: ranker, rank among syndrome families, Top-10 % | results/evaluation.json |
 | ppHeldOtherRankerTopOne | 18.3 | Phenopacket Store held, other + tumour: ranker, Top-1 % | results/evaluation.json |
 | ppHeldOtherRankerTopTen | 23.8 | Phenopacket Store held, other + tumour: ranker, Top-10 % | results/evaluation.json |
 | ppHeldOtherCombinedTopOne | 21.4 | Phenopacket Store held, other + tumour: combined, Top-1 % | results/evaluation.json |
 | ppHeldOtherCombinedTopTen | 28.6 | Phenopacket Store held, other + tumour: combined, Top-10 % | results/evaluation.json |
 | ppHeldOtherRankerGeneTopOne | 23.0 | Phenopacket Store held, other + tumour: ranker + gene, Top-1 % | results/evaluation.json |
 | ppHeldOtherRankerGeneTopTen | 32.5 | Phenopacket Store held, other + tumour: ranker + gene, Top-10 % | results/evaluation.json |
-| ppHeldOtherCombinedGeneTopOne | 33.3 | Phenopacket Store held, other + tumour: combined + gene, Top-1 % | results/evaluation.json |
-| ppHeldOtherCombinedGeneTopTen | 75.4 | Phenopacket Store held, other + tumour: combined + gene, Top-10 % | results/evaluation.json |
+| ppHeldOtherCombinedGeneTopOne | 72.2 | Phenopacket Store held, other + tumour: combined + gene, Top-1 % | results/evaluation.json |
+| ppHeldOtherCombinedGeneTopTen | 98.4 | Phenopacket Store held, other + tumour: combined + gene, Top-10 % | results/evaluation.json |
 | ppSyndromes | 304 | cancer predisposition syndromes (CPS) | results/evaluation.json |
 | ppFamilies | 218 | syndrome families | results/evaluation.json |
 | ppRandomFamilyTopTen | 4.6 | family Top-10 % of a random order of the families | results/evaluation.json |
@@ -107,27 +115,27 @@ Every number quoted in the README and the paper, with the results file it comes 
 | notesDevSyndrome | 775 | case-report notes, dev: syndrome notes | results/notes_dev_cases.csv |
 | notesDevOther | 577 | case-report notes, dev: other tumour notes | results/notes_dev_cases.csv |
 | notesDevPapers | 1256 | case-report notes, dev: papers | results/notes_dev_cases.csv |
-| notesDevTierOneSens | 58.6 | case-report notes, dev: TierOne sensitivity % | results/notes_dev_cases.csv |
-| notesDevTierOneSensCI | 52.8 to 63.8 | case-report notes, dev: TierOne sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
-| notesDevTierOneSpec | 89.9 | case-report notes, dev: TierOne specificity % | results/notes_dev_cases.csv |
-| notesDevTierOneSpecCI | 87.3 to 92.3 | case-report notes, dev: TierOne specificity, 95% interval over papers | results/notes_dev_cases.csv |
+| notesDevTierOneSens | 58.2 | case-report notes, dev: TierOne sensitivity % | results/notes_dev_cases.csv |
+| notesDevTierOneSensCI | 52.4 to 63.4 | case-report notes, dev: TierOne sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
+| notesDevTierOneSpec | 89.8 | case-report notes, dev: TierOne specificity % | results/notes_dev_cases.csv |
+| notesDevTierOneSpecCI | 87.2 to 92.2 | case-report notes, dev: TierOne specificity, 95% interval over papers | results/notes_dev_cases.csv |
 | notesDevTierBothSens | 64.4 | case-report notes, dev: TierBoth sensitivity % | results/notes_dev_cases.csv |
-| notesDevTierBothSensCI | 59.7 to 68.9 | case-report notes, dev: TierBoth sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
-| notesDevTierBothSpec | 85.4 | case-report notes, dev: TierBoth specificity % | results/notes_dev_cases.csv |
-| notesDevTierBothSpecCI | 82.4 to 88.3 | case-report notes, dev: TierBoth specificity, 95% interval over papers | results/notes_dev_cases.csv |
+| notesDevTierBothSensCI | 59.7 to 68.8 | case-report notes, dev: TierBoth sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
+| notesDevTierBothSpec | 85.3 | case-report notes, dev: TierBoth specificity % | results/notes_dev_cases.csv |
+| notesDevTierBothSpecCI | 82.2 to 88.3 | case-report notes, dev: TierBoth specificity, 95% interval over papers | results/notes_dev_cases.csv |
 | notesDevShareFlagSens | 73.2 | case-report notes, dev: ShareFlag sensitivity % | results/notes_dev_cases.csv |
 | notesDevShareFlagSensCI | 67.3 to 78.2 | case-report notes, dev: ShareFlag sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
 | notesDevShareFlagSpec | 33.6 | case-report notes, dev: ShareFlag specificity % | results/notes_dev_cases.csv |
 | notesDevShareFlagSpecCI | 29.9 to 37.7 | case-report notes, dev: ShareFlag specificity, 95% interval over papers | results/notes_dev_cases.csv |
 | notesDevAucShare | 0.62 | case-report notes, dev: AUC, probability share on syndromes | results/notes_dev_cases.csv |
 | notesDevAucYield | 0.67 | case-report notes, dev: AUC, expected yield | results/notes_dev_cases.csv |
-| notesDevAucPremm | 0.84 | case-report notes, dev: AUC, PREMM5 (Lynch-family notes) | results/notes_dev_cases.csv |
-| notesDevFamWithoutTopOne | 47.0 | case-report notes, dev: family Top-1 %, without the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
-| notesDevFamWithoutTopThree | 68.4 | case-report notes, dev: family Top-3 %, without the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
+| notesDevAucPremm | 0.83 | case-report notes, dev: AUC, PREMM5 (Lynch-family notes) | results/notes_dev_cases.csv |
+| notesDevFamWithoutTopOne | 47.2 | case-report notes, dev: family Top-1 %, without the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
+| notesDevFamWithoutTopThree | 68.5 | case-report notes, dev: family Top-3 %, without the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
 | notesDevFamWithoutTopTen | 82.2 | case-report notes, dev: family Top-10 %, without the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
 | notesDevTargetWithoutTopOne | 14.5 | case-report notes, dev: Li-Fraumeni, Lynch and HBOC notes (117): family Top-1 %, without the evidence | results/notes_dev_cases.csv |
-| notesDevFamWithTopOne | 48.4 | case-report notes, dev: family Top-1 %, with the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
-| notesDevFamWithTopThree | 70.6 | case-report notes, dev: family Top-3 %, with the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
+| notesDevFamWithTopOne | 48.6 | case-report notes, dev: family Top-1 %, with the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
+| notesDevFamWithTopThree | 70.7 | case-report notes, dev: family Top-3 %, with the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
 | notesDevFamWithTopTen | 83.9 | case-report notes, dev: family Top-10 %, with the tumour-age and pedigree evidence | results/notes_dev_cases.csv |
 | notesDevTargetWithTopOne | 29.1 | case-report notes, dev: Li-Fraumeni, Lynch and HBOC notes (117): family Top-1 %, with the evidence | results/notes_dev_cases.csv |
 | notesDevTargetN | 117 | case-report notes, dev: Li-Fraumeni, Lynch and HBOC notes | results/notes_dev_cases.csv |
@@ -137,26 +145,26 @@ Every number quoted in the README and the paper, with the results file it comes 
 | notesDevClinicalPct | 16.0 | case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes, % of syndrome notes | results/notes_dev_cases.csv |
 | notesDevClinicalN | 124 | case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes | results/notes_dev_cases.csv |
 | notesDevClinicalSyndromes | 3 | case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: syndromes | results/notes_dev_cases.csv |
-| notesDevClinicalTierOneSens | 65.3 | case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: TierOne sensitivity % | results/notes_dev_cases.csv |
-| notesDevClinicalTierOneSensCI | 50.0 to 72.5 | case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: TierOne sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
-| notesDevClinicalTierBothSens | 70.2 | case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: TierBoth sensitivity % | results/notes_dev_cases.csv |
-| notesDevClinicalTierBothSensCI | 68.1 to 72.5 | case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: TierBoth sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
+| notesDevClinicalTierOneSens | 64.5 | case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: TierOne sensitivity % | results/notes_dev_cases.csv |
+| notesDevClinicalTierOneSensCI | 50.0 to 70.6 | case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: TierOne sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
+| notesDevClinicalTierBothSens | 69.4 | case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: TierBoth sensitivity % | results/notes_dev_cases.csv |
+| notesDevClinicalTierBothSensCI | 68.1 to 70.6 | case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: TierBoth sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
 | notesDevClinicalFamTopThree | 87.9 | case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: family Top-3 % | results/notes_dev_cases.csv |
 | notesDevNonClinicalN | 651 | case-report notes, dev: syndrome notes without NF1, TSC, Gorlin | results/notes_dev_cases.csv |
 | notesDevNonClinicalSyndromes | 33 | case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: syndromes | results/notes_dev_cases.csv |
-| notesDevNonClinicalTierOneSens | 57.3 | case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: TierOne sensitivity % | results/notes_dev_cases.csv |
-| notesDevNonClinicalTierOneSensCI | 50.9 to 63.1 | case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: TierOne sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
-| notesDevNonClinicalTierBothSens | 63.3 | case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: TierBoth sensitivity % | results/notes_dev_cases.csv |
-| notesDevNonClinicalTierBothSensCI | 57.7 to 68.5 | case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: TierBoth sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
-| notesDevNonClinicalFamTopThree | 67.3 | case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: family Top-3 % | results/notes_dev_cases.csv |
+| notesDevNonClinicalTierOneSens | 57.0 | case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: TierOne sensitivity % | results/notes_dev_cases.csv |
+| notesDevNonClinicalTierOneSensCI | 50.6 to 62.9 | case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: TierOne sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
+| notesDevNonClinicalTierBothSens | 63.4 | case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: TierBoth sensitivity % | results/notes_dev_cases.csv |
+| notesDevNonClinicalTierBothSensCI | 58.0 to 68.7 | case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: TierBoth sensitivity, 95% interval over syndromes | results/notes_dev_cases.csv |
+| notesDevNonClinicalFamTopThree | 67.4 | case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: family Top-3 % | results/notes_dev_cases.csv |
 | notesDevCuePct | 54.6 | case-report notes, dev: syndrome notes with a cue % | results/notes_dev_cases.csv |
 | notesDevNoCueN | 352 | case-report notes, dev: syndrome notes, NoCue | results/notes_dev_cases.csv |
-| notesDevNoCueTierOneSens | 53.7 | case-report notes, dev: tier 1 sensitivity %, NoCue | results/notes_dev_cases.csv |
-| notesDevNoCueTierOneSensCI | 45.8 to 60.7 | case-report notes, dev: tier 1 sensitivity, 95% interval, NoCue | results/notes_dev_cases.csv |
+| notesDevNoCueTierOneSens | 53.4 | case-report notes, dev: tier 1 sensitivity %, NoCue | results/notes_dev_cases.csv |
+| notesDevNoCueTierOneSensCI | 45.7 to 60.4 | case-report notes, dev: tier 1 sensitivity, 95% interval, NoCue | results/notes_dev_cases.csv |
 | notesDevCueN | 423 | case-report notes, dev: syndrome notes, Cue | results/notes_dev_cases.csv |
-| notesDevCueTierOneSens | 62.6 | case-report notes, dev: tier 1 sensitivity %, Cue | results/notes_dev_cases.csv |
-| notesDevCueTierOneSensCI | 54.9 to 69.9 | case-report notes, dev: tier 1 sensitivity, 95% interval, Cue | results/notes_dev_cases.csv |
-| notesDevPublishedSens | 30.7 | case-report notes, dev: published guideline rules alone: sensitivity % | results/notes_dev_cases.csv |
+| notesDevCueTierOneSens | 62.2 | case-report notes, dev: tier 1 sensitivity %, Cue | results/notes_dev_cases.csv |
+| notesDevCueTierOneSensCI | 54.4 to 69.5 | case-report notes, dev: tier 1 sensitivity, 95% interval, Cue | results/notes_dev_cases.csv |
+| notesDevPublishedSens | 29.5 | case-report notes, dev: published guideline rules alone: sensitivity % | results/notes_dev_cases.csv |
 | notesDevPublishedSpec | 94.8 | case-report notes, dev: published guideline rules alone: specificity % | results/notes_dev_cases.csv |
 | notesFreshSyndrome | 392 | case-report notes, fresh: syndrome notes | results/notes_fresh_cases.csv |
 | notesFreshOther | 1195 | case-report notes, fresh: other tumour notes | results/notes_fresh_cases.csv |
@@ -275,22 +283,22 @@ Every number quoted in the README and the paper, with the results file it comes 
 | llmDevNoCueSpec | 84.2 | language model alone, dev notes: specificity % | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmDevNoCueSpecCI | 81.2 to 87.2 | 95% interval over papers | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmDevNotes | 1352 | language model, dev: notes with a parsed reply | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
-| llmDevPairTierOneSensDiff | -1.0 | dev: TierOne minus language model, sensitivity points | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
-| llmDevPairTierOneSensDiffCI | -7.4 to +4.6 | paired 95% interval over syndromes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
-| llmDevPairTierOneSensP | 0.70 | exact McNemar p, syndrome notes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
-| llmDevPairTierOneSensOnlySystem | 156 | syndrome notes referred by the system only | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
-| llmDevPairTierOneSensOnlyModel | 164 | syndrome notes referred by the language model only | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
-| llmDevPairTierOneSpecDiff | +5.7 | dev: TierOne minus language model, specificity points | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
-| llmDevPairTierOneSpecDiffCI | +2.1 to +9.3 | paired 95% interval over papers | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
-| llmDevPairTierOneSpecP | 0.002 | exact McNemar p, other tumour notes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierOneSensDiff | -1.4 | dev: TierOne minus language model, sensitivity points | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierOneSensDiffCI | -7.8 to +4.3 | paired 95% interval over syndromes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierOneSensP | 0.58 | exact McNemar p, syndrome notes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierOneSensOnlySystem | 155 | syndrome notes referred by the system only | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierOneSensOnlyModel | 166 | syndrome notes referred by the language model only | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierOneSpecDiff | +5.5 | dev: TierOne minus language model, specificity points | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierOneSpecDiffCI | +1.9 to +9.2 | paired 95% interval over papers | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierOneSpecP | 0.004 | exact McNemar p, other tumour notes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmDevPairTierBothSensDiff | +4.8 | dev: TierBoth minus language model, sensitivity points | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmDevPairTierBothSensDiffCI | -0.1 to +9.4 | paired 95% interval over syndromes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmDevPairTierBothSensP | 0.04 | exact McNemar p, syndrome notes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
-| llmDevPairTierBothSensOnlySystem | 168 | syndrome notes referred by the system only | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
-| llmDevPairTierBothSensOnlyModel | 131 | syndrome notes referred by the language model only | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
-| llmDevPairTierBothSpecDiff | +1.2 | dev: TierBoth minus language model, specificity points | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
-| llmDevPairTierBothSpecDiffCI | -2.6 to +4.9 | paired 95% interval over papers | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
-| llmDevPairTierBothSpecP | 0.59 | exact McNemar p, other tumour notes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierBothSensOnlySystem | 169 | syndrome notes referred by the system only | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierBothSensOnlyModel | 132 | syndrome notes referred by the language model only | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierBothSpecDiff | +1.0 | dev: TierBoth minus language model, specificity points | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierBothSpecDiffCI | -2.8 to +4.7 | paired 95% interval over papers | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevPairTierBothSpecP | 0.66 | exact McNemar p, other tumour notes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmDevClinicalSens | 62.1 | language model, dev: sensitivity %, clinical syndrome notes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmDevNonClinicalSens | 59.1 | language model, dev: sensitivity %, nonclinical syndrome notes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmFreshSens | 53.1 | language model alone, fresh notes: sensitivity % | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
@@ -404,18 +412,41 @@ Every number quoted in the README and the paper, with the results file it comes 
 | imgAllSkinSinglePrecisionN | 62 | images, all, skin: single findings | results/images_multicare/report.md + results/images_multicare_test/report.md |
 | imgAllSkinConsensusPrecision | 37.5 | images, all, skin: consensus precision against the captions % | results/images_multicare/report.md + results/images_multicare_test/report.md |
 | imgAllSkinConsensusPrecisionN | 32 | images, all, skin: consensus findings | results/images_multicare/report.md + results/images_multicare_test/report.md |
+| revAucSystem | 0.75 | fresh: AUC of the system (criterion first, then share) | results/review.json |
+| revAucModel | 0.68 | fresh: AUC of the language model's probability | results/review.json |
+| revAucDiff | +0.07 | fresh: AUC difference, system minus model | results/review.json |
+| revAucDiffCI | +0.01 to +0.14 | paired 95% interval | results/review.json |
+| revModelSensAtTierOneSpec | 48.9 | model sensitivity % at tier 1's specificity | results/review.json |
+| revTierOneMinusModelCI | -10.4 to +16.0 | tier 1 minus model at matched specificity, 95% interval | results/review.json |
+| revModelSensAtTierBothSpec | 50.9 | model sensitivity % at tiers 1+2 specificity | results/review.json |
+| revSystemSensAtModelSpec | 59.7 | system sensitivity % at the model's specificity | results/review.json |
+| revSystemMinusModelCI | -1.5 to +17.2 | system minus model at the model's specificity, 95% interval | results/review.json |
+| revFalseTierOne | 113 | fresh: other tumour reports meeting a criterion | results/review.json |
+| revFalseTumour | 58 | of those, by tumour_rules | results/review.json |
+| revFalsePatient | 69 | of those, by patient_rules | results/review.json |
+| revFalseFamily | 3 | of those, by family_rules | results/review.json |
+| revFalseMarkers | 0 | of those, by markers | results/review.json |
+| revCurrentTierOneSens | 55.1 | fresh rescored, current code: tier 1 sensitivity % | results/review.json |
+| revCurrentTierOneSpec | 90.4 | fresh rescored, current code: tier 1 specificity % | results/review.json |
+| revDroppedTierOneSens | 47.2 | fresh rescored, masked sentences dropped: tier 1 sensitivity % | results/review.json |
+| revDroppedTierOneSpec | 90.4 | fresh rescored, masked sentences dropped: tier 1 specificity % | results/review.json |
+| revTargetFirstWith | 62 | other tumour reports with Li-Fraumeni, Lynch or HBOC first, with the terms | results/review.json |
+| revTargetFirstWithout | 36 | the same, without the terms | results/review.json |
+| revMissedNoRelative | 132 | unflagged syndrome reports without a scorable relative | results/review.json |
+| revScreenRelative | 2 | of those, a relative with a tumour named in the note (screen) | results/review.json |
+| revScreenDenied | 18 | of those, a family history denied | results/review.json |
 
 ## onetime
 
 |  | dev | fresh |
 |---|---|---|
 | syndrome / other tumour notes | 775 / 577 | 392 / 1195 |
-| tier 1 (refer): sensitivity / specificity % | 58.6 / 89.9 | 50.5 / 90.5 |
-| tiers 1 and 2: sensitivity / specificity % | 64.4 / 85.4 | 57.7 / 87.1 |
-| tier 1 sensitivity, notes without / with a cue % | 53.7 / 62.6 | 41.3 / 62.1 |
+| tier 1 (refer): sensitivity / specificity % | 58.2 / 89.8 | 50.5 / 90.5 |
+| tiers 1 and 2: sensitivity / specificity % | 64.4 / 85.3 | 57.7 / 87.1 |
+| tier 1 sensitivity, notes without / with a cue % | 53.4 / 62.2 | 41.3 / 62.1 |
 | earlier share flag (superseded): sensitivity / specificity % | 73.2 / 33.6 | 76.5 / 35.5 |
-| AUC: probability share / expected yield / PREMM5 | 0.62 / 0.67 / 0.84 | 0.65 / 0.68 / 0.90 |
-| family Top-1 / Top-3 %, without → with the tumour-age and pedigree evidence | 47.0 → 48.4 / 68.4 → 70.6 | 61.0 → 64.5 / 74.5 → 77.3 |
+| AUC: probability share / expected yield / PREMM5 | 0.62 / 0.67 / 0.83 | 0.65 / 0.68 / 0.90 |
+| family Top-1 / Top-3 %, without → with the tumour-age and pedigree evidence | 47.2 → 48.6 / 68.5 → 70.7 | 61.0 → 64.5 / 74.5 → 77.3 |
 | Li-Fraumeni, Lynch and HBOC notes: family Top-1 % | 14.5 → 29.1 (n = 117) | 13.8 → 58.6 (n = 29) |
 | language model alone: sensitivity / specificity % | 59.6 / 84.2 | 53.1 / 83.3 |
 
@@ -428,7 +459,7 @@ Every number quoted in the README and the paper, with the results file it comes 
 | combined, rank among CPS only | 52.4 / 69.0 | 34.8 / 78.3 | – |
 | combined, rank among syndrome families | 61.9 / 71.4 | 87.0 / 95.7 | – |
 | ranker + gene | 59.5 / 69.0 | 39.1 / 78.3 | 23.0 / 32.5 |
-| combined + gene | 57.1 / 76.2 | 56.5 / 91.3 | 33.3 / 75.4 |
+| combined + gene | 66.7 / 100.0 | 65.2 / 100.0 | 72.2 / 98.4 |
 
 ## heldout-referral
 

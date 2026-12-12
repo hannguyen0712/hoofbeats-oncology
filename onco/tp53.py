@@ -47,7 +47,7 @@ def run(e, csv, half="test", out="results", log=print) -> pd.DataFrame:
             row[name] = e.cps.family_rank(order, c.truth) or math.inf
         e.weights = saved
         f = e.referral(c, ex)
-        row.update(chompret=any(r["rule"].startswith("Chompret") for r in f["rules"]), refer=f["refer"],
+        row.update(chompret=any(r["rule"].startswith("Chompret") for r in f["rules"] + f["patient_rules"]), refer=f["refer"],
                    whole=bool(f["patient_rules"]), yield_=f["yield"]["yield"] if f["yield"] else math.nan,
                    tp53_lr=next((g["lr"] for g in f.get("age_evidence", []) if g["gene"] == "TP53"), math.nan))
         rows.append(row)

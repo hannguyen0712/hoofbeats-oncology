@@ -13,7 +13,7 @@ pmcp:7869391-1,syndrome,Ataxia-telangiectasia,86.0,26.0,83.0,24.0,False,False,Fa
 pmcp:8795590-1,syndrome,Ataxia-telangiectasia,13.0,1.0,13.0,1.0,False,False,False,criteria,True,False,True,0.01602808936584564,0,,0.004086527673912228,Childhood: features of a predisposition syndrome,
 pmcp:6821675-1,syndrome,Ataxia-telangiectasia,387.0,9.0,387.0,9.0,False,False,False,low,False,False,False,0.01602808936584564,0,,1.1866352816939789e-05,,
 pmcp:3261689-1,syndrome,Ataxia-telangiectasia,790.0,214.0,790.0,214.0,True,False,True,criteria,True,True,False,0.009144139769120627,1,0.3438680899789636,0.9087663597066071,,
-pmcp:4432829-1,syndrome,Ataxia-telangiectasia,2.0,1.0,2.0,1.0,False,False,False,criteria,True,False,True,0.01602808936584564,0,,0.003015942131504938,Childhood: features of a predisposition syndrome,
+pmcp:4432829-1,syndrome,Ataxia-telangiectasia,2.0,1.0,2.0,1.0,False,False,False,criteria,True,False,True,0.01602808936584564,0,,0.00043412016731085904,Childhood: features of a predisposition syndrome,
 pmcp:8831727-1,syndrome,Ataxia-telangiectasia,105.0,2.0,105.0,2.0,False,False,False,criteria,True,False,True,0.031619470513874745,0,,0.00023502269145699427,Childhood: features of a predisposition syndrome,genetic test result
 pmcp:7711070-1,syndrome,Ataxia-telangiectasia,3.0,1.0,3.0,1.0,False,False,False,criteria,True,False,True,0.031619470513874745,1,0.0556377907845241,4.5415037741693585e-11,Ataxia-telangiectasia: ataxia and two supporting findings; Childhood: features of a predisposition syndrome,
 pmcp:8831727-3,syndrome,Ataxia-telangiectasia,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.01602808936584564,1,,0.698980951049833,Ataxia-telangiectasia: ataxia and two supporting findings,genetic test result
@@ -22,7 +22,7 @@ pmcp:6044070-1,syndrome,BAP1,9.0,6.0,9.0,6.0,False,False,False,low,False,True,Fa
 pmcp:6842488-1,syndrome,BAP1,19.0,9.0,19.0,9.0,False,False,False,low,False,True,False,0.013921134210129193,4,0.19541704169828433,0.8302731921455629,,inheritance wording; genetic test result
 pmcp:8478628-1,syndrome,BAP1,3.0,2.0,3.0,2.0,False,False,False,pattern,True,True,False,0.01582982543023963,0,0.1747101490661945,0.9631541929383046,,genetic test result
 pmcp:9059789-1,syndrome,BAP1,5.0,4.0,5.0,4.0,True,False,True,criteria,True,True,False,0.011017882024876408,3,0.2576457244626678,0.9884878379618215,,syndrome abbreviation or eponym; inheritance wording; genetic test result
-pmcp:4488956-1,syndrome,BAP1,1.0,1.0,1.0,1.0,False,False,False,low,False,True,False,0.00985635148007422,2,0.13132252139761869,0.7815100663590292,,inheritance wording
+pmcp:4488956-1,syndrome,BAP1,1.0,1.0,1.0,1.0,False,False,False,low,False,True,False,0.00985635148007422,2,0.13132252139761869,0.30015183321728345,,inheritance wording
 pmcp:8421801-1,syndrome,BAP1,49.0,12.0,49.0,12.0,False,False,False,low,False,False,False,0.01513549598862055,2,0.18120835893669548,1.8978814754673464e-05,,inheritance wording; genetic test result
 pmcp:7652604-1,syndrome,Beckwith-Wiedemann,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.01602808936584564,0,,0.1983153688958227,Childhood: features of a predisposition syndrome,
 pmcp:9623357-1,syndrome,Beckwith-Wiedemann,1.0,1.0,1.0,1.0,False,False,False,low,False,True,False,0.013921134210129193,1,0.1747101490661945,0.015895479031443494,,inheritance wording; genetic test result
@@ -44,9 +44,9 @@ pmcp:10069485-1,syndrome,Birt-Hogg-Dube,652.0,53.0,652.0,53.0,False,False,False,
 pmcp:10093781-1,syndrome,Birt-Hogg-Dube,12.0,2.0,12.0,2.0,False,False,False,low,False,True,False,0.006910842121738211,0,0.133,0.03025235607743096,,syndrome abbreviation or eponym; genetic test result
 pmcp:9670559-1,syndrome,Birt-Hogg-Dube,12.0,2.0,12.0,2.0,False,False,False,low,False,False,False,0.01582982543023963,1,0.17397462087120422,0.00013774896128578712,,syndrome abbreviation or eponym; inheritance wording
 pmcp:10235213-1,syndrome,Birt-Hogg-Dube,13.0,3.0,12.0,2.0,False,False,False,low,False,True,False,0.010405997520604832,2,0.13733513331348973,0.021671435622579935,,inheritance wording
-pmcp:10328714-1,syndrome,Birt-Hogg-Dube,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.02590800844434837,1,0.14404770248448187,0.15557599031476557,PREMM5 2.5% or more (Lynch),syndrome abbreviation or eponym; inheritance wording; genetic test result
+pmcp:10328714-1,syndrome,Birt-Hogg-Dube,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.02590800844434837,1,0.14404770248448187,0.058073227453938184,PREMM5 2.5% or more (Lynch),syndrome abbreviation or eponym; inheritance wording; genetic test result
 pmcp:2862043-1,syndrome,Birt-Hogg-Dube,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.006669280730498055,1,0.133,0.34138592117436284,"Birt-Hogg-Dube: fibrofolliculomas, or lung cysts with renal cancer",inheritance wording; genetic test result
-pmcp:3876010-1,syndrome,Birt-Hogg-Dube,3.0,4.0,3.0,2.0,True,False,False,criteria,True,True,False,0.008946020198869463,1,0.280714368584836,0.9543725778704674,,genetic test result
+pmcp:3876010-1,syndrome,Birt-Hogg-Dube,3.0,4.0,3.0,2.0,False,False,False,pattern,True,True,False,0.008946020198869463,1,0.280714368584836,0.9543725778704674,,genetic test result
 pmcp:10523416-1,syndrome,Birt-Hogg-Dube,1.0,7.0,1.0,7.0,False,False,False,criteria,True,True,True,0.012305580358607186,0,0.133,0.6313400616412813,"Birt-Hogg-Dube: fibrofolliculomas, or lung cysts with renal cancer",
 pmcp:6247678-1,syndrome,Birt-Hogg-Dube,1.0,1.0,1.0,1.0,False,False,False,low,False,True,False,0.011579924010402698,0,0.1747101490661945,0.7943332908761873,,genetic test result
 pmcp:8599113-1,syndrome,Birt-Hogg-Dube,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.0056644127253162625,0,0.133,0.9516692101083261,"Birt-Hogg-Dube: fibrofolliculomas, or lung cysts with renal cancer",syndrome abbreviation or eponym; genetic test result
@@ -64,7 +64,7 @@ pmcp:10423501-1,syndrome,CMMRD,1.0,1.0,1.0,1.0,False,False,True,criteria,True,Tr
 pmcp:7985791-1,syndrome,CMMRD,49.0,18.0,47.0,16.0,False,False,True,criteria,True,True,True,0.1337348017631991,1,0.2127157037573578,0.816825356313574,PREMM5 2.5% or more (Lynch),inheritance wording; genetic test result
 pmcp:5411392-1,syndrome,CMMRD,10.0,4.0,9.0,3.0,False,False,True,criteria,True,True,True,0.5505243906923475,0,0.5505243906923475,0.5406393343106002,PREMM5 2.5% or more (Lynch),
 pmcp:7876783-1,syndrome,CMMRD,52.0,28.0,50.0,27.0,False,True,True,criteria,True,True,True,0.2221214274670198,3,0.28224208316645194,0.9991217738021932,Childhood: tumour type that suggests a predisposition; PREMM5 2.5% or more (Lynch),inheritance wording; genetic test result
-pmcp:7752390-1,syndrome,CMMRD,1.0,1.0,1.0,1.0,True,False,False,criteria,True,False,True,0.08704508185280659,1,0.09831176577370918,1.681470241207855e-05,Childhood: features of a predisposition syndrome; PREMM5 2.5% or more (Lynch),
+pmcp:7752390-1,syndrome,CMMRD,1.0,1.0,1.0,1.0,False,False,False,criteria,True,False,True,0.08704508185280659,1,0.09831176577370918,1.681470241207855e-05,Childhood: features of a predisposition syndrome; PREMM5 2.5% or more (Lynch),
 pmcp:8274000-1,syndrome,CMMRD,1.0,1.0,1.0,1.0,False,True,True,criteria,True,True,True,0.35512111136996743,0,0.35512111136996743,0.9992297127186573,Childhood: tumour type that suggests a predisposition; PREMM5 2.5% or more (Lynch),genetic test result
 pmcp:5243902-1,syndrome,CMMRD,14.0,10.0,13.0,9.0,False,False,True,criteria,True,True,True,0.2647297373382055,0,0.2647297373382055,0.9450362961577073,Childhood: tumour type that suggests a predisposition; PREMM5 2.5% or more (Lynch),
 pmcp:8381554-1,syndrome,CMMRD,4.0,4.0,1.0,1.0,False,False,True,criteria,True,True,True,0.37364636913773064,1,0.37364636913773064,0.9107145029949988,10 or more colorectal adenomas; Childhood: tumour type that suggests a predisposition; PREMM5 2.5% or more (Lynch),inheritance wording; genetic test result
@@ -144,7 +144,7 @@ pmcp:9631271-1,syndrome,Dyskeratosis congenita,4.0,1.0,4.0,1.0,False,False,False
 pmcp:9724540-1,syndrome,Dyskeratosis congenita,2.0,1.0,2.0,1.0,False,False,False,low,False,True,False,0.01602808936584564,0,,0.12102902994716004,,genetic test result
 pmcp:4998378-1,syndrome,Dyskeratosis congenita,48.0,3.0,48.0,3.0,False,False,False,low,False,False,False,0.031619470513874745,1,0.08499999999999999,7.347165154495883e-13,,
 pmcp:3221235-1,syndrome,Dyskeratosis congenita,38.0,17.0,38.0,17.0,False,False,False,low,False,False,False,0.01602808936584564,0,,0.0049289699604182025,,
-pmcp:4003724-1,syndrome,Dyskeratosis congenita,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.031619470513874745,0,0.0556377907845241,0.5448268421766715,"Dyskeratosis congenita: mucocutaneous triad, or one triad feature with marrow failure",
+pmcp:4003724-1,syndrome,Dyskeratosis congenita,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.031619470513874745,0,0.0556377907845241,0.5488575614487844,"Dyskeratosis congenita: mucocutaneous triad, or one triad feature with marrow failure",
 pmcp:8136308-1,syndrome,Dyskeratosis congenita,7.0,2.0,7.0,2.0,False,False,False,criteria,True,False,True,0.031619470513874745,1,,3.1461739161555854e-07,Childhood: features of a predisposition syndrome,
 pmcp:9589946-1,syndrome,Dyskeratosis congenita,3.0,1.0,3.0,1.0,False,False,False,low,False,False,False,0.010286234063846027,0,0.13132252139761869,6.084862434760396e-06,,
 pmcp:6486685-1,syndrome,Dyskeratosis congenita,10.0,1.0,10.0,1.0,False,False,True,criteria,True,False,True,0.37364636913773064,0,0.37364636913773064,4.88338534465395e-06,Childhood: tumour type that suggests a predisposition; Childhood: features of a predisposition syndrome; PREMM5 2.5% or more (Lynch),inheritance wording; genetic test result
@@ -192,22 +192,22 @@ pmcp:4375704-1,syndrome,Fanconi anemia,263.0,2.0,263.0,2.0,False,False,False,low
 pmcp:8570958-1,syndrome,Fanconi anemia,585.0,73.0,585.0,73.0,False,False,False,low,False,False,False,0.027749317566829277,0,0.1747101490661945,0.002347571141914899,,
 pmcp:6042331-1,syndrome,Fanconi anemia,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.031619470513874745,0,0.08499999999999999,0.9904452151387162,Childhood: features of a predisposition syndrome,
 pmcp:10765047-1,syndrome,Fanconi anemia,57.0,2.0,57.0,2.0,False,False,False,low,False,False,False,0.031619470513874745,0,,5.23751020120505e-06,,
-pmcp:4462002-1,syndrome,Fanconi anemia,3.0,2.0,3.0,2.0,True,False,True,criteria,True,True,True,0.07467875376888779,6,0.26087124267855366,0.9999315954275197,Two or more primary cancers; Childhood: tumour type that suggests a predisposition; Childhood: second malignancy; Childhood: features of a predisposition syndrome; PREMM5 2.5% or more (Lynch),inheritance wording; genetic test result
+pmcp:4462002-1,syndrome,Fanconi anemia,3.0,2.0,3.0,2.0,True,False,True,criteria,True,True,True,0.07467875376888779,6,0.26087124267855366,0.9998766598646801,Two or more primary cancers; Childhood: tumour type that suggests a predisposition; Childhood: second malignancy; Childhood: features of a predisposition syndrome; PREMM5 2.5% or more (Lynch),inheritance wording; genetic test result
 pmcp:7085353-1,syndrome,Fanconi anemia,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.031619470513874745,1,,0.8546180939109156,Childhood: features of a predisposition syndrome,
 pmcp:8654145-1,syndrome,Fanconi anemia,4.0,2.0,4.0,2.0,False,False,False,low,False,True,False,0.014714800333689014,0,0.1747101490661945,0.15337750264672886,,
 pmcp:9017844-1,syndrome,Fanconi anemia,5.0,2.0,5.0,2.0,False,False,False,low,False,True,False,0.009783248903697124,0,,0.02557924493699208,,
 pmcp:9309707-1,syndrome,Fanconi anemia,24.0,4.0,24.0,4.0,False,False,False,low,False,False,False,0.011293613941767087,0,0.1747101490661945,0.0014067186467033987,,
 pmcp:6617641-1,syndrome,Fanconi anemia,3.0,1.0,3.0,1.0,False,False,False,criteria,True,False,True,0.01602808936584564,0,,0.00324822447067388,"Dyskeratosis congenita: mucocutaneous triad, or one triad feature with marrow failure; Childhood: features of a predisposition syndrome",inheritance wording
 pmcp:3427829-1,syndrome,Fanconi anemia,10.0,1.0,10.0,1.0,False,False,False,criteria,True,False,True,0.031619470513874745,0,,1.986818684902832e-06,Childhood: features of a predisposition syndrome,genetic test result
-pmcp:10953360-1,syndrome,Fanconi anemia,172.0,6.0,172.0,6.0,False,False,False,criteria,True,False,True,0.031619470513874745,1,,1.2877377071916497e-05,Childhood: features of a predisposition syndrome,
+pmcp:10953360-1,syndrome,Fanconi anemia,77.0,1.0,77.0,1.0,False,False,False,criteria,True,False,True,0.031619470513874745,1,,5.522837281063647e-06,Childhood: features of a predisposition syndrome,
 pmcp:3883343-1,syndrome,Gorlin,3.0,1.0,3.0,1.0,False,False,False,criteria,True,False,True,0.031619470513874745,0,,0.011640579733213662,Childhood: features of a predisposition syndrome,
 pmcp:3667306-1,syndrome,Gorlin,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.010976438654337775,0,0.133,0.9998239166085015,Gorlin: basal cell nevus syndrome features,
 pmcp:3251791-1,syndrome,Gorlin,69.0,1.0,69.0,1.0,False,False,False,low,False,False,False,0.03059318390826455,0,,0.011620879073313,,syndrome abbreviation or eponym
 pmcp:3461617-1,syndrome,Gorlin,1.0,1.0,1.0,1.0,False,False,False,low,False,True,False,0.014714800333689014,0,0.1747101490661945,0.8309993126562214,,syndrome abbreviation or eponym
 pmcp:6786843-1,syndrome,Gorlin,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.010496425843317161,0,0.1747101490661945,0.9946668984634335,Gorlin: basal cell nevus syndrome features,
 pmcp:9408996-1,syndrome,Gorlin,1639.0,29.0,1639.0,29.0,False,False,False,criteria,True,False,True,0.031619470513874745,1,,3.643661495698424e-07,Childhood: features of a predisposition syndrome,inheritance wording; genetic test result
-pmcp:3129069-1,syndrome,Gorlin,2.0,1.0,2.0,1.0,True,False,False,criteria,True,True,True,0.01602808936584564,1,0.1948201827543764,0.935519132577865,Gorlin: basal cell nevus syndrome features,
-pmcp:3035593-1,syndrome,Gorlin,6.0,1.0,6.0,1.0,False,False,False,criteria,True,True,True,0.031619470513874745,1,0.08499999999999999,0.5068640910181285,Childhood: features of a predisposition syndrome,syndrome abbreviation or eponym
+pmcp:3129069-1,syndrome,Gorlin,2.0,1.0,2.0,1.0,False,False,False,criteria,True,True,True,0.01602808936584564,1,0.1948201827543764,0.935519132577865,Gorlin: basal cell nevus syndrome features,
+pmcp:3035593-1,syndrome,Gorlin,2.0,1.0,2.0,1.0,False,False,False,criteria,True,True,True,0.031619470513874745,1,0.08499999999999999,0.7184357826424864,Childhood: features of a predisposition syndrome,syndrome abbreviation or eponym
 pmcp:3268711-1,syndrome,Gorlin,884.0,19.0,884.0,19.0,False,False,False,low,False,False,False,0.027749317566829277,0,,0.00021988795186386094,,
 pmcp:4258375-1,syndrome,Gorlin,2.0,1.0,2.0,1.0,False,False,False,low,False,True,False,0.009665082154656491,0,0.133,0.7760276093384983,,syndrome abbreviation or eponym
 pmcp:9976865-2,syndrome,Gorlin,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.031619470513874745,0,0.1747101490661945,0.8876650337575195,Gorlin: basal cell nevus syndrome features,
@@ -252,12 +252,12 @@ pmcp:4025152-1,syndrome,HBOC,99.0,21.0,276.0,52.0,False,False,False,low,False,Tr
 pmcp:5023896-1,syndrome,HBOC,1.0,1.0,1.0,1.0,True,False,True,criteria,True,True,False,0.01530968957412875,4,0.48117308853118407,0.9712808746028396,,
 pmcp:6821909-2,syndrome,HBOC,1.0,1.0,3.0,3.0,True,False,True,criteria,True,True,True,0.01391772772723459,4,0.963391229296899,0.633685452953179,Bilateral breast cancer,
 pmcp:6821909-1,syndrome,HBOC,2.0,2.0,2.0,2.0,True,False,True,criteria,True,True,False,0.009562437737230384,1,0.3518165103556545,0.633685452953179,,
-pmcp:10644634-1,syndrome,HBOC,1.0,1.0,1.0,1.0,True,False,False,criteria,True,True,False,0.006229967175258937,2,0.42931664454185386,0.9368163928159015,,inheritance wording
+pmcp:10644634-1,syndrome,HBOC,1.0,1.0,1.0,1.0,True,False,False,criteria,True,True,False,0.006229967175258937,2,0.42931664454185386,0.9098313239247877,,inheritance wording
 pmcp:9889585-3,syndrome,HDGC,2.0,2.0,2.0,2.0,False,False,False,low,False,True,False,0.011017882024876408,0,0.1747101490661945,0.6373657979217753,,
 pmcp:9889585-2,syndrome,HDGC,274.0,141.0,274.0,141.0,False,False,False,low,False,True,False,0.007588963749096451,0,0.133,0.6468502625727828,,
 pmcp:11142867-1,syndrome,HDGC,181.0,22.0,181.0,22.0,False,False,False,criteria,True,False,True,0.0540336089587022,0,0.1747101490661945,0.0002470375009550639,Hereditary diffuse gastric cancer: IGCLC criteria; PREMM5 2.5% or more (Lynch),
 pmcp:3716915-1,syndrome,HDGC,119.0,53.0,119.0,53.0,False,False,False,criteria,True,True,True,0.007893786117315284,2,0.1965172611754528,0.9810765625375195,Hereditary diffuse gastric cancer: IGCLC criteria,inheritance wording
-pmcp:9889585-1,syndrome,HDGC,60.0,38.0,60.0,38.0,False,False,False,low,False,True,False,0.006128441460503895,0,0.133,0.8291847821551284,,
+pmcp:9889585-1,syndrome,HDGC,96.0,44.0,96.0,44.0,False,False,False,pattern,True,True,False,0.006128441460503895,0,0.133,0.9670204662140933,,
 pmcp:6046101-2,syndrome,HDGC,239.0,36.0,239.0,36.0,False,False,False,criteria,True,False,True,0.022986971156361155,0,0.1747101490661945,0.012651561659015747,Hereditary diffuse gastric cancer: IGCLC criteria,inheritance wording
 pmcp:5412046-1,syndrome,HDGC,3.0,3.0,3.0,3.0,False,False,False,criteria,True,True,True,0.05674369118209515,2,0.1747101490661945,0.49952752708221015,Hereditary diffuse gastric cancer: IGCLC criteria; PREMM5 2.5% or more (Lynch),inheritance wording; genetic test result
 pmcp:6046101-3,syndrome,HDGC,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.01557301738595242,1,0.1747101490661945,0.0202290199710803,Hereditary diffuse gastric cancer: IGCLC criteria,
@@ -307,11 +307,11 @@ pmcp:3848546-1,syndrome,Juvenile polyposis,1.0,1.0,1.0,1.0,False,False,True,crit
 pmcp:7738017-1,syndrome,Juvenile polyposis,131.0,19.0,131.0,19.0,False,False,False,low,False,True,False,0.01602808936584564,1,0.17742343275563446,0.015301648812437075,,syndrome abbreviation or eponym; inheritance wording; genetic test result
 pmcp:9636285-1,syndrome,Juvenile polyposis,2.0,2.0,2.0,2.0,False,False,False,criteria,True,True,True,0.012441866633587855,4,0.1411627032977885,0.7868942077230008,Multiple hamartomatous or juvenile polyps,
 pmcp:5385889-1,syndrome,Juvenile polyposis,1.0,1.0,1.0,1.0,False,False,True,criteria,True,True,True,0.2647297373382055,1,0.2647297373382055,0.9972349365973481,Multiple hamartomatous or juvenile polyps; Childhood: tumour type that suggests a predisposition; Childhood: features of a predisposition syndrome; PREMM5 2.5% or more (Lynch),syndrome abbreviation or eponym; genetic test result
-pmcp:4445439-1,syndrome,Li-Fraumeni,3.0,3.0,23.0,19.0,True,False,False,criteria,True,True,False,0.021617011313093622,4,0.5098343299138347,0.9343701941786099,,syndrome abbreviation or eponym; inheritance wording
+pmcp:4445439-1,syndrome,Li-Fraumeni,2.0,2.0,19.0,15.0,True,False,False,criteria,True,True,False,0.021617011313093622,4,0.5098343299138347,0.7425021517933281,,syndrome abbreviation or eponym; inheritance wording
 pmcp:3487792-1,syndrome,Li-Fraumeni,1.0,1.0,1.0,1.0,True,False,True,criteria,True,True,True,0.011497021951621101,3,0.2542373432729788,0.994564123633011,Bilateral breast cancer,syndrome abbreviation or eponym; inheritance wording
 pmcp:5784673-1,syndrome,Li-Fraumeni,50.0,15.0,50.0,15.0,False,False,False,low,False,True,False,0.0071686670288034085,0,0.133,0.1647299629441059,,syndrome abbreviation or eponym
-pmcp:7789227-1,syndrome,Li-Fraumeni,99.0,1.0,108.0,1.0,True,False,False,criteria,True,False,False,0.01602808936584564,1,0.09831176577370918,0.0011443167708967824,,inheritance wording; genetic test result
-pmcp:11036521-1,syndrome,Li-Fraumeni,11.0,7.0,18.0,13.0,False,False,True,criteria,True,True,False,0.012840354199725998,0,0.3487594341863533,0.610881637055129,,syndrome abbreviation or eponym
+pmcp:7789227-1,syndrome,Li-Fraumeni,93.0,1.0,112.0,1.0,True,False,False,criteria,True,False,False,0.01602808936584564,1,0.09831176577370918,0.0005353312479220715,,inheritance wording; genetic test result
+pmcp:11036521-1,syndrome,Li-Fraumeni,11.0,7.0,18.0,13.0,False,False,True,criteria,True,True,True,0.012840354199725998,0,0.3487594341863533,0.610881637055129,Chompret (Li-Fraumeni),syndrome abbreviation or eponym
 pmcp:10323706-1,syndrome,Li-Fraumeni,2.0,2.0,1.0,1.0,True,False,True,criteria,True,True,True,0.03248775858157314,3,0.2788068411673133,0.9883575265569381,Bilateral breast cancer; PREMM5 2.5% or more (Lynch),syndrome abbreviation or eponym; genetic test result
 pmcp:7106707-1,syndrome,Li-Fraumeni,7.0,2.0,50.0,3.0,True,False,False,criteria,True,True,False,0.015115406948236324,3,0.21178193728066716,0.697636396244111,,syndrome abbreviation or eponym; inheritance wording; genetic test result
 pmcp:11010357-3,syndrome,Li-Fraumeni,9.0,4.0,7.0,5.0,False,False,False,criteria,True,True,True,0.06021621281132763,1,0.1973990080485915,0.02705712701462651,PREMM5 2.5% or more (Lynch),
@@ -322,10 +322,10 @@ pmcp:11010357-1,syndrome,Li-Fraumeni,2.0,2.0,2.0,2.0,True,False,True,criteria,Tr
 pmcp:11010357-2,syndrome,Li-Fraumeni,2.0,2.0,1.0,1.0,True,False,True,criteria,True,True,True,0.21698472358306226,2,0.43036033918042094,0.9799814102793591,PREMM5 2.5% or more (Lynch),
 pmcp:9509207-1,syndrome,Li-Fraumeni,15.0,9.0,15.0,9.0,False,False,False,low,False,True,False,0.009783248903697124,1,0.1747101490661945,0.8298148413631803,,syndrome abbreviation or eponym; inheritance wording; genetic test result
 pmcp:4312462-1,syndrome,Li-Fraumeni,8.0,7.0,7.0,6.0,False,False,False,criteria,True,True,True,0.028135775734335396,1,0.17841456034332315,0.9851291786534405,PREMM5 2.5% or more (Lynch),inheritance wording; genetic test result
-pmcp:10583736-1,syndrome,Li-Fraumeni,4.0,4.0,3.0,3.0,True,False,False,criteria,True,True,True,0.03439556888027871,1,0.2028853616624473,0.9801787267709487,PREMM5 2.5% or more (Lynch),syndrome abbreviation or eponym; inheritance wording; genetic test result
+pmcp:10583736-1,syndrome,Li-Fraumeni,4.0,4.0,3.0,3.0,False,False,False,criteria,True,True,True,0.03439556888027871,1,0.2028853616624473,0.9801787267709487,PREMM5 2.5% or more (Lynch),syndrome abbreviation or eponym; inheritance wording; genetic test result
 pmcp:8399826-1,syndrome,Li-Fraumeni,1.0,1.0,1.0,1.0,True,False,True,criteria,True,True,False,0.011017882024876408,1,0.2598491484642152,0.9783373611308891,,syndrome abbreviation or eponym; inheritance wording; genetic test result
 pmcp:9555176-1,syndrome,Li-Fraumeni,7.0,3.0,7.0,3.0,False,False,False,low,False,True,False,0.01318679379881657,1,0.19559336401628563,0.8390870701673018,,syndrome abbreviation or eponym
-pmcp:9386298-1,syndrome,Li-Fraumeni,6.0,5.0,23.0,15.0,True,False,False,criteria,True,True,False,0.01602808936584564,1,0.21263066588747015,0.9394715960963795,,syndrome abbreviation or eponym; inheritance wording; genetic test result
+pmcp:9386298-1,syndrome,Li-Fraumeni,6.0,5.0,23.0,15.0,False,False,False,pattern,True,True,False,0.01602808936584564,1,0.21263066588747015,0.9394715960963795,,syndrome abbreviation or eponym; inheritance wording; genetic test result
 pmcp:9705063-1,syndrome,Li-Fraumeni,2.0,1.0,2.0,1.0,False,False,False,low,False,True,False,0.01602808936584564,1,0.09034390158255189,0.3026938995999489,,syndrome abbreviation or eponym; genetic test result
 pmcp:9148616-1,syndrome,Li-Fraumeni,37.0,10.0,35.0,9.0,False,False,False,low,False,True,False,0.007037637817521309,1,0.16596619842828653,0.8492568203188089,,syndrome abbreviation or eponym
 pmcp:3694008-1,syndrome,Lynch,2.0,2.0,16.0,6.0,True,True,True,criteria,True,True,True,0.04067449541183724,1,0.3201345436079447,0.2292869971024016,PREMM5 2.5% or more (Lynch),
@@ -350,7 +350,7 @@ pmcp:3862310-1,syndrome,Lynch,2.0,2.0,7.0,5.0,False,False,True,criteria,True,Tru
 pmcp:4720496-1,syndrome,Lynch,1.0,1.0,2.0,2.0,False,False,False,criteria,True,True,True,0.055350458869927434,3,0.42015228518880826,0.6926848851112957,PREMM5 2.5% or more (Lynch),
 pmcp:6943092-1,syndrome,Lynch,1.0,1.0,4.0,4.0,False,False,False,low,False,True,False,0.011877267523763887,1,,0.03583724470449888,,
 pmcp:9035908-1,syndrome,Lynch,2.0,2.0,56.0,11.0,False,False,True,criteria,True,False,True,0.09706207938492949,0,0.19440698846705468,0.011148091368597126,PREMM5 2.5% or more (Lynch),
-pmcp:10240835-1,syndrome,Lynch,10.0,6.0,32.0,18.0,True,True,True,criteria,True,True,True,0.16824912039662768,1,0.6079031563019849,0.9843120553298512,PREMM5 2.5% or more (Lynch),inheritance wording; genetic test result
+pmcp:10240835-1,syndrome,Lynch,10.0,6.0,32.0,18.0,False,True,True,criteria,True,True,True,0.16824912039662768,1,0.6079031563019849,0.9843120553298512,PREMM5 2.5% or more (Lynch),inheritance wording; genetic test result
 pmcp:4439484-1,syndrome,Lynch,1.0,1.0,9.0,7.0,True,True,True,criteria,True,True,True,0.5553048727958255,3,0.6158351244164397,0.9713979703812886,PREMM5 2.5% or more (Lynch),inheritance wording
 pmcp:7700542-1,syndrome,MEN1,4.0,1.0,4.0,1.0,False,False,False,pattern,True,True,False,0.007588963749096451,1,0.133,0.9858085213049341,,genetic test result
 pmcp:9514100-1,syndrome,MEN1,2.0,1.0,2.0,1.0,False,False,False,low,False,False,False,0.012305580358607186,1,,6.729268395662464e-08,,
@@ -415,12 +415,12 @@ pmcp:5429559-1,syndrome,Muir-Torre,1.0,1.0,1.0,1.0,True,True,True,criteria,True,
 pmcp:5086352-1,syndrome,Muir-Torre,1.0,1.0,1.0,1.0,True,False,True,criteria,True,True,True,0.9578715298766474,9,0.9884682442298218,0.9861236096327636,PREMM5 2.5% or more (Lynch),inheritance wording
 pmcp:4393914-1,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.00986497717606796,0,0.21455166825247543,0.1925776473888227,NF1: two or more NIH features,
 pmcp:5429116-1,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.02628226840890554,0,0.23411528246902705,0.1278569686433453,NF1: two or more NIH features; PREMM5 2.5% or more (Lynch),
-pmcp:7291009-1,syndrome,NF1,1.0,1.0,1.0,1.0,True,False,False,criteria,True,True,False,0.018163659298831635,1,0.41661772902736416,0.2616487131749989,,
+pmcp:7291009-1,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,False,low,False,True,False,0.018163659298831635,1,0.41661772902736416,0.2616487131749989,,
 pmcp:4372231-3,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.009349509086835095,0,0.1747101490661945,0.7705998051283717,NF1: two or more NIH features,
 pmcp:4049554-1,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.06021621281132763,0,0.23411528246902705,0.2230164728194732,NF1: two or more NIH features; PREMM5 2.5% or more (Lynch),
 pmcp:10264555-1,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,False,low,False,False,False,0.031619470513874745,1,0.6676044866224429,8.068707332743106e-06,,
 pmcp:9013239-1,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.031619470513874745,0,0.2100958698714162,0.6450491515065644,NF1: two or more NIH features; Childhood: tumour type that suggests a predisposition,
-pmcp:9398895-1,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.013559027168218198,0,0.21455166825247543,0.39017148199504653,NF1: two or more NIH features,
+pmcp:9398895-1,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.013559027168218198,0,0.21455166825247543,0.18096901902120757,NF1: two or more NIH features,
 pmcp:5122723-1,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,False,low,False,True,False,0.008754853823280265,0,0.27376161771074786,0.8076992903242806,,
 pmcp:3205378-1,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.006788110520713185,0,0.21455166825247543,0.024504612797753844,NF1: two or more NIH features,
 pmcp:5708999-1,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.01557301738595242,1,0.1948201827543764,0.30612721253347974,NF1: two or more NIH features,
@@ -436,13 +436,13 @@ pmcp:9043663-1,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,False,low,False,False,Fa
 pmcp:3228383-1,syndrome,NF1,2.0,2.0,2.0,2.0,False,False,False,criteria,True,False,True,0.026874570871479195,0,0.1948201827543764,2.238182790329663e-06,NF1: two or more NIH features,
 pmcp:3683222-1,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,True,criteria,True,False,True,0.022297792298281778,0,0.20873597595358476,3.6711032062073294e-05,NF1: two or more NIH features,
 pmcp:10586333-1,syndrome,NF1,2.0,1.0,2.0,1.0,False,False,False,criteria,True,False,True,0.08704508185280659,0,0.182346046287367,1.489477640525643e-06,NF1: two or more NIH features; PREMM5 2.5% or more (Lynch),
-pmcp:7189718-1,syndrome,NF1,259.0,7.0,259.0,7.0,False,False,False,low,False,False,False,0.031619470513874745,0,,2.8153800837651798e-05,,
+pmcp:7189718-1,syndrome,NF1,294.0,8.0,294.0,8.0,False,False,False,low,False,False,False,0.031619470513874745,0,,3.662371569887994e-05,,
 pmcp:9729990-1,syndrome,NF1,2.0,2.0,2.0,2.0,False,False,False,criteria,True,True,True,0.00986497717606796,0,0.21455166825247543,0.890235903581606,NF1: two or more NIH features,
 pmcp:5686992-1,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,False,low,False,True,False,0.018163659298831635,0,0.20873597595358476,0.4307502573114183,,
 pmcp:5306974-1,syndrome,NF1,43.0,2.0,43.0,2.0,False,False,False,low,False,False,False,0.011579924010402698,0,,0.007469842494505566,,
 pmcp:4372231-1,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,True,criteria,True,True,False,0.010249883067105881,0,0.26020214516818185,0.9232860890185884,,
 pmcp:4182008-1,syndrome,NF1,6.0,2.0,6.0,2.0,False,False,False,criteria,True,False,True,0.01602808936584564,0,0.2100958698714162,0.0006638913905978725,Childhood: tumour type that suggests a predisposition; Childhood: features of a predisposition syndrome,
-pmcp:6852346-2,syndrome,NF2,2.0,2.0,2.0,2.0,False,False,False,criteria,True,True,True,0.01602808936584564,0,0.182346046287367,0.6200843921416846,NF2-related schwannomatosis: major and minor features,
+pmcp:6852346-2,syndrome,NF2,2.0,2.0,2.0,2.0,False,False,False,criteria,True,True,True,0.01602808936584564,0,0.182346046287367,0.5059193363827821,NF2-related schwannomatosis: major and minor features,
 pmcp:6852346-1,syndrome,NF2,1.0,1.0,1.0,1.0,False,False,True,criteria,True,True,False,0.013546857982362829,0,0.1747101490661945,0.5649459535230127,,
 pmcp:11172463-2,syndrome,NF2,19.0,3.0,19.0,3.0,False,False,False,low,False,True,False,0.006442711325995667,0,0.133,0.7937190251179265,,
 pmcp:11172463-4,syndrome,NF2,3.0,2.0,3.0,2.0,False,False,False,low,False,True,False,0.024450009853879455,0,0.1747101490661945,0.7338437129758391,,genetic test result
@@ -457,9 +457,9 @@ pmcp:11172463-3,syndrome,NF2,32.0,4.0,32.0,4.0,False,False,False,low,False,True,
 pmcp:6477501-1,syndrome,NF2,18.0,7.0,18.0,7.0,False,False,False,low,False,True,False,0.01766011445436387,0,0.1773187433367894,0.026429407797895665,,genetic test result
 pmcp:9456353-1,syndrome,NF2,378.0,5.0,378.0,5.0,False,False,False,low,False,False,False,0.031619470513874745,0,0.08499999999999999,6.330246822505204e-05,,genetic test result
 pmcp:6205313-1,syndrome,NF2,2.0,1.0,2.0,1.0,False,False,True,criteria,True,True,True,0.041016757603357414,0,0.25330087400520646,0.6323104349812559,Two or more primary cancers; NF1: two or more NIH features; Childhood: second malignancy; PREMM5 2.5% or more (Lynch),
-pmcp:5307647-1,syndrome,NF2,1.0,1.0,1.0,1.0,True,False,True,criteria,True,False,True,0.02628226840890554,1,0.1773187433367894,0.005361863062224109,NF2-related schwannomatosis: major and minor features; PREMM5 2.5% or more (Lynch),inheritance wording; genetic test result
+pmcp:5307647-1,syndrome,NF2,1.0,1.0,1.0,1.0,False,False,True,criteria,True,False,True,0.02628226840890554,1,0.1773187433367894,0.005361863062224109,NF2-related schwannomatosis: major and minor features; PREMM5 2.5% or more (Lynch),inheritance wording; genetic test result
 pmcp:5381323-1,syndrome,NF2,2.0,3.0,2.0,3.0,False,False,True,criteria,True,True,False,0.01602808936584564,0,0.08499999999999999,0.673355635444787,,
-pmcp:3849883-1,syndrome,Nijmegen breakage,6.0,1.0,6.0,1.0,False,False,False,criteria,True,False,True,0.01602808936584564,1,,1.0251268946129219e-08,Childhood: features of a predisposition syndrome,
+pmcp:3849883-1,syndrome,Nijmegen breakage,5.0,1.0,5.0,1.0,False,False,False,criteria,True,False,True,0.01602808936584564,1,,3.0855949187050705e-08,Childhood: features of a predisposition syndrome,
 pmcp:3898043-1,syndrome,Nijmegen breakage,36.0,2.0,36.0,2.0,False,False,False,low,False,False,False,0.03059318390826455,0,0.1747101490661945,1.2918297198553152e-07,,
 pmcp:4706732-1,syndrome,Peutz-Jeghers,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.01602808936584564,1,0.08499999999999999,0.7107349244884692,Multiple hamartomatous or juvenile polyps,syndrome abbreviation or eponym
 pmcp:8087392-1,syndrome,Peutz-Jeghers,118.0,6.0,118.0,6.0,False,False,False,low,False,True,False,0.012186119607883553,0,,0.01798499035268892,,
@@ -469,7 +469,7 @@ pmcp:9339141-1,syndrome,Peutz-Jeghers,1.0,1.0,1.0,1.0,False,False,False,low,Fals
 pmcp:2726128-1,syndrome,Peutz-Jeghers,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.03210828869646869,0,0.1747101490661945,0.2461254738853757,Multiple hamartomatous or juvenile polyps; Multiple hamartomatous or juvenile polyps; PREMM5 2.5% or more (Lynch),syndrome abbreviation or eponym
 pmcp:10520397-1,syndrome,Peutz-Jeghers,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.009562437737230384,1,0.1747101490661945,0.8794041884553964,Multiple hamartomatous or juvenile polyps,syndrome abbreviation or eponym; inheritance wording
 pmcp:8483869-1,syndrome,Peutz-Jeghers,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.01602808936584564,1,0.08499999999999999,0.5905363509898238,Multiple hamartomatous or juvenile polyps; Multiple hamartomatous or juvenile polyps,syndrome abbreviation or eponym; inheritance wording
-pmcp:8105654-1,syndrome,Peutz-Jeghers,3.0,3.0,3.0,3.0,False,False,False,criteria,True,True,True,0.011579924010402698,1,0.1747101490661945,0.7520003178568279,Multiple hamartomatous or juvenile polyps,syndrome abbreviation or eponym
+pmcp:8105654-1,syndrome,Peutz-Jeghers,3.0,3.0,3.0,3.0,False,False,False,criteria,True,True,True,0.011579924010402698,1,0.1747101490661945,0.9199158280007242,Multiple hamartomatous or juvenile polyps,syndrome abbreviation or eponym
 pmcp:7819471-1,syndrome,Peutz-Jeghers,3.0,1.0,3.0,1.0,False,False,False,low,False,False,False,0.010508202833227075,0,0.133,0.00023547351373030554,,syndrome abbreviation or eponym
 pmcp:6396794-1,syndrome,Peutz-Jeghers,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.031619470513874745,0,0.1747101490661945,0.7877745395212693,Multiple hamartomatous or juvenile polyps; Multiple hamartomatous or juvenile polyps,syndrome abbreviation or eponym
 pmcp:2515291-1,syndrome,Peutz-Jeghers,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.031619470513874745,1,0.1747101490661945,0.8991103473043411,Multiple hamartomatous or juvenile polyps; Multiple hamartomatous or juvenile polyps,syndrome abbreviation or eponym
@@ -489,7 +489,7 @@ pmcp:2726128-2,syndrome,Peutz-Jeghers,8465.0,67.0,8465.0,67.0,False,False,False,
 pmcp:9239520-1,syndrome,Peutz-Jeghers,1.0,1.0,1.0,1.0,False,False,False,low,False,True,False,0.027749317566829277,1,0.1747101490661945,0.8425073945423623,,syndrome abbreviation or eponym
 pmcp:4314827-1,syndrome,Peutz-Jeghers,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.008754853823280265,0,0.1747101490661945,0.9992961890195952,Multiple hamartomatous or juvenile polyps; Multiple hamartomatous or juvenile polyps,syndrome abbreviation or eponym; inheritance wording
 pmcp:9067348-1,syndrome,Peutz-Jeghers,1.0,1.0,1.0,1.0,False,False,False,pattern,True,True,False,0.01602808936584564,0,0.1747101490661945,0.9969737821177583,,
-pmcp:9482400-1,syndrome,Rhabdoid predisposition,116.0,60.0,114.0,59.0,True,False,False,criteria,True,True,True,0.01602808936584564,1,0.2100958698714162,0.9747829328727051,Childhood: tumour type that suggests a predisposition,syndrome abbreviation or eponym; inheritance wording; genetic test result
+pmcp:9482400-1,syndrome,Rhabdoid predisposition,116.0,60.0,114.0,59.0,False,False,False,criteria,True,True,True,0.01602808936584564,1,0.2100958698714162,0.9747829328727051,Childhood: tumour type that suggests a predisposition,syndrome abbreviation or eponym; inheritance wording; genetic test result
 pmcp:9717724-1,syndrome,Rhabdoid predisposition,5865.0,158.0,5865.0,158.0,False,False,False,low,False,False,False,0.006910842121738211,0,0.133,2.756165493808753e-06,,
 pmcp:10248439-1,syndrome,Rhabdoid predisposition,82.0,28.0,79.0,26.0,False,False,False,criteria,True,True,True,0.031619470513874745,0,0.2100958698714162,0.37714389253712194,Childhood: tumour type that suggests a predisposition,inheritance wording; genetic test result
 pmcp:8033741-1,syndrome,Rhabdoid predisposition,3193.0,169.0,3193.0,169.0,False,False,False,low,False,False,False,0.0123515243991385,1,0.13596371890176498,0.012941494992674307,,inheritance wording; genetic test result
@@ -514,7 +514,7 @@ pmcp:10120429-1,syndrome,Tuberous sclerosis,1.0,1.0,1.0,1.0,False,False,False,cr
 pmcp:6292060-1,syndrome,Tuberous sclerosis,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.01227445081673836,0,0.21455166825247543,0.016738800005104346,Tuberous sclerosis: major and minor features,syndrome abbreviation or eponym
 pmcp:11135441-1,syndrome,Tuberous sclerosis,120.0,2.0,120.0,2.0,False,False,False,low,False,False,False,0.031619470513874745,0,,0.012572929183848093,,syndrome abbreviation or eponym; genetic test result
 pmcp:7574276-1,syndrome,Tuberous sclerosis,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.009562437737230384,1,0.20873597595358476,0.03918566826409531,Tuberous sclerosis: major and minor features,syndrome abbreviation or eponym
-pmcp:7460776-1,syndrome,Tuberous sclerosis,1.0,1.0,1.0,1.0,True,False,False,criteria,True,True,True,0.01001227995676846,1,0.1773187433367894,0.9999999993979365,Tuberous sclerosis: major and minor features,syndrome abbreviation or eponym; inheritance wording; genetic test result
+pmcp:7460776-1,syndrome,Tuberous sclerosis,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.01001227995676846,1,0.1773187433367894,0.9999999993979365,Tuberous sclerosis: major and minor features,syndrome abbreviation or eponym; inheritance wording; genetic test result
 pmcp:5141676-1,syndrome,Tuberous sclerosis,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.01602808936584564,0,0.09831176577370918,0.9999995221409035,Tuberous sclerosis: major and minor features,
 pmcp:9767712-1,syndrome,Tuberous sclerosis,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.009562437737230384,0,0.20873597595358476,0.7493889335019314,Tuberous sclerosis: major and minor features,syndrome abbreviation or eponym
 pmcp:9932741-1,syndrome,Tuberous sclerosis,1.0,1.0,1.0,1.0,False,False,False,low,False,True,False,0.010496425843317161,0,0.1773187433367894,0.42225197320845587,,
@@ -537,7 +537,7 @@ pmcp:4955248-3,syndrome,VHL,8465.0,81.0,8465.0,81.0,False,False,False,low,False,
 pmcp:9618664-1,syndrome,VHL,38.0,2.0,38.0,2.0,False,False,False,low,False,False,False,0.013902672318653808,0,0.133,4.191337124536244e-05,,syndrome abbreviation or eponym; genetic test result
 pmcp:3474994-1,syndrome,VHL,3.0,2.0,3.0,2.0,False,False,True,criteria,True,True,False,0.023703986241329755,0,0.1747101490661945,0.9997947445011153,,
 pmcp:4955248-8,syndrome,VHL,1.0,1.0,1.0,1.0,False,False,True,criteria,True,True,False,0.006788110520713185,0,0.15173668382757477,0.37130824401662443,,syndrome abbreviation or eponym
-pmcp:4955248-6,syndrome,VHL,1.0,1.0,1.0,1.0,False,False,True,criteria,True,True,False,0.01923151202137139,0,0.1773187433367894,0.9708418268083664,,syndrome abbreviation or eponym; genetic test result
+pmcp:4955248-6,syndrome,VHL,1.0,1.0,1.0,1.0,False,False,True,criteria,True,True,False,0.01923151202137139,0,0.1773187433367894,0.960023743828133,,syndrome abbreviation or eponym; genetic test result
 pmcp:8180858-1,syndrome,VHL,1.0,1.0,1.0,1.0,False,False,True,criteria,True,True,True,0.031619470513874745,1,0.08499999999999999,0.7096769540512238,Childhood: tumour type that suggests a predisposition,syndrome abbreviation or eponym; genetic test result
 pmcp:6168996-1,syndrome,VHL,2.0,2.0,2.0,2.0,False,False,True,criteria,True,True,False,0.006029977622371847,0,0.15173668382757477,0.8423550788359827,,syndrome abbreviation or eponym
 pmcp:3873355-1,syndrome,VHL,48.0,4.0,48.0,4.0,False,False,False,low,False,True,False,0.007893786117315284,0,0.133,0.06365138246133818,,syndrome abbreviation or eponym
@@ -564,14 +564,14 @@ pmcp:8939037-1,syndrome,VHL,1.0,1.0,1.0,1.0,False,False,True,criteria,True,True,
 pmcp:3846582-1,syndrome,VHL,1.0,1.0,1.0,1.0,False,False,True,criteria,True,False,True,0.01923151202137139,3,0.1773187433367894,0.003772453269553868,VHL: haemangioblastoma with a VHL visceral tumour,syndrome abbreviation or eponym
 pmcp:3676950-1,syndrome,VHL,7.0,4.0,7.0,4.0,False,False,True,criteria,True,False,True,0.01602808936584564,1,0.182346046287367,0.007493384703659063,VHL: haemangioblastoma with a VHL visceral tumour,syndrome abbreviation or eponym
 pmcp:8802053-1,syndrome,VHL,6.0,4.0,6.0,4.0,False,False,True,criteria,True,True,False,0.008946020198869463,0,0.19798104834230906,0.7174424342824259,,
-pmcp:9704853-1,syndrome,VHL,1.0,1.0,1.0,1.0,False,False,True,criteria,True,False,True,0.024450009853879455,0,0.1773187433367894,0.002293170539786237,VHL: haemangioblastoma with a VHL visceral tumour,genetic test result
+pmcp:9704853-1,syndrome,VHL,1.0,1.0,1.0,1.0,False,False,True,criteria,True,False,True,0.024450009853879455,0,0.1773187433367894,0.001610302739987988,VHL: haemangioblastoma with a VHL visceral tumour,genetic test result
 pmcp:5498902-1,syndrome,Werner,11.0,5.0,11.0,5.0,False,False,False,low,False,True,False,0.009144139769120627,1,0.1747101490661945,0.2086641780808656,,
-pmcp:9334726-1,syndrome,Werner,31.0,1.0,31.0,1.0,False,False,False,low,False,False,False,0.018163659298831635,0,,6.503476404707264e-06,,genetic test result
+pmcp:9334726-1,syndrome,Werner,51.0,1.0,51.0,1.0,False,False,False,low,False,False,False,0.018163659298831635,0,,1.0218700303443496e-08,,genetic test result
 pmcp:2820261-1,syndrome,Werner,1.0,1.0,1.0,1.0,False,False,False,low,False,True,False,0.01602808936584564,1,,0.2074621143428558,,
 pmcp:3995689-1,syndrome,Werner,1.0,1.0,1.0,1.0,False,False,False,pattern,True,True,False,0.02099848013240258,0,,0.9936647719703114,,
 pmcp:6663278-1,syndrome,Werner,18.0,1.0,18.0,1.0,False,False,False,low,False,False,False,0.02522626138808013,0,,0.004115889542496953,,
 pmcp:5429123-1,syndrome,Werner,1.0,1.0,1.0,1.0,False,False,False,pattern,True,True,False,0.01923151202137139,1,,0.9973139403051544,,
-pmcp:3770039-1,syndrome,Werner,99.0,3.0,99.0,3.0,False,False,False,low,False,True,False,0.01501481270490319,0,,0.06949434184246026,,
+pmcp:3770039-1,syndrome,Werner,9.0,1.0,9.0,1.0,False,False,False,low,False,True,False,0.01501481270490319,0,,0.06423841234029226,,
 pmcp:8008549-1,syndrome,Xeroderma pigmentosum,7.0,7.0,6.0,6.0,False,False,False,pattern,True,True,False,0.007094428586513736,1,0.1415695191771305,0.9560722822458982,,syndrome abbreviation or eponym
 pmcp:4183081-1,syndrome,Xeroderma pigmentosum,5.0,2.0,5.0,2.0,False,False,False,low,False,True,False,0.01557301738595242,0,0.1747101490661945,0.1873428792739559,,syndrome abbreviation or eponym
 pmcp:3858702-1,syndrome,Xeroderma pigmentosum,3.0,2.0,3.0,2.0,False,False,False,low,False,True,False,0.01602808936584564,0,,0.5108083303558958,,
@@ -588,7 +588,7 @@ pmcp:10671442-1,syndrome,Xeroderma pigmentosum,7.0,4.0,7.0,4.0,False,False,False
 pmcp:2577106-1,syndrome,Xeroderma pigmentosum,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.01602808936584564,0,0.08499999999999999,0.5246462573360688,Childhood: features of a predisposition syndrome,
 pmcp:6611241-1,syndrome,Xeroderma pigmentosum,13.0,10.0,13.0,10.0,False,False,False,pattern,True,True,False,0.01602808936584564,1,0.1747101490661945,0.9210948019486597,,syndrome abbreviation or eponym
 pmcp:6824248-1,syndrome,Xeroderma pigmentosum,72.0,28.0,71.0,28.0,False,False,False,low,False,False,False,0.022986971156361155,0,0.20873597595358476,0.008763108228844414,,syndrome abbreviation or eponym; genetic test result
-pmcp:4000305-1,syndrome,Xeroderma pigmentosum,37.0,2.0,37.0,2.0,False,False,False,low,False,False,False,0.007304106629191112,1,0.133,1.0841675253417822e-09,,syndrome abbreviation or eponym
+pmcp:4000305-1,syndrome,Xeroderma pigmentosum,38.0,2.0,38.0,2.0,False,False,False,low,False,False,False,0.007304106629191112,1,0.133,6.543601382068254e-10,,syndrome abbreviation or eponym
 pmcp:10902605-1,syndrome,Xeroderma pigmentosum,1.0,1.0,1.0,1.0,False,False,False,pattern,True,True,False,0.031619470513874745,0,0.08499999999999999,0.9901388829529936,,syndrome abbreviation or eponym
 pmcp:7476405-1,syndrome,Xeroderma pigmentosum,16.0,10.0,16.0,10.0,False,False,False,low,False,True,False,0.010249883067105881,1,0.1747101490661945,0.7770089304278036,,inheritance wording
 pmcp:5309409-1,syndrome,Xeroderma pigmentosum,1.0,1.0,1.0,1.0,False,False,False,criteria,True,False,True,0.031619470513874745,1,0.08499999999999999,1.3477946115729607e-06,Childhood: tumour type that suggests a predisposition; Childhood: features of a predisposition syndrome,syndrome abbreviation or eponym; inheritance wording; genetic test result
@@ -605,7 +605,7 @@ pmcp:10239262-1,other tumour,,,,,,False,False,False,low,False,False,False,0.0105
 pmcp:10265333-1,other tumour,,,,,,False,False,False,low,False,True,False,0.008220292563453168,0,0.1747101490661945,0.1385553701870031,,
 pmcp:10295882-1,other tumour,,,,,,False,False,False,low,False,False,False,0.007444141274952921,0,,0.002742569841250104,,
 pmcp:10393912-1,other tumour,,,,,,False,False,False,low,False,True,False,0.0091049498986829,0,0.133,0.21876758532292176,,
-pmcp:10439829-1,other tumour,,,,,,False,False,False,low,False,True,False,0.007738775320303095,0,0.133,0.3211025329327555,,
+pmcp:10439829-1,other tumour,,,,,,False,False,False,low,False,True,False,0.007738775320303095,0,0.133,0.08021693269503308,,
 pmcp:10457472-1,other tumour,,,,,,False,False,False,low,False,False,False,0.005416981059978992,0,0.133,5.318550716825073e-06,,
 pmcp:10491460-1,other tumour,,,,,,False,False,False,low,False,True,False,0.018163659298831635,0,0.1747101490661945,0.5256257410032338,,
 pmcp:10534040-9,other tumour,,,,,,False,False,False,low,False,True,False,0.02105619471858742,0,0.133,0.7069610290892225,,
@@ -629,7 +629,7 @@ pmcp:11135372-5,other tumour,,,,,,False,False,False,low,False,True,False,0.01122
 pmcp:11162514-1,other tumour,,,,,,False,False,False,criteria,True,True,True,0.031619470513874745,0,0.2100958698714162,0.5721107039035882,Two or more primary cancers; Childhood: second malignancy,
 pmcp:1420325-1,other tumour,,,,,,False,False,False,low,False,True,False,0.01602808936584564,0,0.1747101490661945,0.4344306357178148,,
 pmcp:1634861-1,other tumour,,,,,,False,False,False,low,False,True,False,0.008930551918314895,0,0.133,0.2321926174373758,,
-pmcp:2117013-1,other tumour,,,,,,False,False,True,criteria,True,True,False,0.006229967175258937,0,0.21455166825247543,0.25767422132906226,,
+pmcp:2117013-1,other tumour,,,,,,False,False,True,criteria,True,True,True,0.006229967175258937,0,0.21455166825247543,0.25767422132906226,Chompret (Li-Fraumeni),
 pmcp:2147019-1,other tumour,,,,,,False,False,False,low,False,False,False,0.009349509086835095,0,0.1747101490661945,2.151710160679608e-08,,
 pmcp:2627182-1,other tumour,,,,,,False,False,True,criteria,True,True,False,0.010752291995432936,0,0.1747101490661945,0.016005254772764342,,
 pmcp:2647932-1,other tumour,,,,,,False,False,False,low,False,True,False,0.006229967175258937,1,0.133,0.10765799217750335,,
@@ -739,7 +739,7 @@ pmcp:5588789-1,other tumour,,,,,,False,False,False,low,False,True,False,0.008946
 pmcp:5604112-1,other tumour,,,,,,False,False,False,low,False,True,False,0.0091049498986829,0,0.5234925025320999,0.6942089779569843,,
 pmcp:5611527-2,other tumour,,,,,,False,False,False,low,False,False,False,0.013902672318653808,0,0.133,0.0040738793599643065,,
 pmcp:5630340-3,other tumour,,,,,,False,False,False,low,False,True,False,0.005751781034202967,0,0.133,0.13685268724236066,,
-pmcp:5637384-1,other tumour,,,,,,False,False,False,low,False,True,False,0.013228000460586718,0,0.133,0.5814731855458853,,
+pmcp:5637384-1,other tumour,,,,,,False,False,False,low,False,True,False,0.013228000460586718,0,0.133,0.36055298825866483,,
 pmcp:5649226-1,other tumour,,,,,,False,False,False,low,False,False,False,0.009285335519156203,0,0.13241189749576518,6.154492619875518e-06,,
 pmcp:5657083-1,other tumour,,,,,,False,False,False,low,False,False,False,0.006442711325995667,0,0.133,6.287782420499288e-05,,
 pmcp:5662949-1,other tumour,,,,,,True,False,True,criteria,True,False,False,0.01899700841964467,1,0.133,1.4331291707296006e-05,,
@@ -792,7 +792,7 @@ pmcp:6927257-1,other tumour,,,,,,False,False,False,low,False,True,False,0.009144
 pmcp:6992716-2,other tumour,,,,,,False,False,False,low,False,True,False,0.013546857982362829,0,0.1747101490661945,0.027823187848842017,,
 pmcp:7037062-1,other tumour,,,,,,False,False,False,pattern,True,True,False,0.010976438654337775,0,0.133,0.9837974621281261,,
 pmcp:7061104-1,other tumour,,,,,,False,False,False,criteria,True,True,True,0.02590800844434837,0,0.14473453696002903,0.8308508952193993,PREMM5 2.5% or more (Lynch),
-pmcp:7105942-3,other tumour,,,,,,False,False,False,low,False,True,False,0.010508202833227075,0,0.13241189749576518,0.381190987867957,,
+pmcp:7105942-3,other tumour,,,,,,False,False,False,low,False,True,False,0.010508202833227075,0,0.13241189749576518,0.38191465132216473,,
 pmcp:7111056-1,other tumour,,,,,,False,False,False,low,False,False,False,0.010976438654337775,0,0.133,0.00016839080397525633,,
 pmcp:7171650-2,other tumour,,,,,,False,False,False,low,False,False,False,0.007893786117315284,0,0.133,0.007328986158302845,,
 pmcp:7265421-1,other tumour,,,,,,False,False,False,criteria,True,True,True,0.07231877811304599,0,0.182346046287367,0.01685320932930541,PREMM5 2.5% or more (Lynch),
@@ -897,11 +897,11 @@ multicare:PMC10471184_01,syndrome,CMMRD,2.0,2.0,2.0,2.0,False,False,False,criter
 multicare:PMC11266075_01,syndrome,Carney complex,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.03059318390826455,1,0.1747101490661945,0.9530804235432785,Carney complex: two major manifestations,genetic test result
 multicare:PMC3764966_01,syndrome,Cowden,2630.0,29.0,2630.0,29.0,False,False,False,low,False,False,False,0.01602808936584564,0,,0.007371360963857744,,
 multicare:PMC4323714_01,syndrome,Cowden,2.0,2.0,2.0,2.0,False,False,False,pattern,True,True,False,0.010752291995432936,0,0.20873597595358476,0.9993961514641833,,
-multicare:PMC12963780_02,syndrome,Cowden,1.0,2.0,1.0,1.0,False,False,True,criteria,True,True,True,0.059801032471781396,0,0.1783638168155395,0.6050816064582298,Childhood: features of a predisposition syndrome; PREMM5 2.5% or more (Lynch),inheritance wording; genetic test result
+multicare:PMC12963780_02,syndrome,Cowden,1.0,2.0,1.0,1.0,False,False,True,criteria,True,True,True,0.059801032471781396,0,0.1783638168155395,0.6050816064582298,Childhood: features of a predisposition syndrome; Chompret (Li-Fraumeni); PREMM5 2.5% or more (Lynch),inheritance wording; genetic test result
 multicare:PMC10196141_01,syndrome,DICER1,4.0,2.0,4.0,2.0,False,False,False,low,False,True,False,,1,,0.2534938697880341,,
 multicare:PMC11831959_01,syndrome,DICER1,3.0,3.0,3.0,3.0,False,False,False,low,False,True,False,0.01602808936584564,1,0.08499999999999999,0.01581837579144694,,genetic test result
 multicare:PMC11214142_01,syndrome,DICER1,1.0,1.0,1.0,1.0,False,False,True,criteria,True,False,True,0.031619470513874745,1,0.10978581765529376,0.0024867964239842473,Childhood: tumour type that suggests a predisposition,
-multicare:PMC11324264_01,syndrome,Dyskeratosis congenita,34.0,1.0,34.0,1.0,False,False,False,low,False,False,False,0.029607116352583493,0,,0.00029008143615872776,,inheritance wording; genetic test result
+multicare:PMC11324264_01,syndrome,Dyskeratosis congenita,27.0,1.0,27.0,1.0,False,False,False,low,False,False,False,0.029607116352583493,0,,0.00027054997198002975,,inheritance wording; genetic test result
 multicare:PMC3180149_01,syndrome,FAP,18.0,8.0,18.0,8.0,False,False,False,low,False,True,False,0.01318679379881657,1,0.1747101490661945,0.42031348579814776,,
 multicare:PMC10212671_01,syndrome,FAP,8.0,8.0,5.0,5.0,False,False,False,criteria,True,True,True,0.0859648174824356,4,0.21940173447840716,0.7904386161636265,PREMM5 2.5% or more (Lynch),genetic test result
 multicare:PMC3180149_02,syndrome,FAP,698.0,33.0,698.0,33.0,False,False,False,low,False,True,False,,0,,0.16057948275434264,,
@@ -947,7 +947,7 @@ multicare:PMC5367777_03,syndrome,Li-Fraumeni,1.0,1.0,1.0,1.0,True,False,True,cri
 multicare:PMC5367777_02,syndrome,Li-Fraumeni,114.0,54.0,114.0,54.0,False,False,False,low,False,True,False,0.01602808936584564,0,0.1747101490661945,0.6242409945905545,,syndrome abbreviation or eponym; inheritance wording; genetic test result
 multicare:PMC9934963_01,syndrome,Li-Fraumeni,1.0,1.0,5.0,5.0,False,False,False,low,False,True,False,0.010976438654337775,8,0.17938890228025872,0.44603976389438205,,syndrome abbreviation or eponym; inheritance wording; genetic test result
 multicare:PMC12925254_01,syndrome,Li-Fraumeni,4.0,1.0,2.0,1.0,False,False,False,low,False,True,False,0.007588963749096451,0,0.13241189749576518,0.8191103084241099,,inheritance wording; genetic test result
-multicare:PMC9185004_01,syndrome,Lynch,2171.0,109.0,2170.0,109.0,True,False,False,criteria,True,False,True,0.05601209711797442,1,0.1773187433367894,2.0064797337278684e-07,PREMM5 2.5% or more (Lynch),inheritance wording; genetic test result
+multicare:PMC9185004_01,syndrome,Lynch,2171.0,109.0,2170.0,109.0,False,False,False,criteria,True,False,True,0.05601209711797442,1,0.1773187433367894,2.0064797337278684e-07,PREMM5 2.5% or more (Lynch),inheritance wording; genetic test result
 multicare:PMC6205820_01,syndrome,Lynch,1.0,1.0,16.0,10.0,False,False,False,criteria,True,True,True,0.04265888094361367,1,0.18617929387857948,0.10577179250265731,PREMM5 2.5% or more (Lynch),
 multicare:PMC6013486_01,syndrome,Lynch,1.0,1.0,14.0,9.0,False,False,False,criteria,True,True,True,0.11614128775165615,2,0.22189682416364917,0.2646341149945795,PREMM5 2.5% or more (Lynch),genetic test result
 multicare:PMC6839014_01,syndrome,Lynch,5803.0,189.0,5803.0,189.0,False,False,False,low,False,True,False,0.006229967175258937,0,0.133,0.37862421941233676,,
@@ -994,7 +994,7 @@ multicare:PMC10800395_01,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,False,low,Fals
 multicare:PMC10083540_01,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,False,low,False,True,False,0.01001227995676846,0,0.20873597595358476,0.06651108599568907,,
 multicare:PMC9815498_01,syndrome,NF1,1.0,1.0,1.0,1.0,False,True,False,criteria,True,True,False,0.005934455528373471,1,0.5542041499946918,0.478494362816029,,inheritance wording; genetic test result
 multicare:PMC10890804_01,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.03439556888027871,0,0.24147035386865695,0.03375120014784394,NF1: two or more NIH features; PREMM5 2.5% or more (Lynch),genetic test result
-multicare:PMC10543094_01,syndrome,NF1,1.0,1.0,1.0,1.0,True,False,True,criteria,True,True,True,0.010496425843317161,1,0.3226088498151728,0.06861750256665272,NF1: two or more NIH features,
+multicare:PMC10543094_01,syndrome,NF1,1.0,1.0,1.0,1.0,True,False,True,criteria,True,True,True,0.010496425843317161,1,0.3226088498151728,0.02046128002477613,NF1: two or more NIH features,
 multicare:PMC10408635_02,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.013921134210129193,0,0.1948201827543764,0.9246875602418032,NF1: two or more NIH features,
 multicare:PMC6714493_02,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,,3,0.1448179182533473,0.7242903494097723,NF1: two or more NIH features,
 multicare:PMC9815498_02,syndrome,NF1,1.0,1.0,1.0,1.0,False,False,False,low,False,True,False,,1,0.41661772902736416,0.36474604177184744,,inheritance wording; genetic test result
@@ -1017,7 +1017,7 @@ multicare:PMC6159284_01,syndrome,Peutz-Jeghers,2.0,2.0,2.0,2.0,False,False,False
 multicare:PMC12830000_01,syndrome,Peutz-Jeghers,1.0,1.0,1.0,1.0,True,False,True,criteria,True,True,False,0.011017882024876408,1,0.26020214516818185,0.9978527617381472,,syndrome abbreviation or eponym; genetic test result
 multicare:PMC3959306_01,syndrome,Peutz-Jeghers,2.0,2.0,2.0,2.0,False,False,False,criteria,True,True,True,0.031619470513874745,0,0.1747101490661945,0.9488643836783651,Multiple hamartomatous or juvenile polyps; Multiple hamartomatous or juvenile polyps,syndrome abbreviation or eponym
 multicare:PMC2361463_01,syndrome,Rhabdoid predisposition,2.0,2.0,1.0,1.0,True,False,True,criteria,True,True,True,0.041016757603357414,2,0.09831176577370918,0.9859056664848955,Childhood: tumour type that suggests a predisposition; Childhood: relatives with cancer before 45; PREMM5 2.5% or more (Lynch),inheritance wording
-multicare:PMC11790585_01,syndrome,Rhabdoid predisposition,7042.0,162.0,7042.0,162.0,False,False,False,low,False,False,False,0.01001227995676846,1,,7.874499495056779e-07,,inheritance wording; genetic test result
+multicare:PMC11790585_01,syndrome,Rhabdoid predisposition,7043.0,162.0,7043.0,162.0,False,False,False,low,False,False,False,0.01001227995676846,1,,2.5422915963547073e-07,,inheritance wording; genetic test result
 multicare:PMC5932521_01,syndrome,Tuberous sclerosis,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.08704508185280659,0,0.2100958698714162,0.4982760805720146,Childhood: features of a predisposition syndrome; PREMM5 2.5% or more (Lynch),
 multicare:PMC10162764_01,syndrome,Tuberous sclerosis,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.031619470513874745,0,0.24147035386865695,0.9999356250313194,Tuberous sclerosis: major and minor features,
 multicare:PMC11322118_01,syndrome,Tuberous sclerosis,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.031619470513874745,1,0.19161753718652647,0.12927126733884217,Tuberous sclerosis: major and minor features,
@@ -1055,14 +1055,14 @@ multicare:PMC10601739_01,syndrome,VHL,10.0,8.0,9.0,7.0,False,False,True,criteria
 multicare:PMC10894456_01,syndrome,VHL,4.0,1.0,4.0,1.0,False,False,True,criteria,True,False,False,0.014714800333689014,0,0.182346046287367,0.003119935903782718,,syndrome abbreviation or eponym; genetic test result
 multicare:PMC10404985_01,syndrome,VHL,1.0,1.0,1.0,1.0,False,False,True,criteria,True,True,True,0.01979755426042229,0,0.1773187433367894,0.9967088597256291,VHL: haemangioblastoma with a VHL visceral tumour,
 multicare:PMC9699871_01,syndrome,VHL,35.0,10.0,32.0,8.0,False,False,True,criteria,True,True,False,0.006788110520713185,0,0.15173668382757477,0.030452558611138526,,
-multicare:PMC5588357_01,syndrome,VHL,1.0,1.0,1.0,1.0,False,False,True,criteria,True,True,True,0.01602808936584564,0,0.182346046287367,0.8660535780692508,VHL: haemangioblastoma with a VHL visceral tumour,syndrome abbreviation or eponym; inheritance wording
+multicare:PMC5588357_01,syndrome,VHL,1.0,1.0,1.0,1.0,False,False,True,criteria,True,True,True,0.01602808936584564,0,0.182346046287367,0.3901576143620204,VHL: haemangioblastoma with a VHL visceral tumour,syndrome abbreviation or eponym; inheritance wording
 multicare:PMC11809173_01,syndrome,Werner,12.0,1.0,12.0,1.0,False,False,False,low,False,False,False,0.01582982543023963,0,,0.011728996655220212,,
 multicare:PMC4695635_01,syndrome,Werner,1847.0,45.0,1847.0,45.0,False,False,False,low,False,True,False,0.012305580358607186,0,,0.270779512716501,,
 multicare:PMC10349632_01,syndrome,Xeroderma pigmentosum,591.0,49.0,591.0,49.0,False,False,False,low,False,True,False,0.01318679379881657,0,0.1747101490661945,0.09013520387053477,,
 multicare:PMC8415299_01,syndrome,Xeroderma pigmentosum,16.0,1.0,16.0,1.0,False,False,False,criteria,True,False,True,0.01602808936584564,0,0.08499999999999999,0.00014159634442193693,Childhood: features of a predisposition syndrome,syndrome abbreviation or eponym; genetic test result
 multicare:PMC10349632_02,syndrome,Xeroderma pigmentosum,2032.0,37.0,2032.0,37.0,False,False,False,criteria,True,False,True,0.01602808936584564,0,,0.0005385147185297159,Childhood: features of a predisposition syndrome,syndrome abbreviation or eponym
 multicare:PMC6543889_01,syndrome,Xeroderma pigmentosum,32.0,2.0,32.0,2.0,False,False,False,low,False,False,False,0.011017882024876408,0,,0.004140345923388729,,syndrome abbreviation or eponym; inheritance wording; genetic test result
-multicare:PMC6875256_01,syndrome,Xeroderma pigmentosum,2.0,1.0,2.0,1.0,False,False,False,low,False,False,False,0.014310235273982794,1,0.1747101490661945,0.0003722958458615233,,syndrome abbreviation or eponym
+multicare:PMC6875256_01,syndrome,Xeroderma pigmentosum,2.0,1.0,2.0,1.0,False,False,False,low,False,False,False,0.014310235273982794,1,0.1747101490661945,7.65006017704252e-05,,syndrome abbreviation or eponym
 multicare:PMC11372404_01,syndrome,Xeroderma pigmentosum,1.0,1.0,1.0,1.0,False,False,False,pattern,True,True,False,0.013902672318653808,0,0.133,0.9993067596329727,,syndrome abbreviation or eponym; genetic test result
 multicare:PMC10033756_03,other tumour,,,,,,False,False,False,low,False,True,False,,0,0.133,0.3842248843300829,,
 multicare:PMC10034269_01,other tumour,,,,,,False,False,False,low,False,False,False,0.007738775320303095,0,,0.01103792689671326,,
@@ -1122,7 +1122,7 @@ multicare:PMC11340849_01,other tumour,,,,,,False,False,False,low,False,False,Fal
 multicare:PMC11372402_02,other tumour,,,,,,False,False,False,low,False,True,False,0.007444141274952921,0,0.1965172611754528,0.7546569990182553,,
 multicare:PMC11372402_03,other tumour,,,,,,False,False,True,criteria,True,True,False,0.008946020198869463,0,0.2547768292027604,0.11728185602964354,,
 multicare:PMC11729272_01,other tumour,,,,,,False,False,False,low,False,True,False,0.007588963749096451,0,0.133,0.7176818422332102,,
-multicare:PMC11736962_01,other tumour,,,,,,False,False,False,low,False,True,False,0.031619470513874745,0,0.08499999999999999,0.01408202094707485,,
+multicare:PMC11736962_01,other tumour,,,,,,False,False,False,low,False,True,False,0.031619470513874745,0,0.08499999999999999,0.018136510402957075,,
 multicare:PMC11746038_02,other tumour,,,,,,False,False,False,low,False,True,False,0.008220292563453168,0,0.1747101490661945,0.2506694890421831,,
 multicare:PMC11754233_01,other tumour,,,,,,False,False,False,low,False,False,False,0.014259473703710755,0,0.1747101490661945,0.003666149385953956,,
 multicare:PMC11788011_01,other tumour,,,,,,False,False,True,criteria,True,False,False,0.005841760087243918,0,0.13241189749576518,0.00032199542163596,,
@@ -1159,7 +1159,7 @@ multicare:PMC3195327_01,other tumour,,,,,,False,False,False,low,False,False,Fals
 multicare:PMC3195365_01,other tumour,,,,,,False,False,False,low,False,True,False,0.008570356578633156,0,0.1747101490661945,0.3401818175966299,,
 multicare:PMC3198605_01,other tumour,,,,,,False,False,False,low,False,False,False,0.006788110520713185,0,0.133,0.00011912878609309404,,
 multicare:PMC3199123_01,other tumour,,,,,,False,False,False,low,False,True,False,0.008570356578633156,0,0.1747101490661945,0.4142238231329276,,
-multicare:PMC3201602_01,other tumour,,,,,,False,False,False,low,False,True,False,0.01602808936584564,0,0.215849890620419,0.027179050631685638,,
+multicare:PMC3201602_01,other tumour,,,,,,False,False,False,low,False,True,False,0.01602808936584564,0,0.215849890620419,0.023438470311312867,,
 multicare:PMC3293075_02,other tumour,,,,,,False,False,True,criteria,True,True,False,,0,0.133,0.09963520269610684,,
 multicare:PMC3303504_01,other tumour,,,,,,False,False,False,low,False,False,False,0.01602808936584564,0,0.08499999999999999,0.0018107936282532621,,
 multicare:PMC3303509_01,other tumour,,,,,,False,False,False,low,False,True,False,,0,0.133,0.7287931740443641,,
@@ -1179,7 +1179,7 @@ multicare:PMC3521634_01,other tumour,,,,,,False,False,False,low,False,True,False
 multicare:PMC3539345_01,other tumour,,,,,,False,False,False,low,False,False,False,0.01513549598862055,0,0.1747101490661945,0.006363466183845723,,
 multicare:PMC3540696_01,other tumour,,,,,,False,False,False,low,False,True,False,0.007738775320303095,0,0.133,0.5931938783504366,,
 multicare:PMC3542424_01,other tumour,,,,,,False,False,False,low,False,True,False,0.009285335519156203,0,0.13132252139761869,0.40032445087208113,,
-multicare:PMC3542944_01,other tumour,,,,,,False,False,False,low,False,False,False,0.011223395343396564,0,0.1314088513892059,4.042255883080559e-07,,
+multicare:PMC3542944_01,other tumour,,,,,,False,False,False,low,False,False,False,0.011223395343396564,0,0.1314088513892059,3.2756118792484724e-07,,
 multicare:PMC3546902_01,other tumour,,,,,,False,False,False,low,False,False,False,0.031619470513874745,0,,0.001422940570749261,,
 multicare:PMC3591278_01,other tumour,,,,,,False,False,True,criteria,True,True,False,0.008946020198869463,0,0.2547768292027604,0.5980837246767301,,
 multicare:PMC3603195_01,other tumour,,,,,,False,False,False,low,False,True,False,0.004980197853280744,0,0.21455166825247543,0.7101785485799665,,
@@ -1202,7 +1202,7 @@ multicare:PMC3959316_02,other tumour,,,,,,False,False,False,low,False,True,False
 multicare:PMC3965717_01,other tumour,,,,,,False,False,False,low,False,False,False,0.01766011445436387,0,0.1747101490661945,8.193885640290481e-08,,
 multicare:PMC3978918_01,other tumour,,,,,,False,False,False,low,False,True,False,,0,0.22495211714896382,0.4439779365227419,,
 multicare:PMC4021862_03,other tumour,,,,,,False,False,False,low,False,True,False,,0,0.133,0.4477050511827601,,
-multicare:PMC4089307_01,other tumour,,,,,,False,False,False,low,False,False,False,0.014629992197928945,0,,0.0006315476633745115,,
+multicare:PMC4089307_01,other tumour,,,,,,False,False,False,criteria,True,False,True,0.034460430004395026,0,0.1747101490661945,0.000964297072944347,PREMM5 2.5% or more (Lynch),
 multicare:PMC4139984_02,other tumour,,,,,,False,False,False,low,False,True,False,,0,0.133,0.2696021348968083,,
 multicare:PMC4150428_01,other tumour,,,,,,False,False,False,pattern,True,True,False,0.031619470513874745,0,0.2100958698714162,0.9649477294815173,,
 multicare:PMC4153532_01,other tumour,,,,,,False,False,False,criteria,True,False,True,0.03820149733549319,1,0.1747101490661945,4.402462946090161e-08,PREMM5 2.5% or more (Lynch),
@@ -1214,7 +1214,7 @@ multicare:PMC4345054_02,other tumour,,,,,,False,False,False,low,False,True,False
 multicare:PMC4397510_01,other tumour,,,,,,False,False,False,low,False,True,False,0.013559027168218198,0,0.133,0.0721842596734272,,
 multicare:PMC4410591_01,other tumour,,,,,,False,False,False,low,False,True,False,0.013075877503596081,0,0.133,0.11650348794464668,,
 multicare:PMC4458002_01,other tumour,,,,,,False,False,False,low,False,True,False,0.010286234063846027,0,0.133,0.7830921503721019,,
-multicare:PMC4629592_01,other tumour,,,,,,False,False,False,low,False,True,False,0.031619470513874745,0,0.08499999999999999,0.7809780781766016,,
+multicare:PMC4629592_01,other tumour,,,,,,False,False,False,low,False,True,False,0.031619470513874745,0,0.08499999999999999,0.5365780657479741,,
 multicare:PMC4698998_01,other tumour,,,,,,False,False,False,low,False,False,False,0.007997147526182392,0,0.133,0.013060257312225498,,
 multicare:PMC4706875_01,other tumour,,,,,,False,False,False,low,False,False,False,0.009665082154656491,0,,0.00014253111303439559,,
 multicare:PMC4719501_01,other tumour,,,,,,False,False,False,low,False,True,False,0.007588963749096451,0,0.133,0.03894730079928432,,
@@ -1311,7 +1311,7 @@ multicare:PMC8034788_01,other tumour,,,,,,False,False,False,low,False,False,Fals
 multicare:PMC8071213_02,other tumour,,,,,,False,False,False,low,False,True,False,0.009285335519156203,0,0.133,0.4404342242486927,,
 multicare:PMC8105107_01,other tumour,,,,,,False,False,False,pattern,True,True,False,0.01582982543023963,0,0.1747101490661945,0.8798268800186839,,
 multicare:PMC8164541_01,other tumour,,,,,,False,False,False,low,False,True,False,0.026874570871479195,0,0.1747101490661945,0.7814206856554721,,
-multicare:PMC8177669_01,other tumour,,,,,,False,False,False,low,False,False,False,0.007724135588752068,0,0.13241189749576518,0.00042996988805727685,,
+multicare:PMC8177669_01,other tumour,,,,,,False,False,False,low,False,False,False,0.007724135588752068,0,0.13241189749576518,0.0002484461018239099,,
 multicare:PMC8219433_01,other tumour,,,,,,False,False,False,low,False,False,False,0.013228000460586718,1,0.133,0.00874555344825704,,
 multicare:PMC8264061_01,other tumour,,,,,,False,False,False,low,False,False,False,0.01001227995676846,0,,4.535548676949061e-08,,
 multicare:PMC8272674_01,other tumour,,,,,,False,False,False,low,False,True,False,0.02522626138808013,0,0.1747101490661945,0.2524421481520701,,

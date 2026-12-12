@@ -39,6 +39,28 @@ Case report:
 {note}"""
 
 
+# --criteria: the same referral criteria the system implements, as a list the model can apply (a stronger baseline)
+CRITERIA = """Refer when any of these is met (otherwise use your judgement):
+- A tumour that warrants testing on its own: adrenocortical carcinoma, choroid plexus carcinoma, pheochromocytoma, \
+paraganglioma, medullary thyroid carcinoma, hemangioblastoma, retinal capillary hemangioma, endolymphatic sac tumour, \
+retinoblastoma, pleuropulmonary blastoma, pituitary blastoma, cystic nephroma before 18, rhabdoid or atypical \
+teratoid/rhabdoid tumour, sebaceous carcinoma, bilateral vestibular schwannoma, subependymal giant-cell astrocytoma, \
+ovarian carcinoma, pancreatic adenocarcinoma, male breast cancer, breast cancer at 50 or younger, colorectal or \
+endometrial cancer before 50.
+- A tumour result: mismatch-repair deficiency (unless MLH1 promoter methylation or BRAF V600E explains it), SDHB loss, \
+SMARCB1 (INI1) or SMARCA4 (BRG1) loss, a DICER1 hotspot variant.
+- Revised Bethesda criteria 2 and 3; PREMM5 of 2.5% or more.
+- Family history: revised Chompret criteria (Li-Fraumeni); Amsterdam II (Lynch); NCCN breast and ovarian criteria.
+- Two or more primary cancers; bilateral breast cancer; 10 or more colorectal adenomas; multiple hamartomatous or \
+juvenile polyps; IGCLC criteria for hereditary diffuse gastric cancer.
+- Children: a tumour type that suggests a predisposition, a second malignancy, features of a syndrome, excessive \
+treatment toxicity, or close relatives with cancer before 45 (Jongmans criteria).
+- Clinical diagnostic criteria: NF1, tuberous sclerosis, NF2-related schwannomatosis, Birt-Hogg-Dube, HLRCC, Gorlin, \
+Carney complex, ataxia-telangiectasia, dyskeratosis congenita.
+
+"""
+
+
 def without_masked(text: str) -> tuple[str, int]:
     # sentences holding a masked name are dropped: "[masked] syndrome" would tell a model what the rules reader ignores
     sents = re.split(r"(?<=[.!?])\s+", text)
@@ -69,6 +91,7 @@ def main():
     p.add_argument("--data", default="data/cancer_sets")
     p.add_argument("--masked", choices=["drop", "keep"], default="drop",
                    help="drop sentences with a masked name (default), or keep the [masked] tokens")
+    p.add_argument("--criteria", action="store_true", help="give the model the system's referral criteria")
     p.add_argument("--limit", type=int)
     p.add_argument("--workers", type=int, default=8)
     p.add_argument("--out", default="results/llm_referral")
@@ -86,7 +109,7 @@ def main():
                                          x.get("sex")) if v)
         notes.append({"case": x["id"], "group": "syndrome" if x["label"] else "other tumour", "label": x["label"] or "",
                       "cue": bool(cs.cues(x["text"])), "dropped_sentences": dropped,
-                      "prompt": PROMPT.format(note=(f"({who}) " if who else "") + text)})
+                      "prompt": (CRITERIA if a.criteria else "") + PROMPT.format(note=(f"({who}) " if who else "") + text)})
     if not notes:
         raise SystemExit(f"no notes for --half {a.half} in {a.data}")
     llm = MedGemma(MODEL, ENDPOINT, max_new_tokens=400, timeout=300, cache_dir=str(ROOT / "results/llm_cache"),
@@ -94,7 +117,8 @@ def main():
     t0 = time.time()
     replies = chat_many(llm, [{"user": n["prompt"], "system": SYSTEM} for n in notes], a.workers)
     df = pd.DataFrame([{**{k: v for k, v in n.items() if k != "prompt"}, **parse(r)} for n, r in zip(notes, replies)])
-    slug = re.sub(r"[^A-Za-z0-9.]+", "-", MODEL).strip("-")
+    slug = re.sub(r"[^A-Za-z0-9.]+", "-", MODEL).strip("-") + ("-criteria" if a.criteria else "") \
+        + ("-keep" if a.masked == "keep" else "")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     df.to_csv(out / f"notes_{a.half}_{slug}.csv", index=False)

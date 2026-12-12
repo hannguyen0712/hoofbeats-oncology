@@ -68,6 +68,13 @@ def main(argv=None):
     u = sub.add_parser("numbers", help="every quoted number from the saved results: results/numbers.md, .json, .tex")
     u.add_argument("--results", default="results")
     u.add_argument("--readme", help="also fill the <!-- numbers:NAME --> tables of this README")
+    v = sub.add_parser("review", help="analyses for the paper review: operating points against the language model, "
+                                      "false referrals, target families in other reports, the relative screen")
+    v.add_argument("--data", help="folder with the fresh notes (pmc_fresh.jsonl, multicare_fresh.jsonl); without it, "
+                                  "only the saved results are used")
+    v.add_argument("--half", default="fresh")
+    v.add_argument("--out", default="results")
+    v.add_argument("--score-annotation", metavar="CSV", help="score a filled results/reader_annotation.csv")
     m = sub.add_parser("demo", help="assess the reviewed published cases and build the review page")
     m.add_argument("--cases", default="configs/demo_cases.json")
     m.add_argument("--out", default="results")
@@ -81,6 +88,12 @@ def main(argv=None):
         md = "\n\n".join([f"# Referral ablation ({Path(a.csv).name})"] + ablation_section(pd.read_csv(a.csv)))
         Path(a.csv).with_name(Path(a.csv).stem.replace("_cases", "") + "_ablation.md").write_text(md + "\n")
         return print(md)
+    if a.cmd == "review" and (a.score_annotation or not a.data):
+        from .review import run as run_review, score_annotation
+        if a.score_annotation:
+            return print(json.dumps(score_annotation(a.score_annotation), indent=1))
+        run_review(None, None, a.out, a.half)
+        return
     if a.cmd == "numbers":
         from .numbers import write
         write(a.results, a.readme)
@@ -128,6 +141,9 @@ def main(argv=None):
     elif a.cmd == "evaluate":
         from .evaluate import run
         run(e, a.out)
+    elif a.cmd == "review":
+        from .review import run as run_review
+        run_review(e, a.data, a.out, a.half)
     else:
         spec, byid = json.loads(Path(a.cases).read_text(encoding="utf-8")), {c.case_id: c for c in e.cases}
         res = []

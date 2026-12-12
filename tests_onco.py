@@ -129,6 +129,10 @@ class Tests(unittest.TestCase):
         self.assertEqual(names(["HP:0002669"], [rel(1, "HP:0030448", 50)], 20), ["Chompret (Li-Fraumeni)"])
         self.assertEqual(names(["HP:0002669"], [rel(None, "HP:0030448", 50)], 20), [])
         self.assertEqual(rules(ont, ["HP:0006744"], [])[0]["genes"], ["TP53"])
+        # two terms for one tumour (a subtype and its parent in the spectrum) are one tumour, two kinds are two
+        par.update({"HP:0006779": {"HP:0002859", "HP:0012034"}, "HP:0002859": {"HP:0012034"}})
+        self.assertEqual(names(["HP:0006779", "HP:0002859"], [], 20), [])
+        self.assertEqual(names(["HP:0002859", "HP:0002669"], [], 20), ["Chompret (Li-Fraumeni)"])
 
     def test_tumour_markers(self):
         from onco.markers import read, table, targets
@@ -857,6 +861,32 @@ class TestPairedReferral(unittest.TestCase):
         self.assertEqual(_mcnemar(a, a)[2], 1.0)
         lo, hi = _boot_diff(a, b, [i % 4 for i in range(20)])
         self.assertTrue(0 <= lo <= 25 <= hi <= 50)                # the observed difference is 25 points
+
+
+class TestReview(unittest.TestCase):
+    def test_operating_points(self):
+        from onco.review import roc, sens_at, relative_screen
+        from onco.notes import auc
+        pos, neg = np.array([0.9, 0.8, 0.7, 0.2]), np.array([0.6, 0.3, 0.1, 0.05])
+        sp, se = roc(pos, neg)
+        self.assertEqual((sp[0], se[0]), (1.0, 0.0))
+        self.assertEqual((sp[-1], se[-1]), (0.0, 1.0))
+        self.assertAlmostEqual(sens_at(pos, neg, 1.0), 0.75)       # three positives above every negative
+        self.assertAlmostEqual(sens_at(pos, neg, 0.875), 0.75)      # between the points (0.75, 1.0) and (0.75, 0.75)
+        self.assertAlmostEqual(auc(pos, neg), 14 / 16)
+        self.assertTrue(relative_screen("Her mother had breast cancer at 40.")[0])
+        self.assertFalse(relative_screen("There was no family history of cancer.")[0])
+        self.assertTrue(relative_screen("There was no family history of cancer.")[1])
+
+
+class TestGeneConditioning(unittest.TestCase):
+    def test_gene_diseases_first_in_score_order(self):
+        from onco.engine import with_gene
+        s = np.array([100.0, 3.0, 2.0, -50.0])
+        hit = np.array([False, True, False, True])
+        order = list(np.argsort(-with_gene(s, hit), kind="stable"))
+        self.assertEqual(order, [1, 3, 0, 2])                     # the gene's diseases first, each group by score
+        np.testing.assert_array_equal(with_gene(s, np.zeros(4, bool)), s)
 
 
 class TestEhr(unittest.TestCase):

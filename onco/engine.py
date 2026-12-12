@@ -35,6 +35,14 @@ def calibrated(s: np.ndarray, calib=CALIB, k=DIFFERENTIAL) -> np.ndarray:
     return np.where(top, p / p[top].sum() * inside, p / max(p[~top].sum(), 1e-300) * (1 - inside))
 
 
+def with_gene(s: np.ndarray, hit: np.ndarray) -> np.ndarray:
+    # a pathogenic variant conditions the differential on the gene: its diseases first, in score order, then the rest.
+    # A fixed log(GENE_LR) can be outweighed by the similarity terms, so the offset also covers the score's whole range
+    if not hit.any():
+        return s
+    return s + hit * (float(np.ptp(s)) + math.log(GENE_LR))
+
+
 def own_paper_only(r, c, d, exclude) -> list[str]:
     """The patient's findings that link to disease d only through the patient's own papers (removed before scoring)."""
     if not exclude:
@@ -45,6 +53,7 @@ def own_paper_only(r, c, d, exclude) -> list[str]:
     return [r.ont.name(t) for t in sorted(hits(r.db.annos.get(d, [])) - hits(r.db.annotations(d, exclude)))]
 
 
+CHOMPRET = "Revised Chompret criteria (Bougeard et al., J Clin Oncol 2015)"
 TRUSTED = 0.5          # findings with a lower reliability (image descriptions) are left out of the referral criteria and
                        # of the similarity to disease profiles and published patients; the ranker mixes them in
 
@@ -100,7 +109,7 @@ class Engine:
         s = self.rc.score(bare, exclude).log_scores + BETA * prof + LAMBDA * self.library.disease_scores(sure)
         if evidence:
             s = s + sum(self.weights[k] * v for k, v in self.evidence(c).items() if self.weights.get(k))
-        return s + math.log(GENE_LR) * self.rc.gene_vector(c.genes) if genes else s
+        return with_gene(s, self.rc.gene_vector(c.genes)) if genes else s
 
     def evidence(self, c: Case) -> dict[str, np.ndarray]:
         # log likelihood ratios from published carrier risks, for the syndromes that have them (pr.syndrome_genes)
@@ -120,7 +129,7 @@ class Engine:
 
     def ranks(self, c: Case, exclude=frozenset()) -> dict:
         g = np.array([d in c.truth for d in self.r.diseases])
-        s0, gl = self.combined(c, exclude, genes=False), math.log(GENE_LR) * self.rc.gene_vector(c.genes)
+        s0, hit = self.combined(c, exclude, genes=False), self.rc.gene_vector(c.genes)
         bare = replace(c, genes=[])
         with self.r.settings(gene_lr=100.0):
             rg = self.r.score(c, exclude).rank_of(c.truth)
@@ -129,9 +138,10 @@ class Engine:
             p = self.r.score(bare, exclude)
         order = self.ids(s0)
         return {"ranker": p.rank_of(c.truth), "ranker + gene": rg, "combined": gold_rank(s0, g),
-                "combined + gene": gold_rank(s0 + gl, g),
+                "combined + gene": gold_rank(with_gene(s0, hit), g),
                 "among syndromes": gold_rank(cps_only, g) if self.cps.mask[g].any() else None,
                 "among syndrome families": self.cps.family_rank(order, c.truth),
+                "ranker among syndrome families": self.cps.family_rank([self.r.diseases[i] for i in p.order], c.truth),
                 "share": self.cps.share(p.probs), "order": order}
 
     def referral(self, c: Case, exclude=frozenset()) -> dict:
@@ -146,6 +156,12 @@ class Engine:
         tumours = cps.tumours(c)
         rules = fh.rules(self.ont, tumours, rel, age) if rel else []
         whole = pr.patient_rules(self.ont, r.terms(c), tumours, age, text, rel)
+        if tumours and not any(x["rule"].startswith("Chompret") for x in rules):
+            # Chompret's criteria that need no relative (ACC or choroid plexus tumour, breast cancer before 31); these
+            # were skipped when no relative was recorded. "Two Li-Fraumeni tumours" is left to the two-primaries rule:
+            # without a relative, two tumour terms are too often one tumour named twice (sarcoma, Ewing sarcoma)
+            whole += [dict(x, source=CHOMPRET) for x in fh.rules(self.ont, tumours, [], age)
+                      if x["rule"].startswith("Chompret") and not x["reason"].startswith("two or more")]
         pm = pr.premm5(self.ont, tumours, age, sex, text, rel)
         if pm and pm["test"]:
             whole.append({"rule": "PREMM5 2.5% or more (Lynch)", "genes": ["MLH1", "MSH2", "MSH6", "PMS2", "EPCAM"],
@@ -240,11 +256,9 @@ class Engine:
             "next_tests": next_tests(bare, self.rc.diseases, cal, [d for d in order if d in cps.diseases][:k], exclude),
         }
         if c.genes:
-            # app rule: the reported gene's diseases come first (by score), then the rest. The similar-patient and
-            # profile terms (BETA, LAMBDA) can outweigh log(GENE_LR), which left them below other diseases.
-            # Evaluation (ranks, eval_*.py) does not use this list.
+            # the reported gene's diseases first, in score order (with_gene; the evaluation's "combined + gene")
             sg, hit = self.combined(c, exclude), self.rc.gene_vector(c.genes)
-            after = [self.rc.diseases[i] for i in np.lexsort((np.arange(len(sg)), -sg, ~hit))]
+            after = self.ids(sg)
             out["after_gene"] = [{"id": d, "name": r.db.names[d]} for d in after[:5]]
             # the gene's best 3 cancer predisposition syndromes are also in the main list, so the follow-up can mark
             # the one the variant fits (this app is for cancer: other diseases of the gene are not added)

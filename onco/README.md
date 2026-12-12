@@ -267,6 +267,7 @@ Each run answers one question. All of them remove a patient's own papers from th
 | `python scripts/referral_vs_llm_onco.py [dev]` | the referral tiers against the language model at every threshold (AUC, matched specificity), false referrals by rule group, cue split | saved results of the two runs above | no |
 | `python scripts/eval_images_multicare.py run` (`scripts/sol_images_multicare.sbatch`) | image kind check, findings against the authors' captions (one description and 2-of-3 consensus) and the syndrome's rank with and without images | MultiCaRe figures of CPS case reports, dev half | no |
 | `python -m onco numbers --readme onco/README.md` | every number quoted here and in the paper, from the saved results | `results/` | nothing is scored |
+| `python -m onco review --data <folder with the fresh notes>` | review analyses: ROC/AUC and matched-specificity comparison with the language model, rules behind false referrals, Li-Fraumeni/Lynch/HBOC rank in the other tumour reports, the language model's input, the relative screen, notes for hand annotation | `results/review.md`, `review.json`, `review_fresh_cases.csv`, `reader_annotation.csv` | rescored with the current code; the recorded fresh numbers are unchanged |
 
 A fresh notes set is built once from the raw datasets, leaving out every paper already in `*_selected.jsonl`:
 

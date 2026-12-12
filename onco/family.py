@@ -119,7 +119,9 @@ def chompret_reason(patient: list[dict], close: list[dict]) -> str:
         return "adrenocortical carcinoma or choroid plexus tumour, at any age"
     if any(t["hpo"] == BREAST and t["age"] is not None and t["age"] < 31 for t in patient):
         return "breast cancer before 31"
-    if len(patient) >= 2 and len(spectrum) >= 2 and any(t["hpo"] != BREAST for t in patient) and ages and min(ages) < 46:
+    # distinct kinds of spectrum tumour: two terms for one tumour (astrocytoma, glioblastoma) count once
+    kinds = {t.get("kind", t["hpo"]) for t in spectrum}
+    if len(kinds) >= 2 and kinds - {BREAST} and ages and min(ages) < 46:
         return "two or more Li-Fraumeni tumours, the first before 46"
     if early:
         breast = any(t["hpo"] == BREAST for t in early)
@@ -144,7 +146,11 @@ def rules(ont, tumours: list[str], family: list[dict], age=None) -> list[dict]:
     close = [x for x in rel if x.get("degree") in (1, 2)]
     people = [[(t["hpo"], t["age"]) for t in me]] + [[(t, x.get("age")) for t in x["terms"]] for x in close]
     out = []
-    reason = chompret_reason([dict(t, hpo=spec(t["hpo"])) for t in me], [dict(x, terms=[spec(t) for t in x["terms"]]) for x in close])
+    def kind(t):
+        hits = [a for a in ont.ancestors(t) if a in LFS_SPECTRUM]
+        return min(hits, key=lambda a: len(ont.ancestors(a))) if hits else t
+    reason = chompret_reason([dict(t, hpo=spec(t["hpo"]), kind=kind(t["hpo"])) for t in me],
+                             [dict(x, terms=[spec(t) for t in x["terms"]]) for x in close])
     if reason:
         out.append({"rule": "Chompret (Li-Fraumeni)", "reason": reason})
     lynch = [p for p in people if any(under(t, LYNCH) for t, _ in p)]

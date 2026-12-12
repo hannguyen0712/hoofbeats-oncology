@@ -80,12 +80,12 @@
   "source": "results/evaluation.json"
  },
  "ppDevCpsCombinedGeneTopOne": {
-  "value": "66.7",
+  "value": "90.5",
   "what": "Phenopacket Store dev, cps: combined + gene, Top-1 %",
   "source": "results/evaluation.json"
  },
  "ppDevCpsCombinedGeneTopTen": {
-  "value": "84.1",
+  "value": "100.0",
   "what": "Phenopacket Store dev, cps: combined + gene, Top-10 %",
   "source": "results/evaluation.json"
  },
@@ -107,6 +107,16 @@
  "ppDevCpsAmongFamiliesTopTen": {
   "value": "100.0",
   "what": "Phenopacket Store dev, cps: combined, rank among syndrome families, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsRankerAmongFamiliesTopOne": {
+  "value": "42.9",
+  "what": "Phenopacket Store dev, cps: ranker, rank among syndrome families, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsRankerAmongFamiliesTopTen": {
+  "value": "92.1",
+  "what": "Phenopacket Store dev, cps: ranker, rank among syndrome families, Top-10 %",
   "source": "results/evaluation.json"
  },
  "ppDevCpsTumourRankerTopOne": {
@@ -140,12 +150,12 @@
   "source": "results/evaluation.json"
  },
  "ppDevCpsTumourCombinedGeneTopOne": {
-  "value": "77.1",
+  "value": "95.8",
   "what": "Phenopacket Store dev, cps + tumour: combined + gene, Top-1 %",
   "source": "results/evaluation.json"
  },
  "ppDevCpsTumourCombinedGeneTopTen": {
-  "value": "89.6",
+  "value": "100.0",
   "what": "Phenopacket Store dev, cps + tumour: combined + gene, Top-10 %",
   "source": "results/evaluation.json"
  },
@@ -167,6 +177,16 @@
  "ppDevCpsTumourAmongFamiliesTopTen": {
   "value": "97.9",
   "what": "Phenopacket Store dev, cps + tumour: combined, rank among syndrome families, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsTumourRankerAmongFamiliesTopOne": {
+  "value": "41.7",
+  "what": "Phenopacket Store dev, cps + tumour: ranker, rank among syndrome families, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppDevCpsTumourRankerAmongFamiliesTopTen": {
+  "value": "85.4",
+  "what": "Phenopacket Store dev, cps + tumour: ranker, rank among syndrome families, Top-10 %",
   "source": "results/evaluation.json"
  },
  "ppDevOtherRankerTopOne": {
@@ -200,12 +220,12 @@
   "source": "results/evaluation.json"
  },
  "ppDevOtherCombinedGeneTopOne": {
-  "value": "35.3",
+  "value": "100.0",
   "what": "Phenopacket Store dev, other + tumour: combined + gene, Top-1 %",
   "source": "results/evaluation.json"
  },
  "ppDevOtherCombinedGeneTopTen": {
-  "value": "41.2",
+  "value": "100.0",
   "what": "Phenopacket Store dev, other + tumour: combined + gene, Top-10 %",
   "source": "results/evaluation.json"
  },
@@ -290,12 +310,12 @@
   "source": "results/evaluation.json"
  },
  "ppHeldCpsCombinedGeneTopOne": {
-  "value": "56.5",
+  "value": "65.2",
   "what": "Phenopacket Store held, cps: combined + gene, Top-1 %",
   "source": "results/evaluation.json"
  },
  "ppHeldCpsCombinedGeneTopTen": {
-  "value": "91.3",
+  "value": "100.0",
   "what": "Phenopacket Store held, cps: combined + gene, Top-10 %",
   "source": "results/evaluation.json"
  },
@@ -317,6 +337,16 @@
  "ppHeldCpsAmongFamiliesTopTen": {
   "value": "95.7",
   "what": "Phenopacket Store held, cps: combined, rank among syndrome families, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsRankerAmongFamiliesTopOne": {
+  "value": "65.2",
+  "what": "Phenopacket Store held, cps: ranker, rank among syndrome families, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsRankerAmongFamiliesTopTen": {
+  "value": "95.7",
+  "what": "Phenopacket Store held, cps: ranker, rank among syndrome families, Top-10 %",
   "source": "results/evaluation.json"
  },
  "ppHeldCpsTumourRankerTopOne": {
@@ -350,12 +380,12 @@
   "source": "results/evaluation.json"
  },
  "ppHeldCpsTumourCombinedGeneTopOne": {
-  "value": "57.1",
+  "value": "66.7",
   "what": "Phenopacket Store held, cps + tumour: combined + gene, Top-1 %",
   "source": "results/evaluation.json"
  },
  "ppHeldCpsTumourCombinedGeneTopTen": {
-  "value": "76.2",
+  "value": "100.0",
   "what": "Phenopacket Store held, cps + tumour: combined + gene, Top-10 %",
   "source": "results/evaluation.json"
  },
@@ -377,6 +407,16 @@
  "ppHeldCpsTumourAmongFamiliesTopTen": {
   "value": "71.4",
   "what": "Phenopacket Store held, cps + tumour: combined, rank among syndrome families, Top-10 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsTumourRankerAmongFamiliesTopOne": {
+  "value": "69.0",
+  "what": "Phenopacket Store held, cps + tumour: ranker, rank among syndrome families, Top-1 %",
+  "source": "results/evaluation.json"
+ },
+ "ppHeldCpsTumourRankerAmongFamiliesTopTen": {
+  "value": "76.2",
+  "what": "Phenopacket Store held, cps + tumour: ranker, rank among syndrome families, Top-10 %",
   "source": "results/evaluation.json"
  },
  "ppHeldOtherRankerTopOne": {
@@ -410,12 +450,12 @@
   "source": "results/evaluation.json"
  },
  "ppHeldOtherCombinedGeneTopOne": {
-  "value": "33.3",
+  "value": "72.2",
   "what": "Phenopacket Store held, other + tumour: combined + gene, Top-1 %",
   "source": "results/evaluation.json"
  },
  "ppHeldOtherCombinedGeneTopTen": {
-  "value": "75.4",
+  "value": "98.4",
   "what": "Phenopacket Store held, other + tumour: combined + gene, Top-10 %",
   "source": "results/evaluation.json"
  },
@@ -515,22 +555,22 @@
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevTierOneSens": {
-  "value": "58.6",
+  "value": "58.2",
   "what": "case-report notes, dev: TierOne sensitivity %",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevTierOneSensCI": {
-  "value": "52.8 to 63.8",
+  "value": "52.4 to 63.4",
   "what": "case-report notes, dev: TierOne sensitivity, 95% interval over syndromes",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevTierOneSpec": {
-  "value": "89.9",
+  "value": "89.8",
   "what": "case-report notes, dev: TierOne specificity %",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevTierOneSpecCI": {
-  "value": "87.3 to 92.3",
+  "value": "87.2 to 92.2",
   "what": "case-report notes, dev: TierOne specificity, 95% interval over papers",
   "source": "results/notes_dev_cases.csv"
  },
@@ -540,17 +580,17 @@
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevTierBothSensCI": {
-  "value": "59.7 to 68.9",
+  "value": "59.7 to 68.8",
   "what": "case-report notes, dev: TierBoth sensitivity, 95% interval over syndromes",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevTierBothSpec": {
-  "value": "85.4",
+  "value": "85.3",
   "what": "case-report notes, dev: TierBoth specificity %",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevTierBothSpecCI": {
-  "value": "82.4 to 88.3",
+  "value": "82.2 to 88.3",
   "what": "case-report notes, dev: TierBoth specificity, 95% interval over papers",
   "source": "results/notes_dev_cases.csv"
  },
@@ -585,17 +625,17 @@
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevAucPremm": {
-  "value": "0.84",
+  "value": "0.83",
   "what": "case-report notes, dev: AUC, PREMM5 (Lynch-family notes)",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevFamWithoutTopOne": {
-  "value": "47.0",
+  "value": "47.2",
   "what": "case-report notes, dev: family Top-1 %, without the tumour-age and pedigree evidence",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevFamWithoutTopThree": {
-  "value": "68.4",
+  "value": "68.5",
   "what": "case-report notes, dev: family Top-3 %, without the tumour-age and pedigree evidence",
   "source": "results/notes_dev_cases.csv"
  },
@@ -610,12 +650,12 @@
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevFamWithTopOne": {
-  "value": "48.4",
+  "value": "48.6",
   "what": "case-report notes, dev: family Top-1 %, with the tumour-age and pedigree evidence",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevFamWithTopThree": {
-  "value": "70.6",
+  "value": "70.7",
   "what": "case-report notes, dev: family Top-3 %, with the tumour-age and pedigree evidence",
   "source": "results/notes_dev_cases.csv"
  },
@@ -665,22 +705,22 @@
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevClinicalTierOneSens": {
-  "value": "65.3",
+  "value": "64.5",
   "what": "case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: TierOne sensitivity %",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevClinicalTierOneSensCI": {
-  "value": "50.0 to 72.5",
+  "value": "50.0 to 70.6",
   "what": "case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: TierOne sensitivity, 95% interval over syndromes",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevClinicalTierBothSens": {
-  "value": "70.2",
+  "value": "69.4",
   "what": "case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: TierBoth sensitivity %",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevClinicalTierBothSensCI": {
-  "value": "68.1 to 72.5",
+  "value": "68.1 to 70.6",
   "what": "case-report notes, dev: NF1, tuberous sclerosis and Gorlin notes: TierBoth sensitivity, 95% interval over syndromes",
   "source": "results/notes_dev_cases.csv"
  },
@@ -700,27 +740,27 @@
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevNonClinicalTierOneSens": {
-  "value": "57.3",
+  "value": "57.0",
   "what": "case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: TierOne sensitivity %",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevNonClinicalTierOneSensCI": {
-  "value": "50.9 to 63.1",
+  "value": "50.6 to 62.9",
   "what": "case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: TierOne sensitivity, 95% interval over syndromes",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevNonClinicalTierBothSens": {
-  "value": "63.3",
+  "value": "63.4",
   "what": "case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: TierBoth sensitivity %",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevNonClinicalTierBothSensCI": {
-  "value": "57.7 to 68.5",
+  "value": "58.0 to 68.7",
   "what": "case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: TierBoth sensitivity, 95% interval over syndromes",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevNonClinicalFamTopThree": {
-  "value": "67.3",
+  "value": "67.4",
   "what": "case-report notes, dev: syndrome notes without NF1, TSC, Gorlin: family Top-3 %",
   "source": "results/notes_dev_cases.csv"
  },
@@ -735,12 +775,12 @@
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevNoCueTierOneSens": {
-  "value": "53.7",
+  "value": "53.4",
   "what": "case-report notes, dev: tier 1 sensitivity %, NoCue",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevNoCueTierOneSensCI": {
-  "value": "45.8 to 60.7",
+  "value": "45.7 to 60.4",
   "what": "case-report notes, dev: tier 1 sensitivity, 95% interval, NoCue",
   "source": "results/notes_dev_cases.csv"
  },
@@ -750,17 +790,17 @@
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevCueTierOneSens": {
-  "value": "62.6",
+  "value": "62.2",
   "what": "case-report notes, dev: tier 1 sensitivity %, Cue",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevCueTierOneSensCI": {
-  "value": "54.9 to 69.9",
+  "value": "54.4 to 69.5",
   "what": "case-report notes, dev: tier 1 sensitivity, 95% interval, Cue",
   "source": "results/notes_dev_cases.csv"
  },
  "notesDevPublishedSens": {
-  "value": "30.7",
+  "value": "29.5",
   "what": "case-report notes, dev: published guideline rules alone: sensitivity %",
   "source": "results/notes_dev_cases.csv"
  },
@@ -1355,42 +1395,42 @@
   "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
  },
  "llmDevPairTierOneSensDiff": {
-  "value": "-1.0",
+  "value": "-1.4",
   "what": "dev: TierOne minus language model, sensitivity points",
   "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
  },
  "llmDevPairTierOneSensDiffCI": {
-  "value": "-7.4 to +4.6",
+  "value": "-7.8 to +4.3",
   "what": "paired 95% interval over syndromes",
   "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
  },
  "llmDevPairTierOneSensP": {
-  "value": "0.70",
+  "value": "0.58",
   "what": "exact McNemar p, syndrome notes",
   "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
  },
  "llmDevPairTierOneSensOnlySystem": {
-  "value": "156",
+  "value": "155",
   "what": "syndrome notes referred by the system only",
   "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
  },
  "llmDevPairTierOneSensOnlyModel": {
-  "value": "164",
+  "value": "166",
   "what": "syndrome notes referred by the language model only",
   "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
  },
  "llmDevPairTierOneSpecDiff": {
-  "value": "+5.7",
+  "value": "+5.5",
   "what": "dev: TierOne minus language model, specificity points",
   "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
  },
  "llmDevPairTierOneSpecDiffCI": {
-  "value": "+2.1 to +9.3",
+  "value": "+1.9 to +9.2",
   "what": "paired 95% interval over papers",
   "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
  },
  "llmDevPairTierOneSpecP": {
-  "value": "0.002",
+  "value": "0.004",
   "what": "exact McNemar p, other tumour notes",
   "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
  },
@@ -1410,27 +1450,27 @@
   "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
  },
  "llmDevPairTierBothSensOnlySystem": {
-  "value": "168",
+  "value": "169",
   "what": "syndrome notes referred by the system only",
   "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
  },
  "llmDevPairTierBothSensOnlyModel": {
-  "value": "131",
+  "value": "132",
   "what": "syndrome notes referred by the language model only",
   "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
  },
  "llmDevPairTierBothSpecDiff": {
-  "value": "+1.2",
+  "value": "+1.0",
   "what": "dev: TierBoth minus language model, specificity points",
   "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
  },
  "llmDevPairTierBothSpecDiffCI": {
-  "value": "-2.6 to +4.9",
+  "value": "-2.8 to +4.7",
   "what": "paired 95% interval over papers",
   "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
  },
  "llmDevPairTierBothSpecP": {
-  "value": "0.59",
+  "value": "0.66",
   "what": "exact McNemar p, other tumour notes",
   "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
  },
@@ -2148,5 +2188,120 @@
   "value": "32",
   "what": "images, all, skin: consensus findings",
   "source": "results/images_multicare/report.md + results/images_multicare_test/report.md"
+ },
+ "revAucSystem": {
+  "value": "0.75",
+  "what": "fresh: AUC of the system (criterion first, then share)",
+  "source": "results/review.json"
+ },
+ "revAucModel": {
+  "value": "0.68",
+  "what": "fresh: AUC of the language model's probability",
+  "source": "results/review.json"
+ },
+ "revAucDiff": {
+  "value": "+0.07",
+  "what": "fresh: AUC difference, system minus model",
+  "source": "results/review.json"
+ },
+ "revAucDiffCI": {
+  "value": "+0.01 to +0.14",
+  "what": "paired 95% interval",
+  "source": "results/review.json"
+ },
+ "revModelSensAtTierOneSpec": {
+  "value": "48.9",
+  "what": "model sensitivity % at tier 1's specificity",
+  "source": "results/review.json"
+ },
+ "revTierOneMinusModelCI": {
+  "value": "-10.4 to +16.0",
+  "what": "tier 1 minus model at matched specificity, 95% interval",
+  "source": "results/review.json"
+ },
+ "revModelSensAtTierBothSpec": {
+  "value": "50.9",
+  "what": "model sensitivity % at tiers 1+2 specificity",
+  "source": "results/review.json"
+ },
+ "revSystemSensAtModelSpec": {
+  "value": "59.7",
+  "what": "system sensitivity % at the model's specificity",
+  "source": "results/review.json"
+ },
+ "revSystemMinusModelCI": {
+  "value": "-1.5 to +17.2",
+  "what": "system minus model at the model's specificity, 95% interval",
+  "source": "results/review.json"
+ },
+ "revFalseTierOne": {
+  "value": "113",
+  "what": "fresh: other tumour reports meeting a criterion",
+  "source": "results/review.json"
+ },
+ "revFalseTumour": {
+  "value": "58",
+  "what": "of those, by tumour_rules",
+  "source": "results/review.json"
+ },
+ "revFalsePatient": {
+  "value": "69",
+  "what": "of those, by patient_rules",
+  "source": "results/review.json"
+ },
+ "revFalseFamily": {
+  "value": "3",
+  "what": "of those, by family_rules",
+  "source": "results/review.json"
+ },
+ "revFalseMarkers": {
+  "value": "0",
+  "what": "of those, by markers",
+  "source": "results/review.json"
+ },
+ "revCurrentTierOneSens": {
+  "value": "55.1",
+  "what": "fresh rescored, current code: tier 1 sensitivity %",
+  "source": "results/review.json"
+ },
+ "revCurrentTierOneSpec": {
+  "value": "90.4",
+  "what": "fresh rescored, current code: tier 1 specificity %",
+  "source": "results/review.json"
+ },
+ "revDroppedTierOneSens": {
+  "value": "47.2",
+  "what": "fresh rescored, masked sentences dropped: tier 1 sensitivity %",
+  "source": "results/review.json"
+ },
+ "revDroppedTierOneSpec": {
+  "value": "90.4",
+  "what": "fresh rescored, masked sentences dropped: tier 1 specificity %",
+  "source": "results/review.json"
+ },
+ "revTargetFirstWith": {
+  "value": "62",
+  "what": "other tumour reports with Li-Fraumeni, Lynch or HBOC first, with the terms",
+  "source": "results/review.json"
+ },
+ "revTargetFirstWithout": {
+  "value": "36",
+  "what": "the same, without the terms",
+  "source": "results/review.json"
+ },
+ "revMissedNoRelative": {
+  "value": "132",
+  "what": "unflagged syndrome reports without a scorable relative",
+  "source": "results/review.json"
+ },
+ "revScreenRelative": {
+  "value": "2",
+  "what": "of those, a relative with a tumour named in the note (screen)",
+  "source": "results/review.json"
+ },
+ "revScreenDenied": {
+  "value": "18",
+  "what": "of those, a family history denied",
+  "source": "results/review.json"
  }
 }

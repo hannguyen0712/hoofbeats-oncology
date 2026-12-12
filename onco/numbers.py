@@ -103,7 +103,8 @@ def phenopacket(N: Numbers, res: Path):
             for r in js.get(f"{split} {grp}", []):
                 m = {"ranker": "Ranker", "combined": "Combined", "ranker + gene": "RankerGene", "combined + gene": "CombinedGene",
                      "combined, rank among syndromes only": "AmongSyndromes",
-                     "combined, rank among syndrome families": "AmongFamilies"}[r[0]]
+                     "combined, rank among syndrome families": "AmongFamilies",
+                     "ranker, rank among syndrome families": "RankerAmongFamilies"}[r[0]]
                 N.add(f"pp{S}{g}{m}TopOne", r[1].split(" (")[0], f"Phenopacket Store {split}, {grp}: {r[0]}, Top-1 %", src)
                 N.add(f"pp{S}{g}{m}TopTen", r[2].split(" (")[0], f"Phenopacket Store {split}, {grp}: {r[0]}, Top-10 %", src)
     rk = js.get("ranking")
@@ -216,13 +217,15 @@ def tp53(N: Numbers, res: Path):
 def llm(N: Numbers, res: Path):
     for f in sorted((res / "llm_referral").glob("notes_*_*.csv")):
         half = f.stem.split("_")[1]
+        # variants of the baseline (scripts/llm_referral_onco.py --criteria, --masked keep) get their own names
+        variant = "".join(k.title() for k in ("criteria", "keep") if f.stem.endswith(k) or f"-{k}-" in f.stem)
         sysf = res / f"notes_{half}_cases.csv"
         d = pd.read_csv(f)
         d = d[_bool(d.parsed)]
         if sysf.exists():
             d = d.merge(pd.read_csv(sysf)[["case"]], on="case")
         d["paper"], d["llm"] = d.case.map(paper_of), _bool(d.llm_refer)
-        H = cap(half)
+        H = cap(half) + variant
         for k, s in (("", d), ("NoCue", d[(d.group != "syndrome") | ~_bool(d.cue)])):
             syn, oth = s[s.group == "syndrome"], s[s.group != "syndrome"]
             v, ci = _ci(syn.llm, syn.label)
@@ -302,8 +305,50 @@ def images(N: Numbers, res: Path, half: str):
             N.add(key + "N", str(int(found)), f"images, {half}, {sec}: {mode} findings", src)
 
 
+def review(N: Numbers, res: Path):
+    # python -m onco review: operating points against the language model, false referrals, the relative screen
+    src = res / "review.json"
+    if not src.exists():
+        return
+    js = json.loads(src.read_text(encoding="utf-8"))
+    op = js.get("operating points") or {}
+    if op:
+        N.add("revAucSystem", _f(op["auc system"], 2), "fresh: AUC of the system (criterion first, then share)", src)
+        N.add("revAucModel", _f(op["auc model"], 2), "fresh: AUC of the language model's probability", src)
+        lo, hi = op["auc diff CI"]
+        N.add("revAucDiff", f"{op['auc system'] - op['auc model']:+.2f}", "fresh: AUC difference, system minus model", src)
+        N.add("revAucDiffCI", f"{lo:+.2f} to {hi:+.2f}", "paired 95% interval", src)
+        N.add("revModelSensAtTierOneSpec", _f(100 * op["model sens at tier1 spec"]), "model sensitivity % at tier 1's specificity", src)
+        lo, hi = op["tier1 minus model at tier1 spec CI"]
+        N.add("revTierOneMinusModelCI", f"{100 * lo:+.1f} to {100 * hi:+.1f}", "tier 1 minus model at matched specificity, 95% interval", src)
+        N.add("revModelSensAtTierBothSpec", _f(100 * op["model sens at tiers12 spec"]), "model sensitivity % at tiers 1+2 specificity", src)
+        N.add("revSystemSensAtModelSpec", _f(100 * op["system sens at model spec"]), "system sensitivity % at the model's specificity", src)
+        lo, hi = op["system minus model at model spec CI"]
+        N.add("revSystemMinusModelCI", f"{100 * lo:+.1f} to {100 * hi:+.1f}", "system minus model at the model's specificity, 95% interval", src)
+    fp = js.get("false positives") or {}
+    if fp:
+        N.add("revFalseTierOne", str(fp["tier1"]), "fresh: other tumour reports meeting a criterion", src)
+        for k, name in (("tumour_rules", "Tumour"), ("patient_rules", "Patient"), ("family_rules", "Family"), ("markers", "Markers")):
+            N.add(f"revFalse{name}", str(fp["by group"][k]), f"of those, by {k}", src)
+    rs = js.get("rescored") or {}
+    if rs:
+        for k, name in (("current code", "Current"), ("masked sentences dropped", "Dropped")):
+            v = rs[k]
+            N.add(f"rev{name}TierOneSens", _f(100 * v["tier1"][0]), f"fresh rescored, {k}: tier 1 sensitivity %", src)
+            N.add(f"rev{name}TierOneSpec", _f(100 * v["tier1"][1]), f"fresh rescored, {k}: tier 1 specificity %", src)
+        w, wo = rs["any target first, with / without"]
+        N.add("revTargetFirstWith", str(w), "other tumour reports with Li-Fraumeni, Lynch or HBOC first, with the terms", src)
+        N.add("revTargetFirstWithout", str(wo), "the same, without the terms", src)
+    sc = js.get("screen") or {}
+    if sc:
+        N.add("revMissedNoRelative", str(sc["missed without relative"]), "unflagged syndrome reports without a scorable relative", src)
+        N.add("revScreenRelative", str(sc["screen finds a relative with a tumour"]), "of those, a relative with a tumour named in the note (screen)", src)
+        N.add("revScreenDenied", str(sc["family history denied"]), "of those, a family history denied", src)
+
+
+
 COLLECT = [phenopacket, lambda N, r: [notes(N, r, h) for h in ("dev", "fresh", "fresh2", "fresh3")], tp53, llm, yields,
-           lambda N, r: [images(N, r, h) for h in ("dev", "test", "all")]]
+           lambda N, r: [images(N, r, h) for h in ("dev", "test", "all")], review]
 
 
 def collect(res="results") -> Numbers:

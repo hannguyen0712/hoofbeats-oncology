@@ -275,7 +275,7 @@ details.more[open] summary::after{content:' ‹';}
 .verdict > div{padding:18px 20px;border-left:1px solid var(--line)}
 .verdict > div:first-child{border-left:none}
 .verdict .v{font-size:1.06rem;font-weight:700;color:var(--ink);line-height:1.3}
-.verdict .big{font-family:'Fraunces', Georgia, serif;font-size:2.2rem;font-weight:600;line-height:1.05;color:var(--ink);
+.verdict .big.band{font-size:1.5rem}.verdict .big{font-family:'Fraunces', Georgia, serif;font-size:2.2rem;font-weight:600;line-height:1.05;color:var(--ink);
               font-variant-numeric:tabular-nums}
 .verdict .why{font-size:0.84rem;color:var(--text);margin:10px 0 0 0;line-height:1.45}
 .meter{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin:12px 0 5px 0}
@@ -286,7 +286,7 @@ details.more[open] summary::after{content:' ‹';}
 .hero .row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .hero .hname{font-family:'Fraunces', Georgia, serif;font-size:1.5rem;font-weight:600;color:var(--ink);line-height:1.2;margin:2px 0 6px 0}
 .hero .num{text-align:right;flex:none}
-.hero .num b{display:block;font-family:'Fraunces', Georgia, serif;font-size:2rem;font-weight:600;line-height:1;color:var(--accent-ink)}
+.hero .num b{display:block;white-space:nowrap;font-family:'Fraunces', Georgia, serif;font-size:2rem;font-weight:600;line-height:1;color:var(--accent-ink)}
 .hero .num span{color:var(--muted);font-size:0.74rem}
 .bar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin:10px 0}
 .bar > div{height:100%;background:var(--accent);border-radius:3px}
@@ -431,6 +431,21 @@ def evaluation() -> dict:
 
 def pct(p):
     return "<1%" if 0 < p < 0.005 else f"{p:.0%}"
+
+
+# the model's numbers are not calibrated on clinic patients, so the headline shows a band and the number stays in the
+# details (an uncalibrated percentage reads as a probability)
+def lead_band(p, nxt):
+    r = p / nxt if nxt else float("inf")
+    return "Clear lead" if r >= 10 else "Ahead" if r >= 2 else "Close call"
+
+
+def share_band(share):
+    return "High" if share >= 0.85 else "Moderate" if share >= 0.5 else "Low"
+
+
+def yield_band(ratio):
+    return "Much higher" if ratio >= 3 else "Higher" if ratio >= 1.5 else "About average" if ratio >= 0.67 else "Lower"
 
 
 def go(page):
@@ -1298,9 +1313,11 @@ def page_clinical():
 
     # 3. images
     n_img = sum(len(v) for v in f["images"].values())
-    step_head(3, "Imaging", "Optional. Upload what you have and skip the rest. Each kind of image is described by its "
-                            "own specialist prompt, which also checks the features of the syndromes the note points "
-                            "to. Image findings count less than the note and never meet a referral criterion on their own.")
+    step_head(3, "Imaging", "Optional. Upload what you have and skip the rest. Each kind of image is "
+                            "described by its own specialist prompt, which also checks the features of the syndromes the "
+                            "note points to. Image findings count less than the note and never meet a referral criterion "
+                            "on their own. On published cases, image findings did not clearly improve the ranking, so treat them "
+                            "as a prompt to look, not as evidence.")
     uploads, removed = {}, set()
     with st.expander("Images" + (f" · {n_img} saved" if n_img else " · optional"),
                      expanded=bool(n_img) or not f["example"]):
@@ -1572,8 +1589,9 @@ def decision_row(a):
     label, tone, _note = tier_of(fl)
     fg = TONE[tone][0]
     y = fl.get("yield")
-    yld = (f"<div class='big'>{y['yield'] / y['prior']:.1f}×</div><div class='why'>the chance a gene panel finds a "
-           f"variant, against {y['prior']:.0%} for any patient with cancer</div>") if y else \
+    yld = (f"<div class='big band'>{yield_band(y['yield'] / y['prior'])}</div><div class='why'>chance a gene panel "
+           "finds a variant, compared with any patient with cancer; a relative score, not calibrated (numbers under "
+           "Why refer?)</div>") if y else \
         "<div class='big'>–</div><div class='why'>Not estimated without a tumour.</div>"
     key = lead_genes(a) + [g for g in a["genes"] if g not in a["panel"]]
     rest = [g for g in a["panel"] if g not in key]
@@ -1585,9 +1603,9 @@ def decision_row(a):
     st.markdown("<div class='verdict'>"
                 f"<div><div class='eyebrow'>Germline referral</div>{tag(label, tone, 'tier')}"
                 f"<div class='meter'><div style='width:{max(1, fl['share'] * 100):.0f}%;background:{fg}'></div></div>"
-                f"<div class='small' title='With no guideline criterion met, a review is suggested from "
-                f"{fl.get('tier_threshold', 0):.0%}'>{fl['share']:.0%} of the likelihood is on inherited cancer "
-                "syndromes</div></div>"
+                f"<div class='small' title='With no guideline criterion met, a review is suggested when most of the "
+                f"likelihood is on inherited cancer syndromes'>Likelihood on inherited cancer syndromes: "
+                f"{share_band(fl['share']).lower()}</div></div>"
                 f"<div><div class='eyebrow'>Testing yield</div>{yld}</div>"
                 f"<div><div class='eyebrow'>Genes to test first</div>{genes}</div>"
                 "</div>", unsafe_allow_html=True)
@@ -2005,7 +2023,7 @@ def page_results():
                         + (f" <span class='muted'>({x['freq']}%)</span>" if x["freq"] is not None else "") for x in fits[:4]]
                 miss = ", ".join(html.escape(fit(x)["finding"].lower())
                                  for x in (d.get("grounded") or {}).get("expected_but_missing", [])[:2])
-                col.markdown(f"<b>{html.escape(d['name'])}</b>, {pct(d['probability'])}"
+                col.markdown(f"<b>{html.escape(d['name'])}</b>"
                              "<div class='cmp'>" + ("<br>".join(rows) or "<span class='muted'>no finding points to it alone</span>")
                              + "</div>" + (f"<span class='small'>Usually seen but not recorded: {miss}</span>" if miss else ""),
                              unsafe_allow_html=True)
@@ -2019,13 +2037,13 @@ def page_results():
                         f"<div><div class='eyebrow' style='margin:0'>"
                         f"{'Fits the reported gene' if top.get('lifted') else 'Most likely'}</div>"
                         f"<div class='hname'>{html.escape(top['name'])}</div>{status(top)}</div>"
-                        f"<div class='num'><b>{pct(top['probability'])}</b><span>model estimate among<br>"
+                        f"<div class='num'><b>{lead_band(top['probability'], nxt)}</b><span>ranked first of<br>"
                         f"{a['n_diseases']:,} rare diseases</span></div></div>"
                         f"<div class='bar'><div style='width:{max(2, top['probability'] * 100):.0f}%'></div></div></div>",
                         unsafe_allow_html=True)
             if top.get("lifted"):
-                st.caption("Moved to the top because a disease-causing variant in its gene was reported. The "
-                           "percentage is the estimate from the findings alone, where it was "
+                st.caption("Moved to the top because a disease-causing variant in its gene was reported. On the "
+                           "findings alone it was "
                            + ("outside the top 8." if top.get("gene_added") else f"#{top['lifted']}."))
             details(top, nxt, first=True)
             if len(lst) > 1 and top["id"] not in actions["rejected"]:
@@ -2050,7 +2068,7 @@ def page_results():
                 tag_ = ("  · your pick" if actions["picked"] == d["id"] else "  · ruled out" if d["id"] in actions["rejected"]
                         else "  · reported in the paper" if d["id"] in {t["id"] for t in a["truth"]} else "")
                 syn = "  · cancer syndrome" if d["cps"] else ""
-                with st.expander(f"{n}.  {short(d['name'], 60)}  **{pct(d['probability'])}**{syn}{tag_}"):
+                with st.expander(f"{n}.  {short(d['name'], 60)}{syn}{tag_}"):
                     st.markdown(status(d) + f"<div class='bar'><div style='width:{max(2, d['probability'] * 100):.0f}%'>"
                                 "</div></div>", unsafe_allow_html=True)
                     details(d)
@@ -2129,16 +2147,17 @@ def page_results():
         tiles = [("Germline referral", tiers),
                  ("The order", "Combines the evidence of each finding, how well all the findings match each disease's "
                   "known features, and published patients with the disease who had similar findings."),
-                 ("The %", f"The model's estimate among {a['n_diseases']:,} rare diseases, calibrated on held-out "
-                  "published patients. It ranks the diseases; it is not a clinical probability. Look-alike diseases "
-                  "share the chance, so compare them with each other."),
+                 ("Clear lead, ahead, close call", "How far the first disease is ahead of the second in the model's "
+                  "score: at least 10 times, at least twice, or less. The score ranks the diseases; it is not "
+                  "calibrated on clinic patients, so no percentage is shown as a headline."),
                  ("Strength of a finding", f"<div style='margin:2px 0 6px 0'>{strength}</div>How strongly a finding "
                   "points to the disease: a likelihood ratio of at least 100, 10 or 3."),
                  ("Checked statements", "Every sentence of the explanation was checked against the evidence it cites. "
                   "Sentences that failed are hidden and listed with the reason."),
                  ("Images", "Each kind of image (scan, pathology, blood, skin, endoscopy, eye) is described by its "
                   "own specialist prompt, which also checks the features of the leading syndromes and compares a scan "
-                  "with a prior one. Image findings count at 20% and never meet a referral criterion on their own."),
+                  "with a prior one. Image findings count at 20% and never meet a referral criterion on their own. On published "
+                  "case reports they did not clearly improve the ranking."),
                  ("Germline and tumour results", "Pathogenic or likely pathogenic variants rank their diseases first; "
                   "zygosity decides which disease of the gene fits. A VUS is never used. A negative panel lowers its "
                   "genes' diseases 10x. An abnormal tumour test can meet a referral criterion."),
