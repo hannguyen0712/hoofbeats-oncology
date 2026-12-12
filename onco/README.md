@@ -264,6 +264,7 @@ Each run answers one question. All of them remove a patient's own papers from th
 | `python eval_tumour_rules.py notes` | how often the parent repo's tumour testing rules fire | `data/cancer_sets`, dev half | no |
 | `python scripts/adversarial_onco.py`, `scripts/nli_onco.py` | whether explanations survive misleading findings | Phenopacket Store | no |
 | `python scripts/llm_referral_onco.py --half dev` | baseline: does a language model alone, given the same masked note, refer as well? | `data/cancer_sets`, any set | no (the model is not tuned) |
+| `python scripts/referral_vs_llm_onco.py [dev]` | the referral tiers against the language model at every threshold (AUC, matched specificity), false referrals by rule group, cue split | saved results of the two runs above | no |
 | `python scripts/eval_images_multicare.py run` (`scripts/sol_images_multicare.sbatch`) | image kind check, findings against the authors' captions (one description and 2-of-3 consensus) and the syndrome's rank with and without images | MultiCaRe figures of CPS case reports, dev half | no |
 | `python -m onco numbers --readme onco/README.md` | every number quoted here and in the paper, from the saved results | `results/` | nothing is scored |
 
@@ -305,6 +306,17 @@ compares it with tiers 1 and 2 on the same notes, overall and for syndrome notes
 masked name are dropped by default (`--masked keep` keeps them): "[masked] syndrome" would tell the model what the
 rules reader ignores, and other tumour notes almost never have one. The model may have read these published reports
 in training, which favours it.
+
+`python scripts/referral_vs_llm_onco.py` (and `... dev`) compares the two at every operating point on the saved
+replies (`results/referral_vs_llm_fresh.md`): read at a threshold on its own probability, the model matches tier 1
+closely (48.0% sensitivity at 92.2% specificity against 50.5% at 90.5% on fresh), so the specificity gap at its own
+yes/no is mostly a choice of operating point. Ranked over all reports, the tiers separate syndrome from other tumour
+reports better (AUC 0.729 against 0.678; difference +0.051, paired bootstrap 95% interval +0.013 to +0.088; dev
++0.030, -0.001 to +0.062), and better still with ties within a tier broken by the syndrome share (0.749; +0.071,
++0.034 to +0.107; dev +0.041, +0.010 to +0.073). The same file breaks down which rule groups flag the other tumour reports (fresh: 154 of
+1,195, of which 54 by whole-patient criteria alone, 58 by tumour-testing guidelines, 41 by the syndrome share alone)
+and sensitivity with and without a cue left after masking (41.3% and 62.1%; 44% of syndrome notes have a cue, 1.5%
+of the others).
 
 ### One-time results (2026-12-08)
 
