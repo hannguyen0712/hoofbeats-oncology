@@ -2,6 +2,10 @@
 # Language-model-only referral baseline on Sol. Submit from the repo root:
 #   sbatch scripts/sol_llm_referral_onco.sbatch                      # dev notes
 #   ARGS="--half fresh" sbatch scripts/sol_llm_referral_onco.sbatch  # the fresh notes (the model is not tuned on them)
+#   ARGS="--half fresh --criteria --masked keep" sbatch scripts/sol_llm_referral_onco.sbatch   # criteria, same input as the system
+#   MODEL=Qwen/Qwen2.5-32B-Instruct-AWQ ARGS="--half fresh --criteria --masked keep" sbatch -t 0-06:00:00 scripts/sol_llm_referral_onco.sbatch
+#     (a stronger model; download it once on a login node first, since the run is offline:
+#      HF_HOME=/scratch/$USER/hf_cache huggingface-cli download Qwen/Qwen2.5-32B-Instruct-AWQ)
 #SBATCH -J onco-llm-referral
 #SBATCH -p public
 #SBATCH -q class

@@ -898,6 +898,13 @@ class TestTumourAges(unittest.TestCase):
         self.assertEqual(names({"HP:0003002": 35}), [])                    # diagnosed at 35, though she is 28 now
 
 
+class TestLlmNames(unittest.TestCase):
+    def test_model_tags_keep_runs_apart(self):
+        from onco.numbers import model_tag
+        self.assertEqual(model_tag("Qwen-Qwen2.5-7B-Instruct-criteria-keep"), "")      # the default baseline
+        self.assertEqual(model_tag("Qwen-Qwen2.5-32B-Instruct-AWQ-criteria-keep"), "QwenThreeTwoB")
+
+
 class TestGeneConditioning(unittest.TestCase):
     def test_gene_diseases_first_in_score_order(self):
         from onco.engine import with_gene

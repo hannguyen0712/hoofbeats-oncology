@@ -79,7 +79,8 @@ def paired_boot(pos_a, neg_a, pos_b, neg_b, pos_g, neg_g, stat, n=2000, seed=0) 
 def operating_points(res: Path, half="fresh") -> dict:
     sysf = res / f"notes_{half}_cases.csv"
     llmf = sorted((res / "llm_referral").glob(f"notes_{half}_*.csv"))
-    llmf = [f for f in llmf if not f.stem.endswith(("criteria", "keep"))]
+    # the default 7B baseline without variants; other models and variants are reported by onco.numbers
+    llmf = [f for f in llmf if f.stem.split("_", 2)[2] == "Qwen-Qwen2.5-7B-Instruct"]
     if not sysf.exists() or not llmf:
         return {}
     d = pd.read_csv(sysf).merge(pd.read_csv(llmf[0]), on=["case", "group", "label"])

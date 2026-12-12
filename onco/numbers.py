@@ -214,11 +214,28 @@ def tp53(N: Numbers, res: Path):
         N.add(f"tp{k}Chompret", _f(100 * s.chompret.mean()), f"TP53, {name}: Chompret met %", src)
 
 
+DEFAULT_LLM = "Qwen-Qwen2.5-7B-Instruct"
+DIGITS = "Zero One Two Three Four Five Six Seven Eight Nine".split()
+
+
+def model_tag(slug: str) -> str:
+    # a macro-safe name for a model other than the default: Qwen-Qwen2.5-32B-Instruct-AWQ -> QwenThreeTwoB
+    slug = re.sub(r"-(criteria|keep)$", "", re.sub(r"-(criteria|keep)$", "", slug))
+    if slug == DEFAULT_LLM:
+        return ""
+    name = slug.split("-", 1)[-1]                                  # drop the organisation
+    name = re.sub(r"(?i)-?(instruct|awq|gptq|chat|it)\b", "", name)
+    name = re.sub(r"\d+(?:\.\d+)?", lambda m: "" if "." in m.group() else "".join(DIGITS[int(c)] for c in m.group()), name)
+    return "".join(w[:1].upper() + w[1:] for w in re.split(r"[^A-Za-z]+", name) if w)
+
+
 def llm(N: Numbers, res: Path):
     for f in sorted((res / "llm_referral").glob("notes_*_*.csv")):
         half = f.stem.split("_")[1]
-        # variants of the baseline (scripts/llm_referral_onco.py --criteria, --masked keep) get their own names
+        # variants of the baseline (scripts/llm_referral_onco.py --criteria, --masked keep) get their own names, and so
+        # does any model other than the default 7B one (e.g. llmFreshQwenThreeTwoBCriteriaKeepSens)
         variant = "".join(k.title() for k in ("criteria", "keep") if f.stem.endswith(k) or f"-{k}-" in f.stem)
+        variant = model_tag(f.stem.split("_", 2)[2]) + variant
         sysf = res / f"notes_{half}_cases.csv"
         d = pd.read_csv(f)
         d = d[_bool(d.parsed)]
@@ -256,6 +273,16 @@ def llm(N: Numbers, res: Path):
             N.add(f"llm{H}Pair{name}SpecDiff", f"{100 * (a.mean() - b.mean()):+.1f}", f"{half}: {name} minus language model, specificity points", f)
             N.add(f"llm{H}Pair{name}SpecDiffCI", f"{lo:+.1f} to {hi:+.1f}", "paired 95% interval over papers", f)
             N.add(f"llm{H}Pair{name}SpecP", _p(pv), "exact McNemar p, other tumour notes", f)
+        # discrimination of the model's stated probability, and its sensitivity at tier 1's specificity
+        if "llm_probability" in p:
+            from .review import sens_at
+            from .notes import auc
+            q = p.llm_probability.fillna(0).values + 1e-3 * p.llm.values
+            ys = (p.group == "syndrome").values
+            N.add(f"llm{H}Auc", _f(auc(q[ys], q[~ys]), 2), f"{half}: AUC of the language model's probability", f)
+            spec1 = 1 - oth.tier.eq("criteria").mean()
+            N.add(f"llm{H}SensAtTierOneSpec", _f(100 * sens_at(q[ys], q[~ys], spec1)),
+                  f"{half}: model sensitivity % at tier 1's specificity", f)
         clin = syn.label.isin(CLINICAL)
         for k, s_ in (("Clinical", syn[clin]), ("NonClinical", syn[~clin])):
             v, ci = _ci(s_.llm, s_.label) if len(s_) else ("–", "–")

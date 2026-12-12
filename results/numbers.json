@@ -1474,6 +1474,16 @@
   "what": "exact McNemar p, other tumour notes",
   "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
  },
+ "llmDevAuc": {
+  "value": "0.73",
+  "what": "dev: AUC of the language model's probability",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmDevSensAtTierOneSpec": {
+  "value": "53.1",
+  "what": "dev: model sensitivity % at tier 1's specificity",
+  "source": "results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
  "llmDevClinicalSens": {
   "value": "62.1",
   "what": "language model, dev: sensitivity %, clinical syndrome notes",
@@ -1607,6 +1617,16 @@
  "llmFreshPairTierBothSpecP": {
   "value": "0.006",
   "what": "exact McNemar p, other tumour notes",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshAuc": {
+  "value": "0.68",
+  "what": "fresh: AUC of the language model's probability",
+  "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
+ },
+ "llmFreshSensAtTierOneSpec": {
+  "value": "48.9",
+  "what": "fresh: model sensitivity % at tier 1's specificity",
   "source": "results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv"
  },
  "llmFreshClinicalSens": {

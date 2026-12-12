@@ -299,6 +299,8 @@ Every number quoted in the README and the paper, with the results file it comes 
 | llmDevPairTierBothSpecDiff | +1.0 | dev: TierBoth minus language model, specificity points | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmDevPairTierBothSpecDiffCI | -2.8 to +4.7 | paired 95% interval over papers | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmDevPairTierBothSpecP | 0.66 | exact McNemar p, other tumour notes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevAuc | 0.73 | dev: AUC of the language model's probability | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmDevSensAtTierOneSpec | 53.1 | dev: model sensitivity % at tier 1's specificity | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmDevClinicalSens | 62.1 | language model, dev: sensitivity %, clinical syndrome notes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmDevNonClinicalSens | 59.1 | language model, dev: sensitivity %, nonclinical syndrome notes | results/llm_referral/notes_dev_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmFreshSens | 53.1 | language model alone, fresh notes: sensitivity % | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
@@ -326,6 +328,8 @@ Every number quoted in the README and the paper, with the results file it comes 
 | llmFreshPairTierBothSpecDiff | +3.8 | fresh: TierBoth minus language model, specificity points | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmFreshPairTierBothSpecDiffCI | +1.2 to +6.4 | paired 95% interval over papers | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmFreshPairTierBothSpecP | 0.006 | exact McNemar p, other tumour notes | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshAuc | 0.68 | fresh: AUC of the language model's probability | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
+| llmFreshSensAtTierOneSpec | 48.9 | fresh: model sensitivity % at tier 1's specificity | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmFreshClinicalSens | 50.6 | language model, fresh: sensitivity %, clinical syndrome notes | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
 | llmFreshNonClinicalSens | 56.6 | language model, fresh: sensitivity %, nonclinical syndrome notes | results/llm_referral/notes_fresh_Qwen-Qwen2.5-7B-Instruct.csv |
 | yieldGroups | 16 | published cancer-type groups the expected yield is checked against | results/yield_calibration.json |
