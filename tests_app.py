@@ -155,12 +155,21 @@ class ManualEntry(unittest.TestCase):
         self.assertIn("Pheochromocytoma", [t["term"] for t in a["present"]])
         self.assertNotIn("Hypertension", [t["term"] for t in a.get("absent") or []])
 
-    def test_back_from_findings_keeps_patient(self):
+    def test_back_from_findings_clears_the_record(self):
         at = open_example("men2a")
         button(at, "Back").click().run()
         ok(self, at)
         self.assertTrue(has_button(at, prefix="How well does"))
-        self.assertEqual(at.session_state["form"]["example"], "examples/published/men2a.json")
+        self.assertEqual(at.session_state["form"]["example"], "")
+        self.assertEqual(at.session_state["form"]["note"], "")
+        self.assertIsNone(at.session_state["assessment"])
+
+    def test_read_note_button_enabled_before_a_note(self):
+        at = new()
+        at.text_input[0].input("Test patient")
+        form_button(at, "patient").click().run()
+        ok(self, at)
+        self.assertFalse(button(at, key="read-note").disabled)
 
 
 class Examples(unittest.TestCase):
@@ -426,6 +435,14 @@ class Actions(unittest.TestCase):
         ok(self, at)
         self.assertTrue(any(e.label.startswith("Written by a language model") for e in at.expander))
         self.assertTrue(any("wrote these sentences" in c.value for c in at.caption))
+
+    def test_back_to_findings_from_results_keeps_the_record(self):
+        at = results("li_fraumeni")
+        button(at, key="results-back").click().run()
+        ok(self, at)
+        self.assertEqual(at.session_state["page"], "clinical")
+        self.assertEqual(at.session_state["form"]["example"], "examples/published/li_fraumeni.json")
+        self.assertTrue(has_button(at, "Find likely diagnoses"))
 
     def test_validation_from_results_and_back(self):
         at = results("li_fraumeni")

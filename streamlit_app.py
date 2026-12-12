@@ -455,6 +455,12 @@ def go(page):
     st.rerun()
 
 
+def fresh() -> dict:
+    """State for an empty record: going back to the patient step starts over, as "Start a new patient" does."""
+    return {"form": {k: (list(v) if isinstance(v, list) else dict(v) if isinstance(v, dict) else v)
+                     for k, v in FORM.items()}, "assessment": None, "spec": None, "gene_demo": None}
+
+
 def nav(page, **state):
     """Button callback: runs before the script, so the next page is drawn in one pass instead of two."""
     if "assessment" in state and state["assessment"] is None:
@@ -840,7 +846,7 @@ def stepper(active):
                 st.markdown(f"<div class='nv {state}{' link' if link else ''}'><i>{'✓' if i < idx else i + 1}</i>"
                             f"<div><b>{b}</b><small>{c}</small></div></div>", unsafe_allow_html=True)
                 if link:
-                    st.button(b, key=f"goto-{k}", on_click=nav, args=(k,))
+                    st.button(b, key=f"goto-{k}", on_click=nav, args=(k,), kwargs=fresh() if k == "patient" else {})
         st.markdown("<div style='height:16px'></div>", unsafe_allow_html=True)
         st.markdown("<div class='navlbl'>About</div>", unsafe_allow_html=True)
         if active != "validation":
@@ -1241,7 +1247,10 @@ def page_clinical():
                                     "Her father had a thyroid tumour at 40.")
     reader_on = note_reader()
     if reader_on:
-        st.button("Read findings from the note", key="read-note", disabled=not note.strip())
+        # always enabled: a pasted note reaches the app only when the box loses focus, which this click does, so a
+        # disabled button looked broken until the user clicked elsewhere first
+        if st.button("Read findings from the note", key="read-note") and not note.strip():
+            st.caption("Paste or type a note first.")
     else:
         st.caption("On this server the note is read for tumour results only; pick the findings in step 2.")
     if note != f["note"]:
@@ -1378,13 +1387,9 @@ def page_clinical():
     back = b1.button("Back", width="stretch", key="findings-back")
     rows = [{k: x for k, x in r.items() if x not in (None, "")} for r in family if r.get("cancer")]
     if back:
-        f.update(note=note, present=present, absent=absent, genes=genes, family=rows, dropped=dropped)
-        for k, ups in uploads.items():
-            for up, when, date, mod, loc in ups:
-                x = dict(save_upload(up, k, when, date), modality=mod, location=" ".join(str(loc or "").split())[:80])
-                if x["path"] not in {y["path"] for y in f["images"].get(k, [])}:
-                    f["images"].setdefault(k, []).append(x)
-        go("patient")
+        # back to the patient step starts over: the fields of this record are cleared
+        nav("patient", **fresh())
+        st.rerun()
     if submit:
         if not (note.strip() or present or absent or any(uploads.values()) or f["images"]):
             st.error("Please enter a note, some findings or an image.")
@@ -1802,9 +1807,7 @@ def page_results():
                 f"{'' if len(present) == 1 else 's'}" + (f", {len(absent)} absent" if absent else "") + f"{cite}</div></div></div>",
                 unsafe_allow_html=True)
     h3.button("Edit findings", width="stretch", on_click=nav, args=("clinical",))
-    h4.button("Start a new patient", type="primary", width="stretch", on_click=nav, args=("patient",),
-              kwargs={"form": {k: (list(v) if isinstance(v, list) else dict(v) if isinstance(v, dict) else v)
-                               for k, v in FORM.items()}, "assessment": None, "spec": None, "gene_demo": None})
+    h4.button("Start a new patient", type="primary", width="stretch", on_click=nav, args=("patient",), kwargs=fresh())
     shown_chips = present[:10]
     chips = "".join(f"<span class='chip{' img' if t.get('reliability', 1) < 1 else ''}'"
                     + (" title='From an image, counted at " + f"{t['reliability']:.0%}'" if t.get("reliability", 1) < 1 else "")
@@ -2353,6 +2356,10 @@ def page_results():
             nc2.download_button("Download a summary for the chart", a["summary"] + "\n\nDecision support only, not a diagnosis. "
                                + time.strftime("Created %Y-%m-%d %H:%M") + "\n", width="stretch",
                                file_name=f"hoofbeats_oncology_{key}.txt", mime="text/plain")
+    # back to step 2 to add or correct findings; the record is kept
+    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
+    bk, _gap = st.columns([1.2, 5])
+    bk.button("Back to findings", key="results-back", width="stretch", on_click=nav, args=("clinical",))
 
 
 def page_evidence():
