@@ -153,14 +153,14 @@ class Engine:
         rel, marks = pr.with_side(r.relatives(c)), c.meta.get("markers") or []
         age = re.search(r"\d+(?:\.\d+)?", str(c.meta.get("age") or ""))
         age, sex, text = float(age.group()) if age else None, str(c.meta.get("sex") or "").lower(), c.meta.get("text") or ""
-        tumours = cps.tumours(c)
-        rules = fh.rules(self.ont, tumours, rel, age) if rel else []
+        tumours, ages = cps.tumours(c), c.meta.get("finding_ages") or {}
+        rules = fh.rules(self.ont, tumours, rel, age, ages) if rel else []
         whole = pr.patient_rules(self.ont, r.terms(c), tumours, age, text, rel)
         if tumours and not any(x["rule"].startswith("Chompret") for x in rules):
             # Chompret's criteria that need no relative (ACC or choroid plexus tumour, breast cancer before 31); these
             # were skipped when no relative was recorded. "Two Li-Fraumeni tumours" is left to the two-primaries rule:
             # without a relative, two tumour terms are too often one tumour named twice (sarcoma, Ewing sarcoma)
-            whole += [dict(x, source=CHOMPRET) for x in fh.rules(self.ont, tumours, [], age)
+            whole += [dict(x, source=CHOMPRET) for x in fh.rules(self.ont, tumours, [], age, ages)
                       if x["rule"].startswith("Chompret") and not x["reason"].startswith("two or more")]
         pm = pr.premm5(self.ont, tumours, age, sex, text, rel)
         if pm and pm["test"]:

@@ -102,7 +102,7 @@ pmcp:7204884-1,syndrome,Cowden,3.0,2.0,1.0,1.0,True,False,True,criteria,True,Tru
 pmcp:10313238-1,syndrome,Cowden,28.0,23.0,28.0,23.0,False,False,False,low,False,True,False,0.010496425843317161,0,0.1747101490661945,0.0726442503823624,,genetic test result
 pmcp:3572359-1,syndrome,Cowden,1.0,2.0,1.0,2.0,False,False,False,pattern,True,True,False,0.013228000460586718,0,0.133,0.8931231286101171,,
 pmcp:4466284-1,syndrome,Cowden,4.0,3.0,4.0,3.0,False,False,False,pattern,True,True,False,0.007588963749096451,0,0.133,0.9476656219249333,,genetic test result
-pmcp:10959054-1,syndrome,Cowden,1.0,1.0,1.0,1.0,False,False,True,criteria,True,True,True,0.1337348017631991,1,0.23173752667170028,0.9947104960685315,PREMM5 2.5% or more (Lynch),
+pmcp:10959054-1,syndrome,Cowden,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.1337348017631991,1,0.23173752667170028,0.9947104960685315,PREMM5 2.5% or more (Lynch),
 pmcp:9320325-1,syndrome,Cowden,2.0,2.0,2.0,2.0,False,False,True,criteria,True,True,True,0.33831842230888703,0,0.33831842230888703,0.9995985915152473,Multiple hamartomatous or juvenile polyps; Multiple hamartomatous or juvenile polyps; PREMM5 2.5% or more (Lynch),inheritance wording
 pmcp:9829268-1,syndrome,Cowden,1.0,1.0,1.0,1.0,True,False,True,criteria,True,True,True,0.027178165412179725,1,0.20661501812391614,0.990189702903364,PREMM5 2.5% or more (Lynch),genetic test result
 pmcp:9084904-1,syndrome,Cowden,30.0,9.0,30.0,9.0,False,False,False,low,False,True,False,0.022297792298281778,0,0.1747101490661945,0.12342362143490071,,
@@ -407,7 +407,7 @@ pmcp:9941027-2,syndrome,Muir-Torre,42.0,25.0,42.0,25.0,False,False,False,pattern
 pmcp:4540540-1,syndrome,Muir-Torre,8.0,4.0,8.0,4.0,False,False,False,criteria,True,True,True,0.04370815764242104,0,0.20873597595358476,0.7792647900886609,PREMM5 2.5% or more (Lynch),
 pmcp:10510334-1,syndrome,Muir-Torre,30.0,14.0,262.0,59.0,False,False,False,low,False,False,False,0.00947195916875156,1,0.13408000903523137,0.011324443596763675,,
 pmcp:1386670-1,syndrome,Muir-Torre,1.0,1.0,1.0,1.0,True,False,True,criteria,True,True,True,0.7853319171350274,4,0.7853319171350274,0.9910468826325358,PREMM5 2.5% or more (Lynch),
-pmcp:7606394-1,syndrome,Muir-Torre,5.0,3.0,61.0,18.0,False,False,False,criteria,True,True,True,0.049504860815551284,1,0.2698881613999037,0.07622078268509856,PREMM5 2.5% or more (Lynch),genetic test result
+pmcp:7606394-1,syndrome,Muir-Torre,5.0,3.0,61.0,18.0,False,False,True,criteria,True,True,True,0.049504860815551284,1,0.2698881613999037,0.07622078268509856,PREMM5 2.5% or more (Lynch),genetic test result
 pmcp:3663064-1,syndrome,Muir-Torre,1.0,1.0,1.0,1.0,False,False,True,criteria,True,True,False,0.022231049289853796,1,0.25006651276594294,0.9966076915424604,,
 pmcp:4829704-1,syndrome,Muir-Torre,445.0,80.0,445.0,80.0,False,False,False,low,False,True,False,0.009665082154656491,0,0.133,0.5681416770788843,,genetic test result
 pmcp:8379813-1,syndrome,Muir-Torre,1.0,1.0,6.0,5.0,True,True,True,criteria,True,True,True,0.9140463492520672,3,0.9876363234789541,0.9996063260152084,PREMM5 2.5% or more (Lynch),inheritance wording; genetic test result
@@ -897,7 +897,7 @@ multicare:PMC10471184_01,syndrome,CMMRD,2.0,2.0,2.0,2.0,False,False,False,criter
 multicare:PMC11266075_01,syndrome,Carney complex,1.0,1.0,1.0,1.0,False,False,False,criteria,True,True,True,0.03059318390826455,1,0.1747101490661945,0.9530804235432785,Carney complex: two major manifestations,genetic test result
 multicare:PMC3764966_01,syndrome,Cowden,2630.0,29.0,2630.0,29.0,False,False,False,low,False,False,False,0.01602808936584564,0,,0.007371360963857744,,
 multicare:PMC4323714_01,syndrome,Cowden,2.0,2.0,2.0,2.0,False,False,False,pattern,True,True,False,0.010752291995432936,0,0.20873597595358476,0.9993961514641833,,
-multicare:PMC12963780_02,syndrome,Cowden,1.0,2.0,1.0,1.0,False,False,True,criteria,True,True,True,0.059801032471781396,0,0.1783638168155395,0.6050816064582298,Childhood: features of a predisposition syndrome; Chompret (Li-Fraumeni); PREMM5 2.5% or more (Lynch),inheritance wording; genetic test result
+multicare:PMC12963780_02,syndrome,Cowden,1.0,2.0,1.0,1.0,False,False,True,criteria,True,True,True,0.059801032471781396,0,0.1783638168155395,0.6050816064582298,Childhood: features of a predisposition syndrome; PREMM5 2.5% or more (Lynch),inheritance wording; genetic test result
 multicare:PMC10196141_01,syndrome,DICER1,4.0,2.0,4.0,2.0,False,False,False,low,False,True,False,,1,,0.2534938697880341,,
 multicare:PMC11831959_01,syndrome,DICER1,3.0,3.0,3.0,3.0,False,False,False,low,False,True,False,0.01602808936584564,1,0.08499999999999999,0.01581837579144694,,genetic test result
 multicare:PMC11214142_01,syndrome,DICER1,1.0,1.0,1.0,1.0,False,False,True,criteria,True,False,True,0.031619470513874745,1,0.10978581765529376,0.0024867964239842473,Childhood: tumour type that suggests a predisposition,

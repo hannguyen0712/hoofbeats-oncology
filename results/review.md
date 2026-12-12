@@ -36,16 +36,16 @@ Sensitivity at a fixed specificity is read from each ROC curve, interpolated bet
 | rule | other tumour reports |
 |---|---|
 | PREMM5 2.5% or more (Lynch) | 55 |
-| Breast carcinoma before 51 | 17 |
+| Breast carcinoma before 51 | 16 |
 | Paraganglioma at any age | 11 |
-| Chompret (Li-Fraumeni) | 10 |
 | Childhood: features of a predisposition syndrome | 10 |
+| Chompret (Li-Fraumeni) | 9 |
 | Pheochromocytoma at any age | 6 |
 | Childhood: tumour type that suggests a predisposition | 6 |
 | Breast carcinoma in a male | 4 |
+| Colorectal cancer before 50 | 4 |
 | Retinoblastoma at any age | 4 |
 | Revised Bethesda: colorectal and another Lynch cancer | 3 |
-| Colorectal cancer before 50 | 3 |
 | Adrenocortical carcinoma at any age | 3 |
 
 ## Tumour-age and pedigree terms in the other tumour reports (current code)
@@ -64,8 +64,8 @@ Any of the three first: 62 with the terms, 36 without.
 
 |  | tier 1 sens / spec | tiers 1 and 2 sens / spec |
 |---|---|---|
-| current code | 55.1 / 90.4 | 60.7 / 86.9 |
-| masked sentences dropped | 47.2 / 90.4 | 52.6 / 86.9 |
+| current code | 55.4 / 90.4 | 60.7 / 86.9 |
+| masked sentences dropped | 47.7 / 90.4 | 52.8 / 86.9 |
 
 ## Missed syndrome reports without a scorable relative
 

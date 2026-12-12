@@ -164,7 +164,10 @@ def rescore(e, folder, half="fresh", obo="data/kb/hp.obo", log=print) -> pd.Data
                "markers": "; ".join(m["marker"] for m in f["markers"]),
                "tumour rules": "; ".join(str(r.get("rule") or r.get("tumour") or "") for r in f.get("tumour_rules") or []),
                "patient rules": "; ".join(r["rule"] for r in f["patient_rules"]),
-               "relatives": len(f["relatives"])}
+               "relatives": len(f["relatives"]),
+               "reader relatives": "; ".join(
+                   f"{x.get('relative') or 'relative'}: {', '.join(e.ont.name(t) for t in x['terms'])}"
+                   + (f" (age {x['age']:g})" if isinstance(x.get("age"), (int, float)) else "") for x in f["relatives"])}
         for t in TARGETS:
             row[f"{t} family rank"] = e.cps.family_rank(o1, alias[t]) or math.inf
             row[f"{t} family rank without evidence"] = e.cps.family_rank(o0, alias[t]) or math.inf
@@ -221,29 +224,37 @@ def screen_summary(saved: pd.DataFrame, d: pd.DataFrame) -> dict:
 
 
 def annotation_sample(folder, saved: pd.DataFrame, d: pd.DataFrame, half="fresh", n=40, seed=0) -> pd.DataFrame:
-    # notes for hand annotation of relatives with cancer (and the patient's tumours): half from the missed syndrome
-    # reports without a scorable relative, half from all other notes; gold columns left empty
+    # notes for hand annotation of the relatives the reader found: 15 where it found relatives (precision), 15 missed
+    # syndrome reports without a scorable relative and 10 other notes (recall). Annotators fill the two gold columns
     from .notes import records
     text = {x["id"]: x["text"] for x in records(folder, half)}
-    m = saved.merge(d[["case", "screen sentences"]], on="case")
+    m = saved.merge(d[["case", "reader relatives"]], on="case")
+    found = m[m["reader relatives"].fillna("") != ""]
     missed = m[(m.group == "syndrome") & m.tier.eq("low") & (m.relatives == 0)]
-    rest = m.drop(missed.index)
-    pick = pd.concat([missed.sample(min(n // 2, len(missed)), random_state=seed),
-                      rest.sample(n - min(n // 2, len(missed)), random_state=seed)])
+    rest = m.drop(found.index.union(missed.index))
+    k1, k2 = min(3 * n // 8, len(found)), min(3 * n // 8, len(missed))
+    pick = pd.concat([found.sample(k1, random_state=seed), missed.sample(k2, random_state=seed),
+                      rest.sample(n - k1 - k2, random_state=seed)])
     return pd.DataFrame({"case": pick.case, "missed syndrome report": pick.index.isin(missed.index),
-                         "reader relatives with cancer": pick.relatives, "text": pick.case.map(text),
-                         "gold relatives with cancer (count)": "", "gold relationships (; separated)": "",
-                         "reader relationships (; separated)": "", "notes": ""})
+                         "reader relatives": pick["reader relatives"].fillna(""), "text": pick.case.map(text),
+                         "wrong (; separated, copied from reader relatives)": "",
+                         "missed (; separated, relationship: finding)": "", "notes": ""})
 
 
 def score_annotation(path) -> dict:
-    # once the gold columns are filled: per-note agreement on relatives with cancer
-    a = pd.read_csv(path).dropna(subset=["gold relatives with cancer (count)"])
-    g, r = a["gold relatives with cancer (count)"].astype(int), a["reader relatives with cancer"].astype(int)
-    return {"notes": len(a), "gold any": int((g > 0).sum()), "reader any": int((r > 0).sum()),
-            "recall (notes with a relative)": float(((g > 0) & (r > 0)).sum() / max(1, (g > 0).sum())),
-            "precision (notes with a relative)": float(((g > 0) & (r > 0)).sum() / max(1, (r > 0).sum())),
-            "missed syndrome reports with a relative in the note": int(((g > 0) & a["missed syndrome report"]).sum())}
+    # relative-level agreement once a note's gold columns are filled (write "none" when nothing is wrong or missed)
+    a = pd.read_csv(path, keep_default_na=False)
+    wcol, mcol = "wrong (; separated, copied from reader relatives)", "missed (; separated, relationship: finding)"
+    a = a[(a[wcol] != "") | (a[mcol] != "")]
+    split = lambda v: [x for x in str(v).split(";") if x.strip() and x.strip().lower() != "none"]
+    found = sum(len(split(v)) for v in a["reader relatives"])
+    wrong = sum(len(split(v)) for v in a[wcol])
+    missed = sum(len(split(v)) for v in a[mcol])
+    right = found - wrong
+    return {"notes": len(a), "reader relatives": found, "correct": right, "wrong": wrong, "missed": missed,
+            "precision": right / found if found else None, "recall": right / (right + missed) if right + missed else None,
+            "missed syndrome reports with a missed relative":
+                int(sum(bool(split(v)) for v, s in zip(a[mcol], a["missed syndrome report"]) if str(s) == "True"))}
 
 
 def report(op, fp, tp, summ, scr) -> str:

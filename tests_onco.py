@@ -879,6 +879,25 @@ class TestReview(unittest.TestCase):
         self.assertTrue(relative_screen("There was no family history of cancer.")[1])
 
 
+class TestTumourAges(unittest.TestCase):
+    def test_finding_ages_follow_the_narrative(self):
+        from onco.reader import finding_ages
+        text = ("A 28-year-old woman presented with a phyllodes tumor. At age 29 she noticed a breast mass. Biopsy "
+                "showed invasive carcinoma. Her mother had sarcoma at age 40. She developed leiomyosarcoma.")
+        ages = finding_ages(text, {"A|present": "phyllodes tumor", "B|present": "breast mass",
+                                   "C|present": "invasive carcinoma", "D|present": "leiomyosarcoma",
+                                   "E|absent": "carcinoma"})
+        self.assertEqual(ages, {"A": 28, "B": 29, "C": 29, "D": 29})   # the mother's age does not carry over
+
+    def test_family_rules_use_the_tumour_age(self):
+        from onco.family import rules
+        par = {"HP:0003002": set()}
+        ont = type("O", (), {"ancestors": lambda self, t: {t} | par.get(t, set()), "name": lambda self, t: t})()
+        names = lambda ages: [r["rule"] for r in rules(ont, ["HP:0003002"], [], 28, ages) if r["rule"].startswith("Chompret")]
+        self.assertEqual(names({}), ["Chompret (Li-Fraumeni)"])           # breast cancer before 31
+        self.assertEqual(names({"HP:0003002": 35}), [])                    # diagnosed at 35, though she is 28 now
+
+
 class TestGeneConditioning(unittest.TestCase):
     def test_gene_diseases_first_in_score_order(self):
         from onco.engine import with_gene

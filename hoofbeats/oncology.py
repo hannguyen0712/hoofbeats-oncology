@@ -190,6 +190,12 @@ def bethesda(r, c) -> list[dict]:
     return [dict(x, tumour="colorectal cancer", hpo_id="", genes=MMR, syndromes="Lynch", source=BETHESDA) for x in out]
 
 
+def tumour_age(c, t, default):
+    # the age stated with this tumour in the note (onco.reader.finding_ages), else the record's age
+    a = ((c.meta or {}).get("finding_ages") or {}).get(t)
+    return default if a is None else float(a)
+
+
 def tumour_rules(r, c) -> list[dict]:
     # the patient's own tumours that guidelines say warrant germline testing on their own (resources/germline_tumours.tsv)
     age, sex = _dx_age(c), str((c.meta or {}).get("sex") or "").lower()
@@ -201,7 +207,8 @@ def tumour_rules(r, c) -> list[dict]:
             below = float(row["younger_than"]) if row["younger_than"].strip() else None
             if not h or h not in anc or (row["sex"].strip() and row["sex"].strip() != sex):
                 continue
-            if below is not None and not (age == age and age < below):
+            a = tumour_age(c, t, age)
+            if below is not None and not (a == a and a < below):
                 continue
             key = (row["tumour"], row["sex"], row["younger_than"])
             if key in seen:

@@ -134,14 +134,15 @@ def chompret_reason(patient: list[dict], close: list[dict]) -> str:
     return ""
 
 
-def rules(ont, tumours: list[str], family: list[dict], age=None) -> list[dict]:
-    age = num(age)
+def rules(ont, tumours: list[str], family: list[dict], age=None, ages=None) -> list[dict]:
+    # ages: the age stated with each of the patient's tumours (else the patient's age)
+    age, ages = num(age), ages or {}
     under = lambda t, roots: any(a in roots for a in ont.ancestors(t))
 
     def spec(t):
         hits = [a for a in ont.ancestors(t) if a in LFS_SPECTRUM]
         return max(hits, key=lambda a: len(ont.ancestors(a))) if hits else t
-    me = [{"hpo": t, "age": age} for t in tumours]
+    me = [{"hpo": t, "age": num(ages[t]) if t in ages else age} for t in tumours]
     rel = [x for x in family or [] if x.get("terms")]
     close = [x for x in rel if x.get("degree") in (1, 2)]
     people = [[(t["hpo"], t["age"]) for t in me]] + [[(t, x.get("age")) for t in x["terms"]] for x in close]

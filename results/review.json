@@ -64,7 +64,7 @@
  "rescored": {
   "current code": {
    "tier1": [
-    0.5510204081632653,
+    0.5535714285714286,
     0.9037656903765691
    ],
    "tiers12": [
@@ -74,26 +74,26 @@
   },
   "masked sentences dropped": {
    "tier1": [
-    0.4719387755102041,
+    0.4770408163265306,
     0.9037656903765691
    ],
    "tiers12": [
-    0.5255102040816326,
+    0.5280612244897959,
     0.8686192468619247
    ]
   },
   "false positive rules": {
    "PREMM5 2.5% or more (Lynch)": 55,
-   "Breast carcinoma before 51": 17,
+   "Breast carcinoma before 51": 16,
    "Paraganglioma at any age": 11,
-   "Chompret (Li-Fraumeni)": 10,
    "Childhood: features of a predisposition syndrome": 10,
+   "Chompret (Li-Fraumeni)": 9,
    "Pheochromocytoma at any age": 6,
    "Childhood: tumour type that suggests a predisposition": 6,
    "Breast carcinoma in a male": 4,
+   "Colorectal cancer before 50": 4,
    "Retinoblastoma at any age": 4,
    "Revised Bethesda: colorectal and another Lynch cancer": 3,
-   "Colorectal cancer before 50": 3,
    "Adrenocortical carcinoma at any age": 3
   },
   "false positives": 115,

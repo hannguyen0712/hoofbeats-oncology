@@ -40,11 +40,11 @@ Cumulative. Sensitivity on syndrome notes (95% bootstrap over syndromes), its me
 
 | signals | sensitivity % (95% CI) | mean over syndromes % | specificity % (95% CI) |
 |---|---|---|---|
-| tumour testing guidelines (tumour type and age alone; Revised Bethesda) | 25.8 (17.3 to 34.7) | 24.6 | 95.1 (93.3 to 96.9) |
-| + tumour results (MMR deficiency, SDHB, SMARCB1/SMARCA4 loss, DICER1) | 26.6 (17.8 to 35.9) | 25.0 | 95.1 (93.3 to 96.9) |
-| + family history criteria = published guideline rules | 29.5 (20.4 to 38.6) | 27.0 | 94.8 (92.9 to 96.5) |
-| + several primaries, tumour pairs, polyp counts, childhood checklist | 43.5 (35.0 to 51.5) | 42.7 | 92.7 (90.6 to 94.6) |
-| + syndrome diagnostic criteria (NF1, TSC, NF2, BHD, HLRCC, Gorlin, Carney, A-T, DC, HDGC, JPS) | 55.2 (49.5 to 60.9) | 53.3 | 92.5 (90.4 to 94.5) |
+| tumour testing guidelines (tumour type and age alone; Revised Bethesda) | 25.8 (17.3 to 34.8) | 24.7 | 95.1 (93.3 to 96.9) |
+| + tumour results (MMR deficiency, SDHB, SMARCB1/SMARCA4 loss, DICER1) | 26.6 (17.7 to 36.0) | 25.1 | 95.1 (93.3 to 96.9) |
+| + family history criteria = published guideline rules | 29.5 (20.5 to 38.7) | 27.1 | 94.8 (92.9 to 96.5) |
+| + several primaries, tumour pairs, polyp counts, childhood checklist | 43.5 (35.0 to 51.6) | 42.8 | 92.7 (90.6 to 94.6) |
+| + syndrome diagnostic criteria (NF1, TSC, NF2, BHD, HLRCC, Gorlin, Carney, A-T, DC, HDGC, JPS) | 55.2 (49.5 to 60.9) | 53.4 | 92.5 (90.4 to 94.5) |
 | + PREMM5 = tier 1 | 58.2 (52.4 to 63.4) | 55.7 | 89.8 (87.2 to 92.2) |
 | + tier 2: 85% or more of the probability on syndromes | 64.4 (59.7 to 68.8) | 61.6 | 85.3 (82.2 to 88.3) |
 | reference: probability share on syndromes >= 1.4% | 73.2 (67.3 to 78.2) | 67.9 | 33.6 (29.9 to 37.7) |

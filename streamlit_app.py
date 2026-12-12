@@ -1866,9 +1866,7 @@ def page_results():
         n_kept = sum(len(v) for v in g.values())
         ground = tag(f"✓ {n_kept} statement{'' if n_kept == 1 else 's'} checked against the evidence"
                      + (f", {len(d['removed'])} hidden" if d["removed"] else ""), "brand")
-        ratio = (f"<span class='ratio'>{d['probability'] / nxt:.1f}× as likely as the next disease</span>"
-                 if first and nxt and d["probability"] >= nxt else "")
-        st.markdown(ground + ratio, unsafe_allow_html=True)
+        st.markdown(ground, unsafe_allow_html=True)
         st.markdown("<div class='sub'>Why it fits</div>", unsafe_allow_html=True)
         fits = [fit(x) for x in g.get("supports", [])]
         for k, x in enumerate(fits[:3]):
@@ -2037,8 +2035,8 @@ def page_results():
                         f"<div><div class='eyebrow' style='margin:0'>"
                         f"{'Fits the reported gene' if top.get('lifted') else 'Most likely'}</div>"
                         f"<div class='hname'>{html.escape(top['name'])}</div>{status(top)}</div>"
-                        f"<div class='num'><b>{lead_band(top['probability'], nxt)}</b><span>ranked first of<br>"
-                        f"{a['n_diseases']:,} rare diseases</span></div></div>"
+                        f"<div class='num'><b>{pct(top['probability'])}</b>"
+                        f"<span>{lead_band(top['probability'], nxt).lower()}</span></div></div>"
                         f"<div class='bar'><div style='width:{max(2, top['probability'] * 100):.0f}%'></div></div></div>",
                         unsafe_allow_html=True)
             if top.get("lifted"):
@@ -2147,9 +2145,10 @@ def page_results():
         tiles = [("Germline referral", tiers),
                  ("The order", "Combines the evidence of each finding, how well all the findings match each disease's "
                   "known features, and published patients with the disease who had similar findings."),
-                 ("Clear lead, ahead, close call", "How far the first disease is ahead of the second in the model's "
-                  "score: at least 10 times, at least twice, or less. The score ranks the diseases; it is not "
-                  "calibrated on clinic patients, so no percentage is shown as a headline."),
+                 ("The % and clear lead", f"The model's estimate among {a['n_diseases']:,} rare diseases, calibrated "
+                  "on held-out published patients, not on clinic patients. Look-alike diseases share the chance. "
+                  "Clear lead, ahead and close call say how far the first disease is ahead of the second: at least "
+                  "10 times, at least twice, or less."),
                  ("Strength of a finding", f"<div style='margin:2px 0 6px 0'>{strength}</div>How strongly a finding "
                   "points to the disease: a likelihood ratio of at least 100, 10 or 3."),
                  ("Checked statements", "Every sentence of the explanation was checked against the evidence it cites. "

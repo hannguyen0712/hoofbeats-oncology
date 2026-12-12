@@ -2260,7 +2260,7 @@
   "source": "results/review.json"
  },
  "revCurrentTierOneSens": {
-  "value": "55.1",
+  "value": "55.4",
   "what": "fresh rescored, current code: tier 1 sensitivity %",
   "source": "results/review.json"
  },
@@ -2270,7 +2270,7 @@
   "source": "results/review.json"
  },
  "revDroppedTierOneSens": {
-  "value": "47.2",
+  "value": "47.7",
   "what": "fresh rescored, masked sentences dropped: tier 1 sensitivity %",
   "source": "results/review.json"
  },

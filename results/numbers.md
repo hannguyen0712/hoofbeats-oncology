@@ -426,9 +426,9 @@ Every number quoted in the README and the paper, with the results file it comes 
 | revFalsePatient | 69 | of those, by patient_rules | results/review.json |
 | revFalseFamily | 3 | of those, by family_rules | results/review.json |
 | revFalseMarkers | 0 | of those, by markers | results/review.json |
-| revCurrentTierOneSens | 55.1 | fresh rescored, current code: tier 1 sensitivity % | results/review.json |
+| revCurrentTierOneSens | 55.4 | fresh rescored, current code: tier 1 sensitivity % | results/review.json |
 | revCurrentTierOneSpec | 90.4 | fresh rescored, current code: tier 1 specificity % | results/review.json |
-| revDroppedTierOneSens | 47.2 | fresh rescored, masked sentences dropped: tier 1 sensitivity % | results/review.json |
+| revDroppedTierOneSens | 47.7 | fresh rescored, masked sentences dropped: tier 1 sensitivity % | results/review.json |
 | revDroppedTierOneSpec | 90.4 | fresh rescored, masked sentences dropped: tier 1 specificity % | results/review.json |
 | revTargetFirstWith | 62 | other tumour reports with Li-Fraumeni, Lynch or HBOC first, with the terms | results/review.json |
 | revTargetFirstWithout | 36 | the same, without the terms | results/review.json |
