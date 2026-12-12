@@ -286,6 +286,9 @@ details.more[open] summary::after{content:' ‹';}
 .hero .row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .hero .hname{font-family:'Fraunces', Georgia, serif;font-size:1.5rem;font-weight:600;color:var(--ink);line-height:1.2;margin:2px 0 6px 0}
 .hero .num{text-align:right;flex:none}
+.hero .row>div:first-child{flex:1;min-width:0}
+.hero .tag{white-space:normal;line-height:1.4;padding:3px 10px 3px 8px;align-items:flex-start}
+.hero .tag i{margin-top:5px}
 .hero .num b{display:block;white-space:nowrap;font-family:'Fraunces', Georgia, serif;font-size:2rem;font-weight:600;line-height:1;color:var(--accent-ink)}
 .hero .num span{color:var(--muted);font-size:0.74rem}
 .bar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin:10px 0}
