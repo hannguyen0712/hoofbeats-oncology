@@ -2,7 +2,7 @@
 
 Cancer predisposition screening from a patient's findings, with every explanation checked against its evidence.
 
-**Live demo:** [hoofbeats-oncology.streamlit.app](https://hoofbeats-oncology.streamlit.app/) &nbsp;·&nbsp; **Video:** VIDEO_URL
+**Demo website:** [hoofbeats-oncology.streamlit.app](https://hoofbeats-oncology.streamlit.app/) &nbsp;·&nbsp; **Video:** [youtube.com/watch?v=v24xGZNWZvI](https://www.youtube.com/watch?v=v24xGZNWZvI)
 
 > Research prototype, not for clinical use. Do not enter real patient data. All examples are de-identified
 > published patients (Phenopacket Store) or synthetic notes.
@@ -97,7 +97,63 @@ With `PUBLIC_DEMO=1` only sandbox hosts listed in `EPIC_SANDBOX_HOSTS` are accep
 | `scripts/`, `results/` | evaluation scripts and their outputs |
 | `README_hoofbeats.md` | the parent rare-disease system (Hoofbeats), on which this demo is built |
 
-## Data and licence
+## Data sources, citations and licences
 
-HPO (hpo.jax.org), Phenopacket Store (Monarch Initiative), MAxO and LOINC2HPO; downloaded or included under their
-own licences. Code: GPL-3.0.
+The code is released under GPL-3.0. Data files keep their own licences, listed below; the GPL does not apply to them.
+
+## Data sources, citations and licences
+
+The code is released under GPL-3.0. Data files keep their own licences, listed below; the GPL does not apply to them.
+
+### Datasets and knowledge bases
+
+| Source | Used for | Cite | Licence / terms |
+|---|---|---|---|
+| Human Phenotype Ontology (HPO) 2026-09-01 and annotations (`hp.obo`, `phenotype.hpoa`, `genes_to_disease.txt`) | Findings vocabulary, disease profiles, genes | Gargano et al., *The Human Phenotype Ontology in 2024: phenotypes around the world*, Nucleic Acids Res 52(D1):D1333–D1346, 2024 | [HPO licence](https://human-phenotype-ontology.github.io/license.html): free to use; do not modify; show the version |
+| OMIM® disease identifiers and names (via the HPO annotations) | The 8,465 ranked diseases | Online Mendelian Inheritance in Man, OMIM®. McKusick-Nathans Institute of Genetic Medicine, Johns Hopkins University, Baltimore, MD. https://omim.org/ | No OMIM files are redistributed; see OMIM's terms of use |
+| Orphanet / Orphadata nomenclature pack and ICD-10 mapping (`data/kb/`) | Disease links and parent-system mapping | Orphanet: an online database on rare diseases and orphan drugs. INSERM, 1997. https://www.orpha.net | Orphadata, CC BY 4.0 |
+| Phenopacket Store 0.1.27 | Similar published patients, published examples, held-out evaluation | Danis et al., *A corpus of GA4GH phenopackets: case-level phenotyping for genomic diagnostics and discovery*, HGG Advances 6(1):100371, 2025 | See the [phenopacket-store](https://github.com/monarch-initiative/phenopacket-store) repository |
+| Medical Action Ontology (MAxO) annotations | Diagnostic tests for findings | Carmody et al., *The Medical Action Ontology: a tool for annotating and analyzing treatments and clinical management of human rare disease*, Med 4(12), 2023 | CC BY 4.0 |
+| LOINC2HPO annotations | Lab tests mapped to HPO findings | Zhang et al., *Semantic integration of clinical laboratory tests from electronic health records for deep phenotyping and biomarker discovery*, npj Digit Med 2:32, 2019 | See the LOINC notice below |
+| NCBI Genetic Testing Registry (GTR) | Gene panels and test links | Rubinstein et al., *The NIH Genetic Testing Registry*, Nucleic Acids Res 41(D1):D925–D935, 2013 | NCBI data; see NCBI policies |
+| NCI TP53 Database R21 (Jan 2025) | TP53 carrier cohort (`results/cancer_sets/tp53_cases.csv`) | de Andrade et al., *The TP53 Database: transition from the International Agency for Research on Cancer to the US National Cancer Institute*, Cell Death Differ 29:1071–1073, 2022 | See https://tp53.cancer.gov |
+| PMC-Patients | Fresh and development case reports (evaluation only) | Zhao et al., *A large-scale dataset of patient summaries for retrieval-based clinical decision support systems*, Sci Data 10:909, 2023 | CC BY-NC-SA 4.0 |
+| MultiCaRe | Case reports and figures (evaluation only) | Nievas Offidani and Delrieux, *Dataset of clinical cases, images, image labels and captions from open access case reports from PubMed Central (1990–2023)*, Data in Brief 52:110008, 2024; doi:10.5281/zenodo.10079370 | Whole dataset CC BY-NC-SA; individual items carry their own article licence |
+| MedPix® (U.S. National Library of Medicine), via MedPix 2.0 | Image evaluation (`results/calib/`, `results/compare/`; case IDs, titles and disease codes only) | Siragusa et al., *MedPix 2.0: a comprehensive multimodal biomedical data set for advanced AI applications with retrieval augmented generation and knowledge graphs*, Data Science and Engineering, 2025 | See MedPix and MedPix 2.0 terms |
+| Carrier cancer risks | Tumor-age and pedigree terms | TP53: Mai et al., Cancer 122(23):3673–3681, 2016. Lynch genes: Dominguez-Valentin et al. (Prospective Lynch Syndrome Database), Genet Med 22(1):15–25, 2020. BRCA1/2: Antoniou et al., Am J Hum Genet 72(5):1117–1130, 2003 | Published estimates |
+| SEER | Background cancer incidence by site and age | Surveillance, Epidemiology, and End Results (SEER) Program, National Cancer Institute. www.seer.cancer.gov | Public statistics |
+| Published case reports (PubMed Central open-access subset) | Demo examples, their text and figures (`examples/published/`) | Each example shows its PMID and article licence in the app | Per article (CC BY or CC BY-NC) |
+
+**Derived files.** Evaluation files built from PMC-Patients or MultiCaRe (`results/cancer_sets/notes_*`,
+`results/llm_referral/`, `results/images_multicare/`, `results/adversarial_onco_fresh.*`) include short excerpts
+of those reports. They are under CC BY-NC-SA, for non-commercial use only.
+
+**Example images.** The Carney complex example and Figure 1 of the paper show clinical photographs from the open-access
+case report PMID 39050568 (CC BY), reproduced with credit to its authors. Each other example's figures carry the
+licence of their source article.
+
+### Models
+
+| Model | Used for | Licence |
+|---|---|---|
+| Qwen2.5-7B-Instruct, Qwen2.5-32B-Instruct (AWQ) | Language-model referral baseline; explanation sentences | Apache 2.0 |
+| Phi-3.5-mini-instruct | Explanation sentences (evaluation) | MIT |
+| Qwen2.5-VL-7B-Instruct | Image findings on MultiCaRe figures | Apache 2.0 |
+| Qwen3.5-9B | Image findings on MedPix cases | See its model card |
+| cross-encoder/nli-deberta-v3-base | NLI baseline for the sentence checks | See its model card |
+| Gemini 3.6 Flash (Google, via the Gemini API) | Image findings on the public demo only; not used in any evaluation | Proprietary; used under the Gemini API terms of service |
+
+All evaluation runs used locally hosted models. The public demo sends uploaded images to Gemini 3.6 Flash, so it should not receive identifiable data.
+
+### Notices
+
+**HPO.** This service is using the Human Phenotype Ontology (version 2026-09-01). Find out more at https://hpo.jax.org.
+
+**LOINC.** This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute,
+Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the
+license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.
+
+**Credentialed data.** The oncology demo and the paper's evaluations use no credentialed-access data. The parent
+system (`README_hoofbeats.md`) can learn common-disease lab profiles from MIMIC-IV. No MIMIC data or MIMIC-derived
+files are included in this repository; obtain them from PhysioNet under its terms (credentialed access and a data use
+agreement for the full database).
